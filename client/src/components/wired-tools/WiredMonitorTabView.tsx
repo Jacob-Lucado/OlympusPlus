@@ -1,107 +1,163 @@
-import wiredMonitorImage from '../../assets/images/wiredtools/wired_monitor.png';
-import { Button, Text } from '../../common';
-import { MonitorLog, MonitorLogDetails, MonitorStat } from './WiredCreatorTools.types';
+import { FC, useEffect, useState } from 'react';
+import { IsTouchLayout, localizeWithFallback, useVoltLayout } from '../../api';
+import monitorElementOne from '../../assets/images/wired/native/menu_monitor_1.png';
+import monitorElementTwo from '../../assets/images/wired/native/menu_monitor_2.png';
+import { ClassicScrollAreaView } from '../../common';
+import { loadNativeFont, measureNativeText } from '../../common/native-text/NativeFont';
+import { nativeTextStyles } from '../../common/native-text/NativeTextStyles';
+import { MONITOR_COLOR_GREEN } from './WiredCreatorTools.constants';
+import { MonitorLog, MonitorStat } from './WiredCreatorTools.types';
+import { WiredMenuLabel } from '../../common/native-text/WiredMenuLabel';
+import { WiredMenuButton, WiredMenuItem, WiredMenuPanel, WiredMenuTable, WiredMenuTitle } from './WiredMenuParts';
 
 export interface WiredMonitorTabViewProps {
+    /** Room stats and error logs have not arrived yet (WiredMenuDefaultTab loading_view). */
+    loading: boolean;
+    /** Wired write permission; the official tab disables "Clear all" without it. */
+    canClear: boolean;
+    /** WiredMenuController.hasReadPermission: the log overview needs read access. */
+    canOpenLogs: boolean;
     monitorStats: MonitorStat[];
     monitorLogs: MonitorLog[];
-    /**
-     * Used only as a disabled-state predicate for the "Clear all" button:
-     * if both this is empty and every log has amount '0', there is nothing
-     * to clear. The view does not render the history itself.
-     */
-    monitorHistoryRows: { id: string }[];
-    onOpenMonitorInfo: () => void;
-    onOpenMonitorHistory: () => void;
+    /** Opens the room's paged wired log window. */
+    onOpenRoomLogs: () => void;
     onClearMonitorLogs: () => void;
-    onOpenMonitorLogDetails: (type: string, details: Pick<MonitorLogDetails, 'severity' | 'amount' | 'latest' | 'reason' | 'sourceLabel' | 'sourceId'>) => void;
+    /** Opens the error information window for a row; every row links to it, as officially. */
+    onOpenMonitorErrorInfo: (log: MonitorLog) => void;
 }
 
-/**
- * The "Monitor" tab body of WiredCreatorToolsView, extracted from the
- * parent's inline JSX. The three modal overlays that used to live
- * inside this block were dead code (`{ false && ... }`) and have been
- * dropped; the live versions of those modals (Monitor History, Monitor
- * Info, Error Info) are mounted outside the NitroCardView by the parent.
- */
-export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
-    const { monitorStats, monitorLogs, monitorHistoryRows, onOpenMonitorInfo, onOpenMonitorHistory, onClearMonitorLogs, onOpenMonitorLogDetails } = props;
+const STAT_FONT_SIZE = 11;
+
+/** A statistics `html` window (font_size 11): the label in black and the value in its colour, drawn as one native text line. */
+const WiredMonitorStatLine: FC<{ stat: MonitorStat }> = ({ stat }) => {
+    const text = stat.value ? `${stat.label} ${stat.value}` : stat.label;
+    const [valueLeft, setValueLeft] = useState<number>(null);
+
+    useEffect(() => {
+        let disposed = false;
+        const style = { ...nativeTextStyles.u_regular, size: STAT_FONT_SIZE };
+        loadNativeFont(style)
+            .then(({ font }) => {
+                if (!disposed) setValueLeft(Math.floor(2 + measureNativeText(font, `${stat.label} `, style)));
+            })
+            .catch(() => undefined);
+        return () => {
+            disposed = true;
+        };
+    }, [stat.label]);
 
     return (
-        <div className="p-3 flex flex-col gap-3 relative">
-            <div className="grid grid-cols-[190px_1fr] gap-3">
-                <div className="bg-white rounded border border-[#b9b3a5] p-2 flex flex-col gap-1">
-                    <div className="flex items-center justify-between gap-2">
-                        <Text bold>Statistics:</Text>
-                        <button
-                            className="rounded border border-[#7f7f7f] bg-[#ece9e1] px-2 py-[2px] text-[11px] text-[#333] hover:bg-[#e3ded2]"
-                            type="button"
-                            onClick={onOpenMonitorInfo}
-                        >
-                            Info
-                        </button>
-                    </div>
-                    {monitorStats.map((stat) => (
-                        <div key={stat.label} className="flex justify-between gap-2 text-[12px]">
-                            <span>{stat.label}:</span>
-                            <span>{stat.value}</span>
-                        </div>
-                    ))}
-                </div>
-                <div className="min-h-[140px] flex items-center justify-center px-4">
-                    <img alt="Monitor preview" className="max-w-full max-h-[180px] object-contain" src={wiredMonitorImage} />
-                </div>
-            </div>
-            <div className="bg-white rounded border border-[#b9b3a5] p-2 flex flex-col gap-2">
-                <Text bold>Logs:</Text>
-                <div className="max-h-[180px] overflow-y-auto border border-[#d1ccbf] rounded">
-                    <table className="w-full text-[12px]">
-                        <thead className="bg-[#efede5] sticky top-0">
-                            <tr>
-                                <th className="text-left px-2 py-1">Type</th>
-                                <th className="text-left px-2 py-1">Severity</th>
-                                <th className="text-left px-2 py-1">Amount</th>
-                                <th className="text-left px-2 py-1">Latest occurrence</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {monitorLogs.map((log, index) => (
-                                <tr
-                                    key={log.type}
-                                    className={`${index % 2 === 0 ? 'bg-white' : 'bg-[#f8f6f0]'} cursor-pointer hover:bg-[#e8eefc]`}
-                                    onClick={() =>
-                                        onOpenMonitorLogDetails(log.type, {
-                                            severity: log.category,
-                                            amount: log.amount,
-                                            latest: log.latest,
-                                            reason: log.latestReason,
-                                            sourceLabel: log.latestSourceLabel,
-                                            sourceId: log.latestSourceId
-                                        })
-                                    }
-                                >
-                                    <td className="px-2 py-1 text-[#1b57b2] underline-offset-2 hover:underline">{log.type}</td>
-                                    <td className="px-2 py-1">{log.category}</td>
-                                    <td className="px-2 py-1">{log.amount}</td>
-                                    <td className="px-2 py-1">{log.latest}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-                <div className="flex justify-between gap-2">
-                    <Button
-                        disabled={!monitorHistoryRows.length && !monitorLogs.some((log) => log.amount !== '0')}
-                        variant="danger"
-                        onClick={onClearMonitorLogs}
-                    >
-                        Clear all
-                    </Button>
-                    <Button disabled={!monitorHistoryRows.length} variant="secondary" onClick={onOpenMonitorHistory}>
-                        View full logs
-                    </Button>
-                </div>
-            </div>
+        <div className="volt-wired-menu__stat">
+            <WiredMenuLabel size={STAT_FONT_SIZE} text={text} />
+            {stat.value && stat.color && valueLeft !== null && (
+                <WiredMenuLabel
+                    className="volt-wired-menu__stat-value"
+                    color={parseInt(stat.color, 16)}
+                    size={STAT_FONT_SIZE}
+                    style={{ clipPath: `inset(0 0 0 ${valueLeft}px)` }}
+                    text={text}
+                />
+            )}
         </div>
+    );
+};
+
+/** The "Monitor" tab (monitor_container of wired_menu_view): statistics, the monitor picture and the error log table. */
+export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
+    const { loading, canClear, canOpenLogs, monitorStats, monitorLogs, onOpenRoomLogs, onClearMonitorLogs, onOpenMonitorErrorInfo } = props;
+    const isTouch = IsTouchLayout(useVoltLayout());
+    // updateImageUI: Frank panics on a heavy room, any non-green figure or any thrown error; image 2 is the layout default.
+    const panicking = loading || monitorStats.some((stat) => stat.alarm && stat.color && stat.color !== MONITOR_COLOR_GREEN) || monitorLogs.some((log) => log.amount !== '0');
+
+    const logColumns = [
+        { key: 'type', title: localizeWithFallback('wiredmenu.monitor.column.type', 'Type'), factor: 0.33 },
+        { key: 'category', title: localizeWithFallback('wiredmenu.monitor.column.category', 'Category'), factor: 0.22 },
+        { key: 'amount', title: localizeWithFallback('wiredmenu.monitor.column.occurrences', 'Amount'), factor: 0.15 },
+        { key: 'latest', title: localizeWithFallback('wiredmenu.monitor.column.latest', 'Latest occurrence'), factor: 0.3 }
+    ];
+    const logRows = monitorLogs.map((log, index) => ({
+        key: `${log.errorId}-${index}`,
+        cells: { type: log.type, category: log.category, amount: log.amount, latest: log.latest },
+        cellTitles: { latest: log.latestTooltip },
+        links: { type: () => onOpenMonitorErrorInfo(log) }
+    }));
+
+    if (isTouch) {
+        return (
+            <div className="volt-wt-tab-root volt-wt-monitor">
+                <div className="volt-wt-scroll-area">
+                    <div className="volt-wt-section">
+                        <WiredMenuTitle x={0} y={0}>
+                            {localizeWithFallback('wiredmenu.monitor.statistics', 'Statistics:')}
+                        </WiredMenuTitle>
+                        <div className="volt-wt-monitor-top">
+                            <WiredMenuPanel className="volt-wt-stats" x={0} y={0}>
+                                {monitorStats.map((stat) => (
+                                    <div key={stat.label} className="volt-wt-stat-row">
+                                        <span className="volt-wt-stat-label">{stat.label}</span>
+                                        {!!stat.value && (
+                                            <span className="volt-wt-stat-value" style={stat.color ? { color: `#${stat.color}` } : undefined}>
+                                                {stat.value}
+                                            </span>
+                                        )}
+                                    </div>
+                                ))}
+                            </WiredMenuPanel>
+                            <div className="volt-wt-monitor-art">
+                                <img alt="" draggable={false} src={panicking ? monitorElementTwo : monitorElementOne} />
+                            </div>
+                        </div>
+                    </div>
+                    <div className="volt-wt-section volt-wt-section--grow">
+                        <WiredMenuTitle x={0} y={0}>
+                            {localizeWithFallback('wiredmenu.monitor.log', 'Logs:')}
+                        </WiredMenuTitle>
+                        <WiredMenuTable columns={logColumns} rows={logRows} w={472} x={0} y={0} />
+                    </div>
+                </div>
+                <div className="volt-wt-sticky-bar">
+                    <WiredMenuButton danger={true} disabled={!canClear} x={0} y={0} onClick={onClearMonitorLogs}>
+                        {localizeWithFallback('wiredmenu.monitor.clear_all', 'Clear all')}
+                    </WiredMenuButton>
+                    <WiredMenuButton disabled={!canOpenLogs} x={0} y={0} onClick={onOpenRoomLogs}>
+                        {localizeWithFallback('wiredmenu.monitor.log_overview', 'View full logs')}
+                    </WiredMenuButton>
+                </div>
+                {loading && <div className="volt-wt-loading" />}
+            </div>
+        );
+    }
+
+    return (
+        <>
+            <WiredMenuTitle h={19} w={106} x={14} y={18}>
+                {localizeWithFallback('wiredmenu.monitor.statistics', 'Statistics:')}
+            </WiredMenuTitle>
+            <WiredMenuPanel h={99} w={204} x={14} y={38}>
+                {/* scrollable_itemlist_vertical 197x89, items 16px high with a spacing of 2. */}
+                <WiredMenuItem h={89} w={197} x={5} y={5}>
+                    <ClassicScrollAreaView className="size-full" scrollStep={18}>
+                        {monitorStats.map((stat) => (
+                            <WiredMonitorStatLine key={stat.label} stat={stat} />
+                        ))}
+                    </ClassicScrollAreaView>
+                </WiredMenuItem>
+            </WiredMenuPanel>
+            <WiredMenuItem className="volt-wired-menu__monitor-image" h={145} w={256} x={230} y={4}>
+                <img alt="" draggable={false} src={panicking ? monitorElementTwo : monitorElementOne} />
+            </WiredMenuItem>
+            <WiredMenuTitle h={19} w={106} x={14} y={152}>
+                {localizeWithFallback('wiredmenu.monitor.log', 'Logs:')}
+            </WiredMenuTitle>
+            <WiredMenuTable columns={logColumns} h={156} rows={logRows} w={472} x={14} y={172} />
+            <WiredMenuButton danger={true} disabled={!canClear} h={30} w={110} x={14} y={337} onClick={onClearMonitorLogs}>
+                {localizeWithFallback('wiredmenu.monitor.clear_all', 'Clear all')}
+            </WiredMenuButton>
+            <WiredMenuButton disabled={!canOpenLogs} h={30} w={110} x={375} y={337} onClick={onOpenRoomLogs}>
+                {localizeWithFallback('wiredmenu.monitor.log_overview', 'View full logs')}
+            </WiredMenuButton>
+            {/* loading_view: 500x382 over the tab body, 0x99e9e9e1, swallowing input. */}
+            {loading && <WiredMenuItem className="volt-wired-menu__loading" h={382} w={500} x={0} y={0} />}
+        </>
     );
 };

@@ -1,0 +1,78 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { PropsWithChildren, ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const setIntParams = vi.fn();
+const setUserSources = vi.fn();
+const setQuantifier = vi.fn();
+// Int params are [team, amount, comparison]; the user source and quantifier travel natively.
+let trigger: { intData: number[]; stringData: string; userSources: number[] } | null = null;
+
+vi.mock('../../../../api', () => ({
+    LocalizeText: (key: string) => key,
+    localizeWithFallback: (key: string, fallback: string) => fallback,
+    WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0 }
+}));
+
+vi.mock('../../../../hooks', () => ({
+    useWired: () => ({ trigger, setIntParams, setUserSources, quantifier: 0, setQuantifier })
+}));
+
+vi.mock('../../../../common', () => ({
+    Text: ({ children }: PropsWithChildren) => <span>{children}</span>,
+    Slider: ({ value }: { value: number }) => <input aria-label="slider" type="range" readOnly value={value} />
+}));
+
+vi.mock('../WiredSourcesSelector', () => ({
+    WiredSourcesSelector: () => <div />
+}));
+
+vi.mock('./WiredConditionBaseView', () => ({
+    WiredConditionBaseView: ({ children, save, footer }: PropsWithChildren<{ save: () => void; footer?: ReactNode }>) => (
+        <div>
+            {children}
+            {footer}
+            <button type="button" onClick={save}>
+                Save
+            </button>
+        </div>
+    )
+}));
+
+import { WiredConditionTeamHasScoreView } from './WiredConditionTeamHasScoreView';
+
+describe('the amount dialog shared by the credits, duckets, diamonds and item-count conditions', () => {
+    beforeEach(() => {
+        setIntParams.mockClear();
+        setUserSources.mockClear();
+        setQuantifier.mockClear();
+    });
+
+    afterEach(cleanup);
+
+    it('keeps a six-code comparison the server now honours instead of coercing it to equal', () => {
+        trigger = { intData: [1, 250, 4], stringData: '', userSources: [0] };
+        render(<WiredConditionTeamHasScoreView scoped={false} />);
+        fireEvent.click(screen.getByText('Save'));
+
+        expect(setIntParams).toHaveBeenCalledWith([1, 250, 4]);
+        expect(setUserSources).toHaveBeenCalledWith([0]);
+    });
+
+    it('lets the builder pick another operator', () => {
+        trigger = { intData: [1, 10, 5], stringData: '', userSources: [0] };
+        render(<WiredConditionTeamHasScoreView scoped={false} />);
+        fireEvent.click(screen.getByText('<'));
+        fireEvent.click(screen.getByText('Save'));
+
+        expect(setIntParams).toHaveBeenCalledWith([1, 10, 0]);
+    });
+
+    it('an unsaved box starts at "at least", which is what the boxes always did', () => {
+        trigger = { intData: [], stringData: '', userSources: [] };
+        render(<WiredConditionTeamHasScoreView scoped={false} />);
+        fireEvent.click(screen.getByText('Save'));
+
+        expect(setIntParams).toHaveBeenCalledWith([1, 0, 5]);
+    });
+});

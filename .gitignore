@@ -5,3 +5,4 @@ dist/
 .DS_Store
 client/public/configuration/*.json
 !client/public/configuration/*.example.json
+!client/public/configuration/wired-texts.json

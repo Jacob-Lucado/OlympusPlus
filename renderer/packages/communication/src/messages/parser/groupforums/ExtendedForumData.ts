@@ -119,4 +119,29 @@ export class ExtendedForumData extends ForumData
     {
         return this._reportPermissionError;
     }
+
+    public get hasReadPermissionError(): boolean
+    {
+        return !!this._readPermissionError;
+    }
+
+    public get hasPostMessagePermissionError(): boolean
+    {
+        return !!this._postMessagePermissionError;
+    }
+
+    public get hasPostThreadPermissionError(): boolean
+    {
+        return !!this._postThreadPermissionError;
+    }
+
+    public get hasModeratePermissionError(): boolean
+    {
+        return !!this._moderatePermissionError;
+    }
+
+    public get hasReportPermissionError(): boolean
+    {
+        return !!this._reportPermissionError;
+    }
 }

@@ -1,87 +1,73 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
-import { NitroInput } from '../../../../layout';
-import { BOT_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredRadioGroup } from '../WiredOptions';
+import { WiredSection } from '../WiredSection';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredTextInput } from '../WiredTextInput';
 import { WiredActionBaseView } from './WiredActionBaseView';
-
-const normalizeBotSource = (value: number, hasBotName = false) => (BOT_SOURCES.some((option) => option.value === value) ? value : hasBotName ? 100 : 0);
+import { normalizeBotSource, WIRED_BOT_NAMED_SOURCE } from '../../../../api';
 
 export const WiredActionBotFollowAvatarView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
-    const [followMode, setFollowMode] = useState(-1);
-    const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
-    const [botSource, setBotSource] = useState<number>(100);
-    const [userSource, setUserSource] = useState<number>(() => {
-        if (trigger?.intData?.length > 1) return trigger.intData[1];
-        return 0;
-    });
+    const [followMode, setFollowMode] = useState(1);
+    const [botSource, setBotSource] = useState<number>(WIRED_BOT_NAMED_SOURCE);
+    const [userSource, setUserSource] = useState<number>(0);
+    const { trigger = null, setStringParam = null, setIntParams = null, setUserSources = null } = useWired();
+    const userAllowed = trigger?.inputSources?.usersAllowed[1];
+    const userDefault = trigger?.inputSources?.userDefaults[1] ?? 0;
+    const botAllowed = trigger?.inputSources?.usersAllowed[0];
+    const botDefault = trigger?.inputSources?.userDefaults[0] ?? 0;
 
     const save = () => {
-        setStringParam(botSource === 100 ? botName : '');
-        setIntParams([followMode, userSource, botSource]);
+        setStringParam(botSource === WIRED_BOT_NAMED_SOURCE ? botName : '');
+        // owned: [follow mode]; users: [bot, followed user].
+        setIntParams([followMode]);
+        setUserSources([botSource, userSource]);
     };
 
     useEffect(() => {
+        if (!trigger) return;
+
         const nextBotName = trigger.stringData || '';
         setBotName(nextBotName);
-        setFollowMode(trigger.intData.length > 0 ? trigger.intData[0] : 0);
-        setUserSource(trigger.intData.length > 1 ? trigger.intData[1] : 0);
-        setBotSource(
-            trigger.intData.length > 2 ? normalizeBotSource(trigger.intData[2], nextBotName.length > 0) : normalizeBotSource(-1, nextBotName.length > 0)
-        );
-    }, [trigger]);
+        setFollowMode(trigger.intData.length > 0 ? trigger.intData[0] : 1);
+        setUserSource(userAllowed?.includes(trigger.userSources[1]) ? trigger.userSources[1] : userDefault);
+        setBotSource(normalizeBotSource(trigger.userSources[0] ?? botDefault, botAllowed, botDefault, nextBotName.length > 0));
+    }, [botAllowed, botDefault, trigger, userAllowed, userDefault]);
 
     return (
         <WiredActionBaseView
             hasSpecialInput={true}
+            nativeLayout={true}
             requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
             save={save}
             footer={
-                <div className="flex flex-col gap-2">
-                    <WiredSourcesSelector showUsers={true} userSource={userSource} onChangeUsers={setUserSource} />
-                    <hr className="m-0 bg-dark" />
+                <>
+                    {/* AIR lists user selection 0 (the bots, class_4030.as:11-18) before user selection 1. */}
                     <WiredSourcesSelector
                         showUsers={true}
+                        userSlot={0}
                         userSource={botSource}
-                        userSources={BOT_SOURCES}
                         usersTitle="wiredfurni.params.sources.users.title.bots"
-                        onChangeUsers={(value) => setBotSource(normalizeBotSource(value, botName.length > 0))}
+                        onChangeUsers={(value) => setBotSource(normalizeBotSource(value, botAllowed, botDefault, botName.length > 0))}
                     />
-                </div>
+                    <WiredSourcesSelector showUsers={true} userSlot={1} userSource={userSource} onChangeUsers={setUserSource} />
+                </>
             }
         >
-            {botSource === 100 && (
-                <div className="flex flex-col gap-1">
-                    <Text bold>{LocalizeText('wiredfurni.params.bot.name')}</Text>
-                    <NitroInput maxLength={32} type="text" value={botName} onChange={(event) => setBotName(event.target.value)} />
-                </div>
-            )}
-            <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-1">
-                    <input
-                        checked={followMode === 1}
-                        className="form-check-input"
-                        id="followMode1"
-                        name="followMode"
-                        type="radio"
-                        onChange={(event) => setFollowMode(1)}
-                    />
-                    <Text>{LocalizeText('wiredfurni.params.start.following')}</Text>
-                </div>
-                <div className="flex items-center gap-1">
-                    <input
-                        checked={followMode === 0}
-                        className="form-check-input"
-                        id="followMode2"
-                        name="followMode"
-                        type="radio"
-                        onChange={(event) => setFollowMode(0)}
-                    />
-                    <Text>{LocalizeText('wiredfurni.params.stop.following')}</Text>
-                </div>
-            </div>
+            <WiredSection title={LocalizeText('wiredfurni.params.bot.name')}>
+                {botSource === WIRED_BOT_NAMED_SOURCE && <WiredTextInput maxLength={32} value={botName} onChange={setBotName} />}
+                <WiredRadioGroup
+                    name="followMode"
+                    options={[
+                        { id: 1, label: LocalizeText('wiredfurni.params.start.following') },
+                        { id: 0, label: LocalizeText('wiredfurni.params.stop.following') }
+                    ]}
+                    value={followMode}
+                    onChange={setFollowMode}
+                />
+            </WiredSection>
         </WiredActionBaseView>
     );
 };

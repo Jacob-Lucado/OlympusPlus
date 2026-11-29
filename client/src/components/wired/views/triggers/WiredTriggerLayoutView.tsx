@@ -1,4 +1,4 @@
-import { WiredTriggerLayout } from '../../../../api';
+import { UnreleasedWiredCode, WiredTriggerLayout } from '../../../../api';
 import { WiredTriggerAvatarEnterRoomView } from './WiredTriggerAvatarEnterRoomView';
 import { WiredTriggerAvatarLeaveRoomView } from './WiredTriggerAvatarLeaveRoomView';
 import { WiredTriggerAvatarSaysSomethingView } from './WiredTriggerAvatarSaysSomethingView';
@@ -8,23 +8,25 @@ import { WiredTriggerBotReachedAvatarView } from './WiredTriggerBotReachedAvatar
 import { WiredTriggerBotReachedStuffView } from './WiredTriggerBotReachedStuffView';
 import { WiredTriggerClickFurniView } from './WiredTriggerClickFurniView';
 import { WiredTriggerClickTileView } from './WiredTriggerClickTileView';
+import { WiredTriggerClickContextMenuView } from './WiredTriggerClickContextMenuView';
 import { WiredTriggerClickUserView } from './WiredTriggerClickUserView';
 import { WiredTriggerClockCounterView } from './WiredTriggerClockCounterView';
 import { WiredTriggerCollisionView } from './WiredTriggerCollisionView';
-import { WiredTriggerDiceRolledView } from './WiredTriggerDiceRolledView';
 import { WiredTriggeExecuteOnceView } from './WiredTriggerExecuteOnceView';
 import { WiredTriggeExecutePeriodicallyLongView } from './WiredTriggerExecutePeriodicallyLongView';
 import { WiredTriggeExecutePeriodicallyShortView } from './WiredTriggerExecutePeriodicallyShortView';
 import { WiredTriggeExecutePeriodicallyView } from './WiredTriggerExecutePeriodicallyView';
 import { WiredTriggerGameEndsView } from './WiredTriggerGameEndsView';
 import { WiredTriggerGameStartsView } from './WiredTriggerGameStartsView';
-import { WiredTriggerPressKeybindView } from './WiredTriggerPressKeybindView';
+import { WiredTriggerGroupMembershipView } from './WiredTriggerGroupMembershipView';
+import { WiredTriggerReceiveLinkDataframeView } from './WiredTriggerReceiveLinkDataframeView';
+import { WiredTriggerReceiveLinkMessageView } from './WiredTriggerReceiveLinkMessageView';
 import { WiredTriggerReceiveSignalView } from './WiredTriggerReceiveSignalView';
+import { WiredTriggerRoomInitializedView } from './WiredTriggerRoomInitializedView';
 import { WiredTriggeScoreAchievedView } from './WiredTriggerScoreAchievedView';
 import { WiredTriggerToggleFurniView } from './WiredTriggerToggleFurniView';
 import { WiredTriggerTransactionCompleteView } from './WiredTriggerTransactionCompleteView';
 import { WiredTriggerTransactionFailView } from './WiredTriggerTransactionFailView';
-import { WiredTriggerUserGetsHandItemView } from './WiredTriggerUserGetsHandItemView';
 import { WiredTriggerUserPerformsActionView } from './WiredTriggerUserPerformsActionView';
 import { WiredTriggerVariableChangedView } from './WiredTriggerVariableChangedView';
 
@@ -74,18 +76,24 @@ export const WiredTriggerLayoutView = (code: number) => {
             return <WiredTriggeScoreAchievedView />;
         case WiredTriggerLayout.TOGGLE_FURNI:
             return <WiredTriggerToggleFurniView />;
+        case WiredTriggerLayout.STATE_CHANGE:
+            return <WiredTriggerToggleFurniView includesWiredChanges={true} />;
         case WiredTriggerLayout.RECEIVE_SIGNAL:
             return <WiredTriggerReceiveSignalView />;
-        case WiredTriggerLayout.USER_GETS_HANDITEM:
-            return <WiredTriggerUserGetsHandItemView />;
-        case WiredTriggerLayout.DICE_ROLLED:
-            return <WiredTriggerDiceRolledView />;
-        case WiredTriggerLayout.PRESS_KEYBIND:
-            return <WiredTriggerPressKeybindView />;
         case WiredTriggerLayout.TRANSACTION_COMPLETE:
             return <WiredTriggerTransactionCompleteView />;
         case WiredTriggerLayout.TRANSACTION_FAIL:
             return <WiredTriggerTransactionFailView />;
+        case WiredTriggerLayout.INITIALIZATION:
+            return <WiredTriggerRoomInitializedView />;
+        case WiredTriggerLayout.RECEIVE_LINK_MESSAGE:
+            return <WiredTriggerReceiveLinkMessageView />;
+        case WiredTriggerLayout.RECEIVE_LINK_DATAFRAME:
+            return <WiredTriggerReceiveLinkDataframeView />;
+        case UnreleasedWiredCode.TRIGGER_GROUP_MEMBERSHIP:
+            return <WiredTriggerGroupMembershipView />;
+        case UnreleasedWiredCode.TRIGGER_CLICK_CONTEXT_MENU:
+            return <WiredTriggerClickContextMenuView />;
     }
 
     return null;

@@ -46,7 +46,6 @@ import './css/friends/FriendsView.css';
 import './css/fortune-wheel/FortuneWheelView.css';
 import './css/groups/GroupView.css';
 
-import './css/game-center/GameCenterView.css';
 
 import './css/help/HelpView.css';
 import './css/guide-tool/GuideToolView.css';
@@ -78,7 +77,14 @@ import './css/toolbar/ToolBar.css';
 import './css/user-profile/UserProfileView.css';
 
 import './css/widgets/FurnitureWidgets.css';
-import './css/WiredView.css';
+import './css/volt/VoltWiredBase.css';
+import './css/volt/WiredView.css';
+import './css/volt/WiredVariableFx.css';
+import './css/volt/WiredLinkNative.css';
+import './css/volt/WiredLabelLink.css';
+import './css/volt/VariableLeaderboard.css';
+import './css/volt/FurnitureChestView.css';
+import './css/volt/GameCenterView.css';
 import './css/camera/CameraWidget.css';
 import './css/catalog/CatalogGiftView.css';
 import './css/navigator/NavigatorView.css';

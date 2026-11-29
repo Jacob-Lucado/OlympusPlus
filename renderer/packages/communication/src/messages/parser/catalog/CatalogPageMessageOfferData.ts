@@ -112,4 +112,15 @@ export class CatalogPageMessageOfferData
     {
         return this._products;
     }
+
+    // This protocol sends neither field: every offer stands alone and can be bought.
+    public get itemIds(): string
+    {
+        return '';
+    }
+
+    public get haveOffer(): boolean
+    {
+        return true;
+    }
 }

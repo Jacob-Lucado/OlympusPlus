@@ -39,5 +39,5 @@ interface Window {
 }
 
 interface ImportMeta {
-    glob: (pattern: string, options?: { eager?: boolean; import?: string }) => Record<string, string>;
+    glob: (pattern: string, options?: { eager?: boolean; import?: string; query?: string | Record<string, string> }) => Record<string, string>;
 }

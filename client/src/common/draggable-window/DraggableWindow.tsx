@@ -42,6 +42,11 @@ export interface DraggableWindowProps {
     dragStyle?: CSSProperties;
     offsetLeft?: number;
     offsetTop?: number;
+    initialPosition?: { x: number; y: number };
+    constrainToViewport?: boolean;
+    unconstrainedPosition?: boolean;
+    onPositionChange?: (position: { x: number; y: number }) => void;
+    touchPresentation?: string;
     children?: ReactNode;
 }
 
@@ -54,7 +59,10 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         dragStyle = {},
         children = null,
         offsetLeft = 0,
-        offsetTop = 0
+        offsetTop = 0,
+        initialPosition = null,
+        unconstrainedPosition = false,
+        onPositionChange = null
     } = props;
     const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
     const devicePixelRatio = useDevicePixelRatio() || 1;
@@ -101,7 +109,7 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
     );
 
     const clampPosition = useCallback((newX: number, newY: number) => {
-        if (!elementRef.current) return { x: newX, y: newY };
+        if (!elementRef.current || unconstrainedPosition) return { x: newX, y: newY };
 
         const windowWidth = elementRef.current.offsetWidth;
         const windowHeight = elementRef.current.offsetHeight;
@@ -147,6 +155,11 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
                     offsetY = topOffsetThatFits(50 + offsetTop, windowHeight, viewportHeight);
                     offsetX = 50 + offsetLeft;
                     break;
+            }
+
+            if (initialPosition) {
+                offsetX = initialPosition.x;
+                offsetY = initialPosition.y;
             }
 
             const clampedPos = clampPosition(offsetX, offsetY);
@@ -248,6 +261,7 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
             settledRef.current = true;
             if (elementRef.current) elementRef.current.style.willChange = '';
             setOffset(clampedPos);
+            onPositionChange?.(clampedPos);
 
             if (uniqueKey !== null) {
                 const newStorage = { ...GetLocalStorage<WindowSaveOptions>(`nitro.windows.${uniqueKey}`) };

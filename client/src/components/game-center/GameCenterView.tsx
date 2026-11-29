@@ -1,36 +1,62 @@
-import { AddLinkEventTracker, Game2GetAccountGameStatusMessageComposer, GetGameStatusMessageComposer, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
-import { useEffect } from 'react';
-import { FaGamepad } from 'react-icons/fa';
-import { localizeWithFallback, SendMessageComposer } from '../../api';
-import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../common';
-import { useGameCenter } from '../../hooks';
-import { GameStageView } from './views/GameStageView';
-import { GameTileView } from './views/GameTileView';
-import { SnowWarInstructionsView } from './views/snowwar/SnowWarInstructionsView';
+import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
+import { useEffect, useEffectEvent, useState } from 'react';
+import { CreateLinkEvent, GetConfigurationValue, GetGroupInformation, GetSessionDataManager, GetUserProfile } from '../../api';
+import { buySnowWarTokens, SnowWarEngineState, SnowWarHookState } from '../../api/snowwar';
+import { lazyWindow } from '../../common/lazyWindow';
+import { useNotificationActions, useSnowWar } from '../../hooks';
 
-// The one game this client can run; the rest of the server's list is announced only.
-const PLAYABLE_GAME = 'snowwar';
+const LazySnowWarGamesMainView = lazyWindow(
+    () => import('./views/snowwar/SnowWarGamesMainView').then((module) => ({ default: module.SnowWarGamesMainView })),
+    'SnowWarGamesMain'
+);
+const LazySnowWarLeaderboardView = lazyWindow(
+    () => import('./views/snowwar/SnowWarLeaderboardView').then((module) => ({ default: module.SnowWarLeaderboardView })),
+    'SnowWarLeaderboard'
+);
 
-export const GameCenterView = () => {
-    const { isVisible, setIsVisible, games, selectedGame, accountStatus, gameURL, instructionsOpen } = useGameCenter();
+/**
+ * Toolbar games entry: AIR opens the SnowStorm `games_main` window (GamesMainViewController)
+ * while the player stays in their room; the lobby is shown inside it.
+ */
+export const GameCenterView = () =>
+{
+    const snowWar: SnowWarHookState = useSnowWar();
+    const { state, account, blockLength, lobby, loading, results, leaderboard, refreshStatus, requestTokenOffers, play, leaveLobby, requestLeaderboard, closeLeaderboard } = snowWar;
+    const { showConfirm } = useNotificationActions();
+    const [ mainVisible, setMainVisible ] = useState(false);
+    const [ leaderboardVisible, setLeaderboardVisible ] = useState(false);
+    const lobbyVisible = !!lobby && !loading && !results;
+    const inGame = state !== SnowWarEngineState.INACTIVE || !!loading || !!results;
+    const [ phase, setPhase ] = useState({ lobbyVisible, inGame });
 
-    useEffect(() => {
-        const toggleGameCenter = () => {
-            setIsVisible((prev) => !prev);
-        };
+    // createLobby opens the window on the lobby; gameStarted / gameOver close it (adjusted while rendering).
+    if(phase.lobbyVisible !== lobbyVisible || phase.inGame !== inGame)
+    {
+        setPhase({ lobbyVisible, inGame });
 
+        if(inGame && !phase.inGame) setMainVisible(false);
+        else if(lobbyVisible && !phase.lobbyVisible) setMainVisible(true);
+    }
+
+    // toggleVisibility; opening checks the directory and the account's games
+    // (Game2CheckGameDirectoryStatus + Game2GetAccountGameStatus) and fetches the token offers.
+    const toggleMain = useEffectEvent(() =>
+    {
+        if(!mainVisible)
+        {
+            refreshStatus();
+            requestTokenOffers();
+        }
+
+        setMainVisible(!mainVisible);
+    });
+
+    useEffect(() =>
+    {
         const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const value = url.split('/');
-
-                switch (value[1]) {
-                    case 'toggle':
-                        toggleGameCenter();
-                        break;
-                    case 'show':
-                        setIsVisible(true);
-                        break;
-                }
+            linkReceived: (url: string) =>
+            {
+                if(url.split('/')[1] === 'toggle') toggleMain();
             },
             eventUrlPrefix: 'games/'
         };
@@ -38,58 +64,50 @@ export const GameCenterView = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, [setIsVisible]);
+    }, []);
 
-    useEffect(() => {
-        if (!selectedGame) return;
+    const closeMain = () =>
+    {
+        // GamesMainViewController.close(true): an open lobby is left.
+        if(lobbyVisible) leaveLobby();
+        setMainVisible(false);
+    };
 
-        /* The names are the client's: Arcturus answers the first with the account status (the games left)
-           and the second with the status of the game (the maintenance flag). */
-        SendMessageComposer(new GetGameStatusMessageComposer(selectedGame.gameId));
-        SendMessageComposer(new Game2GetAccountGameStatusMessageComposer(selectedGame.gameId));
-    }, [selectedGame]);
+    const closeLeaderboardWindow = () =>
+    {
+        setLeaderboardVisible(false);
+        closeLeaderboard();
+    };
 
-    if (!isVisible || !games || !accountStatus) return;
-
-    const playable = games.filter((game) => game.gameNameId === PLAYABLE_GAME);
-    const upcoming = games.filter((game) => game.gameNameId !== PLAYABLE_GAME);
-
-    // A game running in the stage frame owns the screen: the list would float over it.
     return (
         <>
-            {!gameURL && (
-                <NitroCardView className="nitro-game-center ui-flat w-[470px]" isResizable={false} theme="primary-slim" uniqueKey="game-center">
-                    <NitroCardHeaderView headerText={localizeWithFallback('gamecenter.game_list_title', 'Choose a game')} onCloseClick={() => setIsVisible(false)} />
-                    <NitroCardContentView classNames={['nitro-game-center__content']}>
-                        {instructionsOpen ? (
-                            <SnowWarInstructionsView />
-                        ) : (
-                            <>
-                                {playable.map((game) => <GameTileView key={game.gameId} game={game} />)}
-                                {upcoming.length > 0 && <span className="ui-eyebrow">{localizeWithFallback('gamecenter.coming_soon', 'Coming soon!')}</span>}
-                                {upcoming.map((game) => {
-                                    const tagline = localizeWithFallback(`gamecenter.${game.gameNameId}.description_title`, '');
-                                    const name = localizeWithFallback(`gamecenter.${game.gameNameId}.name`, tagline || game.gameNameId);
-                                    const description = localizeWithFallback(`gamecenter.${game.gameNameId}.description_content`, (tagline !== name) ? tagline : '');
-
-                                    return (
-                                        <div key={game.gameId} className="ui-row ui-row--muted game-center-upcoming">
-                                            <span className="ui-row__icon">
-                                                <FaGamepad />
-                                            </span>
-                                            <span className="ui-row__copy">
-                                                <span className="ui-row__title">{name}</span>
-                                                {description && <span className="ui-row__desc">{description}</span>}
-                                            </span>
-                                        </div>
-                                    );
-                                })}
-                            </>
-                        )}
-                    </NitroCardContentView>
-                </NitroCardView>
+            {mainVisible && !inGame && (
+                <LazySnowWarGamesMainView
+                    blockLength={blockLength}
+                    freeGamesLeft={account?.freeGamesLeft ?? -1}
+                    hasUnlimitedGames={account?.hasUnlimitedGames ?? false}
+                    leaderboardEnabled={GetConfigurationValue<boolean>('games.highscores.enabled', true)}
+                    lobby={lobbyVisible ? { players: lobby.players, maxPlayers: lobby.data.maximumPlayers, queuePosition: lobby.queuePosition, countdownDeadline: lobby.countdownDeadline } : null}
+                    onBuyTokens={offer => buySnowWarTokens(snowWar, showConfirm, offer)}
+                    onCancelLobby={leaveLobby}
+                    onChunkError={closeMain}
+                    onClose={closeMain}
+                    onOpenClubCenter={() => CreateLinkEvent('habboUI/open/hccenter')}
+                    onPlay={play}
+                    onShowLeaderboard={() => setLeaderboardVisible(true)}
+                />
             )}
-            <GameStageView />
+            {leaderboardVisible && (
+                <LazySnowWarLeaderboardView
+                    leaderboard={leaderboard}
+                    onChunkError={closeLeaderboardWindow}
+                    onClose={closeLeaderboardWindow}
+                    onOpenGroup={GetGroupInformation}
+                    onOpenProfile={GetUserProfile}
+                    onRequest={requestLeaderboard}
+                    ownUserId={GetSessionDataManager().userId}
+                />
+            )}
         </>
     );
 };

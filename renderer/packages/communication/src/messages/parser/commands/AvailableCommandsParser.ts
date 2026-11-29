@@ -2,7 +2,7 @@ import { IMessageDataWrapper, IMessageParser } from '@volt/api';
 
 export class AvailableCommandsParser implements IMessageParser
 {
-    private _commands: { key: string; description: string }[];
+    private _commands: { key: string; description: string; aliases: string[] }[];
 
     public flush(): boolean
     {
@@ -23,14 +23,15 @@ export class AvailableCommandsParser implements IMessageParser
         {
             this._commands.push({
                 key: wrapper.readString(),
-                description: wrapper.readString()
+                description: wrapper.readString(),
+                aliases: []
             });
         }
 
         return true;
     }
 
-    public get commands(): { key: string; description: string }[]
+    public get commands(): { key: string; description: string; aliases: string[] }[]
     {
         return this._commands;
     }

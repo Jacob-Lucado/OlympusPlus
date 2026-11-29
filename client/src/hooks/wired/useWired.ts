@@ -1,7 +1,12 @@
 import {
     ConditionDefinition,
+    WiredSelectorDefinition, WiredAddonDefinition, WiredVariableDefinition,
+    WiredFurniSelectorEvent, WiredFurniAddonEvent, WiredFurniVariableEvent,
+    UpdateSelectorMessageComposer, UpdateAddonMessageComposer, UpdateVariableMessageComposer,
     GetRoomEngine,
     GetSessionDataManager,
+    IFurnitureData,
+    IRoomObject,
     OpenMessageComposer,
     RoomObjectCategory,
     RoomObjectVariable,
@@ -18,28 +23,90 @@ import {
     WiredSaveSuccessEvent,
     WiredValidationErrorEvent
 } from '@volt/renderer';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { GetRoomSession, IsOwnerOfFloorFurniture, LocalizeText, SendMessageComposer, WiredFurniType, WiredSelectionVisualizer } from '../../api';
+import {
+    GetRoomSession,
+    IsOwnerOfFloorFurniture,
+    LocalizeText,
+    localizeWithFallback,
+    pasteTriggerableData,
+    resetTriggerableData,
+    withTriggerableData,
+    SendMessageComposer,
+    WiredClipboardEntry,
+    wiredClipboardKeyOf,
+    WiredFurniType,
+    WiredSelectionVisualizer
+} from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotification } from '../notification';
 import { useLiveState } from '../useLiveState';
+import { useWiredCatalog } from './useWiredCatalog';
+import { WiredCatalogState } from './WiredCatalogProvider';
 import { useWiredTools } from '../wired-tools/useWiredTools';
+
+/** English for server error keys a hotel's texts may not have yet. */
+const WIRED_ERROR_FALLBACKS: Record<string, string> = {
+    'wiredfurni.error.condition_evaluation_furni': 'Can only select WIRED Conditions and Add-Ons!',
+    'wiredfurni.error.invalid_api_keys': 'Invalid Web API keys',
+    'wiredfurni.error.placeholder.name_length': 'Placeholder length must be between 1 and 40 characters.',
+    'wiredfurni.error.require_antenna_furni': 'Can only select antenna furni.',
+    'wiredfurni.error.require_click_tiles': 'Can only select invisible click furniture.',
+    'wiredfurni.error.require_counter_furni': 'Can only select counter furni.',
+    'wiredfurni.error.require_room_linker': 'Can only select wired room linkers!',
+    'wiredfurni.error.variables.reference.valid': 'Please select a valid reference variable.'
+};
+
+/** Whether a clicked floor furni may be picked, from its room object and furnidata. */
+export type WiredFurniPickCheck = (roomObject: IRoomObject, furniData: IFurnitureData) => boolean;
 
 const useWiredState = () => {
     const [trigger, setTrigger, triggerRef] = useLiveState<Triggerable>(null);
     const [intParams, setIntParams, intParamsRef] = useLiveState<number[]>([]);
     const [stringParam, setStringParam, stringParamRef] = useLiveState<string>('');
     const [furniIds, setFurniIds, furniIdsRef] = useLiveState<number[]>([]);
+    const [secondaryFurniIds, setSecondaryFurniIds, secondaryFurniIdsRef] = useLiveState<number[]>([]);
+    const [furniSources, setFurniSources, furniSourcesRef] = useLiveState<number[]>([]);
+    const [userSources, setUserSources, userSourcesRef] = useLiveState<number[]>([]);
+    const [variableIds, setVariableIds, variableIdsRef] = useLiveState<string[]>([]);
+    const [activePickSlot, setActivePickSlot] = useState<0 | 1>(0);
     const [actionDelay, setActionDelay, actionDelayRef] = useLiveState<number>(0);
+    // Category fields travel outside the owned ints: quantifier (conditions), filter and inverse (selectors).
+    const [quantifier, setQuantifier, quantifierRef] = useLiveState<number>(0);
+    const [filter, setFilter, filterRef] = useLiveState<boolean>(false);
+    const [inverse, setInverse, inverseRef] = useLiveState<boolean>(false);
     const [allowsFurni, setAllowsFurni] = useState<number>(WiredFurniType.STUFF_SELECTION_OPTION_NONE);
     const selectByType = false;
     const [neighborhoodTiles, setNeighborhoodTiles] = useState<{ x: number; y: number }[] | null>(null);
     const [neighborhoodInvert, setNeighborhoodInvert] = useState<boolean>(false);
     const [allowedInteractionTypes, setAllowedInteractionTypes] = useState<string[] | null>(null);
     const [allowedInteractionErrorKey, setAllowedInteractionErrorKey] = useState<string | null>(null);
+    // A view's own test for a floor furni pick, next to the interaction names.
+    const [allowedFurniCheck, setAllowedFurniCheckState] = useState<WiredFurniPickCheck | null>(null);
+    const setAllowedFurniCheck = useCallback((check: WiredFurniPickCheck | null) => setAllowedFurniCheckState(() => check), []);
     const { showConfirm = null, simpleAlert = null } = useNotification();
     const { requestUserVariables = null, roomSettings = null } = useWiredTools();
+    const { provider: catalogProvider, bind: bindCatalog } = useWiredCatalog();
+    const [nativeCatalog, setNativeCatalog] = useState<WiredCatalogState | null>(null);
+    const catalogGeneration = useRef(0);
+    useEffect(() => {
+        const generation = ++catalogGeneration.current;
+        setNativeCatalog(null);
+        const context = trigger?.contexts.find(context => context.type === 0);
+        if(!trigger || !context || context.type !== 0) return;
+        const captured = trigger;
+        bindCatalog(roomSettings?.roomId === GetRoomSession()?.roomId && !!roomSettings?.canInspect);
+        const cancel = catalogProvider.subscribe(state => {
+            if(catalogGeneration.current === generation && triggerRef.current === captured) setNativeCatalog(state);
+        }, context.hash);
+        return () => { catalogGeneration.current++; cancel(); };
+    }, [trigger, roomSettings?.roomId, roomSettings?.canInspect, catalogProvider, bindCatalog]);
+
+    // The quick menu's clipboard: one entry per holder and code, kept for the session.
+    const [clipboard, setClipboard] = useState<Map<string, WiredClipboardEntry>>(() => new Map());
+    // "Save without closing": the next save success leaves the window open.
+    const keepOpenAfterSaveRef = useRef(false);
 
     const saveWired = () => {
         const save = (trigger: Triggerable) => {
@@ -50,18 +117,39 @@ const useWiredState = () => {
             const furniIds = furniIdsRef.current;
             const actionDelay = actionDelayRef.current;
 
+            const tails = [furniSourcesRef.current, userSourcesRef.current, variableIdsRef.current, secondaryFurniIdsRef.current] as const;
+
             if (trigger instanceof WiredActionDefinition) {
-                SendMessageComposer(new UpdateActionMessageComposer(trigger.id, intParams, stringParam, furniIds, actionDelay, trigger.stuffTypeSelectionCode));
+                SendMessageComposer(new UpdateActionMessageComposer(trigger.id, intParams, stringParam, furniIds, actionDelay, ...tails));
             } else if (trigger instanceof TriggerDefinition) {
-                SendMessageComposer(new UpdateTriggerMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode));
+                SendMessageComposer(new UpdateTriggerMessageComposer(trigger.id, intParams, stringParam, furniIds, ...tails));
             } else if (trigger instanceof ConditionDefinition) {
-                SendMessageComposer(new UpdateConditionMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode));
+                SendMessageComposer(new UpdateConditionMessageComposer(trigger.id, intParams, stringParam, furniIds, quantifierRef.current, ...tails));
+            } else if (trigger instanceof WiredSelectorDefinition) {
+                SendMessageComposer(new UpdateSelectorMessageComposer(trigger.id, intParams, stringParam, furniIds, filterRef.current, inverseRef.current, ...tails));
+            } else if (trigger instanceof WiredAddonDefinition) {
+                SendMessageComposer(new UpdateAddonMessageComposer(trigger.id, intParams, stringParam, furniIds, ...tails));
+            } else if (trigger instanceof WiredVariableDefinition) {
+                SendMessageComposer(new UpdateVariableMessageComposer(trigger.id, intParams, stringParam, furniIds, ...tails));
             }
         };
 
         const trigger = triggerRef.current;
 
-        if (!IsOwnerOfFloorFurniture(trigger.id)) {
+        // AIR UserDefinedRoomEventsCtrl.as:1122-1131: a selector saved with Invert but without Filter asks first, and accepting it
+        // skips the non-owner confirmation.
+        if (trigger instanceof WiredSelectorDefinition && inverseRef.current && !filterRef.current) {
+            showConfirm(
+                LocalizeText('wiredfurni.danger.1.change.confirm.body'),
+                () => {
+                    save(trigger);
+                },
+                null,
+                null,
+                null,
+                LocalizeText('wiredfurni.danger.1.change.confirm.title')
+            );
+        } else if (!IsOwnerOfFloorFurniture(trigger.id)) {
             showConfirm(
                 LocalizeText('wiredfurni.nonowner.change.confirm.body'),
                 () => {
@@ -80,7 +168,13 @@ const useWiredState = () => {
     const selectObjectForWired = (objectId: number, category: number) => {
         if (!trigger || !allowsFurni) return;
 
-        if (objectId <= 0) return;
+        if (objectId <= 0 || (category !== RoomObjectCategory.FLOOR && category !== RoomObjectCategory.WALL)) return;
+        if (category === RoomObjectCategory.WALL && !trigger.allowWall) return;
+
+        const session = GetRoomSession();
+        if (!session || !GetRoomEngine().getRoomObject(session.roomId, objectId, category)) return;
+
+        const pickedId = category === RoomObjectCategory.WALL ? -objectId : objectId;
 
         const getInteractionTypeName = (furniData: any): string => {
             if (!furniData) return null;
@@ -213,7 +307,7 @@ const useWiredState = () => {
             return;
         }
 
-        if (category === RoomObjectCategory.FLOOR && allowedInteractionTypes && allowedInteractionTypes.length) {
+        if (category === RoomObjectCategory.FLOOR && ((allowedInteractionTypes && allowedInteractionTypes.length) || allowedFurniCheck)) {
             const roomId = GetRoomSession().roomId;
             const clickedObject = GetRoomEngine().getRoomObject(roomId, objectId, RoomObjectCategory.FLOOR);
 
@@ -223,9 +317,9 @@ const useWiredState = () => {
             const sourceFurniData = GetSessionDataManager().getFloorItemData(typeId);
 
             if (!sourceFurniData) return;
-            if (!isAllowedInteraction(sourceFurniData)) {
+            if (!isAllowedInteraction(sourceFurniData) || (allowedFurniCheck && !allowedFurniCheck(clickedObject, sourceFurniData))) {
                 handleDisallowedInteraction();
-                setFurniIds((prevValue) => {
+                (activePickSlot === 1 ? setSecondaryFurniIds : setFurniIds)((prevValue) => {
                     if (!prevValue.includes(objectId)) return prevValue;
 
                     const remaining = prevValue.filter((id) => id !== objectId);
@@ -239,19 +333,20 @@ const useWiredState = () => {
             }
         }
 
-        setFurniIds((prevValue) => {
+        (activePickSlot === 1 ? setSecondaryFurniIds : setFurniIds)((prevValue) => {
             const newFurniIds = [...prevValue];
 
-            const index = prevValue.indexOf(objectId);
+            const index = prevValue.indexOf(pickedId);
 
             if (index >= 0) {
                 newFurniIds.splice(index, 1);
 
-                WiredSelectionVisualizer.hide(objectId);
+                WiredSelectionVisualizer.hide(pickedId);
             } else if (newFurniIds.length < trigger.maximumItemSelectionCount) {
-                newFurniIds.push(objectId);
+                newFurniIds.push(pickedId);
 
-                WiredSelectionVisualizer.show(objectId);
+                if (activePickSlot === 1) WiredSelectionVisualizer.applySecondarySelectionShaderToFurni([pickedId]);
+                else WiredSelectionVisualizer.show(pickedId);
             }
 
             return newFurniIds;
@@ -267,16 +362,110 @@ const useWiredState = () => {
     useMessageEvent<WiredSaveSuccessEvent>(WiredSaveSuccessEvent, (event) => {
         const parser = event.getParser();
 
-        WiredSelectionVisualizer.clearAllSelectionShaders();
         if (roomSettings?.canInspect && requestUserVariables) requestUserVariables();
+
+        if (keepOpenAfterSaveRef.current) {
+            // Saved without closing: the picks stay highlighted and the window stays up.
+            keepOpenAfterSaveRef.current = false;
+            return;
+        }
+
+        WiredSelectionVisualizer.clearAllSelectionShaders();
         setTrigger(null);
     });
+
+    /** Saves the box and keeps the window open, so the next change starts from what was saved. */
+    const saveWiredAndKeepOpen = useCallback(() => {
+        keepOpenAfterSaveRef.current = true;
+        saveWired();
+    }, [saveWired]);
+
+    /**
+     * Copies the box's current settings (what the view just pushed into the hook) to the
+     * clipboard slot of its holder and code.
+     */
+    const copyWiredToClipboard = useCallback(() => {
+        const current = triggerRef.current;
+
+        if (!current) return;
+
+        const entry: WiredClipboardEntry = {
+            key: wiredClipboardKeyOf(current),
+            intParams: [...(intParamsRef.current ?? [])],
+            stringParam: stringParamRef.current ?? '',
+            furniIds: [...(furniIdsRef.current ?? [])],
+            delayInPulses: actionDelayRef.current ?? 0,
+            secondaryFurniIds: [...secondaryFurniIdsRef.current],
+            furniSources: [...furniSourcesRef.current], userSources: [...userSourcesRef.current],
+            variableIds: [...variableIdsRef.current],
+            quantifier: current instanceof ConditionDefinition ? quantifierRef.current : undefined,
+            filter: current instanceof WiredSelectorDefinition ? filterRef.current : undefined,
+            inverse: current instanceof WiredSelectorDefinition ? inverseRef.current : undefined
+        };
+
+        setClipboard((prevValue) => {
+            const next = new Map(prevValue);
+
+            next.set(entry.key, entry);
+
+            return next;
+        });
+    }, []);
+
+    /** The clipboard entry that fits the open box, if any. */
+    const clipboardEntry = trigger ? (clipboard.get(wiredClipboardKeyOf(trigger)) ?? null) : null;
+
+    /**
+     * Pastes the fitting clipboard entry into the open box. The views re-read the box because it
+     * is a new object; "paste into" keeps the box's own furni picks and delay.
+     */
+    const pasteWiredFromClipboard = useCallback(
+        (pasteInto: boolean = false) => {
+            const current = triggerRef.current;
+
+            if (!current) return;
+
+            const entry = clipboard.get(wiredClipboardKeyOf(current));
+
+            if (!entry) return;
+
+            setTrigger(pasteTriggerableData(current, entry, pasteInto));
+        },
+        [clipboard, setTrigger]
+    );
+
+    /** Puts the open box back to its catalog defaults; nothing is saved until "ready". */
+    const resetWiredToDefault = useCallback(() => {
+        const current = triggerRef.current;
+
+        if (!current) return;
+
+        // The category fields go back to the pristine native values (quantifier 0, filter and inverse off), which the server also captures.
+        setTrigger(withTriggerableData(resetTriggerableData(current), { quantifier: 0, filter: false, inverse: false }));
+    }, [setTrigger]);
+
+    /** Drops every furni pick of the open box. */
+    const clearWiredPicks = useCallback(() => {
+        setFurniIds((prevValue) => {
+            if (prevValue && prevValue.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
+
+            return [];
+        });
+        setSecondaryFurniIds(previous => {
+            for (const id of previous) WiredSelectionVisualizer.hide(id);
+            return [];
+        });
+    }, [setFurniIds, setSecondaryFurniIds]);
 
     useMessageEvent<WiredValidationErrorEvent>(WiredValidationErrorEvent, (event) => {
         const parser = event.getParser();
 
         if (parser.info && parser.info.length) {
-            const message = /^[a-z0-9_.]+$/i.test(parser.info) ? LocalizeText(parser.info) : parser.info;
+            const parameters = parser.parameters ?? [];
+            const message = /^[a-z0-9_.]+$/i.test(parser.info)
+                ? localizeWithFallback(parser.info, WIRED_ERROR_FALLBACKS[parser.info] ?? parser.info,
+                    parameters.map(parameter => parameter.key), parameters.map(parameter => parameter.value))
+                : parser.info;
 
             simpleAlert(message, null, null, null, LocalizeText('wiredfurni.title'));
         }
@@ -300,14 +489,34 @@ const useWiredState = () => {
         setTrigger(parser.definition);
     });
 
+    useMessageEvent<WiredFurniSelectorEvent>(WiredFurniSelectorEvent, event => setTrigger(event.getParser().definition));
+    useMessageEvent<WiredFurniAddonEvent>(WiredFurniAddonEvent, event => setTrigger(event.getParser().definition));
+    useMessageEvent<WiredFurniVariableEvent>(WiredFurniVariableEvent, event => setTrigger(event.getParser().definition));
+
     useEffect(() => {
         if (!trigger) return;
+        setSecondaryFurniIds([...trigger.secondarySelectedItems]);
+        setFurniSources([...trigger.furniSources]);
+        setUserSources([...trigger.userSources]);
+        setVariableIds([...trigger.variableIds]);
+        setQuantifier(trigger instanceof ConditionDefinition ? trigger.quantifier : 0);
+        setFilter(trigger instanceof WiredSelectorDefinition ? trigger.filter : false);
+        setInverse(trigger instanceof WiredSelectorDefinition ? trigger.inverse : false);
+        setActivePickSlot(0);
 
         return () => {
             WiredSelectionVisualizer.clearAllSelectionShaders();
             setIntParams([]);
             setStringParam('');
             setActionDelay(0);
+            setQuantifier(0);
+            setFilter(false);
+            setInverse(false);
+            setSecondaryFurniIds([]);
+            setFurniSources([]);
+            setUserSources([]);
+            setVariableIds([]);
+            setActivePickSlot(0);
             setFurniIds((prevValue) => {
                 if (prevValue && prevValue.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
 
@@ -318,10 +527,12 @@ const useWiredState = () => {
             setNeighborhoodInvert(false);
             setAllowedInteractionTypes(null);
             setAllowedInteractionErrorKey(null);
+            setAllowedFurniCheckState(null);
         };
     }, [trigger]);
 
     return {
+        nativeCatalog,
         trigger,
         setTrigger,
         intParams,
@@ -330,15 +541,31 @@ const useWiredState = () => {
         setStringParam,
         furniIds,
         setFurniIds,
+        secondaryFurniIds, setSecondaryFurniIds,
+        furniSources, setFurniSources, userSources, setUserSources, variableIds, setVariableIds,
+        activePickSlot, setActivePickSlot,
         actionDelay,
         setActionDelay,
+        quantifier,
+        setQuantifier,
+        filter,
+        setFilter,
+        inverse,
+        setInverse,
         setAllowsFurni,
         saveWired,
+        saveWiredAndKeepOpen,
+        clipboardEntry,
+        copyWiredToClipboard,
+        pasteWiredFromClipboard,
+        resetWiredToDefault,
+        clearWiredPicks,
         selectObjectForWired,
         setNeighborhoodTiles,
         setNeighborhoodInvert,
         setAllowedInteractionTypes,
-        setAllowedInteractionErrorKey
+        setAllowedInteractionErrorKey,
+        setAllowedFurniCheck
     };
 };
 

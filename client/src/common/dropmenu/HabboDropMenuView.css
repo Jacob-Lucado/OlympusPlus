@@ -1,0 +1,259 @@
+/* HabboWindowManagerCom: dropmenu styles 0/2/4 resolve to the same style-0 skin. */
+.habbo-dropmenu.habbo-dropmenu,
+.habbo-dropmenu-popup {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent !important;
+    border-image-source: url('../../assets/images/habbo-skin/slices/dropmenu-default.png') !important;
+    border-image-slice: 3 fill !important;
+    border-image-width: 3px !important;
+    border-image-repeat: stretch !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    font: 400 9px/10px Volter, monospace !important;
+    font-kerning: none;
+    text-align: left;
+    image-rendering: pixelated;
+}
+
+.habbo-dropmenu.habbo-dropmenu {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 24px;
+    overflow: hidden;
+    appearance: none;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.habbo-dropmenu:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.habbo-dropmenu:focus-visible {
+    outline: 1px solid #fff27a;
+    outline-offset: 1px;
+}
+
+/* The open list covers the field; AIR draws no focus ring around it. */
+.habbo-dropmenu[aria-expanded='true']:focus-visible { outline: none; }
+
+.habbo-dropmenu .habbo-dropmenu-caption {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    left: 10px;
+    box-sizing: border-box;
+    height: 14px;
+    padding: 2px;
+    overflow: hidden;
+    color: #000 !important;
+    font: 400 9px/10px Volter, monospace !important;
+    font-kerning: none;
+    white-space: nowrap;
+}
+
+.habbo-dropmenu .habbo-dropmenu-arrow {
+    position: absolute;
+    top: 2px;
+    right: 5px;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+.habbo-dropmenu-popup {
+    position: fixed;
+    z-index: 100000;
+    isolation: isolate;
+}
+
+.habbo-dropmenu-list {
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    bottom: 2px;
+    left: 6px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.habbo-dropmenu-list::-webkit-scrollbar { display: none; }
+.habbo-dropmenu-list.has-scrollbar { right: 23px; }
+
+.habbo-dropmenu-item {
+    box-sizing: border-box;
+    height: 16px;
+    padding: 1px 4px 2px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+}
+
+.habbo-dropmenu-item span {
+    display: block;
+    padding: 2px;
+    color: #000;
+    font: 400 9px/10px Volter, monospace;
+    font-kerning: none;
+    white-space: nowrap;
+}
+
+.habbo-dropmenu-item:hover,
+.habbo-dropmenu-item.is-active { background: #d9d9d9; }
+.habbo-dropmenu-item.is-selected,
+.habbo-dropmenu-item:active { background: #f2f2f2; }
+.habbo-dropmenu-padding { height: 3px; }
+
+.habbo-dropmenu-scrollbar {
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    bottom: 2px;
+    display: grid;
+    grid-template-rows: 16px minmax(0, 1fr) 16px;
+    width: 17px;
+}
+
+.habbo-dropmenu-scrollbar button {
+    width: 17px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent center no-repeat;
+    box-shadow: none;
+    image-rendering: pixelated;
+}
+
+.habbo-dropmenu-scroll-up { background-image: url('../../assets/images/habbo-skin/slices/scroll-up.png') !important; }
+.habbo-dropmenu-scroll-up:active { background-image: url('../../assets/images/habbo-skin/slices/scroll-up-pressed.png') !important; }
+.habbo-dropmenu-scroll-up:disabled { background-image: url('../../assets/images/habbo-skin/slices/scroll-up-disabled.png') !important; }
+.habbo-dropmenu-scroll-down { background-image: url('../../assets/images/habbo-skin/slices/scroll-down.png') !important; }
+.habbo-dropmenu-scroll-down:active { background-image: url('../../assets/images/habbo-skin/slices/scroll-down-pressed.png') !important; }
+.habbo-dropmenu-scroll-down:disabled { background-image: url('../../assets/images/habbo-skin/slices/scroll-down-disabled.png') !important; }
+.habbo-dropmenu-scroll-track { position: relative; background: url('../../assets/images/habbo-skin/slices/scroll-track-v.png') repeat-y; }
+.habbo-dropmenu-scroll-thumb { position: absolute; width: 17px; touch-action: none; }
+.habbo-dropmenu-scroll-thumb svg { position: absolute; pointer-events: none; image-rendering: pixelated; }
+.habbo-dropmenu-thumb-middle { top: 0; left: 0; }
+.habbo-dropmenu-scroll-thumb .habbo-dropmenu-thumb-top { top: 0; width: 17px; height: 2px; }
+.habbo-dropmenu-scroll-thumb .habbo-dropmenu-thumb-bottom { bottom: 0; width: 17px; height: 2px; }
+.habbo-dropmenu-scroll-thumb .habbo-dropmenu-thumb-grip { top: calc(50% - 5px); left: 5px; width: 7px; height: 10px; }
+
+/* AIR dropmenu_3 / dropmenu_item_3: Ubuntu captions, (6,4) closed text, 2px list inset. */
+.habbo-dropmenu.habbo-dropmenu--ubuntu,
+.habbo-dropmenu-popup.habbo-dropmenu--ubuntu {
+    border-image-source: url('../../assets/images/habbo-skin/slices/dropmenu-3-frame.png') !important;
+    border-image-slice: 6 fill !important;
+    border-image-width: 6px !important;
+    font: 400 12px/14px HabboAirUbuntu, UbuntuRegular, sans-serif !important;
+    font-kerning: normal;
+}
+.habbo-dropmenu--ubuntu .habbo-dropmenu-caption {
+    /* _DROPLIST_TITLETEXT (6,4) plus the text field's 2px gutter; measured on live AIR at 1x. */
+    left: 9px; top: 6px; right: 24px; height: 16px; padding: 0;
+    font: 400 12px/14px HabboAirUbuntu, UbuntuRegular, sans-serif !important;
+    font-kerning: normal;
+}
+/* The native caption is the label's own text field (2px gutter included), so it sits at _DROPLIST_TITLETEXT (6,4). */
+.habbo-dropmenu--ubuntu .habbo-dropmenu-caption.is-native { left: 6px; top: 4px; height: 18px; }
+/* dropmenu_frame_3 arrow entity: the 22x20 cell at (16,2) of the 40px layout, moved with the right edge (2px from it). */
+.habbo-dropmenu--ubuntu .habbo-dropmenu-arrow { top: 2px; right: 2px; width: 22px; height: 20px; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-list { left: 2px; right: 2px; }
+/* dropmenu_item_3: a u_regular label (17px line) inside margins 4/2/4/4, so rows are 23px (live AIR, 1x). */
+.habbo-dropmenu--ubuntu .habbo-dropmenu-item { height: 23px; padding: 2px 4px 4px 7px; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-item span {
+    padding: 0; font: 400 12px/17px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font-kerning: normal;
+}
+.habbo-dropmenu--ubuntu .habbo-dropmenu-item:hover,
+.habbo-dropmenu--ubuntu .habbo-dropmenu-item.is-active { background: #ebebeb; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-item.is-selected,
+.habbo-dropmenu--ubuntu .habbo-dropmenu-item:active { background: #ddd; }
+/* The native label is the item's _BTN_TEXT field (2px gutter included) at the margins (4,2). */
+.habbo-dropmenu--ubuntu .habbo-dropmenu-item.is-native { padding: 2px 4px 4px; }
+
+/* The open list is a dropmenu_frame_3 too: its arrow shows through the scroll up button's corners. */
+.habbo-dropmenu-popup.habbo-dropmenu--ubuntu::before {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 22px;
+    height: 20px;
+    content: '';
+    background: url('../../assets/images/habbo-skin/slices/dropmenu-arrow.png') no-repeat;
+}
+/* scrollable_itemlist_vertical_ubuntu: a 17px scrollbar_vertical style 3 (habbo_skin_scrollbar_3) at the list's right edge. */
+.habbo-dropmenu-popup.habbo-dropmenu--ubuntu .habbo-dropmenu-list.has-scrollbar { right: 19px; }
+.habbo-dropmenu-popup.habbo-dropmenu--ubuntu .habbo-dropmenu-scrollbar { right: 2px; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-up { background-image: url('../../assets/images/habbo-skin/slices/scroll-up-3-default.png') !important; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-up:hover { background-image: url('../../assets/images/habbo-skin/slices/scroll-up-3-hover.png') !important; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-up:active { background-image: url('../../assets/images/habbo-skin/slices/scroll-up-3-pressed.png') !important; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-down { background-image: url('../../assets/images/habbo-skin/slices/scroll-down-3-default.png') !important; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-down:hover { background-image: url('../../assets/images/habbo-skin/slices/scroll-down-3-hover.png') !important; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-down:active { background-image: url('../../assets/images/habbo-skin/slices/scroll-down-3-pressed.png') !important; }
+/* The open list draws its track with the passive template (30% alpha). */
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scroll-track { background-image: url('../../assets/images/habbo-skin/slices/scroll-track-v-disabled.png'); }
+/* lift_vertical_3: a 5px cap, the 16px grip tiled from row 5, and a 5px foot (rows 6-10 of the cap bitmap). */
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scroll-thumb {
+    --dropmenu-thumb: url('../../assets/images/habbo-skin/slices/scroll-thumb-3-default.png');
+    box-sizing: border-box;
+    padding: 5px 0;
+    background: url('../../assets/images/habbo-skin/slices/scroll-grip-3-default.png') 0 0 repeat-y content-box;
+}
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scroll-thumb:hover {
+    --dropmenu-thumb: url('../../assets/images/habbo-skin/slices/scroll-thumb-3-hover.png');
+    background-image: url('../../assets/images/habbo-skin/slices/scroll-grip-3-hover.png');
+}
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scroll-thumb.is-pressed {
+    --dropmenu-thumb: url('../../assets/images/habbo-skin/slices/scroll-thumb-3-pressed.png');
+    background-image: url('../../assets/images/habbo-skin/slices/scroll-grip-3-pressed.png');
+}
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scroll-thumb::before,
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scroll-thumb::after {
+    position: absolute;
+    left: 0;
+    width: 17px;
+    height: 5px;
+    content: '';
+    background: var(--dropmenu-thumb) no-repeat;
+}
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scroll-thumb::before { top: 0; background-position: 0 0; }
+.habbo-dropmenu--ubuntu .habbo-dropmenu-scroll-thumb::after { bottom: 0; background-position: 0 -6px; }
+
+/* WiredStyle Illumina dropmenu_100: 22px frame, 19px rows, native font and atlas. */
+.habbo-dropmenu.habbo-dropmenu--illumina,
+.habbo-dropmenu-popup.habbo-dropmenu--illumina {
+    border-image-source: none !important;
+    font: 400 12px/14px HabboAirUbuntu, UbuntuRegular, sans-serif !important;
+    font-kerning: normal;
+}
+.habbo-dropmenu.habbo-dropmenu--illumina {
+    height: 22px;
+    background: url('../../assets/images/wired/native/dropdown_left.png') 0 0 no-repeat,
+        url('../../assets/images/wired/native/dropdown_right.png') 100% 0 no-repeat,
+        url('../../assets/images/wired/native/dropdown_mid.png') 6px 0 / calc(100% - 30px) 22px no-repeat !important;
+}
+.habbo-dropmenu.habbo-dropmenu--illumina:not(:disabled):hover {
+    background: url('../../assets/images/wired/native/dropdown_left_hover.png') 0 0 no-repeat,
+        url('../../assets/images/wired/native/dropdown_right_hover.png') 100% 0 no-repeat,
+        url('../../assets/images/wired/native/dropdown_mid_hover.png') 6px 0 / calc(100% - 30px) 22px no-repeat !important;
+}
+.habbo-dropmenu--illumina .habbo-dropmenu-caption { left: 10px; top: 3px; right: 30px; height: 14px; padding: 0; }
+/* Live AIR at 1x: the item caption sits at the same place as the closed field's caption (2px left of and 2px above the
+   generic list inset), so the 19px row keeps its glyph canvas inside the row. */
+.habbo-dropmenu--illumina .habbo-dropmenu-item { height: 19px; padding: 0 4px 0 2px; }
+.habbo-dropmenu--illumina .habbo-dropmenu-item > span { position: relative; top: -1px; padding: 0; }
+.habbo-dropmenu--illumina .habbo-dropmenu-item.is-selected { background: #ddd; }
+.habbo-dropmenu--illumina .habbo-dropmenu-item:hover,
+.habbo-dropmenu--illumina .habbo-dropmenu-item.is-active { background: #ebebeb; }

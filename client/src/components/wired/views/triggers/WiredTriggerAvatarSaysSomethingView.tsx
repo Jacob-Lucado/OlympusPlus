@@ -1,96 +1,80 @@
 import { FC, useEffect, useState } from 'react';
-import { LocalizeText, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
+import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { useWired } from '../../../../hooks';
-import { NitroInput } from '../../../../layout';
+import { WiredCheckboxGroup, WiredCheckboxOption, WiredRadioGroup } from '../WiredOptions';
+import { WiredSection } from '../WiredSection';
+import { WiredTextInput } from '../WiredTextInput';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 const MATCH_CONTAINS = 0;
 const MATCH_EXACT = 1;
 const MATCH_ALL = 2;
 
-export const WiredTriggerAvatarSaysSomethingView: FC<{}> = () => {
+interface WiredTriggerAvatarSaysSomethingViewProps {
+    /**
+     * The say-your-username trigger (code 31) fires on the speaker's own name, so it has no keyword
+     * and no match mode; only the hide and owner-only switches are its own.
+     */
+    usernameOnly?: boolean;
+}
+
+export const WiredTriggerAvatarSaysSomethingView: FC<WiredTriggerAvatarSaysSomethingViewProps> = ({ usernameOnly = false }) => {
     const [message, setMessage] = useState('');
     const [matchMode, setMatchMode] = useState(MATCH_CONTAINS);
     const [hideMessage, setHideMessage] = useState(false);
     const [ownerOnly, setOwnerOnly] = useState(false);
     const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
 
+    const nativeSays = !usernameOnly && trigger?.code === 0;
+
     const save = () => {
-        setStringParam(message);
-        setIntParams([matchMode, hideMessage ? 1 : 0, ownerOnly ? 1 : 0]);
+        setStringParam(usernameOnly ? '' : message);
+        setIntParams(nativeSays
+            ? [ownerOnly ? 1 : 0, matchMode, hideMessage ? 1 : 0]
+            : [usernameOnly ? MATCH_CONTAINS : matchMode, hideMessage ? 1 : 0, ownerOnly ? 1 : 0]);
     };
 
     useEffect(() => {
         setMessage(trigger?.stringData ?? '');
-        setMatchMode(trigger?.intData?.length > 0 ? trigger.intData[0] : MATCH_CONTAINS);
-        setHideMessage(trigger?.intData?.length > 1 ? trigger.intData[1] === 1 : false);
-        setOwnerOnly(trigger?.intData?.length > 2 ? trigger.intData[2] === 1 : false);
+        setMatchMode(trigger?.intData?.length > 0 ? trigger.intData[nativeSays ? 1 : 0] : MATCH_CONTAINS);
+        setHideMessage(trigger?.intData?.length > 1 ? trigger.intData[nativeSays ? 2 : 1] === 1 : false);
+        setOwnerOnly(trigger?.intData?.length > 2 ? trigger.intData[nativeSays ? 0 : 2] === 1 : false);
     }, [trigger]);
 
     return (
-        <WiredTriggerBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save}>
-            <div className="flex flex-col gap-1">
-                <Text bold>{LocalizeText('wiredfurni.params.whatissaid')}</Text>
-                <NitroInput type="text" value={message} onChange={(event) => setMessage(event.target.value)} />
-            </div>
-            <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-1">
-                    <input
-                        checked={matchMode === MATCH_CONTAINS}
-                        className="form-check-input"
-                        id="sayMatchContains"
+        <WiredTriggerBaseView hasSpecialInput={true} nativeLayout={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save}>
+            {usernameOnly && (
+                <WiredSection>
+                    <span className="volt-wired__text volt-wired__text--soft volt-wired__text--wrap">
+                        {localizeWithFallback('wiredfurni.params.username_as_trigger.info', 'Fires when a user says their own username.')}
+                    </span>
+                </WiredSection>
+            )}
+            {!usernameOnly && (
+                <WiredSection title={LocalizeText('wiredfurni.params.whatissaid')}>
+                    <WiredTextInput value={message} onChange={setMessage} maxLength={nativeSays ? 1000 : undefined} />
+                </WiredSection>
+            )}
+            {!usernameOnly && (
+                <WiredSection title={LocalizeText('wiredfurni.params.choose_type')}>
+                    <WiredRadioGroup
                         name="sayMatchMode"
-                        type="radio"
-                        onChange={() => setMatchMode(MATCH_CONTAINS)}
+                        options={[
+                            { id: MATCH_CONTAINS, label: LocalizeText('wiredfurni.params.chatcontains') },
+                            { id: MATCH_EXACT, label: LocalizeText('wiredfurni.params.exactmatch') },
+                            { id: MATCH_ALL, label: LocalizeText('wiredfurni.params.allmatch') }
+                        ]}
+                        value={matchMode}
+                        onChange={setMatchMode}
                     />
-                    <Text>{LocalizeText('wiredfurni.params.chatcontains')}</Text>
-                </div>
-                <div className="flex items-center gap-1">
-                    <input
-                        checked={matchMode === MATCH_EXACT}
-                        className="form-check-input"
-                        id="sayMatchExact"
-                        name="sayMatchMode"
-                        type="radio"
-                        onChange={() => setMatchMode(MATCH_EXACT)}
-                    />
-                    <Text>{LocalizeText('wiredfurni.params.exactmatch')}</Text>
-                </div>
-                <div className="flex items-center gap-1">
-                    <input
-                        checked={matchMode === MATCH_ALL}
-                        className="form-check-input"
-                        id="sayMatchAll"
-                        name="sayMatchMode"
-                        type="radio"
-                        onChange={() => setMatchMode(MATCH_ALL)}
-                    />
-                    <Text>{LocalizeText('wiredfurni.params.allmatch')}</Text>
-                </div>
-            </div>
-            <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-1">
-                    <input
-                        checked={hideMessage}
-                        className="form-check-input"
-                        id="sayHideMessage"
-                        type="checkbox"
-                        onChange={(event) => setHideMessage(event.target.checked)}
-                    />
-                    <Text>{LocalizeText('wiredfurni.params.chat.hide')}</Text>
-                </div>
-                <div className="flex items-center gap-1">
-                    <input
-                        checked={ownerOnly}
-                        className="form-check-input"
-                        id="sayOwnerOnly"
-                        type="checkbox"
-                        onChange={(event) => setOwnerOnly(event.target.checked)}
-                    />
-                    <Text>{LocalizeText('wiredfurni.params.chat.onlyowner')}</Text>
-                </div>
-            </div>
+                </WiredSection>
+            )}
+            <WiredSection title={LocalizeText('wiredfurni.params.select_options')}>
+                <WiredCheckboxGroup>
+                    <WiredCheckboxOption checked={hideMessage} label={LocalizeText('wiredfurni.params.chat.hide')} onChange={setHideMessage} />
+                    <WiredCheckboxOption checked={ownerOnly} label={LocalizeText('wiredfurni.params.chat.onlyowner')} last={true} onChange={setOwnerOnly} />
+                </WiredCheckboxGroup>
+            </WiredSection>
         </WiredTriggerBaseView>
     );
 };

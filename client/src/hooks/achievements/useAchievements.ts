@@ -1,8 +1,8 @@
-import { AchievementData, AchievementEvent, AchievementsEvent, AchievementsScoreEvent, RequestAchievementsMessageComposer } from '@volt/renderer';
+import { AchievementData, AchievementEvent, AchievementsEvent, AchievementsScoreEvent, RequestAchievementsMessageComposer, RoomSessionEvent, WiredEnvironmentEvent } from '@volt/renderer';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { AchievementCategory, AchievementUtilities, CloneObject, SendMessageComposer } from '../../api';
-import { useMessageEvent } from '../events';
+import { useMessageEvent, useNitroEvent } from '../events';
 
 const useAchievementsState = () => {
     const [needsUpdate, setNeedsUpdate] = useState<boolean>(true);
@@ -10,6 +10,8 @@ const useAchievementsState = () => {
     const [selectedCategoryCode, setSelectedCategoryCode] = useState<string>(null);
     const [selectedAchievementId, setSelectedAchievementId] = useState<number>(-1);
     const [achievementScore, setAchievementScore] = useState<number>(0);
+    // The wired achievements the current room turns on; the list empties when the room is left.
+    const [enabledWiredAchievements, setEnabledWiredAchievements] = useState<string[]>([]);
 
     const getTotalUnseen = useMemo(() => {
         let unseen = 0;
@@ -153,7 +155,12 @@ const useAchievementsState = () => {
         setAchievementSeen(selectedCategoryCode, selectedAchievementId);
     }, [selectedCategoryCode, selectedAchievementId, setAchievementSeen]);
 
+    useMessageEvent<WiredEnvironmentEvent>(WiredEnvironmentEvent, (event) => setEnabledWiredAchievements(event.getParser().enabledAchievements ?? []));
+
+    useNitroEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => setEnabledWiredAchievements([]));
+
     return {
+        enabledWiredAchievements,
         achievementCategories,
         selectedCategoryCode,
         setSelectedCategoryCode,

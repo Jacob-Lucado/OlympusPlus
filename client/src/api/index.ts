@@ -38,3 +38,4 @@ export * from './user';
 export * from './utils';
 export * from './wired';
 export * from './youtube';
+export * from './touch';

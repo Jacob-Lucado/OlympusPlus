@@ -3,6 +3,7 @@ import { CSSProperties, FC, PropsWithChildren, ReactNode, useEffect } from 'reac
 import { GetWiredTimeLocale, LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
+import { WiredActionDelaySection } from './WiredActionDelaySection';
 import { WiredBaseView } from '../WiredBaseView';
 
 export interface WiredActionBaseViewProps {
@@ -14,7 +15,11 @@ export interface WiredActionBaseViewProps {
     hideDelay?: boolean;
     footer?: ReactNode;
     footerCollapsible?: boolean;
+    advancedAlwaysVisible?: boolean;
     selectionPreview?: ReactNode;
+    /** False keeps furni picking on but leaves the picks section out (AIR forceHidePickFurniInstructions). */
+    showSelection?: boolean;
+    nativeLayout?: boolean;
 }
 
 export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>> = (props) => {
@@ -28,7 +33,10 @@ export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>
         hideDelay = false,
         footer = null,
         footerCollapsible = true,
-        selectionPreview = null
+        advancedAlwaysVisible = false,
+        selectionPreview = null,
+        showSelection = true,
+        nativeLayout = false
     } = props;
     const { trigger = null, actionDelay = 0, setActionDelay = null } = useWired();
 
@@ -46,16 +54,28 @@ export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>
             cardStyle={cardStyle}
             footer={footer}
             footerCollapsible={footerCollapsible}
+            advancedAlwaysVisible={advancedAlwaysVisible}
             selectionPreview={selectionPreview}
+            showSelection={showSelection}
+            nativeLayout={nativeLayout}
+            delay={
+                !hideDelay && (
+                    <WiredActionDelaySection className="volt-wired__section--delay" value={actionDelay} onChange={setActionDelay} />
+                )
+            }
+            legacyDelay={
+                !hideDelay && (
+                    <>
+                        {!!children && <div className="volt-wired__divider" />}
+                        <div className="flex flex-col volt-wired__section volt-wired__section--delay">
+                            <Text bold>{LocalizeText('wiredfurni.params.delay', ['seconds'], [GetWiredTimeLocale(actionDelay)])}</Text>
+                            <Slider max={20} min={0} value={actionDelay} onChange={(event) => setActionDelay(event)} />
+                        </div>
+                    </>
+                )
+            }
         >
             {children}
-            {!hideDelay && !!children && <div className="nitro-wired__divider" />}
-            {!hideDelay && (
-                <div className="flex flex-col nitro-wired__section nitro-wired__section--delay">
-                    <Text bold>{LocalizeText('wiredfurni.params.delay', ['seconds'], [GetWiredTimeLocale(actionDelay)])}</Text>
-                    <Slider max={20} min={0} value={actionDelay} onChange={(event) => setActionDelay(event)} />
-                </div>
-            )}
         </WiredBaseView>
     );
 };

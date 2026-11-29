@@ -1,3 +1,5 @@
+import type { ChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
+
 export class ChatBubbleMessage {
     public static BUBBLE_COUNTER: number = 0;
 
@@ -8,6 +10,15 @@ export class ChatBubbleMessage {
     public visualOffsetBottom: number = 0;
     public elementRef: HTMLDivElement = null;
     public skipMovement: boolean = false;
+    /** Pointer pixels below the bubble that count in its stacking height. */
+    public pointerOverhang: number = 0;
+    /** -1 follows the room setting; a wired message may ask for 0 wide, 1 normal or 2 thin. */
+    public bubbleWidthOverride: number = -1;
+    /** The bubble shows no `name: ` prefix (a bot box set to hide the bot name). */
+    public hideUsername: boolean = false;
+    // A bubble keeps the text size it arrived with, so changing the setting never resizes bubbles on screen.
+    public textSize: ChatTextSize = null;
+    public imageScale: number = 1;
     public prefixText: string = '';
     public prefixColor: string = '';
     public prefixIcon: string = '';

@@ -10,7 +10,10 @@ export interface WiredConditionBaseViewProps {
     cardStyle?: CSSProperties;
     footer?: ReactNode;
     footerCollapsible?: boolean;
+    /** AIR advancedAlwaysVisible: the footer is the expanded advanced wrapper with no toggle. */
+    advancedAlwaysVisible?: boolean;
     selectionPreview?: ReactNode;
+    nativeLayout?: boolean;
 }
 
 export const WiredConditionBaseView: FC<PropsWithChildren<WiredConditionBaseViewProps>> = (props) => {
@@ -23,7 +26,9 @@ export const WiredConditionBaseView: FC<PropsWithChildren<WiredConditionBaseView
         children = null,
         footer = null,
         footerCollapsible = true,
-        selectionPreview = null
+        advancedAlwaysVisible = false,
+        selectionPreview = null,
+        nativeLayout = false
     } = props;
 
     const onSave = () => save && save();
@@ -38,7 +43,9 @@ export const WiredConditionBaseView: FC<PropsWithChildren<WiredConditionBaseView
             wiredType="condition"
             footer={footer}
             footerCollapsible={footerCollapsible}
+            advancedAlwaysVisible={advancedAlwaysVisible}
             selectionPreview={selectionPreview}
+            nativeLayout={nativeLayout}
         >
             {children}
         </WiredBaseView>

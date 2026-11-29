@@ -59,71 +59,58 @@ export interface InspectionUserLiveState {
 export interface MonitorStat {
     label: string;
     value: string;
+    /** WiredMenuMonitorTab.colorize result (hex without #); rows without an answer have none. */
+    color?: string;
+    /** WiredMenuMonitorTab.isFrankPanicking reads this row's colour. The permanent variable rows are coloured but do not count. */
+    alarm?: boolean;
+}
+
+/** WiredRoomStatsData: the server's Wired usage, heavy flag, furni and permanent variable counts with their caps. */
+export interface MonitorRoomStats {
+    executionCost: number;
+    executionCostCap: number;
+    isHeavy: boolean;
+    floorItemCount: number;
+    floorItemCap: number;
+    wallItemCount: number;
+    wallItemCap: number;
+    permanentFurniVariables: number;
+    maxPermanentFurniVariables: number;
+    permanentUserVariables: number;
+    maxPermanentUserVariables: number;
+    permanentGlobalVariables: number;
+    maxPermanentGlobalVariables: number;
 }
 
 export interface MonitorLog {
+    errorId: number;
     type: string;
     category: string;
     amount: string;
     latest: string;
-    latestReason: string;
-    latestSourceId: number;
-    latestSourceLabel: string;
+    latestTooltip?: string;
 }
 
-export interface MonitorSnapshot {
-    usageCurrentWindow: number;
-    usageLimitPerWindow: number;
-    isHeavy: boolean;
-    delayedEventsPending: number;
-    delayedEventsLimit: number;
-    averageExecutionMs: number;
-    peakExecutionMs: number;
-    recursionDepthCurrent: number;
-    recursionDepthLimit: number;
-    killedRemainingSeconds: number;
-    usageWindowMs: number;
-    overloadAverageThresholdMs: number;
-    overloadPeakThresholdMs: number;
-    heavyUsageThresholdPercent: number;
-    heavyConsecutiveWindowsThreshold: number;
-    overloadConsecutiveWindowsThreshold: number;
-    heavyDelayedThresholdPercent: number;
-    logs: Array<{
-        amount: number;
-        latestOccurrenceSeconds: number;
-        latestReason: string;
-        latestSourceId: number;
-        latestSourceLabel: string;
-        severity: string;
-        type: string;
-    }>;
-    history: Array<{
-        occurredAtSeconds: number;
-        reason: string;
-        sourceId: number;
-        sourceLabel: string;
-        severity: string;
-        type: string;
-    }>;
-}
-
-export interface MonitorLogDetails {
-    amount?: string;
-    latest?: string;
-    occurredAt?: string;
-    reason: string;
-    severity: string;
-    sourceId: number;
-    sourceLabel: string;
-    type: string;
-}
-
+/** One Inspection row: a WiredVariablesForObject value joined with its catalogue definition. `key` is the server's variable id. */
 export interface InspectionVariable {
     key: string;
+    name: string;
     value: string;
-    editable?: boolean;
+    rawValue: number;
+    target: number;
+    editable: boolean;
+    removable: boolean;
     valueClassName?: string;
+    valueTitle?: string;
+}
+
+/** A catalogue definition offered by "Give variable"; `available` is false when the holder has it or it cannot be created. */
+export interface InspectionGiveDefinition {
+    variableId: string;
+    name: string;
+    target: number;
+    hasValue: boolean;
+    available: boolean;
 }
 
 export interface VariableDefinition {
@@ -141,6 +128,8 @@ export interface VariableDefinition {
     hasUpdateTime: boolean;
     isTextConnected: boolean;
     isAlwaysAvailable?: boolean;
+    /** The value-to-text table of a text connected custom variable, as the server sent it. */
+    textConnector?: VariableTextValue[];
 }
 
 export interface VariableTextValue {
@@ -155,14 +144,14 @@ export interface VariableManageEntry {
     entityName: string;
     manageLabel: string;
     updatedAt: number;
-    value: number | null;
+    value: bigint | null;
 }
 
 export interface VariableHighlightTarget {
     category: number;
-    hasValue: boolean;
     objectId: number;
-    value: number | null;
+    /** The value bubble text, null when the variable has no value. */
+    label: string | null;
 }
 
 export interface VariableHighlightOverlay extends VariableHighlightTarget {
@@ -172,41 +161,12 @@ export interface VariableHighlightOverlay extends VariableHighlightTarget {
 }
 
 export interface ManagedHolderVariableEntry {
-    availability: string;
     createdAt: number;
     hasValue: boolean;
     name: string;
     isReadOnly?: boolean;
     updatedAt: number;
-    value: number | null;
+    value: bigint | null;
     variableItemId: number;
 }
 
-export interface InspectionUserTeamData {
-    colorId: number;
-    typeId: number;
-    score: number;
-}
-
-export interface TeamEffectData {
-    colorId: number;
-    typeId: number;
-}
-
-export interface ParsedWallLocation {
-    width: number;
-    height: number;
-    localX: number;
-    localY: number;
-    direction: string;
-}
-
-export interface HotelDateTimeParts {
-    year: number;
-    month: number;
-    day: number;
-    hour: number;
-    minute: number;
-    second: number;
-    millisecond: number;
-}

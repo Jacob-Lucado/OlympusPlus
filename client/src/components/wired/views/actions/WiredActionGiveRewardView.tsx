@@ -1,342 +1,177 @@
 import { FC, useEffect, useState } from 'react';
-import { FaPlus, FaTrash } from 'react-icons/fa';
 import { LocalizeText, WiredFurniType } from '../../../../api';
-import { Button, Slider, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
-import { NitroInput } from '../../../../layout';
+import { WiredNumberInput } from '../WiredNumberInput';
+import { WiredCheckboxOption, WiredRadioGroup } from '../WiredOptions';
+import { WiredSection } from '../WiredSection';
+import { WiredText } from '../WiredText';
+import { WiredTextInput } from '../WiredTextInput';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
-type RewardType = 'badge' | 'credits' | 'pixels' | 'diamonds' | 'points' | 'furni' | 'respect';
+/** The prizes the server awards: badges and furniture by base item id. */
+type RewardType = 'badge' | 'furni';
 
 interface RewardEntry {
     rewardType: RewardType;
     rewardValue: string;
-    probability: number;
-    pointsType: number;
+    probability: number | null;
 }
 
 const DEFAULT_PROBABILITY = 100;
-const DEFAULT_POINTS_TYPE = 5;
+const MAX_REWARDS = 20;
+const MAX_BADGE_CODE_LENGTH = 35;
+/** class_4199 (validateReward): product and badge codes hold up to 100 characters and no ',' or ';'. */
+const MAX_PRODUCT_CODE_LENGTH = 100;
+const MAX_LIMIT = 1000;
 
-const REWARD_TYPES: { value: RewardType; label: string }[] = [
-    { value: 'badge', label: 'Badge' },
-    { value: 'credits', label: 'Credits' },
-    { value: 'pixels', label: 'Pixels / Duckets' },
-    { value: 'diamonds', label: 'Diamonds' },
-    { value: 'points', label: 'Extra Currency' },
-    { value: 'furni', label: 'Furni' },
-    { value: 'respect', label: 'Respect' }
-];
+const clampInt = (value: number, min: number, max: number) => (Number.isFinite(value) ? Math.min(max, Math.max(min, Math.trunc(value))) : min);
 
-const SELECTABLE_REWARD_TYPES = REWARD_TYPES.filter((entry) => entry.value !== 'respect');
+const createReward = (): RewardEntry => ({ rewardType: 'furni', rewardValue: '', probability: null });
 
-const createReward = (): RewardEntry => ({
-    rewardType: 'furni',
-    rewardValue: '',
-    probability: DEFAULT_PROBABILITY,
-    pointsType: DEFAULT_POINTS_TYPE
-});
+/**
+ * The code of one prize as the server reads it: a badge code, or for furni the furniture name (what the official editor takes)
+ * or "furni#<base item id>" (a plain number is read as an id); null when the server would refuse it.
+ */
+const rewardCodeOf = (reward: RewardEntry): string | null => {
+    const value = reward.rewardValue.trim();
 
-const getRewardValuePlaceholder = (rewardType: RewardType) => {
-    switch (rewardType) {
-        case 'badge':
-            return 'Badge code';
-        case 'credits':
-            return 'Credits amount';
-        case 'pixels':
-            return 'Pixels amount';
-        case 'diamonds':
-            return 'Diamonds amount';
-        case 'points':
-            return 'Amount';
-        case 'furni':
-            return 'Furni base item id';
-        case 'respect':
-            return 'Respect amount';
-    }
+    if (reward.rewardType === 'badge') return value.length > 0 && value.length <= MAX_BADGE_CODE_LENGTH && !/[,;\s]/.test(value) ? value : null;
+
+    if (/^\d+$/.test(value)) return Number(value) > 0 ? `furni#${value}` : null;
+
+    if (/^furni#\d+$/.test(value)) return Number(value.slice('furni#'.length)) > 0 ? value : null;
+
+    return value.length > 0 && value.length <= MAX_PRODUCT_CODE_LENGTH && !/[,;#\s]/.test(value) ? value : null;
 };
 
-const getExtraFieldLabel = (rewardType: RewardType) => {
-    switch (rewardType) {
-        case 'points':
-            return 'Currency Type';
-        case 'badge':
-            return 'Code';
-        default:
-            return 'Info';
-    }
-};
+/** Reads one "type,code,chance" entry of the text; entries the server never writes are dropped. */
+const parseRewardEntry = (rawType: string, rawCode: string, rawChance: string): RewardEntry | null => {
+    const chance = Number(rawChance);
+    const probability = clampInt(Number.isFinite(chance) ? chance : DEFAULT_PROBABILITY, 0, 100);
 
-const getExtraFieldPlaceholder = (rewardType: RewardType) => {
-    switch (rewardType) {
-        case 'points':
-            return 'Type id (e.g. 105)';
-        case 'badge':
-            return 'Badge';
-        default:
-            return '';
-    }
-};
+    if (rawType === '0') return { rewardType: 'badge', rewardValue: rawCode, probability };
 
-const parseRewardEntry = (rawType: string, rawCode: string, rawProbability: string): RewardEntry => {
-    const probability = Number(rawProbability);
-    const parsedProbability = Number.isFinite(probability) ? probability : DEFAULT_PROBABILITY;
+    if (rawType === '1') return { rewardType: 'furni', rewardValue: rawCode.startsWith('furni#') ? rawCode.slice('furni#'.length) : rawCode, probability };
 
-    if (rawType === '0') {
-        return { rewardType: 'badge', rewardValue: rawCode, probability: parsedProbability, pointsType: DEFAULT_POINTS_TYPE };
-    }
-
-    const separatorIndex = rawCode.indexOf('#');
-
-    if (separatorIndex === -1) {
-        return { rewardType: 'furni', rewardValue: rawCode, probability: parsedProbability, pointsType: DEFAULT_POINTS_TYPE };
-    }
-
-    const rewardType = rawCode.slice(0, separatorIndex);
-    const rewardValue = rawCode.slice(separatorIndex + 1);
-
-    if (rewardType.startsWith('points')) {
-        const pointsType = Number(rewardType.slice('points'.length));
-
-        return {
-            rewardType: 'points',
-            rewardValue,
-            probability: parsedProbability,
-            pointsType: Number.isFinite(pointsType) ? pointsType : DEFAULT_POINTS_TYPE
-        };
-    }
-
-    if (REWARD_TYPES.some((entry) => entry.value === rewardType)) {
-        return { rewardType: rewardType as RewardType, rewardValue, probability: parsedProbability, pointsType: DEFAULT_POINTS_TYPE };
-    }
-
-    if (rewardType === 'cata') {
-        return { rewardType: 'furni', rewardValue, probability: parsedProbability, pointsType: DEFAULT_POINTS_TYPE };
-    }
-
-    return { rewardType: 'furni', rewardValue: rawCode, probability: parsedProbability, pointsType: DEFAULT_POINTS_TYPE };
+    return null;
 };
 
 export const WiredActionGiveRewardView: FC<{}> = (props) => {
     const [limitEnabled, setLimitEnabled] = useState(false);
-    const [rewardTime, setRewardTime] = useState(1);
+    const [rewardTime, setRewardTime] = useState(0);
     const [uniqueRewards, setUniqueRewards] = useState(false);
     const [rewardsLimit, setRewardsLimit] = useState(1);
     const [limitationInterval, setLimitationInterval] = useState(1);
     const [rewards, setRewards] = useState<RewardEntry[]>([]);
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
-    const [userSource, setUserSource] = useState<number>(() => {
-        if (trigger?.intData?.length > 4) return trigger.intData[4];
-        return 0;
-    });
+    const { trigger = null, setIntParams = null, setStringParam = null, setUserSources = null } = useWired();
+    const [userSource, setUserSource] = useState<number>(() => trigger?.userSources?.[0] ?? 0);
 
-    const addReward = () => setRewards((rewards) => [...rewards, createReward()]);
-    const hasCustomCurrencyReward = rewards.some((reward) => reward.rewardType === 'points');
+    const filledRewards = rewards.filter((reward) => reward.rewardValue.trim().length > 0);
+    const invalidRewards = filledRewards.some((reward) => rewardCodeOf(reward) === null);
+    const tooManyRewards = filledRewards.length > MAX_REWARDS;
+    // class_4199 validate(): without unique mode every prize needs a chance of 1 to 100 and the chances may not add up to more than 100.
+    const badChances = !uniqueRewards && filledRewards.some((reward) => reward.probability === null || reward.probability < 1 || reward.probability > 100);
+    const chanceTotal = filledRewards.reduce((total, reward) => total + (reward.probability ?? 0), 0);
+    const chancesTooHigh = !uniqueRewards && chanceTotal > 100;
 
-    const removeReward = (index: number) => {
-        setRewards((prevValue) => {
-            const newValues = Array.from(prevValue);
-
-            newValues.splice(index, 1);
-
-            return newValues;
-        });
-    };
+    const addReward = () => setRewards((prevValue) => prevValue.length < MAX_REWARDS ? [...prevValue, createReward()] : prevValue);
 
     const updateReward = (index: number, updater: (reward: RewardEntry) => RewardEntry) => {
         setRewards((prevValue) => prevValue.map((reward, rewardIndex) => (rewardIndex === index ? updater(reward) : reward)));
     };
 
+    const validate = () => !invalidRewards && !tooManyRewards && !badChances && !chancesTooHigh;
+
+    // Always saved, so an empty list clears the text and the counted fields instead of keeping the last save.
     const save = () => {
-        let stringRewards = [];
+        const entries = filledRewards.map((reward) => `${reward.rewardType === 'badge' ? '0' : '1'},${rewardCodeOf(reward)},${uniqueRewards ? DEFAULT_PROBABILITY : clampInt(reward.probability ?? 0, 0, 100)}`);
 
-        for (const reward of rewards) {
-            const rewardValue = reward.rewardValue.trim();
-
-            if (!rewardValue) continue;
-
-            const probability = Math.max(0, Number.isFinite(reward.probability) ? reward.probability : DEFAULT_PROBABILITY);
-            const rewardCode = (() => {
-                if (reward.rewardType === 'badge') return rewardValue;
-                if (reward.rewardType === 'points') return `points${Math.max(0, reward.pointsType)}#${rewardValue}`;
-
-                return `${reward.rewardType}#${rewardValue}`;
-            })();
-
-            const rewardsString = [reward.rewardType === 'badge' ? '0' : '1', rewardCode, (uniqueRewards ? DEFAULT_PROBABILITY : probability).toString()];
-            stringRewards.push(rewardsString.join(','));
-        }
-
-        if (stringRewards.length > 0) {
-            setStringParam(stringRewards.join(';'));
-            setIntParams([rewardTime, uniqueRewards ? 1 : 0, rewardsLimit, limitationInterval, userSource]);
-        }
+        setStringParam(entries.join(';'));
+        // owned: [interval unit (0 once), unique, limit (0 none), interval count (1..1000)]; the receiving user is the U tail.
+        setIntParams([rewardTime, uniqueRewards ? 1 : 0, limitEnabled ? clampInt(rewardsLimit, 1, MAX_LIMIT) : 0, clampInt(limitationInterval, 1, MAX_LIMIT)]);
+        setUserSources([userSource]);
     };
 
     useEffect(() => {
+        if (!trigger) return;
+
         const readRewards: RewardEntry[] = [];
 
-        if (trigger.stringData.length > 0) {
-            const splittedRewards = trigger.stringData.split(';');
+        for (const rawReward of (trigger.stringData ?? '').split(';')) {
+            const parts = rawReward.split(',');
 
-            for (const rawReward of splittedRewards) {
-                const reward = rawReward.split(',');
+            if (parts.length !== 3) continue;
 
-                if (reward.length !== 3) continue;
+            const reward = parseRewardEntry(parts[0], parts[1], parts[2]);
 
-                readRewards.push(parseRewardEntry(reward[0], reward[1], reward[2]));
-            }
+            if (reward) readRewards.push(reward);
         }
 
-        if (readRewards.length === 0) readRewards.push(createReward());
+        while (readRewards.length < 5) readRewards.push(createReward());
 
+        const limit = trigger.intData.length > 2 ? trigger.intData[2] : 0;
+
+        setRewards(readRewards);
         setRewardTime(trigger.intData.length > 0 ? trigger.intData[0] : 0);
         setUniqueRewards(trigger.intData.length > 1 ? trigger.intData[1] === 1 : false);
-        setRewardsLimit(trigger.intData.length > 2 ? trigger.intData[2] : 0);
-        setLimitationInterval(trigger.intData.length > 3 ? trigger.intData[3] : 0);
-        setLimitEnabled(trigger.intData.length > 3 ? trigger.intData[3] > 0 : false);
-        setUserSource(trigger.intData.length > 4 ? trigger.intData[4] : 0);
-        setRewards(readRewards);
+        setLimitEnabled(limit > 0);
+        setRewardsLimit(limit > 0 ? limit : 1);
+        setLimitationInterval(trigger.intData.length > 3 ? trigger.intData[3] : 1);
+        setUserSource(trigger.userSources?.length > 0 ? trigger.userSources[0] : 0);
     }, [trigger]);
 
+    // AIR25 class_4199 + RewardListPreset/RewardRowPreset: four sections and a compact three-column list.
     return (
-        <WiredActionBaseView
-            hasSpecialInput={true}
-            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
-            save={save}
-            footer={<WiredSourcesSelector showUsers={true} userSource={userSource} onChangeUsers={setUserSource} />}
-        >
-            <div className="flex items-center gap-1">
-                <input checked={limitEnabled} className="form-check-input" id="limitEnabled" type="checkbox" onChange={(event) => setLimitEnabled(event.target.checked)} />
-                <Text>{LocalizeText('wiredfurni.params.prizelimit', ['amount'], [limitEnabled ? rewardsLimit.toString() : ''])}</Text>
-            </div>
-            {!limitEnabled && (
-                <Text center small className="p-1 rounded bg-muted">
-                    Reward limit not set. Make sure rewards are badges or non-tradeable items.
-                </Text>
-            )}
-            {limitEnabled && <Slider max={1000} min={1} value={rewardsLimit} onChange={(event) => setRewardsLimit(event)} />}
-            <hr className="m-0 bg-dark" />
-            <div className="flex flex-col gap-1">
-                <Text bold>How often can a user be rewarded?</Text>
-                <div className="flex gap-1">
-                    <select className="w-full form-select form-select-sm" value={rewardTime} onChange={(e) => setRewardTime(Number(e.target.value))}>
-                        <option value="0">Once</option>
-                        <option value="3">Once every {limitationInterval} minutes</option>
-                        <option value="2">Once every {limitationInterval} hours</option>
-                        <option value="1">Once every {limitationInterval} days</option>
-                    </select>
-                    {rewardTime > 0 && (
-                        <NitroInput type="number" value={limitationInterval} onChange={(event) => setLimitationInterval(Number(event.target.value))} />
-                    )}
+        <WiredActionBaseView nativeLayout hasSpecialInput requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save} validate={validate}
+            footer={<WiredSourcesSelector showUsers userSource={userSource} onChangeUsers={setUserSource} />}>
+            <WiredSection title="Reward limit">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                    <WiredCheckboxOption last checked={limitEnabled} label={LocalizeText('wiredfurni.params.prizelimit', ['amount'], [''])} onChange={setLimitEnabled} />
+                    <WiredNumberInput ariaLabel="Reward limit" width={60} min={1} max={MAX_LIMIT} value={rewardsLimit} disabled={!limitEnabled} onChange={setRewardsLimit} />
                 </div>
-            </div>
-            <hr className="m-0 bg-dark" />
-            <div className="flex items-center gap-1">
-                <input
-                    checked={uniqueRewards}
-                    className="form-check-input"
-                    id="uniqueRewards"
-                    type="checkbox"
-                    onChange={(e) => setUniqueRewards(e.target.checked)}
-                />
-                <Text>Unique rewards</Text>
-            </div>
-            <Text center small className="p-1 rounded bg-muted">
-                If checked each reward will be given once to each user. This will disable the probabilities option.
-            </Text>
-            <hr className="m-0 bg-dark" />
-            <div className="flex items-center justify-between">
-                <Text bold>Rewards</Text>
-                <Button variant="success" onClick={addReward}>
-                    <FaPlus className="fa-icon" />
-                </Button>
-            </div>
-            <div className="flex flex-col gap-1">
-                <div className="grid grid-cols-[1.2fr_1fr_110px_150px_42px] gap-1 px-1">
-                    <Text small bold>
-                        Type
-                    </Text>
-                    <Text small bold>
-                        Amount / Value
-                    </Text>
-                    <Text small bold>
-                        {uniqueRewards ? 'Mode' : 'Chance %'}
-                    </Text>
-                    <Text small bold>
-                        {hasCustomCurrencyReward ? 'Currency Type' : 'Extra / Info'}
-                    </Text>
-                    <Text small bold>
-                        Action
-                    </Text>
+                {!limitEnabled && <WiredText wrap color={0xcc0000} text="Reward limit not set. Make sure rewards are badges or non-tradeable items." />}
+            </WiredSection>
+            <WiredSection title="How often can a user be rewarded">
+                <WiredRadioGroup name="reward-interval" columns={2} value={rewardTime} onChange={setRewardTime}
+                    options={['Once', '1 / n Days', '1 / n Hours', '1 / n Mins'].map((label, id) => ({ id, label }))} />
+                <label style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <WiredText text="n =" />
+                    <WiredTextInput width={60} maxLength={4} value={String(limitationInterval)} disabled={rewardTime === 0} onChange={value => { if (/^\d*$/.test(value)) setLimitationInterval(value === '' ? 0 : Number(value)); }} />
+                </label>
+            </WiredSection>
+            <WiredSection title="Unique Rewards">
+                <WiredCheckboxOption last label="Unique Rewards?" checked={uniqueRewards} onChange={setUniqueRewards} />
+                <div style={{ marginTop: 3, marginLeft: 25, opacity: uniqueRewards ? undefined : 0.5 }}>
+                    <WiredText wrap text="If checked each reward will be given once to each user. Probabilities are not in use." />
                 </div>
-                {rewards &&
-                    rewards.map((reward, index) => {
-                        const rewardTypeOptions = reward.rewardType === 'respect' ? REWARD_TYPES : SELECTABLE_REWARD_TYPES;
-
-                        return (
-                            <div key={index} className="grid grid-cols-[1.2fr_1fr_110px_150px_42px] gap-1">
-                                <select
-                                    className="w-full form-select form-select-sm"
-                                    value={reward.rewardType}
-                                    onChange={(event) =>
-                                        updateReward(index, (prevValue) => ({ ...prevValue, rewardType: event.target.value as RewardType, rewardValue: '' }))
-                                    }
-                                >
-                                    {rewardTypeOptions.map((entry) => (
-                                        <option key={entry.value} value={entry.value}>
-                                            {entry.label}
-                                        </option>
-                                    ))}
-                                </select>
-                                <NitroInput
-                                    placeholder={getRewardValuePlaceholder(reward.rewardType)}
-                                    type={reward.rewardType === 'badge' ? 'text' : 'number'}
-                                    value={reward.rewardValue}
-                                    onChange={(event) => updateReward(index, (prevValue) => ({ ...prevValue, rewardValue: event.target.value }))}
-                                />
-                                {uniqueRewards ? (
-                                    <div className="flex items-center px-2 rounded bg-muted">
-                                        <Text small>Unique</Text>
-                                    </div>
-                                ) : (
-                                    <NitroInput
-                                        min={0}
-                                        max={100}
-                                        placeholder="Chance %"
-                                        type="number"
-                                        value={reward.probability}
-                                        onChange={(event) => updateReward(index, (prevValue) => ({ ...prevValue, probability: Number(event.target.value) }))}
-                                    />
-                                )}
-                                {reward.rewardType === 'points' ? (
-                                    <NitroInput
-                                        min={0}
-                                        placeholder={getExtraFieldPlaceholder(reward.rewardType)}
-                                        type="number"
-                                        value={reward.pointsType}
-                                        onChange={(event) => updateReward(index, (prevValue) => ({ ...prevValue, pointsType: Number(event.target.value) }))}
-                                    />
-                                ) : (
-                                    <div className="flex items-center px-2 rounded bg-muted">
-                                        <Text small>{getExtraFieldLabel(reward.rewardType)}</Text>
-                                    </div>
-                                )}
-                                <div className="flex items-center justify-end">
-                                    {index > 0 && (
-                                        <Button variant="danger" onClick={(event) => removeReward(index)}>
-                                            <FaTrash className="fa-icon" />
-                                        </Button>
-                                    )}
-                                </div>
-                            </div>
-                        );
-                    })}
-            </div>
-            <Text center small className="p-1 rounded bg-muted">
-                Extra Currency uses Amount as the quantity and Currency Type as the purse type id. Example: amount 200 + type 105.
-            </Text>
+            </WiredSection>
+            <WiredSection title="Rewards" headerOptionsRight={<button type="button" onClick={addReward} style={{ border: 0, padding: 0, background: 'transparent', cursor: 'pointer' }}><WiredText underline text="Add reward" /></button>}>
+                <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
+                    <WiredText text="Badge?" />
+                    <span style={{ flex: 1, textAlign: 'center', minWidth: 0 }}><WiredText text="Product/Badge code" /></span>
+                    <span style={{ opacity: uniqueRewards ? 0.5 : undefined }}><WiredText text="Probability" /></span>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                    {rewards.map((reward, index) => <div key={index} data-reward-row style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                        <label className="volt-wired__option volt-wired__option--checkbox is-last" style={{ flexShrink: 0, width: 19 }}>
+                            <input aria-label={`Badge ${index + 1}`} type="checkbox" checked={reward.rewardType === 'badge'} onChange={event => updateReward(index, current => ({ ...current, rewardType: event.target.checked ? 'badge' : 'furni' }))} />
+                        </label>
+                        <label style={{ minWidth: 0, flex: 1 }} title="Product code or badge code">
+                            <span className="sr-only">{`Product/Badge code ${index + 1}`}</span>
+                            <WiredTextInput maxLength={100} value={reward.rewardValue} onChange={value => updateReward(index, current => ({ ...current, rewardValue: value }))} />
+                        </label>
+                        <label style={{ flexShrink: 0 }} title="Chance to get this reward. Value should be a number between 1 and 100">
+                            <span className="sr-only">{`Probability ${index + 1}`}</span>
+                            <WiredTextInput width={50} maxLength={3} disabled={uniqueRewards} value={reward.probability === null ? '' : String(reward.probability)} onChange={value => { if (/^\d*$/.test(value)) updateReward(index, current => ({ ...current, probability: value === '' ? null : Number(value) })); }} />
+                        </label>
+                    </div>)}
+                </div>
+            </WiredSection>
+            {invalidRewards && <WiredText wrap text="A badge needs a code of up to 35 characters without spaces or commas; furni needs a furniture name or a base item id." />}
+            {badChances && <WiredText wrap text="Make sure all probabilities are numbers between 1 and 100." />}
+            {chancesTooHigh && <WiredText wrap text={`The sum of probabilities cannot exceed 100. You now have ${chanceTotal}.`} />}
+            {tooManyRewards && <WiredText wrap text={`A box holds at most ${MAX_REWARDS} rewards.`} />}
         </WiredActionBaseView>
     );
 };

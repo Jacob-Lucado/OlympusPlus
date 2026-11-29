@@ -1,9 +1,16 @@
-import { BadgeReceivedEvent, BadgesEvent, RequestBadgesComposer, SetActivatedBadgesComposer } from '@volt/renderer';
+import {
+    BadgeReceivedEvent,
+    BadgesEvent,
+    GetSessionDataManager,
+    type IBadgeDetail,
+    RequestBadgesComposer,
+    SetActivatedBadgesComposer,
+    UserCurrentBadgesEvent
+} from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { useMessageEvent } from '../events';
-import { createTrailingSender } from './badgeWearSender';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';
 
@@ -12,11 +19,10 @@ const useInventoryBadgesState = () => {
     const [badgeCodes, setBadgeCodes] = useState<string[]>([]);
     const [badgeIds, setBadgeIds] = useState<Map<string, number>>(new Map<string, number>());
     const [activeBadgeCodes, setActiveBadgeCodes] = useState<(string | null)[]>([]);
-    const activeBadgeCodesRef = useRef<(string | null)[]>([]);
-    activeBadgeCodesRef.current = activeBadgeCodes;
     const [selectedBadgeCode, setSelectedBadgeCode] = useState<string>(null);
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
     const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker();
+    const badgeFragments = useRef<(IBadgeDetail[] | null)[] | null>(null);
 
     const maxBadgeCount = GetConfigurationValue<number>('user.badges.max.slots', 5);
     const isWearingBadge = (badgeCode: string) => activeBadgeCodes.some((code) => code === badgeCode);
@@ -38,37 +44,23 @@ const useInventoryBadgesState = () => {
         SendMessageComposer(composer);
     };
 
-    const sendActiveBadgesRef = useRef(sendActiveBadges);
-    sendActiveBadgesRef.current = sendActiveBadges;
-    const [wearSender] = useState(() => createTrailingSender<(string | null)[]>((slots) => sendActiveBadgesRef.current(slots)));
-
-    // A change still waiting is sent when the hook goes away, not dropped.
-    useEffect(() => () => wearSender.flush(), [wearSender]);
-
-    /**
-     * Keeps a new set of worn badges at once and sends the last of a quick run of changes. Every change is worked out
-     * from a ref, not inside a state updater: an updater may run twice (StrictMode) and sent the set twice.
-     */
-    const wearBadges = (slots: (string | null)[]) => {
-        activeBadgeCodesRef.current = slots;
-        setActiveBadgeCodes(slots);
-        wearSender.push(slots);
-    };
-
     const toggleBadge = (badgeCode: string) => {
-        const slots = toFixedSlots(activeBadgeCodesRef.current);
-        const index = slots.indexOf(badgeCode);
+        setActiveBadgeCodes((prevValue) => {
+            const slots = toFixedSlots(prevValue);
+            const index = slots.indexOf(badgeCode);
 
-        if (index === -1) {
-            const emptySlot = slots.indexOf(null);
-            if (emptySlot === -1) return;
+            if (index === -1) {
+                const emptySlot = slots.indexOf(null);
+                if (emptySlot === -1) return prevValue;
 
-            slots[emptySlot] = badgeCode;
-        } else {
-            slots[index] = null;
-        }
+                slots[emptySlot] = badgeCode;
+            } else {
+                slots[index] = null;
+            }
 
-        wearBadges(slots);
+            sendActiveBadges(slots);
+            return slots;
+        });
     };
 
     const getBadgeId = (badgeCode: string) => {
@@ -79,32 +71,43 @@ const useInventoryBadgesState = () => {
         return badgeIds.get(badgeCode) ?? 0;
     };
 
+    // The badge list can arrive in fragments; it is applied once every fragment is in.
     useMessageEvent<BadgesEvent>(BadgesEvent, (event) => {
         const parser = event.getParser();
-        const allBadgeCodes = parser.getAllBadgeCodes();
+        const totalFragments = Math.max(1, parser.totalFragments);
+        let badges = parser.getBadgeDetails();
 
-        setBadgeIds(() => {
-            const newValue = new Map<string, number>();
+        if (totalFragments > 1) {
+            if (!badgeFragments.current || badgeFragments.current.length !== totalFragments) badgeFragments.current = Array(totalFragments).fill(null);
 
-            allBadgeCodes.forEach((code) => {
-                const badgeId = parser.getBadgeId(code);
+            badgeFragments.current[parser.fragmentNo] = badges;
 
-                newValue.set(code, badgeId);
-            });
+            if (badgeFragments.current.some((fragment) => !fragment)) return;
 
-            return newValue;
-        });
+            badges = badgeFragments.current.flat();
+        }
 
-        // The emulator answers SetActivatedBadges (UserWearBadgeEvent) with a
-        // UserBadgesComposer room broadcast, NOT a BadgesEvent — so there is no
-        // echo to suppress and the old pendingUpdatesRef counter only ever
-        // leaked (incremented on every edit, never decremented), which then
-        // silently dropped legitimate later BadgesEvent updates. The server is
-        // authoritative here (edits are already persisted), so always apply it.
-        // A set the user changed and is not sent yet wins over this older one.
-        if (!wearSender.isPending()) setActiveBadgeCodes(toFixedSlots(parser.getActiveBadgeCodes()));
+        badgeFragments.current = null;
 
-        setBadgeCodes(allBadgeCodes);
+        setBadgeIds(new Map(badges.map((badge) => [badge.badgeCode, badge.badgeId])));
+        setBadgeCodes(badges.map((badge) => badge.badgeCode));
+    });
+
+    // Worn badges come from the user's own UserCurrentBadges, not from the badge list.
+    useMessageEvent<UserCurrentBadgesEvent>(UserCurrentBadgesEvent, (event) => {
+        const parser = event.getParser();
+
+        if (parser.userId !== GetSessionDataManager().userId) return;
+
+        const slots: (string | null)[] = Array(maxBadgeCount).fill(null);
+
+        for (const badge of parser.badgeDetails) {
+            const index = badge.slotId - 1;
+
+            if (index >= 0 && index < maxBadgeCount) slots[index] = badge.badgeCode;
+        }
+
+        setActiveBadgeCodes(toFixedSlots(slots));
     });
 
     useMessageEvent<BadgeReceivedEvent>(BadgeReceivedEvent, (event) => {
@@ -130,14 +133,12 @@ const useInventoryBadgesState = () => {
     });
 
     useEffect(() => {
-        if (!badgeCodes || !badgeCodes.length) return;
-
         setSelectedBadgeCode((prevValue) => {
             let newValue = prevValue;
 
             if (newValue && badgeCodes.indexOf(newValue) === -1) newValue = null;
 
-            if (!newValue) newValue = badgeCodes[0];
+            if (!newValue) newValue = badgeCodes[0] ?? null;
 
             return newValue;
         });
@@ -160,48 +161,60 @@ const useInventoryBadgesState = () => {
     }, [isVisible, needsUpdate]);
 
     const setBadgeAtSlot = (badgeCode: string, slotIndex: number) => {
-        const slots = toFixedSlots(activeBadgeCodesRef.current);
+        setActiveBadgeCodes((prevValue) => {
+            const slots = toFixedSlots(prevValue);
 
-        // Remove badge if already in another slot
-        const existingIndex = slots.indexOf(badgeCode);
-        if (existingIndex >= 0) slots[existingIndex] = null;
+            // Remove badge if already in another slot
+            const existingIndex = slots.indexOf(badgeCode);
+            if (existingIndex >= 0) slots[existingIndex] = null;
 
-        // Place badge at target slot
-        slots[slotIndex] = badgeCode;
+            // Place badge at target slot
+            slots[slotIndex] = badgeCode;
 
-        wearBadges(slots);
+            sendActiveBadges(slots);
+            return slots;
+        });
     };
 
     const removeBadge = (badgeCode: string) => {
-        const slots = toFixedSlots(activeBadgeCodesRef.current);
-        const index = slots.indexOf(badgeCode);
-        if (index === -1) return;
+        setActiveBadgeCodes((prevValue) => {
+            const slots = toFixedSlots(prevValue);
+            const index = slots.indexOf(badgeCode);
+            if (index === -1) return prevValue;
 
-        slots[index] = null;
+            slots[index] = null;
 
-        wearBadges(slots);
+            sendActiveBadges(slots);
+            return slots;
+        });
     };
 
     const reorderBadges = (fromIndex: number, toIndex: number) => {
-        if (fromIndex === toIndex) return;
+        setActiveBadgeCodes((prevValue) => {
+            if (fromIndex === toIndex) return prevValue;
 
-        const slots = toFixedSlots(activeBadgeCodesRef.current);
-        const temp = slots[fromIndex];
-        slots[fromIndex] = slots[toIndex];
-        slots[toIndex] = temp;
+            const slots = toFixedSlots(prevValue);
+            const temp = slots[fromIndex];
+            slots[fromIndex] = slots[toIndex];
+            slots[toIndex] = temp;
 
-        wearBadges(slots);
+            sendActiveBadges(slots);
+            return slots;
+        });
     };
 
     const swapBadges = (fromIndex: number, toIndex: number) => {
-        if (fromIndex === toIndex) return;
+        setActiveBadgeCodes((prevValue) => {
+            if (fromIndex === toIndex) return prevValue;
 
-        const slots = toFixedSlots(activeBadgeCodesRef.current);
-        const temp = slots[fromIndex];
-        slots[fromIndex] = slots[toIndex];
-        slots[toIndex] = temp;
+            const slots = toFixedSlots(prevValue);
+            const temp = slots[fromIndex];
+            slots[fromIndex] = slots[toIndex];
+            slots[toIndex] = temp;
 
-        wearBadges(slots);
+            sendActiveBadges(slots);
+            return slots;
+        });
     };
 
     const requestBadges = () => {

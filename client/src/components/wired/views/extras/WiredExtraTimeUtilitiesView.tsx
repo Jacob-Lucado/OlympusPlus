@@ -1,55 +1,57 @@
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
+import { WiredCollapsibleSection } from '../WiredCollapsibleSection';
+import { WiredDropdown } from '../WiredDropdown';
+import { WiredSection } from '../WiredSection';
+import { WiredSubVariableCreator } from '../WiredSubVariableCreator';
+import { WiredText } from '../WiredText';
+import {
+    ITimeUtilSubVariable,
+    normalizeTimeUtilMask,
+    normalizeTimeUtilMode,
+    TIME_UTIL_ADVANCED_SUB_VARIABLES,
+    TIME_UTIL_MODE_VALUE,
+    TIME_UTIL_MODES,
+    TIME_UTIL_SUB_VARIABLES
+} from './timeUtilitiesParams';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
-const UNIT_OPTIONS: { value: number; label: string }[] = [
-    { value: 0, label: 'Milliseconds' },
-    { value: 1, label: 'Seconds' },
-    { value: 2, label: 'Minutes' },
-    { value: 3, label: 'Hours' }
-];
-
-const normalizeUnit = (value: number) => {
-    if (isNaN(value)) return 1;
-    return Math.max(0, Math.min(3, value));
-};
+const MODE_FALLBACKS = ['Variable value', 'Creation time', 'Last update time'];
+const SUB_VARIABLE_KEY = 'wiredfurni.params.time_util.subvariable.';
 
 export const WiredExtraTimeUtilitiesView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
-    const [timeUnit, setTimeUnit] = useState(1);
-
+    const { trigger = null, nativeCatalog = null, setIntParams = null, setStringParam = null } = useWired();
+    const [mask, setMask] = useState(0);
+    const [mode, setMode] = useState(TIME_UTIL_MODE_VALUE);
     useEffect(() => {
-        if (!trigger) return;
-
-        setTimeUnit(normalizeUnit(trigger.intData.length > 0 ? trigger.intData[0] : 1));
+        const intData = trigger?.intData ?? [];
+        setMask(normalizeTimeUtilMask(intData[0] ?? 0));
+        setMode(normalizeTimeUtilMode(intData[1] ?? TIME_UTIL_MODE_VALUE));
     }, [trigger]);
-
     const save = () => {
-        setIntParams([normalizeUnit(timeUnit)]);
+        setIntParams([normalizeTimeUtilMask(mask), normalizeTimeUtilMode(mode)]);
         setStringParam('');
     };
-
-    return (
-        <WiredExtraBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save} cardStyle={{ width: 380 }}>
-            <div className="flex flex-col gap-2">
-                <Text bold>{localizeWithFallback('wiredfurni.params.choose_type', 'Time unit')}</Text>
-                <div className="flex flex-col gap-1">
-                    {UNIT_OPTIONS.map((option) => (
-                        <label key={option.value} className="flex items-center gap-2">
-                            <input
-                                type="radio"
-                                className="form-check-input"
-                                name="timeUnit"
-                                checked={timeUnit === option.value}
-                                onChange={() => setTimeUnit(option.value)}
-                            />
-                            <Text small>{option.label}</Text>
-                        </label>
-                    ))}
-                </div>
+    const renderSubVariables = (subVariables: ITimeUtilSubVariable[]) => <WiredSubVariableCreator mask={mask} onChange={setMask}
+        options={subVariables.map(option => ({ ...option, label: localizeWithFallback(`${SUB_VARIABLE_KEY}${option.id}`, option.label) }))} />;
+    const variables = [...(nativeCatalog?.rows.values() ?? [])].map(entry => entry.variable);
+    // AIR preserves a saved mode even when the current catalog has no variable with that capability.
+    const savedMode = normalizeTimeUtilMode(trigger?.intData[1] ?? TIME_UTIL_MODE_VALUE);
+    const modes = TIME_UTIL_MODES.filter(id => id === savedMode || !variables.length || variables.some(variable => id === 0 ? variable.hasValue : id === 1 ? variable.canReadCreationTime : variable.canReadLastUpdateTime));
+    return <WiredExtraBaseView nativeLayout hasSpecialInput requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save}>
+        <WiredSection title={localizeWithFallback('wiredfurni.params.choose_type', 'Read the variable as:')}>
+            <WiredDropdown caption={localizeWithFallback('wiredfurni.params.choose_type', 'Read the variable as:')}
+                options={modes.map(id => ({ id, label: localizeWithFallback(`wiredfurni.params.time_util.mode.${id}`, MODE_FALLBACKS[id]) }))} value={mode} onChange={setMode} />
+        </WiredSection>
+        <WiredCollapsibleSection defaultExpanded title={localizeWithFallback('wiredfurni.params.create_subvariables', 'Create sub-variables:')}>
+            {renderSubVariables(TIME_UTIL_SUB_VARIABLES)}
+        </WiredCollapsibleSection>
+        <WiredCollapsibleSection title={localizeWithFallback('wiredfurni.params.create_subvariables.advanced', 'Advanced sub-variables:')}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                <WiredText wrap text={localizeWithFallback('wiredfurni.params.time_util.advanced_info', 'These sub-variables count from 1970. Use them to compare how many time units lie between two timestamps.')} />
+                {renderSubVariables(TIME_UTIL_ADVANCED_SUB_VARIABLES)}
             </div>
-        </WiredExtraBaseView>
-    );
+        </WiredCollapsibleSection>
+    </WiredExtraBaseView>;
 };

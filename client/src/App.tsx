@@ -609,6 +609,7 @@ export const App: FC<{}> = (props) => {
                 setIsEnteringHotel(false);
             } catch (err) {
                 NitroLogger.error('[App] Initialization failed — falling back to login', err);
+                console.error('[App] start failed', err);
                 onInitFailure();
             }
         };

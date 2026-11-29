@@ -91,7 +91,7 @@ const clampThickness = (v: number): ThicknessLevel => {
 };
 
 const applySurfaceToRenderer = (surface: SurfaceStyle) => {
-    const engine = GetRoomEngine();
+    const engine = GetRoomEngine() as unknown as { activeRoomId: number; updateRoomSurfaceStyle?: (roomId: number, style: SurfaceStyle) => boolean };
     if (!engine || typeof engine.updateRoomSurfaceStyle !== 'function') return;
     engine.updateRoomSurfaceStyle(engine.activeRoomId, surface);
 };
@@ -341,8 +341,7 @@ export const FloorplanEditorView: FC<Props> = ({ externalSession }) => {
                 state.door.dir,
                 convertNumbersForSaving(state.thickness.wall),
                 convertNumbersForSaving(state.thickness.floor),
-                state.wallHeight - 1,
-                autoPickup
+                state.wallHeight - 1
             )
         );
     };

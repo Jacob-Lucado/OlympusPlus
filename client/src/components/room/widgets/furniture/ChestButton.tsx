@@ -23,11 +23,11 @@ export const ChestButton: FC<ChestButtonProps> = ({
     ...rest
 }) => {
     const classes = [
-        'nitro-chest__btn',
-        wide ? 'nitro-chest__btn--wide' : '',
-        icon ? 'nitro-chest__btn--icon' : '',
-        fixed ? 'nitro-chest__btn--fixed' : '',
-        footer ? 'nitro-chest__btn--footer' : '',
+        'volt-chest__btn',
+        wide ? 'volt-chest__btn--wide' : '',
+        icon ? 'volt-chest__btn--icon' : '',
+        fixed ? 'volt-chest__btn--fixed' : '',
+        footer ? 'volt-chest__btn--footer' : '',
         className,
     ]
         .filter(Boolean)

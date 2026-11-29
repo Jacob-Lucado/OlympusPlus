@@ -1,5 +1,6 @@
 export class VoltLogger
 {
+    public static CONSOLE_ENABLED: boolean = true;
     public static LOG_DEBUG: boolean = false;
     public static LOG_WARN: boolean = false;
     public static LOG_ERROR: boolean = false;

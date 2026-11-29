@@ -2,7 +2,10 @@ import { FC, ReactNode } from 'react';
 import { FaChevronLeft, FaChevronRight, FaMousePointer } from 'react-icons/fa';
 import { LocalizeText } from '../../../api';
 import { Button, Text } from '../../../common';
-import { WiredSourceOption } from './WiredSourcesSelector';
+import { WiredSourceOption, WiredSourceRow } from './WiredSourcesSelector';
+import { useWiredNative } from './WiredNativeContext';
+import { WiredSection } from './WiredSection';
+import { WiredFurniPickButton } from './WiredFurniPickButton';
 
 interface WiredFurniSelectionSourceRowProps {
     title: string;
@@ -16,6 +19,8 @@ interface WiredFurniSelectionSourceRowProps {
     selectionEnabledValues: number[];
     showSelectionToggle?: boolean;
     headerContent?: ReactNode;
+    /** Only the source row, for a section its owner draws (AIR ValueOrVariablePopupPreset.attachInputSource L156-181). */
+    bare?: boolean;
     onChange: (value: number) => void;
     onSelectionActivate?: () => void;
 }
@@ -33,9 +38,11 @@ export const WiredFurniSelectionSourceRow: FC<WiredFurniSelectionSourceRowProps>
         selectionEnabledValues = [],
         showSelectionToggle = true,
         headerContent = null,
+        bare = false,
         onChange = null,
         onSelectionActivate = null
     } = props;
+    const native = useWiredNative();
     const currentIndex = Math.max(
         0,
         options.findIndex((option) => option.value === value)
@@ -56,32 +63,44 @@ export const WiredFurniSelectionSourceRow: FC<WiredFurniSelectionSourceRowProps>
         onChange(options[nextIndex].value);
     };
 
+    const holderRow = /^wiredfurni\.params\.sources\.(global|context)$/.test(currentOption?.label ?? '');
+
+    if (native && bare) return <WiredSourceRow label={displayText} disabled={holderRow} onPrevious={() => cycleValue(-1)} onNext={() => cycleValue(1)} />;
+
+    if (native) return <WiredSection title={resolvedTitle} headerOptionsRight={<>
+        {headerContent}
+        {showSelectionToggle && shouldShowCount && <WiredFurniPickButton kind={selectionKind} active={selectionActive} disabled={!canActivateSelection} onClick={() => onSelectionActivate?.()} />}
+    </>}>
+        {/* AIR InputSourceControlPreset.updateUI: only a room/context holder disables the arrows (isButtonsDisabled); a single furni/user option still cycles. */}
+        <WiredSourceRow label={displayText} disabled={holderRow} onPrevious={() => cycleValue(-1)} onNext={() => cycleValue(1)} />
+    </WiredSection>;
+
     return (
-        <div className="nitro-wired__source-row">
-            <div className="flex items-center justify-between gap-2">
+        <div className="volt-wired__source-row">
+            {!bare && <div className="flex items-center justify-between gap-2">
                 <Text>{resolvedTitle}</Text>
                 {headerContent}
                 {showSelectionToggle && (
                     <button
                         type="button"
-                        className={`nitro-wired__selection-toggle nitro-wired__selection-toggle--${selectionKind} ${selectionActive ? 'is-active' : ''}`}
+                        className={`volt-wired__selection-toggle volt-wired__selection-toggle--${selectionKind} ${selectionActive ? 'is-active' : ''}`}
                         disabled={!canActivateSelection}
                         onClick={() => onSelectionActivate && onSelectionActivate()}
                     >
                         <FaMousePointer />
                     </button>
                 )}
-            </div>
+            </div>}
             <div className="flex items-center gap-1">
-                <Button variant="primary" classNames={['nitro-wired__picker-button']} className="px-2 py-1" onClick={() => cycleValue(-1)}>
+                <Button variant="primary" classNames={['volt-wired__picker-button']} className="px-2 py-1" disabled={holderRow} onClick={() => cycleValue(-1)}>
                     <FaChevronLeft />
                 </Button>
-                <div className="flex min-w-0 flex-1 items-center justify-center nitro-wired__picker-label">
+                <div className="flex min-w-0 flex-1 items-center justify-center volt-wired__picker-label">
                     <Text small className="text-center">
                         {displayText}
                     </Text>
                 </div>
-                <Button variant="primary" classNames={['nitro-wired__picker-button']} className="px-2 py-1" onClick={() => cycleValue(1)}>
+                <Button variant="primary" classNames={['volt-wired__picker-button']} className="px-2 py-1" disabled={holderRow} onClick={() => cycleValue(1)}>
                     <FaChevronRight />
                 </Button>
             </div>

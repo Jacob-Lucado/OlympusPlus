@@ -2,6 +2,10 @@ import { RoomObjectVariable } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { GetOwnRoomObject, LocalizeText } from '../../../api';
 import { Button, Text } from '../../../common';
+import { WiredDropdown } from './WiredDropdown';
+import { useWiredNative } from './WiredNativeContext';
+import { WiredSection } from './WiredSection';
+import { WiredShellButton } from './WiredShellHeaderView';
 
 export const DEFAULT_HAND_ITEM_IDS: number[] = [2, 5, 7, 8, 9, 10, 27];
 
@@ -14,15 +18,22 @@ interface WiredHandItemFieldProps {
     // shared default (e.g. BOT_GIVE_HAND_ITEM adds 1126/1127/1128, which the
     // condition/selector variants do NOT have).
     extraItemIds?: number[];
+    /** Native section: dropdown and a full-width capture button in a vertical list (class_3968 / class_3977). */
+    nativeSection?: boolean;
+    /** DropdownParam caption, shown while nothing is selected. */
+    captionKey?: string;
 }
 
 export const WiredHandItemField: FC<WiredHandItemFieldProps> = (props) => {
+    const isNative = useWiredNative();
     const {
         handItemId = 0,
         onChange = null,
         labelKey = 'wiredfurni.params.handitem',
         showCopyButton = false,
         extraItemIds = [],
+        nativeSection = false,
+        captionKey = 'wiredfurni.tooltip.handitem'
     } = props;
 
     const options = useMemo(() => {
@@ -30,7 +41,8 @@ export const WiredHandItemField: FC<WiredHandItemFieldProps> = (props) => {
 
         for (const id of extraItemIds) if (!values.includes(id)) values.push(id);
 
-        if (handItemId > 0 && !values.includes(handItemId)) values.unshift(handItemId);
+        // AIR ensureOptionExists appends a carried code that is not in the list (selectors/class_3966.as:88).
+        if (handItemId > 0 && !values.includes(handItemId)) values.push(handItemId);
 
         return values;
     }, [handItemId, extraItemIds]);
@@ -50,6 +62,18 @@ export const WiredHandItemField: FC<WiredHandItemFieldProps> = (props) => {
 
         onChange && onChange(copiedHandItem);
     };
+
+    if (nativeSection && isNative)
+        return (
+            <WiredSection title={LocalizeText(labelKey)}>
+                <WiredDropdown caption={LocalizeText(captionKey)} options={[0, ...options].map((id) => ({ id, label: getLabel(id) }))} value={handItemId} onChange={onChange} />
+                {showCopyButton && (
+                    <WiredShellButton className="volt-wired__wide-button" shellStyle="illumina" onClick={copyOwnHandItem}>
+                        {LocalizeText('wiredfurni.params.capture.handitem')}
+                    </WiredShellButton>
+                )}
+            </WiredSection>
+        );
 
     return (
         <div className="flex flex-col gap-1">

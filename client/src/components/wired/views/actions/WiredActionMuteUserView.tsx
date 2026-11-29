@@ -1,51 +1,53 @@
 import { FC, useEffect, useState } from 'react';
-import { GetConfigurationValue, LocalizeText, WiredFurniType } from '../../../../api';
-import { Slider, Text } from '../../../../common';
+import { GetConfigurationValue, LocalizeText, WIRED_SLIDER_ECHO, WiredFurniType } from '../../../../api';
 import { useWired } from '../../../../hooks';
-import { NitroInput } from '../../../../layout';
+import { WiredSection } from '../WiredSection';
+import { WiredSliderSection } from '../WiredSlider';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredTextInput } from '../WiredTextInput';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
 export const WiredActionMuteUserView: FC<{}> = (props) => {
-    const [time, setTime] = useState(-1);
+    const [time, setTime] = useState(1);
     const [message, setMessage] = useState('');
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setUserSources } = useWired();
     const [userSource, setUserSource] = useState<number>(() => {
-        if (trigger?.intData?.length > 1) return trigger.intData[1];
+        if (trigger?.userSources?.length) return trigger.userSources[0];
         return 0;
     });
 
     const save = () => {
-        setIntParams([time, userSource]);
+        setIntParams([time]);
         setStringParam(message);
+        setUserSources([userSource]);
     };
 
     useEffect(() => {
-        setTime(trigger.intData.length > 0 ? trigger.intData[0] : 0);
-        setUserSource(trigger.intData.length > 1 ? trigger.intData[1] : 0);
+        setTime(trigger.intData.length > 0 ? trigger.intData[0] : 1);
+        setUserSource(trigger?.userSources[0] ?? 0);
         setMessage(trigger.stringData);
     }, [trigger]);
 
     return (
         <WiredActionBaseView
             hasSpecialInput={true}
+            nativeLayout={true}
             requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
             save={save}
             footer={<WiredSourcesSelector showUsers={true} userSource={userSource} onChangeUsers={setUserSource} />}
         >
-            <div className="flex flex-col gap-1">
-                <Text bold>{LocalizeText('wiredfurni.params.length.minutes', ['minutes'], [time.toString()])}</Text>
-                <Slider max={10} min={0} value={time} onChange={(event) => setTime(event)} />
-            </div>
-            <div className="flex flex-col gap-1">
-                <Text bold>{LocalizeText('wiredfurni.params.message')}</Text>
-                <NitroInput
-                    maxLength={GetConfigurationValue<number>('wired.action.mute.user.max.length', 100)}
-                    type="text"
-                    value={message}
-                    onChange={(event) => setMessage(event.target.value)}
-                />
-            </div>
+            <WiredSection title={LocalizeText('wiredfurni.params.message')}>
+                <WiredTextInput maxLength={GetConfigurationValue<number>('wired.action.mute.user.max.length', 100)} value={message} onChange={setMessage} />
+            </WiredSection>
+            <WiredSliderSection
+                converter={WIRED_SLIDER_ECHO}
+                max={10}
+                min={0}
+                titleKey="wiredfurni.params.length.minutes"
+                unit="minutes"
+                value={time}
+                onChange={setTime}
+            />
         </WiredActionBaseView>
     );
 };

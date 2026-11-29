@@ -1,0 +1,62 @@
+import { FC, useContext, useLayoutEffect, useRef, useState } from 'react';
+import { Text } from '../../../common';
+import { NativeText } from '../../../common/native-text/NativeText';
+import { useWiredNative } from './WiredNativeContext';
+import { WIRED_SOFT_TEXT_COLOR, WiredSurfaceContext } from './WiredSurface';
+
+export { WIRED_ADVANCED_SURFACE_COLOR, WIRED_SOFT_TEXT_COLOR, WIRED_SURFACE_COLOR, WiredSurfaceContext } from './WiredSurface';
+
+export interface WiredTextProps {
+    text: string;
+    bold?: boolean;
+    soft?: boolean;
+    color?: number;
+    underline?: boolean;
+    /** TextParam wrap mode: lines break at the width the layout gives the text field. */
+    wrap?: boolean;
+    className?: string;
+}
+
+/** The il_regular text_view / text_bold_view of wired_style_illumina, drawn by the native glyph renderer. */
+export const WiredText: FC<WiredTextProps> = ({ text, bold = false, soft = false, color, underline = false, wrap = false, className = '' }) =>
+{
+    const isNative = useWiredNative();
+    const background = useContext(WiredSurfaceContext);
+    const boxRef = useRef<HTMLSpanElement>(null);
+    const [width, setWidth] = useState<number>(undefined);
+
+    useLayoutEffect(() =>
+    {
+        if (!isNative || !wrap || !boxRef.current) return;
+
+        const element = boxRef.current;
+        const observer = new ResizeObserver(() => setWidth(Math.floor(element.getBoundingClientRect().width)));
+
+        observer.observe(element);
+        setWidth(Math.floor(element.getBoundingClientRect().width));
+
+        return () => observer.disconnect();
+    }, [isNative, wrap]);
+
+    // Only the Illumina frame draws il_regular; the other styles keep their own text.
+    if (!isNative) return <Text bold={bold} className={className} underline={underline} variant={soft ? 'gray' : 'black'} wrap={wrap}>{text}</Text>;
+
+    const native = (
+        <NativeText
+            className={wrap ? '' : `volt-wired__native-text ${className}`}
+            background={background}
+            maxWidth={wrap ? width : undefined}
+            overrides={{ bold, underline, ...(color !== undefined ? { color } : soft ? { color: WIRED_SOFT_TEXT_COLOR } : null) }}
+            text={text}
+            textStyle="il_regular"
+        />
+    );
+
+    if (!wrap) return native;
+
+    return (
+        <span ref={boxRef} className={`volt-wired__native-text volt-wired__native-text--wrap ${className}`}>
+            {width !== undefined && native}
+        </span>
+    );
+};

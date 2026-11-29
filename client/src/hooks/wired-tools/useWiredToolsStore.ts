@@ -1,25 +1,48 @@
 import {
     CreateLinkEvent,
-    GetSessionDataManager,
+    parseWiredInt64,
+    RoomRightsEvent,
+    UserSettingsEvent,
+    WiredMenuSettingsComposer,
+    WiredMenuPermissionsSaveComposer,
+    WiredPermissionsEvent,
     WiredRoomSettingsDataEvent,
     WiredRoomSettingsRequestComposer,
-    WiredRoomSettingsSaveComposer,
-    WiredUserVariableManageComposer,
-    WiredUserVariablesDataEvent,
-    WiredUserVariablesRequestComposer,
-    WiredUserVariableUpdateComposer
+    WiredRoomStateActionComposer,
+    WiredUserVariableManage64Composer,
+    WiredUserVariablesData64Event,
+    WiredUserVariablesRequest64Composer,
+    WiredUserVariableUpdate64Composer
 } from '@volt/renderer';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { registerSharedHook } from '@/state/useSharedHook';
-import { createPacketCooldownGate, LocalizeText, NotificationAlertType, SendMessageComposer } from '../../api';
+import wiredNotificationIcon from '../../assets/images/wiredtools/icon_wired_notification.png';
+import {
+    createPacketCooldownGate,
+    GetConfigurationValue,
+    GetRoomSession,
+    LocalizeText,
+    localizeWithFallback,
+    NotificationAlertType,
+    NotificationBubbleType,
+    normalizeWiredStyle,
+    SendMessageComposer,
+    WIRED_STYLE_DEFAULT,
+    WiredShellStyle,
+    WiredStyleName
+} from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotification } from '../notification';
 import { useRoom } from '../rooms';
 
 export interface IWiredAccountPreferences {
+    playTestMode: boolean;
     showInspectButton: boolean;
     showSystemNotifications: boolean;
     showToolbarButton: boolean;
+    wiredWhisperDisabled: boolean;
+    /** The look of the wired box windows; one of WIRED_STYLE_OPTIONS. */
+    wiredStyle: WiredStyleName;
 }
 
 export interface IWiredRoomSettings {
@@ -30,6 +53,8 @@ export interface IWiredRoomSettings {
     isLoaded: boolean;
     modifyMask: number;
     roomId: number;
+    /** The room's wired timezone as the server keeps it; empty when the hotel's own applies. */
+    timezone: string;
 }
 
 export interface IWiredUserVariableDefinition {
@@ -39,13 +64,15 @@ export interface IWiredUserVariableDefinition {
     isTextConnected: boolean;
     itemId: number;
     name: string;
+    /** The value-to-text table of a text connected definition, when the server sent one. */
+    textConnector?: Array<{ key: number; value: string }>;
 }
 
 export interface IWiredUserVariableAssignment {
     createdAt: number;
     hasValue: boolean;
     updatedAt: number;
-    value: number | null;
+    value: bigint | null;
     variableItemId: number;
 }
 
@@ -56,13 +83,15 @@ export interface IWiredFurniVariableDefinition {
     isTextConnected: boolean;
     itemId: number;
     name: string;
+    /** The value-to-text table of a text connected definition, when the server sent one. */
+    textConnector?: Array<{ key: number; value: string }>;
 }
 
 export interface IWiredFurniVariableAssignment {
     createdAt: number;
     hasValue: boolean;
     updatedAt: number;
-    value: number | null;
+    value: bigint | null;
     variableItemId: number;
 }
 
@@ -73,13 +102,15 @@ export interface IWiredRoomVariableDefinition {
     isTextConnected: boolean;
     itemId: number;
     name: string;
+    /** The value-to-text table of a text connected definition, when the server sent one. */
+    textConnector?: Array<{ key: number; value: string }>;
 }
 
 export interface IWiredRoomVariableAssignment {
     createdAt: number;
     hasValue: boolean;
     updatedAt: number;
-    value: number | null;
+    value: bigint | null;
     variableItemId: number;
 }
 
@@ -90,6 +121,8 @@ export interface IWiredContextVariableDefinition {
     isTextConnected: boolean;
     itemId: number;
     name: string;
+    /** The value-to-text table of a text connected definition, when the server sent one. */
+    textConnector?: Array<{ key: number; value: string }>;
 }
 
 const WIRED_VARIABLE_TARGET_USER = 0;
@@ -98,12 +131,21 @@ const WIRED_VARIABLE_TARGET_ROOM = 3;
 const WIRED_VARIABLE_MANAGE_ACTION_ASSIGN = 0;
 const WIRED_VARIABLE_MANAGE_ACTION_REMOVE = 1;
 
-const WIRED_TOOLS_STORAGE_PREFIX = 'nitro.wired.tools.preferences';
+const PLAYTEST_NOTICE_LINK = 'wiredmenu/open/settings';
+const PLAYTEST_TEXTS = {
+    enabled: ['wiredmenu.settings.preferences.notification.playtest.enabled', 'Playtest mode enabled'],
+    disabled: ['wiredmenu.settings.preferences.notification.playtest.disabled', 'Playtest mode disabled'],
+    reminder: ['wiredmenu.settings.preferences.notification.playtest', 'Info: you are currently in playtest mode. Disable in the Wired Menu (click)']
+} as const;
+
 const getCurrentUnixTime = () => Math.floor(Date.now() / 1000);
 const DEFAULT_ACCOUNT_PREFERENCES: IWiredAccountPreferences = {
     showToolbarButton: false,
     showInspectButton: false,
-    showSystemNotifications: false
+    playTestMode: false,
+    showSystemNotifications: false,
+    wiredWhisperDisabled: false,
+    wiredStyle: WIRED_STYLE_DEFAULT
 };
 
 const DEFAULT_ROOM_SETTINGS: IWiredRoomSettings = {
@@ -113,7 +155,8 @@ const DEFAULT_ROOM_SETTINGS: IWiredRoomSettings = {
     canInspect: false,
     canModify: false,
     canManageSettings: false,
-    isLoaded: false
+    isLoaded: false,
+    timezone: ''
 };
 
 /**
@@ -129,8 +172,11 @@ const DEFAULT_ROOM_SETTINGS: IWiredRoomSettings = {
  */
 export const useWiredToolsStore = () => {
     const { roomSession = null } = useRoom();
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null, showSingleBubble = null } = useNotification();
     const [accountPreferences, setAccountPreferences] = useState<IWiredAccountPreferences>(DEFAULT_ACCOUNT_PREFERENCES);
+    const [activeWiredStyle, setActiveWiredStyle] = useState<WiredShellStyle>('illumina');
+    const accountPreferencesRef = useRef(DEFAULT_ACCOUNT_PREFERENCES);
+    const previousWiredStyleRef = useRef<WiredStyleName>('volter');
     const [roomSettings, setRoomSettings] = useState<IWiredRoomSettings>(DEFAULT_ROOM_SETTINGS);
     const [userVariableDefinitions, setUserVariableDefinitions] = useState<IWiredUserVariableDefinition[]>([]);
     const [userVariableAssignments, setUserVariableAssignments] = useState<Record<number, IWiredUserVariableAssignment[]>>({});
@@ -150,41 +196,49 @@ export const useWiredToolsStore = () => {
         if (!roomSettings.canInspect) return;
 
         userVariablesRequestGateRef.current?.request(() => {
-            SendMessageComposer(new WiredUserVariablesRequestComposer());
+            SendMessageComposer(new WiredUserVariablesRequest64Composer());
         });
     }, [roomSettings.canInspect]);
 
-    const storageKey = useMemo(() => {
-        const userId = GetSessionDataManager().userId;
+    const applyWiredStylePreference = useCallback((value: unknown) => {
+        const style = normalizeWiredStyle(value);
 
-        return `${WIRED_TOOLS_STORAGE_PREFIX}.${userId || 'guest'}`;
+        if (style === previousWiredStyleRef.current) return;
+
+        previousWiredStyleRef.current = style;
+
+        if (GetConfigurationValue<boolean>('wired.ui_picker_enabled', false)) setActiveWiredStyle(style || 'volter');
     }, []);
 
-    useEffect(() => {
-        try {
-            const rawValue = window.localStorage.getItem(storageKey);
+    const showPlayTestNotice = useCallback(
+        (kind: keyof typeof PLAYTEST_TEXTS) => {
+            const [key, fallback] = PLAYTEST_TEXTS[kind];
 
-            if (!rawValue) {
-                setAccountPreferences(DEFAULT_ACCOUNT_PREFERENCES);
-                return;
-            }
+            showSingleBubble?.(localizeWithFallback(key, fallback), NotificationBubbleType.INFO, wiredNotificationIcon, PLAYTEST_NOTICE_LINK);
+        },
+        [showSingleBubble]
+    );
 
-            const parsedValue = JSON.parse(rawValue) as Partial<IWiredAccountPreferences>;
+    useMessageEvent<RoomRightsEvent>(RoomRightsEvent, () => {
+        if (accountPreferencesRef.current.playTestMode && GetRoomSession()) showPlayTestNotice('reminder');
+    });
 
-            setAccountPreferences({
-                ...DEFAULT_ACCOUNT_PREFERENCES,
-                ...(parsedValue || {})
-            });
-        } catch {
-            setAccountPreferences(DEFAULT_ACCOUNT_PREFERENCES);
-        }
-    }, [storageKey]);
+    // The stored playtest value is not read here: only the checkbox and the `:playtest` command set the mode, so it starts off after every login.
+    useMessageEvent<UserSettingsEvent>(UserSettingsEvent, (event) => {
+        const parser = event.getParser();
+        const preferences: IWiredAccountPreferences = {
+            showToolbarButton: parser.wiredMenuButton,
+            showInspectButton: parser.wiredInspectButton,
+            playTestMode: accountPreferencesRef.current.playTestMode,
+            wiredWhisperDisabled: parser.wiredWhisperDisabled,
+            showSystemNotifications: parser.showAllWiredErrors,
+            wiredStyle: normalizeWiredStyle(parser.wiredStylePreference)
+        };
 
-    useEffect(() => {
-        try {
-            window.localStorage.setItem(storageKey, JSON.stringify(accountPreferences));
-        } catch {}
-    }, [accountPreferences, storageKey]);
+        accountPreferencesRef.current = preferences;
+        applyWiredStylePreference(preferences.wiredStyle);
+        setAccountPreferences(preferences);
+    });
 
     useEffect(() => {
         if (!roomSession?.roomId) {
@@ -230,7 +284,7 @@ export const useWiredToolsStore = () => {
     useMessageEvent<WiredRoomSettingsDataEvent>(WiredRoomSettingsDataEvent, (event) => {
         const parser = event.getParser();
 
-        if (roomSession?.roomId && parser.roomId && parser.roomId !== roomSession.roomId) return;
+        if (!roomSession || parser.roomId !== roomSession.roomId) return;
 
         setRoomSettings({
             roomId: parser.roomId,
@@ -239,14 +293,26 @@ export const useWiredToolsStore = () => {
             canInspect: parser.canInspect,
             canModify: parser.canModify,
             canManageSettings: parser.canManageSettings,
-            isLoaded: true
+            isLoaded: true,
+            timezone: parser.timezone ?? ''
         });
     });
 
-    useMessageEvent<WiredUserVariablesDataEvent>(WiredUserVariablesDataEvent, (event) => {
+    // The server repeats the Wired permissions (canModify, canRead) when rights or the room's Wired settings change; refresh the settings this
+    // hotel's tools read access from, so :wired opens or closes without re-entering the room.
+    useMessageEvent<WiredPermissionsEvent>(WiredPermissionsEvent, (event) => {
         const parser = event.getParser();
 
-        if (roomSession?.roomId && parser.roomId && parser.roomId !== roomSession.roomId) return;
+        if (!roomSession || !roomSettings.isLoaded || roomSettings.roomId !== roomSession.roomId) return;
+        if (parser.canRead === roomSettings.canInspect && parser.canModify === roomSettings.canModify) return;
+
+        SendMessageComposer(new WiredRoomSettingsRequestComposer());
+    });
+
+    useMessageEvent<WiredUserVariablesData64Event>(WiredUserVariablesData64Event, (event) => {
+        const parser = event.getParser();
+
+        if (!roomSession || parser.roomId !== roomSession.roomId || parser.roomId !== roomSettings.roomId || !roomSettings.canInspect) return;
 
         const nextAssignments: Record<number, IWiredUserVariableAssignment[]> = {};
         const nextFurniAssignments: Record<number, IWiredFurniVariableAssignment[]> = {};
@@ -269,31 +335,84 @@ export const useWiredToolsStore = () => {
         setAreUserVariablesLoaded(true);
     });
 
-    const updateAccountPreferences = useCallback((partialPreferences: Partial<IWiredAccountPreferences>) => {
-        setAccountPreferences((prevValue) => ({
-            ...prevValue,
-            ...partialPreferences
-        }));
-    }, []);
+    const updateAccountPreferences = useCallback(
+        (partialPreferences: Partial<IWiredAccountPreferences>) => {
+            const preferences =
+                'wiredStyle' in partialPreferences
+                    ? { ...partialPreferences, wiredStyle: normalizeWiredStyle(partialPreferences.wiredStyle) }
+                    : partialPreferences;
 
+            if ('wiredStyle' in preferences) applyWiredStylePreference(preferences.wiredStyle);
+
+            const previous = accountPreferencesRef.current;
+            const next = { ...previous, ...preferences };
+
+            if (next.playTestMode !== previous.playTestMode) showPlayTestNotice(next.playTestMode ? 'enabled' : 'disabled');
+
+            accountPreferencesRef.current = next;
+            setAccountPreferences(next);
+            SendMessageComposer(
+                new WiredMenuSettingsComposer(next.showToolbarButton, next.showInspectButton, next.playTestMode, next.wiredWhisperDisabled, next.showSystemNotifications, next.wiredStyle)
+            );
+        },
+        [applyWiredStylePreference, showPlayTestNotice]
+    );
+
+    const togglePlayTestMode = useCallback(
+        () => updateAccountPreferences({ playTestMode: !accountPreferencesRef.current.playTestMode }),
+        [updateAccountPreferences]
+    );
+
+    // The official permissions packet carries the timezone too, so every save sends all three and
+    // the server answers with the settings it kept.
     const saveRoomSettings = useCallback(
-        (inspectMask: number, modifyMask: number) => {
+        (inspectMask: number, modifyMask: number, timezone: string = roomSettings.timezone) => {
             if (!roomSettings.canManageSettings) return;
 
             setRoomSettings((prevValue) => ({
                 ...prevValue,
                 inspectMask,
-                modifyMask
+                modifyMask,
+                timezone
             }));
 
-            SendMessageComposer(new WiredRoomSettingsSaveComposer(inspectMask, modifyMask));
+            SendMessageComposer(new WiredMenuPermissionsSaveComposer(modifyMask, inspectMask, timezone));
         },
-        [roomSettings.canManageSettings]
+        [roomSettings.canManageSettings, roomSettings.timezone]
     );
 
+    const saveRoomTimezone = useCallback(
+        (timezone: string) => saveRoomSettings(roomSettings.inspectMask, roomSettings.modifyMask, timezone),
+        [saveRoomSettings, roomSettings.inspectMask, roomSettings.modifyMask]
+    );
+
+    /** Reloads the room: everyone is sent out and re-enters it. */
+    const reloadRoomWired = useCallback(() => {
+        if (!roomSettings.canModify) return;
+
+        SendMessageComposer(new WiredRoomStateActionComposer(false));
+    }, [roomSettings.canModify]);
+
+    /** Reloads the room after every furni goes back to its place and state from the last room load. Owner or staff only. */
+    const rollbackRoomWired = useCallback(() => {
+        if (!roomSettings.canManageSettings) return;
+
+        SendMessageComposer(new WiredRoomStateActionComposer(true));
+    }, [roomSettings.canManageSettings]);
+
+    const exactInput = useCallback((input: bigint | string | number): bigint | null => {
+        try { return parseWiredInt64(input); }
+        catch (error) {
+            simpleAlert?.(String(error instanceof Error ? error.message : error), NotificationAlertType.ALERT);
+            return null;
+        }
+    }, [simpleAlert]);
+
     const updateUserVariableValue = useCallback(
-        (userId: number, variableItemId: number, value: number) => {
+        (userId: number, variableItemId: number, input: bigint | string | number) => {
             if (!roomSettings.canModify) return;
+            const value = exactInput(input);
+            if (value === null) return;
 
             setUserVariableAssignments((prevValue) => {
                 const existingAssignments = prevValue[userId];
@@ -322,14 +441,16 @@ export const useWiredToolsStore = () => {
                 };
             });
 
-            SendMessageComposer(new WiredUserVariableUpdateComposer(WIRED_VARIABLE_TARGET_USER, userId, variableItemId, value));
+            SendMessageComposer(new WiredUserVariableUpdate64Composer(WIRED_VARIABLE_TARGET_USER, userId, variableItemId, value));
         },
-        [roomSettings.canModify]
+        [roomSettings.canModify, exactInput]
     );
 
     const updateFurniVariableValue = useCallback(
-        (furniId: number, variableItemId: number, value: number) => {
+        (furniId: number, variableItemId: number, input: bigint | string | number) => {
             if (!roomSettings.canModify) return;
+            const value = exactInput(input);
+            if (value === null) return;
 
             setFurniVariableAssignments((prevValue) => {
                 const existingAssignments = prevValue[furniId];
@@ -358,14 +479,16 @@ export const useWiredToolsStore = () => {
                 };
             });
 
-            SendMessageComposer(new WiredUserVariableUpdateComposer(WIRED_VARIABLE_TARGET_FURNI, furniId, variableItemId, value));
+            SendMessageComposer(new WiredUserVariableUpdate64Composer(WIRED_VARIABLE_TARGET_FURNI, furniId, variableItemId, value));
         },
-        [roomSettings.canModify]
+        [roomSettings.canModify, exactInput]
     );
 
     const updateRoomVariableValue = useCallback(
-        (variableItemId: number, value: number) => {
+        (variableItemId: number, input: bigint | string | number) => {
             if (!roomSettings.canModify) return;
+            const value = exactInput(input);
+            if (value === null) return;
 
             setRoomVariableAssignments((prevValue) => {
                 const now = getCurrentUnixTime();
@@ -397,14 +520,17 @@ export const useWiredToolsStore = () => {
                 ];
             });
 
-            SendMessageComposer(new WiredUserVariableUpdateComposer(WIRED_VARIABLE_TARGET_ROOM, roomSettings.roomId, variableItemId, value));
+            SendMessageComposer(new WiredUserVariableUpdate64Composer(WIRED_VARIABLE_TARGET_ROOM, roomSettings.roomId, variableItemId, value));
         },
-        [roomSettings.canModify, roomSettings.roomId]
+        [roomSettings.canModify, roomSettings.roomId, exactInput]
     );
 
     const assignUserVariable = useCallback(
-        (userId: number, variableItemId: number, value: number) => {
+        (userId: number, variableItemId: number, input: bigint | string | number) => {
             if (!roomSettings.canModify) return;
+
+            const value = exactInput(input);
+            if (value === null) return;
 
             const definition = userVariableDefinitions.find((entry) => entry.itemId === variableItemId);
 
@@ -443,16 +569,16 @@ export const useWiredToolsStore = () => {
             });
 
             SendMessageComposer(
-                new WiredUserVariableManageComposer(
+                new WiredUserVariableManage64Composer(
                     WIRED_VARIABLE_MANAGE_ACTION_ASSIGN,
                     WIRED_VARIABLE_TARGET_USER,
                     userId,
                     variableItemId,
-                    Number(normalizedValue ?? 0)
+                    normalizedValue ?? 0n
                 )
             );
         },
-        [roomSettings.canModify, userVariableDefinitions]
+        [roomSettings.canModify, userVariableDefinitions, exactInput]
     );
 
     const removeUserVariable = useCallback(
@@ -477,15 +603,18 @@ export const useWiredToolsStore = () => {
             });
 
             SendMessageComposer(
-                new WiredUserVariableManageComposer(WIRED_VARIABLE_MANAGE_ACTION_REMOVE, WIRED_VARIABLE_TARGET_USER, userId, variableItemId, 0)
+                new WiredUserVariableManage64Composer(WIRED_VARIABLE_MANAGE_ACTION_REMOVE, WIRED_VARIABLE_TARGET_USER, userId, variableItemId, 0)
             );
         },
         [roomSettings.canModify]
     );
 
     const assignFurniVariable = useCallback(
-        (furniId: number, variableItemId: number, value: number) => {
+        (furniId: number, variableItemId: number, input: bigint | string | number) => {
             if (!roomSettings.canModify) return;
+
+            const value = exactInput(input);
+            if (value === null) return;
 
             const definition = furniVariableDefinitions.find((entry) => entry.itemId === variableItemId);
 
@@ -524,16 +653,16 @@ export const useWiredToolsStore = () => {
             });
 
             SendMessageComposer(
-                new WiredUserVariableManageComposer(
+                new WiredUserVariableManage64Composer(
                     WIRED_VARIABLE_MANAGE_ACTION_ASSIGN,
                     WIRED_VARIABLE_TARGET_FURNI,
                     furniId,
                     variableItemId,
-                    Number(normalizedValue ?? 0)
+                    normalizedValue ?? 0n
                 )
             );
         },
-        [furniVariableDefinitions, roomSettings.canModify]
+        [furniVariableDefinitions, roomSettings.canModify, exactInput]
     );
 
     const removeFurniVariable = useCallback(
@@ -558,7 +687,7 @@ export const useWiredToolsStore = () => {
             });
 
             SendMessageComposer(
-                new WiredUserVariableManageComposer(WIRED_VARIABLE_MANAGE_ACTION_REMOVE, WIRED_VARIABLE_TARGET_FURNI, furniId, variableItemId, 0)
+                new WiredUserVariableManage64Composer(WIRED_VARIABLE_MANAGE_ACTION_REMOVE, WIRED_VARIABLE_TARGET_FURNI, furniId, variableItemId, 0)
             );
         },
         [roomSettings.canModify]
@@ -608,6 +737,7 @@ export const useWiredToolsStore = () => {
 
     return {
         accountPreferences,
+        activeWiredStyle,
         roomSettings,
         showInspectButton,
         showToolbarButton,
@@ -620,7 +750,11 @@ export const useWiredToolsStore = () => {
         contextVariableDefinitions,
         areUserVariablesLoaded,
         updateAccountPreferences,
+        togglePlayTestMode,
         saveRoomSettings,
+        saveRoomTimezone,
+        reloadRoomWired,
+        rollbackRoomWired,
         requestUserVariables,
         assignUserVariable,
         removeUserVariable,

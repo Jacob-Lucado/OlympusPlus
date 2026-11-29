@@ -144,6 +144,8 @@ const petConfig = await loadPetConfig();
     'forward.id': search.get('room') || 0,
     'friend.id': search.get('friend') || 0
 };
+// The renderer reads its start settings from VoltConfig; both names share one object.
+(window as any).VoltConfig = (window as any).NitroConfig;
 
 setBootDebug('boot: NitroConfig assigned');
 

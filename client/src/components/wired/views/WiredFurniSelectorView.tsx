@@ -2,11 +2,13 @@ import { FC } from 'react';
 import { LocalizeText } from '../../../api';
 import { Text } from '../../../common';
 import { useWired } from '../../../hooks';
+import { WiredSection } from './WiredSection';
+import { WiredText } from './WiredText';
 
 export const WiredFurniSelectorView: FC<{}> = () => {
-    const { trigger = null, furniIds = [] } = useWired();
+    const { trigger = null, furniIds = [], secondaryFurniIds = [], activePickSlot = 0 } = useWired();
 
-    const count = furniIds?.length ?? 0;
+    const count = (activePickSlot === 1 ? secondaryFurniIds : furniIds).length;
     const limit = trigger?.maximumItemSelectionCount ?? 0;
 
     // The shipped caption template historically omitted %count% ("Select Furni [/%limit%]"), so the
@@ -16,13 +18,29 @@ export const WiredFurniSelectorView: FC<{}> = () => {
     const caption = /\d+\s*\/\s*\d+/.test(rawCaption) ? rawCaption : rawCaption.replace(/\[\s*\//, `[${count}/`);
 
     return (
-        <div className="flex flex-col gap-1 nitro-wired__furni-selector">
-            <Text bold className="nitro-wired__furni-selector-title">
+        <div className="flex flex-col gap-1 volt-wired__furni-selector">
+            <Text bold className="volt-wired__furni-selector-title">
                 {caption}
             </Text>
-            <Text small className="nitro-wired__furni-selector-description">
+            <Text small className="volt-wired__furni-selector-description">
                 {LocalizeText('wiredfurni.pickfurnis.desc')}
             </Text>
         </div>
+    );
+};
+
+/** The native "pick furnis" section: the caption is the section title, the explanation the soft body text. */
+export const WiredFurniSelectorSection: FC<{ title?: string; hideInstructions?: boolean }> = ({ title, hideInstructions = false }) => {
+    const { trigger = null, furniIds = [], secondaryFurniIds = [], activePickSlot = 0 } = useWired();
+
+    const count = (activePickSlot === 1 ? secondaryFurniIds : furniIds).length;
+    const limit = trigger?.maximumItemSelectionCount ?? 0;
+    const rawCaption = LocalizeText('wiredfurni.pickfurnis.caption', ['count', 'limit'], [count.toString(), limit.toString()]);
+    const caption = /\d+\s*\/\s*\d+/.test(rawCaption) ? rawCaption : rawCaption.replace(/\[\s*\//, `[${count}/`);
+
+    return (
+        <WiredSection className="volt-wired__section--selector" title={title ?? caption}>
+            {!hideInstructions && <WiredText soft={true} wrap={true} text={LocalizeText('wiredfurni.pickfurnis.desc')} />}
+        </WiredSection>
     );
 };

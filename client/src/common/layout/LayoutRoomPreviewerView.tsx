@@ -7,8 +7,12 @@ export const LayoutRoomPreviewerView: FC<{
     /** Canvas pixels per CSS pixel: 1 draws pixel art at screen scale; the device ratio
      * keeps a photo backdrop sharp on a zoomed or high-density screen. */
     resolution?: number;
+    /** Fill the parent's height instead of a fixed one. */
+    fitParent?: boolean;
+    /** Runs instead of the default click, which cycles the furni's state. */
+    onPreviewClick?: () => void;
 }> = (props) => {
-    const { roomPreviewer = null, height = 0, resolution = 1 } = props;
+    const { roomPreviewer = null, height = 0, resolution = 1, fitParent = false, onPreviewClick } = props;
     const elementRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     // Counter that disables further renders once Pixi throws in this
@@ -23,6 +27,12 @@ export const LayoutRoomPreviewerView: FC<{
     const MAX_RENDER_FAILURES = 6;
 
     const onClick = () => {
+        if (onPreviewClick) {
+            onPreviewClick();
+
+            return;
+        }
+
         if (!roomPreviewer) return;
 
         roomPreviewer.changeRoomObjectState();
@@ -33,7 +43,7 @@ export const LayoutRoomPreviewerView: FC<{
         const canvas = canvasRef.current;
         const parent = element?.parentElement;
 
-        if (!roomPreviewer || !element || !canvas || !parent || height <= 0) return;
+        if (!roomPreviewer || !element || !canvas || !parent || (!fitParent && height <= 0)) return;
 
         const context = canvas.getContext('2d');
 
@@ -115,17 +125,20 @@ export const LayoutRoomPreviewerView: FC<{
 
         const resizeToParent = () => {
             const width = Math.round(parent.clientWidth);
+            const targetHeight = fitParent ? Math.round(parent.clientHeight) : height;
+
+            if (targetHeight <= 0) return;
 
             // The parent crops this canvas: FlatCatalog.css keeps the canvas taller than
             // the preview box so the backdrop covers the box at any window height. Unless
             // the previewer is told how much of it is on screen, tall furniture is drawn
             // into rows nobody sees and loses its top.
-            roomPreviewer.visibleCanvasHeight = Math.round(Math.min(height, Math.round(parent.clientHeight)) * resolution);
+            roomPreviewer.visibleCanvasHeight = Math.round(Math.min(targetHeight, Math.round(parent.clientHeight)) * resolution);
 
-            if (width <= 0 || width === textureWidth) return;
+            if (width <= 0 || (width === textureWidth && (!fitParent || texture?.height === Math.round(targetHeight * resolution)))) return;
 
             const canvasWidth = Math.round(width * resolution);
-            const canvasHeight = Math.round(height * resolution);
+            const canvasHeight = Math.round(targetHeight * resolution);
             const nextTexture = TextureUtils.createRenderTexture(canvasWidth, canvasHeight);
 
             if (!nextTexture) return;
@@ -163,16 +176,16 @@ export const LayoutRoomPreviewerView: FC<{
 
             texture?.destroy(true);
         };
-    }, [roomPreviewer, height, resolution]);
+    }, [roomPreviewer, height, resolution, fitParent]);
 
     return (
         <div
             ref={elementRef}
             className="relative w-full overflow-hidden rounded-md shadow-room-previewer"
             style={{
-                height,
-                minHeight: height,
-                maxHeight: height
+                height: fitParent ? '100%' : height,
+                minHeight: fitParent ? 0 : height,
+                maxHeight: fitParent ? undefined : height
             }}
             onClick={onClick}
         >

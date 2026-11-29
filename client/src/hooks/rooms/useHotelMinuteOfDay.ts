@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { type HotelClockSync, hotelNowMs } from '../../components/hotel-view/sceneSchedule';
-import { getHotelDateTimeParts } from '../../components/wired-tools/WiredCreatorTools.helpers';
+import { getHotelDateTimeParts } from './hotelDateTimeParts';
 
 // Arcturus has no hotel clock of its own: the Olympus plugin stamps 4837 with the same
 // internet time and zone the landing view cycle runs on.

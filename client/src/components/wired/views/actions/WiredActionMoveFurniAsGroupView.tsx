@@ -1,67 +1,58 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
-import { WIRED_DIRECTION_GRID, WiredDirectionIcon } from '../WiredDirectionIcon';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { nativeSourceOptions, useAvailableUserSources } from '../WiredSourcesSelector';
+import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredCollapsibleSection } from '../WiredCollapsibleSection';
+import { WiredSection } from '../WiredSection';
+import { WiredNumberInput } from '../WiredNumberInput';
+import { WiredSourceTypeSelector } from '../WiredSourceTypeSelector';
+import { WiredText } from '../WiredText';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
-// Server WiredEffectMoveFurniAsGroup: intParams = [direction (0-7, N/NE/E/SE/S/SW/W/NW), furniSource].
-// directionDeltaX/Y handle all 8 compass points, so expose the full grid (was only 0/2/4/6).
 export const WiredActionMoveFurniAsGroupView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null } = useWired();
-    const [direction, setDirection] = useState(-1);
-    const [furniSource, setFurniSource] = useState<number>(() => {
-        if (trigger?.intData?.length > 1) return trigger.intData[1];
-        return (trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0;
-    });
-
+    const { trigger, setIntParams, setFurniSources, setUserSources, furniIds, secondaryFurniIds,
+        activePickSlot, setActivePickSlot } = useWired();
+    const offsetsRef = useRef<HTMLDivElement>(null);
+    const [targetUser, setTargetUser] = useState(false);
+    const [x, setX] = useState(0);
+    const [y, setY] = useState(0);
+    const [moverSource, setMoverSource] = useState(100);
+    const [targetSource, setTargetSource] = useState(0);
+    const [userSource, setUserSource] = useState(0);
     useEffect(() => {
-        if (!trigger) return;
-
-        setDirection(trigger.intData.length > 0 ? trigger.intData[0] : -1);
-
-        if (trigger.intData.length > 1) setFurniSource(trigger.intData[1]);
-        else setFurniSource((trigger.selectedItems?.length ?? 0) > 0 ? 100 : 0);
+        setTargetUser(trigger.intData[0] === 1);
+        setX(trigger.intData[1]); setY(trigger.intData[2]);
+        setMoverSource(trigger.furniSources[0]); setTargetSource(trigger.furniSources[1]); setUserSource(trigger.userSources[0]);
     }, [trigger]);
-
-    const save = () => setIntParams([direction, furniSource]);
-
-    return (
-        <WiredActionBaseView
-            hasSpecialInput={true}
-            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE}
-            save={save}
-            footer={<WiredSourcesSelector showFurni={true} furniSource={furniSource} onChangeFurni={setFurniSource} />}
-        >
-            <div className="flex flex-col gap-1">
-                <Text bold>{LocalizeText('wiredfurni.params.startdir')}</Text>
-                <div className="grid grid-cols-4 gap-2 max-w-[240px]">
-                    {WIRED_DIRECTION_GRID.flatMap((row, rowIndex) =>
-                        row.map((value, columnIndex) => {
-                            if (value === null) {
-                                return <div key={`group-dir-empty-${rowIndex}-${columnIndex}`} />;
-                            }
-
-                            return (
-                                <label key={`group-dir-${value}`} className="flex items-center justify-center gap-[2px] cursor-pointer">
-                                    <input
-                                        checked={direction === value}
-                                        className="form-check-input"
-                                        id={`groupdir${value}`}
-                                        name="groupdir"
-                                        type="radio"
-                                        onChange={() => setDirection(value)}
-                                    />
-                                    <span className="inline-flex items-center justify-center">
-                                        <WiredDirectionIcon direction={value} selected={direction === value} />
-                                    </span>
-                                </label>
-                            );
-                        })
-                    )}
-                </div>
+    const save = () => {
+        setIntParams([targetUser ? 1 : 0, x, y]);
+        setFurniSources([moverSource, targetSource]); setUserSources([userSource]);
+    };
+    const userOptions = useAvailableUserSources(trigger, nativeSourceOptions(trigger.inputSources?.usersAllowed[0] ?? [0, 200, 201], 'users'), undefined, !trigger.inputSources?.usersAllowed[0]?.length);
+    const sourceRow = (slot: number, source: number, update: (source: number) => void) => {
+        const users = slot === 1 && targetUser;
+        const pickSlot = source === 101 ? 1 : 0;
+        return <WiredFurniSelectionSourceRow
+            title={slot === 0 ? 'wiredfurni.params.sources.furni.title.mv.0' : 'wiredfurni.params.sources.merged.title.target_location'}
+            headerContent={slot === 1 ? <WiredSourceTypeSelector types={['furni', 'user']} value={targetUser ? 'user' : 'furni'} onChange={type => setTargetUser(type === 'user')} /> : undefined}
+            options={users ? userOptions : nativeSourceOptions(trigger.inputSources?.furniAllowed[slot] ?? [100, 101, 200, 201, 0], 'furni')}
+            value={source} onChange={update} selectionKind={pickSlot === 0 ? 'primary' : 'secondary'}
+            selectionActive={activePickSlot === pickSlot} selectionCount={(pickSlot === 0 ? furniIds : secondaryFurniIds).length}
+            selectionLimit={trigger.maximumItemSelectionCount ?? 0} selectionEnabledValues={users ? [] : [100, 101]} showSelectionToggle={!users}
+            onSelectionActivate={() => setActivePickSlot(pickSlot)} />;
+    };
+    return <WiredActionBaseView advancedAlwaysVisible hasSpecialInput nativeLayout requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE} save={save}
+        selectionPreview={<></>} footerCollapsible={false} validate={() => !offsetsRef.current?.querySelector('.is-invalid')}
+        footer={<>{sourceRow(0, moverSource, setMoverSource)}{sourceRow(1, targetUser ? userSource : targetSource, targetUser ? setUserSource : setTargetSource)}</>}>
+        <WiredCollapsibleSection defaultExpanded title={LocalizeText('wiredfurni.params.general_box_info')}>
+            <WiredText soft wrap text={LocalizeText('wiredfurni.params.move_as_group.usage_info')} />
+        </WiredCollapsibleSection>
+        <WiredSection title={LocalizeText('wiredfurni.params.place_furni.offsets')}>
+            <div ref={offsetsRef} style={{ display: 'flex', gap: 5 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}><WiredText text={LocalizeText('wiredfurni.params.place_furni.offsets.x')} /><WiredNumberInput ariaLabel={LocalizeText('wiredfurni.params.place_furni.offsets.x')} width={45} min={-64} max={64} value={x} onChange={setX} /></div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}><WiredText text={LocalizeText('wiredfurni.params.place_furni.offsets.y')} /><WiredNumberInput ariaLabel={LocalizeText('wiredfurni.params.place_furni.offsets.y')} width={45} min={-64} max={64} value={y} onChange={setY} /></div>
             </div>
-        </WiredActionBaseView>
-    );
+        </WiredSection>
+    </WiredActionBaseView>;
 };

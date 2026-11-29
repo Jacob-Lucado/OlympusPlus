@@ -8,10 +8,14 @@ export interface WiredSelectorBaseViewProps {
     save: () => void;
     validate?: () => boolean;
     cardStyle?: CSSProperties;
+    widthMultiplier?: number;
     hideDelay?: boolean;
     footer?: ReactNode;
     footerCollapsible?: boolean;
+    /** AIR advancedAlwaysVisible: the footer is the expanded advanced wrapper with no toggle. */
+    advancedAlwaysVisible?: boolean;
     selectionPreview?: ReactNode;
+    nativeLayout?: boolean;
 }
 
 export const WiredSelectorBaseView: FC<PropsWithChildren<WiredSelectorBaseViewProps>> = (props) => {
@@ -22,9 +26,12 @@ export const WiredSelectorBaseView: FC<PropsWithChildren<WiredSelectorBaseViewPr
         hasSpecialInput = false,
         children = null,
         cardStyle = undefined,
+        widthMultiplier = 1,
         footer = null,
         footerCollapsible = true,
-        selectionPreview = null
+        advancedAlwaysVisible = false,
+        selectionPreview = null,
+        nativeLayout = false
     } = props;
 
     return (
@@ -35,9 +42,12 @@ export const WiredSelectorBaseView: FC<PropsWithChildren<WiredSelectorBaseViewPr
             validate={validate}
             wiredType="selector"
             cardStyle={cardStyle}
+            widthMultiplier={widthMultiplier}
             footer={footer}
             footerCollapsible={footerCollapsible}
+            advancedAlwaysVisible={advancedAlwaysVisible}
             selectionPreview={selectionPreview}
+            nativeLayout={nativeLayout}
         >
             {children}
         </WiredBaseView>

@@ -1,62 +1,81 @@
 import { FC, useEffect, useState } from 'react';
-import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
+import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { useWired } from '../../../../hooks';
-import { NitroInput } from '../../../../layout';
+import { WiredQuantifierSection } from '../WiredOptions';
+import { WiredSection } from '../WiredSection';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredTextInput } from '../WiredTextInput';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
+
+/**
+ * What the text field holds. The badge, tag and motto conditions all store a string plus the same
+ * user source and quantifier, so they share this dialog — but a tag is not a badge code and neither
+ * is a motto, and each has its own length limit. `null` is for the gender and room-rights conditions,
+ * whose answer comes from the user rather than from anything typed: they hide the field entirely.
+ */
+type WiredTextField = 'badge' | 'tag' | 'motto';
+
+const TEXT_FIELDS: Record<WiredTextField, { key: string; fallback: string; maxLength?: number }> = {
+    badge: { key: 'wiredfurni.params.badgecode', fallback: 'Badge code' },
+    tag: { key: 'wiredfurni.params.tag', fallback: 'Tag', maxLength: 38 },
+    motto: { key: 'wiredfurni.params.motto_contains', fallback: 'Motto contains', maxLength: 64 }
+};
 
 interface WiredConditionActorIsWearingBadgeViewProps {
     negative?: boolean;
+    field?: WiredTextField | null;
 }
 
-export const WiredConditionActorIsWearingBadgeView: FC<WiredConditionActorIsWearingBadgeViewProps> = ({ negative = false }) => {
+// AirSourceOnly (wf_cnd_wearing_badge, wf_cnd_not_wearing_b): AS3 wired_setup/conditions/class_4263.as
+export const WiredConditionActorIsWearingBadgeView: FC<WiredConditionActorIsWearingBadgeViewProps> = ({ negative = false, field = 'badge' }) => {
     const [badge, setBadge] = useState('');
     const [quantifier, setQuantifier] = useState(1);
-    const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
+    const {
+        trigger = null,
+        setStringParam = null,
+        setIntParams = null,
+        setUserSources,
+        quantifier: nativeQuantifier,
+        setQuantifier: setNativeQuantifier
+    } = useWired();
     const [userSource, setUserSource] = useState<number>(() => {
-        if (trigger?.intData?.length >= 1) return trigger.intData[0];
-        return 0;
+        return trigger?.userSources[0] ?? 0;
     });
 
+    const text = field ? TEXT_FIELDS[field] : null;
+
     const save = () => {
-        setStringParam(badge);
-        setIntParams([userSource, quantifier]);
+        setStringParam(text ? badge : '');
+        setIntParams([]);
+        setUserSources([userSource]);
+        setNativeQuantifier(quantifier);
     };
 
     useEffect(() => {
         setBadge(trigger.stringData);
-        if (trigger.intData.length >= 1) setUserSource(trigger.intData[0]);
+        if (trigger.userSources.length >= 1) setUserSource(trigger.userSources[0]);
         else setUserSource(0);
-        setQuantifier(trigger.intData.length >= 2 ? (trigger.intData[1] === 1 ? 1 : 0) : 1);
-    }, [trigger]);
+        setQuantifier(nativeQuantifier);
+    }, [trigger, nativeQuantifier]);
 
     return (
         <WiredConditionBaseView
             hasSpecialInput={true}
+            nativeLayout={true}
             requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
             save={save}
-            footer={<WiredSourcesSelector showUsers={true} userSource={userSource} onChangeUsers={setUserSource} />}
+            footer={
+                <>
+                    <WiredQuantifierSection kind="users" name="badgeQuantifier" negative={negative} value={quantifier} onChange={setQuantifier} />
+                    <WiredSourcesSelector showUsers={true} userSource={userSource} onChangeUsers={setUserSource} />
+                </>
+            }
         >
-            <div className="flex flex-col gap-1">
-                <Text bold>{LocalizeText('wiredfurni.params.quantifier_selection')}</Text>
-                {[0, 1].map((value) => (
-                    <label key={value} className="flex items-center gap-1">
-                        <input
-                            checked={quantifier === value}
-                            className="form-check-input"
-                            name="badgeQuantifier"
-                            type="radio"
-                            onChange={() => setQuantifier(value)}
-                        />
-                        <Text>{LocalizeText(`wiredfurni.params.quantifier.users${negative ? '.neg' : ''}.${value}`)}</Text>
-                    </label>
-                ))}
-            </div>
-            <div className="flex flex-col gap-1">
-                <Text bold>{localizeWithFallback('wiredfurni.params.badgecode', 'Badge code')}</Text>
-                <NitroInput type="text" value={badge} onChange={(event) => setBadge(event.target.value)} />
-            </div>
+            {text && (
+                <WiredSection title={localizeWithFallback(text.key, text.fallback)}>
+                    <WiredTextInput maxLength={text.maxLength ?? 1000} value={badge} onChange={setBadge} />
+                </WiredSection>
+            )}
         </WiredConditionBaseView>
     );
 };

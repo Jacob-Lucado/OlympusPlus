@@ -1,16 +1,16 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
-import { LocalizeText, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
-import { Text } from '../../../../common';
+import { FC, PropsWithChildren, useCallback, useEffect, useRef, useState } from 'react';
+import { WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, WiredSourceOption } from '../WiredSourcesSelector';
+import { useWiredNative } from '../WiredNativeContext';
+import { WIRED_ADVANCED_SURFACE_COLOR, WiredSurfaceContext } from '../WiredText';
+import { WiredQuantifierSection } from '../WiredOptions';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
 const SOURCE_TRIGGER = 0;
 const SOURCE_SELECTED = 100;
 const SOURCE_SECONDARY_SELECTED = 101;
-const FURNI_DELIMITER = ';';
-
 const MATCH_FURNI_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
     [...FURNI_SOURCES, { value: SOURCE_SECONDARY_SELECTED, label: 'wiredfurni.params.sources.furni.101' }],
     'furni'
@@ -18,27 +18,10 @@ const MATCH_FURNI_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
 
 type SelectionMode = 'primary' | 'secondary';
 
-const parseIds = (data: string): number[] => {
-    if (!data || !data.length) return [];
+const AlwaysAdvanced: FC<PropsWithChildren> = ({ children }) => useWiredNative()
+    ? <WiredSurfaceContext.Provider value={WIRED_ADVANCED_SURFACE_COLOR}><div className="volt-wired__native-advanced-body">{children}</div></WiredSurfaceContext.Provider>
+    : <>{children}</>;
 
-    const ids = new Set<number>();
-
-    for (const part of data.split(/[;,\t]/)) {
-        const trimmed = part.trim();
-        if (!trimmed.length) continue;
-
-        const value = parseInt(trimmed, 10);
-        if (!isNaN(value) && value > 0) ids.add(value);
-    }
-
-    return Array.from(ids);
-};
-
-const serializeIds = (ids: number[]): string => {
-    if (!ids || !ids.length) return '';
-
-    return ids.filter((id) => id > 0).join(FURNI_DELIMITER);
-};
 
 interface WiredConditionFurniIsOfTypeViewProps {
     negative?: boolean;
@@ -54,7 +37,18 @@ export const WiredConditionFurniIsOfTypeView: FC<WiredConditionFurniIsOfTypeView
 
     const highlightedIds = useRef<number[]>([]);
 
-    const { trigger = null, furniIds = [], setFurniIds, setIntParams, setStringParam, setAllowsFurni } = useWired();
+    const {
+        trigger = null,
+        furniIds = [],
+        setFurniIds,
+        setIntParams,
+        setStringParam,
+        setAllowsFurni,
+        setSecondaryFurniIds: setNativeSecondaryFurniIds,
+        setFurniSources,
+        quantifier: nativeQuantifier,
+        setQuantifier: setNativeQuantifier
+    } = useWired();
 
     const syncHighlights = useCallback((nextPrimaryIds: number[], nextSecondaryIds: number[]) => {
         if (highlightedIds.current.length) {
@@ -94,10 +88,10 @@ export const WiredConditionFurniIsOfTypeView: FC<WiredConditionFurniIsOfTypeView
         if (!trigger) return;
 
         const nextPrimaryIds = trigger.selectedItems ?? [];
-        const nextSecondaryIds = parseIds(trigger.stringData);
-        const nextMatchSource = trigger.intData.length >= 1 ? trigger.intData[0] : nextPrimaryIds.length ? SOURCE_SELECTED : SOURCE_TRIGGER;
-        const nextCompareSource = trigger.intData.length >= 2 ? trigger.intData[1] : nextSecondaryIds.length ? SOURCE_SECONDARY_SELECTED : SOURCE_TRIGGER;
-        const nextQuantifier = trigger.intData.length >= 3 ? (trigger.intData[2] === 1 ? 1 : 0) : 0;
+        const nextSecondaryIds = [...trigger.secondarySelectedItems];
+        const nextMatchSource = trigger.furniSources[0] ?? SOURCE_SELECTED;
+        const nextCompareSource = trigger.furniSources[1] ?? SOURCE_SECONDARY_SELECTED;
+        const nextQuantifier = nativeQuantifier;
 
         setMatchSource(nextMatchSource);
         setCompareSource(nextCompareSource);
@@ -106,7 +100,7 @@ export const WiredConditionFurniIsOfTypeView: FC<WiredConditionFurniIsOfTypeView
         setSecondaryFurniIds(nextSecondaryIds);
         setSelectionMode('primary');
         setFurniIds([...nextPrimaryIds]);
-    }, [trigger, setFurniIds, negative]);
+    }, [trigger, nativeQuantifier, setFurniIds, negative]);
 
     useEffect(() => {
         if (selectionMode === 'primary') setPrimaryFurniIds(furniIds);
@@ -158,62 +152,65 @@ export const WiredConditionFurniIsOfTypeView: FC<WiredConditionFurniIsOfTypeView
             setFurniIds([...nextPrimaryIds]);
         }
 
-        setIntParams([matchSource, compareSource, quantifier]);
-        setStringParam(serializeIds(nextSecondaryIds));
-    }, [selectionMode, furniIds, primaryFurniIds, matchSource, compareSource, quantifier, secondaryFurniIds, setFurniIds, setIntParams, setStringParam]);
+        setIntParams([]);
+        setFurniSources([matchSource, compareSource]);
+        setNativeQuantifier(quantifier);
+        setNativeSecondaryFurniIds(nextSecondaryIds);
+        setStringParam('');
+    }, [
+        selectionMode,
+        furniIds,
+        primaryFurniIds,
+        matchSource,
+        compareSource,
+        quantifier,
+        secondaryFurniIds,
+        setFurniIds,
+        setIntParams,
+        setStringParam,
+        setFurniSources,
+        setNativeQuantifier,
+        setNativeSecondaryFurniIds
+    ]);
 
     const selectionLimit = trigger?.maximumItemSelectionCount ?? 0;
-    const quantifierKeyPrefix = negative ? 'wiredfurni.params.quantifier.furni.neg' : 'wiredfurni.params.quantifier.furni';
 
     return (
         <WiredConditionBaseView
             hasSpecialInput={true}
+            nativeLayout={true}
             requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE}
             save={save}
             selectionPreview={
-                <div className="flex flex-col gap-2">
+                <AlwaysAdvanced>
+                    <WiredQuantifierSection name="stuffIsQuantifier" kind="furni" negative={negative} value={quantifier} onChange={setQuantifier} />
                     <WiredFurniSelectionSourceRow
                         title="wiredfurni.params.sources.furni.title.match.0"
                         options={MATCH_FURNI_SOURCES}
                         value={matchSource}
-                        selectionKind="primary"
-                        selectionActive={selectionMode === 'primary'}
-                        selectionCount={primaryFurniIds.length}
+                        selectionKind={matchSource === SOURCE_SECONDARY_SELECTED ? 'secondary' : 'primary'}
+                        selectionActive={selectionMode === (matchSource === SOURCE_SECONDARY_SELECTED ? 'secondary' : 'primary')}
+                        selectionCount={matchSource === SOURCE_SECONDARY_SELECTED ? secondaryFurniIds.length : primaryFurniIds.length}
                         selectionLimit={selectionLimit}
-                        selectionEnabledValues={[SOURCE_SELECTED]}
+                        selectionEnabledValues={[SOURCE_SELECTED, SOURCE_SECONDARY_SELECTED]}
                         onChange={setMatchSource}
-                        onSelectionActivate={() => switchSelection('primary')}
+                        onSelectionActivate={() => switchSelection(matchSource === SOURCE_SECONDARY_SELECTED ? 'secondary' : 'primary')}
                     />
                     <WiredFurniSelectionSourceRow
                         title="wiredfurni.params.sources.furni.title.match.1"
                         options={MATCH_FURNI_SOURCES}
                         value={compareSource}
-                        selectionKind="secondary"
-                        selectionActive={selectionMode === 'secondary'}
-                        selectionCount={secondaryFurniIds.length}
+                        selectionKind={compareSource === SOURCE_SECONDARY_SELECTED ? 'secondary' : 'primary'}
+                        selectionActive={selectionMode === (compareSource === SOURCE_SECONDARY_SELECTED ? 'secondary' : 'primary')}
+                        selectionCount={compareSource === SOURCE_SECONDARY_SELECTED ? secondaryFurniIds.length : primaryFurniIds.length}
                         selectionLimit={selectionLimit}
-                        selectionEnabledValues={[SOURCE_SECONDARY_SELECTED]}
+                        selectionEnabledValues={[SOURCE_SELECTED, SOURCE_SECONDARY_SELECTED]}
                         onChange={setCompareSource}
-                        onSelectionActivate={() => switchSelection('secondary')}
+                        onSelectionActivate={() => switchSelection(compareSource === SOURCE_SECONDARY_SELECTED ? 'secondary' : 'primary')}
                     />
-                </div>
+                </AlwaysAdvanced>
             }
         >
-            <div className="flex flex-col gap-2">
-                <Text bold>{LocalizeText('wiredfurni.params.quantifier_selection')}</Text>
-                {[0, 1].map((value) => (
-                    <label key={value} className="flex items-center gap-1">
-                        <input
-                            checked={quantifier === value}
-                            className="form-check-input"
-                            name="stuffIsQuantifier"
-                            type="radio"
-                            onChange={() => setQuantifier(value)}
-                        />
-                        <Text>{LocalizeText(`${quantifierKeyPrefix}.${value}`)}</Text>
-                    </label>
-                ))}
-            </div>
         </WiredConditionBaseView>
     );
 };

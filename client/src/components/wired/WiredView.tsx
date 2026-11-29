@@ -1,26 +1,19 @@
-import { ConditionDefinition, TriggerDefinition, WiredActionDefinition } from '@volt/renderer';
-import { FC, Fragment } from 'react';
+import { FC, useCallback } from 'react';
+import { ensureWiredTextsLoaded } from '../../api/wired/loadWiredTexts';
+import { lazyWindow } from '../../common/lazyWindow';
 import { useWired } from '../../hooks';
-import { WiredActionLayoutView } from './views/actions/WiredActionLayoutView';
-import { WiredConditionLayoutView } from './views/conditions/WiredConditionLayoutView';
-import { WiredTriggerLayoutView } from './views/triggers/WiredTriggerLayoutView';
 
-export const WiredView: FC<{}> = (props) => {
-    const { trigger = null } = useWired();
+const LazyWiredEditorContent = lazyWindow(async () => {
+    const [, module] = await Promise.all([ensureWiredTextsLoaded(), import('./WiredEditorContent')]);
+
+    return { default: module.WiredEditorContent };
+}, 'WiredEditor');
+
+export const WiredView: FC<{}> = () => {
+    const { trigger = null, setTrigger = null } = useWired();
+    const handleChunkError = useCallback(() => setTrigger?.(null), [setTrigger]);
 
     if (!trigger) return null;
 
-    if (trigger instanceof WiredActionDefinition) {
-        return <Fragment key={`wired-action-${trigger.id}-${trigger.code}`}>{WiredActionLayoutView(trigger.code)}</Fragment>;
-    }
-
-    if (trigger instanceof TriggerDefinition) {
-        return <Fragment key={`wired-trigger-${trigger.id}-${trigger.code}`}>{WiredTriggerLayoutView(trigger.code)}</Fragment>;
-    }
-
-    if (trigger instanceof ConditionDefinition) {
-        return <Fragment key={`wired-condition-${trigger.id}-${trigger.code}`}>{WiredConditionLayoutView(trigger.code)}</Fragment>;
-    }
-
-    return null;
+    return <LazyWiredEditorContent onChunkError={handleChunkError} />;
 };

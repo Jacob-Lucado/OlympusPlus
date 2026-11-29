@@ -1,454 +1,286 @@
 import { GetRoomEngine } from '@volt/renderer';
-import { CSSProperties, FC, JSX, MouseEvent as ReactMouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { FaMinus, FaPlus, FaTimes } from 'react-icons/fa';
-import { MdGridOn } from 'react-icons/md';
-import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
-import sourceFurniIcon from '../../../../assets/images/wired/source_furni.png';
-import sourceUserIcon from '../../../../assets/images/wired/source_user.png';
-import { Button, Text } from '../../../../common';
+import { CSSProperties, Dispatch, FC, Fragment, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, SetStateAction, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { LocalizeText, WiredFurniType } from '../../../../api';
 import { useWired } from '../../../../hooks';
-import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import { sortWiredSourceOptions, useAvailableUserSources } from '../WiredSourcesSelector';
+import { WiredNumberInput } from '../WiredNumberInput';
+import { WiredSection } from '../WiredSection';
+import { WiredShellButton } from '../WiredShellHeaderView';
+import { WiredSourceTypeSelector } from '../WiredSourceTypeSelector';
+import { CLICKED_USER_SOURCE_VALUE, nativeSourceOptions, useAvailableUserSources } from '../WiredSourcesSelector';
+import { WiredText } from '../WiredText';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
-
-const SOURCE_USER_TRIGGER = 0;
-const SOURCE_USER_SIGNAL = 1;
-const SOURCE_USER_CLICKED = 2;
-const SOURCE_FURNI_TRIGGER = 3;
-const SOURCE_FURNI_PICKED = 4;
-const SOURCE_FURNI_SIGNAL = 5;
-
-const USER_SOURCES = sortWiredSourceOptions(
-    [
-        { value: SOURCE_USER_TRIGGER, label: 'wiredfurni.params.sources.users.0' },
-        { value: SOURCE_USER_SIGNAL, label: 'wiredfurni.params.sources.users.201' },
-        { value: SOURCE_USER_CLICKED, label: 'wiredfurni.params.sources.users.11' }
-    ],
-    'users'
-);
-
-const FURNI_SOURCES = sortWiredSourceOptions(
-    [
-        { value: SOURCE_FURNI_TRIGGER, label: 'wiredfurni.params.sources.furni.0' },
-        { value: SOURCE_FURNI_PICKED, label: 'wiredfurni.params.sources.furni.100' },
-        { value: SOURCE_FURNI_SIGNAL, label: 'wiredfurni.params.sources.furni.201' }
-    ],
-    'furni'
-);
-
-const SOURCE_GROUP_BUTTONS = [
-    { key: 'user', icon: sourceUserIcon, isUserGroup: true },
-    { key: 'furni', icon: sourceFurniIcon, isUserGroup: false }
-] as const;
-
-const TILE_W = 22;
-const TILE_H = 11;
-const GRID_RANGE = 4;
-const CX = GRID_RANGE * TILE_W + TILE_W / 2;
-const CY = GRID_RANGE * TILE_H + TILE_H / 2;
-const GRID_PX_W = (GRID_RANGE * 2 + 1) * TILE_W;
-const GRID_PX_H = (GRID_RANGE * 2 + 1) * TILE_H;
+import { WiredSelectorOptionsSection } from './WiredSelectorOptionsSection';
+import { useTintedSkin } from '../../../../common/utils/TintedSkin';
+import borderColorless from '../../../../assets/images/habbo-skin/slices/border-colorless-base.png';
+import tileBase from '../../../../assets/images/floorplan-editor/air/tile-base.png';
+import tileRoot from '../../../../assets/images/floorplan-editor/air/tile-entry.png';
+import arrowLeft from '../../../../assets/images/wired/native/arrow-left.png';
+import arrowRight from '../../../../assets/images/wired/native/arrow-right.png';
+import addAsset from '../../../../assets/images/wired/native/neighborhood/add.png';
+import removeAsset from '../../../../assets/images/wired/native/neighborhood/remove.png';
+import referenceAsset from '../../../../assets/images/wired/native/neighborhood/reference.png';
+import enlargeAsset from '../../../../assets/images/wired/native/neighborhood/enlarge.png';
+import reduceAsset from '../../../../assets/images/wired/native/neighborhood/reduce.png';
+import borderNAsset from '../../../../assets/images/wired/native/neighborhood/border-N.png';
+import borderNEAsset from '../../../../assets/images/wired/native/neighborhood/border-NE.png';
+import borderEAsset from '../../../../assets/images/wired/native/neighborhood/border-E.png';
+import borderSEAsset from '../../../../assets/images/wired/native/neighborhood/border-SE.png';
+import borderSAsset from '../../../../assets/images/wired/native/neighborhood/border-S.png';
+import borderSWAsset from '../../../../assets/images/wired/native/neighborhood/border-SW.png';
+import borderWAsset from '../../../../assets/images/wired/native/neighborhood/border-W.png';
+import borderNWAsset from '../../../../assets/images/wired/native/neighborhood/border-NW.png';
 
 type Tile = { x: number; y: number };
 
-const tileIncluded = (tiles: Tile[], x: number, y: number) => tiles.some((tile) => tile.x === x && tile.y === y);
-const tileLeft = (rx: number, ry: number) => CX + (rx - ry) * (TILE_W / 2) - TILE_W / 2;
-const tileTop = (rx: number, ry: number) => CY + (rx + ry) * (TILE_H / 2) - TILE_H / 2;
+/** The native neighbourhood is 441 tiles: a square spiral from the anchor, east, north, west, south, with steps 1,1,2,2,3,3,... */
+const NEIGHBORHOOD_TILE_COUNT = 441;
+const NEIGHBORHOOD_WORDS = 14;
+/** The last word carries only the final 25 tiles; its top seven bits are unused. */
+const NEIGHBORHOOD_LAST_WORD_MASK = 0x01ffffff;
 
-interface NeighborhoodGridProps {
-    selectedTiles: Tile[];
-    targetTile: Tile;
-    invert: boolean;
-    onSetTile: (x: number, y: number, selected: boolean) => void;
-    onMoveTarget: (x: number, y: number) => void;
-    targetPlacementMode: boolean;
-}
+const buildNeighborhoodSpiral = (): Tile[] => {
+    const tiles: Tile[] = [{ x: 0, y: 0 }];
+    const directions = [
+        { x: 1, y: 0 },
+        { x: 0, y: -1 },
+        { x: -1, y: 0 },
+        { x: 0, y: 1 }
+    ];
+    let x = 0;
+    let y = 0;
+    let direction = 0;
 
-const NeighborhoodGrid: FC<NeighborhoodGridProps> = (props) => {
-    const { selectedTiles = [], targetTile, invert = false, onSetTile = null, onMoveTarget = null, targetPlacementMode = false } = props;
-    const [dragMode, setDragMode] = useState<'add' | 'remove' | 'target' | null>(null);
-    const tiles: JSX.Element[] = [];
+    for (let step = 1; tiles.length < NEIGHBORHOOD_TILE_COUNT; step++) {
+        for (let leg = 0; leg < 2 && tiles.length < NEIGHBORHOOD_TILE_COUNT; leg++) {
+            for (let move = 0; move < step && tiles.length < NEIGHBORHOOD_TILE_COUNT; move++) {
+                x += directions[direction].x;
+                y += directions[direction].y;
+                tiles.push({ x, y });
+            }
 
-    useEffect(() => {
-        const stopDragging = () => setDragMode(null);
-
-        window.addEventListener('mouseup', stopDragging);
-
-        return () => window.removeEventListener('mouseup', stopDragging);
-    }, []);
-
-    const beginTileDrag = (event: ReactMouseEvent<HTMLDivElement>, rx: number, ry: number, isSelected: boolean) => {
-        event.preventDefault();
-
-        if (targetPlacementMode) {
-            setDragMode('target');
-            onMoveTarget && onMoveTarget(rx, ry);
-            return;
-        }
-
-        const nextDragMode = isSelected ? 'remove' : 'add';
-
-        setDragMode(nextDragMode);
-        onSetTile && onSetTile(rx, ry, nextDragMode === 'add');
-    };
-
-    const continueTileDrag = (event: ReactMouseEvent<HTMLDivElement>, rx: number, ry: number) => {
-        if (!(event.buttons & 1) || !dragMode) return;
-
-        if (dragMode === 'target') {
-            onMoveTarget && onMoveTarget(rx, ry);
-            return;
-        }
-
-        onSetTile && onSetTile(rx, ry, dragMode === 'add');
-    };
-
-    for (let ry = -GRID_RANGE; ry <= GRID_RANGE; ry++) {
-        for (let rx = -GRID_RANGE; rx <= GRID_RANGE; rx++) {
-            const isTarget = rx === targetTile.x && ry === targetTile.y;
-            const isSelected = tileIncluded(selectedTiles, rx, ry);
-            const isActive = invert ? !isSelected : isSelected;
-            const left = tileLeft(rx, ry);
-            const top = tileTop(rx, ry);
-            const zIndex = rx + ry + GRID_RANGE * 2 + 10;
-
-            const diamondStyle: CSSProperties = {
-                position: 'absolute',
-                width: TILE_W,
-                height: TILE_H,
-                left,
-                top,
-                clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
-                backgroundColor: isActive ? '#3399ff' : '#2a3042',
-                cursor: 'pointer',
-                zIndex,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: isTarget ? '#ffffff' : 'transparent',
-                fontSize: 10
-            };
-
-            const borderStyle: CSSProperties = {
-                position: 'absolute',
-                width: TILE_W + (isTarget ? 6 : 2),
-                height: TILE_H + (isTarget ? 6 : 2),
-                left: left - (isTarget ? 3 : 1),
-                top: top - (isTarget ? 3 : 1),
-                clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
-                backgroundColor: isTarget ? '#ffffff' : isActive ? '#1166cc' : '#1a2032',
-                zIndex: zIndex - 1,
-                pointerEvents: 'none'
-            };
-
-            const outlineStyle: CSSProperties = {
-                position: 'absolute',
-                width: TILE_W + 4,
-                height: TILE_H + 4,
-                left: left - 2,
-                top: top - 2,
-                zIndex: zIndex + 1,
-                pointerEvents: 'none',
-                overflow: 'visible'
-            };
-
-            tiles.push(
-                <div key={`border-${rx}-${ry}`} style={borderStyle} />,
-                isTarget && (
-                    <svg key={`outline-${rx}-${ry}`} style={outlineStyle} viewBox={`0 0 ${TILE_W + 4} ${TILE_H + 4}`}>
-                        <polygon
-                            points={`${(TILE_W + 4) / 2},2 ${TILE_W + 2},${(TILE_H + 4) / 2} ${(TILE_W + 4) / 2},${TILE_H + 2} 2,${(TILE_H + 4) / 2}`}
-                            fill="none"
-                            stroke="#ffffff"
-                            strokeWidth="1"
-                        />
-                    </svg>
-                ),
-                <div
-                    key={`tile-${rx}-${ry}`}
-                    style={diamondStyle}
-                    title={`(${rx}, ${ry})`}
-                    onMouseDown={(event) => beginTileDrag(event, rx, ry, isSelected)}
-                    onMouseEnter={(event) => continueTileDrag(event, rx, ry)}
-                />
-            );
+            direction = (direction + 1) % directions.length;
         }
     }
 
-    return (
-        <div style={{ position: 'relative', width: GRID_PX_W, height: GRID_PX_H, flexShrink: 0 }} onContextMenu={(event) => event.preventDefault()}>
-            {tiles}
-        </div>
-    );
+    return tiles;
 };
 
-export const WiredNeighborhoodSelectorView: FC<{}> = () => {
-    const [selectedTiles, setSelectedTiles] = useState<Tile[]>([]);
-    const [filterExisting, setFilterExisting] = useState(false);
-    const [invert, setInvert] = useState(false);
-    const [sourceType, setSourceType] = useState(SOURCE_USER_TRIGGER);
-    const [targetTile, setTargetTile] = useState<Tile>({ x: 0, y: 0 });
-    const [targetPlacementMode, setTargetPlacementMode] = useState(false);
-    const [curX, setCurX] = useState(0);
-    const [curY, setCurY] = useState(0);
+const NEIGHBORHOOD_SPIRAL = buildNeighborhoodSpiral();
+const NEIGHBORHOOD_INDEX = new Map(NEIGHBORHOOD_SPIRAL.map((tile, index) => [`${tile.x},${tile.y}`, index]));
 
-    const { trigger = null, furniIds = [], setIntParams } = useWired();
-    const availableUserSources = useAvailableUserSources(trigger, USER_SOURCES);
+/** Packs picked tiles into the 14 signed words, bit i of the spiral in word i>>5 at bit i&31. */
+const tilesToNeighborhoodWords = (tiles: Tile[]): number[] => {
+    const words = Array.from({ length: NEIGHBORHOOD_WORDS }, () => 0);
 
+    for (const tile of tiles) {
+        const index = NEIGHBORHOOD_INDEX.get(`${tile.x},${tile.y}`);
+
+        if (index === undefined) continue;
+
+        words[index >>> 5] |= 1 << (index & 31);
+    }
+
+    return words;
+};
+
+const neighborhoodWordsToTiles = (words: number[]): Tile[] =>
+    NEIGHBORHOOD_SPIRAL.filter((_, index) => {
+        const wordIndex = index >>> 5;
+        const word = (words[wordIndex] ?? 0) & (wordIndex === NEIGHBORHOOD_WORDS - 1 ? NEIGHBORHOOD_LAST_WORD_MASK : -1);
+
+        return ((word >>> (index & 31)) & 1) === 1;
+    });
+
+const tileIncluded = (tiles: Tile[], x: number, y: number) => tiles.some((tile) => tile.x === x && tile.y === y);
+
+type DrawMode = 'add' | 'remove' | 'root';
+const outsideSmall = (tiles: Tile[]) => tiles.some(({ x, y }) => Math.abs(x) > 5 || Math.abs(y) > 5);
+const BORDERS = [borderNAsset, borderNEAsset, borderEAsset, borderSEAsset, borderSAsset, borderSWAsset, borderWAsset, borderNWAsset];
+
+/** AIR class_4322.interpolationPoints: the Bresenham line between two tiles, always walked from the lower x (or y) end. */
+const interpolationPointsLow = (x0: number, y0: number, x1: number, y1: number): Tile[] => {
+    const points: Tile[] = [];
+    const dx = x1 - x0;
+    let dy = y1 - y0, step = 1;
+    if (dy < 0) { step = -1; dy = -dy; }
+    let error = 2 * dy - dx;
+    for (let x = x0, y = y0; x <= x1; x++) {
+        points.push({ x, y });
+        if (error > 0) { y += step; error += 2 * (dy - dx); }
+        else error += 2 * dy;
+    }
+    return points;
+};
+const interpolationPointsHigh = (x0: number, y0: number, x1: number, y1: number): Tile[] => {
+    const points: Tile[] = [];
+    let dx = x1 - x0, step = 1;
+    const dy = y1 - y0;
+    if (dx < 0) { step = -1; dx = -dx; }
+    let error = 2 * dx - dy;
+    for (let y = y0, x = x0; y <= y1; y++) {
+        points.push({ x, y });
+        if (error > 0) { x += step; error += 2 * (dx - dy); }
+        else error += 2 * dx;
+    }
+    return points;
+};
+const interpolationPoints = (x0: number, y0: number, x1: number, y1: number): Tile[] => {
+    if (Math.abs(y1 - y0) < Math.abs(x1 - x0)) return x0 > x1 ? interpolationPointsLow(x1, y1, x0, y0) : interpolationPointsLow(x0, y0, x1, y1);
+    return y0 > y1 ? interpolationPointsHigh(x1, y1, x0, y0) : interpolationPointsHigh(x0, y0, x1, y1);
+};
+
+/** AIR FloorDrawingPreset: original 18x9 pixels at an 8x4 isometric step, not rescaled diamonds. Tiles here are grid addresses (0..dimension-1). */
+const NeighborhoodGrid: FC<{ selectedTiles: Tile[]; root: Tile; radius: number; mode: DrawMode; onChange: Dispatch<SetStateAction<Tile[]>>; onRoot: (tile: Tile) => void }> = ({ selectedTiles, root, radius, mode, onChange, onRoot }) => {
+    const id = useId().replace(/:/g, '');
+    const drag = useRef<{ start: Tile; last: Tile; original: Tile[]; rectangle: boolean }>(null);
+    const dimension = radius * 2 + 1;
+    const width = dimension * 16 + 34, height = dimension * 8 + 17;
+    const position = (x: number, y: number) => ({ x: 8 * (x - y + 1) + 8 * dimension, y: 4 * (x + y + 1) + 4 });
     useEffect(() => {
-        GetRoomEngine().areaSelectionManager.clearHighlight();
-        GetRoomEngine().areaSelectionManager.deactivate();
+        // WME_UP / WME_UP_OUTSIDE end the stroke wherever the button is released.
+        const stop = () => { drag.current = null; };
+        window.addEventListener('mouseup', stop);
+        return () => window.removeEventListener('mouseup', stop);
     }, []);
+    // FloorDrawingPreset.editorWindowProcedure / transformFromScreenSpace: the pointer relative to the bitmap centre, truncated like AS3 int().
+    const address = (event: { clientX: number; clientY: number; currentTarget: SVGSVGElement }): Tile => {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const scaleX = bounds.width ? width / bounds.width : 1, scaleY = bounds.height ? height / bounds.height : 1;
+        const localX = Math.trunc((event.clientX - bounds.left) * scaleX), localY = Math.trunc((event.clientY - bounds.top) * scaleY);
+        const u = localX - Math.trunc(width / 2), v = localY;
+        return { x: Math.trunc(v / 8 + u / 16 - 1), y: Math.trunc(v / 8 - u / 16 - 1) };
+    };
+    const allowDraw = (cell: Tile) => cell.x >= 0 && cell.y >= 0 && cell.x < dimension && cell.y < dimension;
+    // FloorDrawingPreset.applyDraw on a list of grid addresses; a rectangle is redrawn over the selection the stroke started from.
+    const apply = (cells: Tile[], fromOriginal = false) => {
+        const valid = cells.filter(allowDraw);
+        if (!valid.length) return;
+        if (mode === 'root') { const last = valid[valid.length - 1]; onRoot({ x: last.x - radius, y: last.y - radius }); return; }
+        onChange(previous => {
+            let result = fromOriginal ? [...drag.current.original] : [...previous];
+            for (const cell of valid) {
+                const tile = { x: cell.x - radius, y: cell.y - radius };
+                if (mode === 'add') { if (!tileIncluded(result, tile.x, tile.y)) result.push(tile); }
+                else result = result.filter(current => current.x !== tile.x || current.y !== tile.y);
+            }
+            return result;
+        });
+    };
+    const startStroke = (event: { clientX: number; clientY: number; shiftKey: boolean; currentTarget: SVGSVGElement }) => {
+        const cell = address(event);
+        drag.current = { start: cell, last: cell, original: selectedTiles, rectangle: event.shiftKey };
+        apply([cell]);
+    };
+    const moveStroke = (event: { clientX: number; clientY: number; currentTarget: SVGSVGElement }) => {
+        const action = drag.current;
+        if (!action) return;
+        const cell = address(event);
+        if (action.rectangle && mode !== 'root') {
+            const cells: Tile[] = [];
+            for (let x = Math.min(action.start.x, cell.x); x <= Math.max(action.start.x, cell.x); x++)
+                for (let y = Math.min(action.start.y, cell.y); y <= Math.max(action.start.y, cell.y); y++) cells.push({ x, y });
+            apply(cells, true);
+        } else if (cell.x !== action.last.x || cell.y !== action.last.y) {
+            // The new tile, then every tile the pointer skipped since the last one (interpolateBetweenLastPointAndDrawPoint).
+            apply([...interpolationPoints(action.last.x, action.last.y, cell.x, cell.y).filter(point => (point.x !== action.last.x || point.y !== action.last.y) && (point.x !== cell.x || point.y !== cell.y)), cell]);
+        }
+        action.last = cell;
+    };
+    const onMouseDown = (event: ReactMouseEvent<SVGSVGElement>) => {
+        event.preventDefault();
+        startStroke(event);
+    };
+    const onMouseMove = (event: ReactMouseEvent<SVGSVGElement>) => moveStroke(event);
+    const onPointerDown = (event: ReactPointerEvent<SVGSVGElement>) => {
+        if (event.pointerType === 'mouse') return;
+        event.preventDefault();
+        try { event.currentTarget.setPointerCapture(event.pointerId); } catch {}
+        startStroke(event);
+    };
+    const onPointerMove = (event: ReactPointerEvent<SVGSVGElement>) => {
+        if (event.pointerType === 'mouse') return;
+        moveStroke(event);
+    };
+    const onPointerEnd = (event: ReactPointerEvent<SVGSVGElement>) => {
+        if (event.pointerType === 'mouse') return;
+        drag.current = null;
+    };
+    const borders: Array<{ x: number; y: number; image: string }> = [];
+    for (let index = 0; index < dimension; index++) {
+        borders.push({ x: index, y: -1, image: BORDERS[0] }, { x: index, y: dimension, image: BORDERS[4] }, { x: -1, y: index, image: BORDERS[6] }, { x: dimension, y: index, image: BORDERS[2] });
+    }
+    borders.push({ x: -1, y: -1, image: BORDERS[7] }, { x: dimension, y: -1, image: BORDERS[1] }, { x: dimension, y: dimension, image: BORDERS[3] }, { x: -1, y: dimension, image: BORDERS[5] });
+    return <svg className="volt-wired__neighborhood-grid" data-testid="neighborhood-grid" data-radius={radius} width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: 'block', flexShrink: 0, imageRendering: 'pixelated', background: '#ccc', cursor: 'pointer' }} onContextMenu={event => event.preventDefault()} onMouseDown={onMouseDown} onMouseMove={onMouseMove} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd}>
+        <defs>
+            <filter id={`${id}-selected`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0.4 0 0 0  0 0 0.8 0 0  0 0 0 1 0" /></filter>
+            <filter id={`${id}-empty`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0.2 0 0 0 0  0 0.2 0 0 0  0 0 0.2 0 0  0 0 0 1 0" /></filter>
+        </defs>
+        {Array.from({ length: dimension * dimension }, (_, index) => {
+            const x = index % dimension, y = Math.floor(index / dimension), tile = { x: x - radius, y: y - radius }, selected = tileIncluded(selectedTiles, tile.x, tile.y), point = position(x, y);
+            return <image key={index} data-tile={`${tile.x},${tile.y}`} data-selected={selected} href={tileBase} x={point.x} y={point.y} width={18} height={9} filter={`url(#${id}-${selected ? 'selected' : 'empty'})`} pointerEvents="none" />;
+        })}
+        {Math.abs(root.x) <= radius && Math.abs(root.y) <= radius && <image data-root href={tileRoot} {...position(root.x + radius, root.y + radius)} width={18} height={9} pointerEvents="none" />}
+        {borders.map((border, index) => <image key={index} href={border.image} {...position(border.x, border.y)} width={18} height={9} pointerEvents="none" />)}
+    </svg>;
+};
 
+export const WiredNeighborhoodSelectorView: FC = () => {
+    const [selectedTiles, setSelectedTiles] = useState<Tile[]>([]);
+    const [usersAnchor, setUsersAnchor] = useState(true);
+    const [sourceValue, setSourceValue] = useState(0);
+    const [root, setRoot] = useState<Tile>({ x: 0, y: 0 });
+    const [mode, setMode] = useState<DrawMode>('add');
+    const [bigMode, setBigMode] = useState(false);
+    const smallAllowed = !outsideSmall(selectedTiles);
+    // FloorEditorPreset: the grid sits in a border_view (border style 2, habbo_skin_border_colorless) coloured with advancedBackgroundColor.
+    const frameSkin = useTintedSkin(borderColorless, 0xcccccc);
+    const { trigger, setIntParams, setUserSources, setFurniSources } = useWired();
+    const userOptions = useMemo(() => nativeSourceOptions(trigger?.inputSources?.usersAllowed[0], 'users'), [trigger]);
+    const furniOptions = useMemo(() => nativeSourceOptions(trigger?.inputSources?.furniAllowed[0], 'furni'), [trigger]);
+    const availableUserSources = useAvailableUserSources(trigger, userOptions);
+    useEffect(() => { GetRoomEngine().areaSelectionManager.clearHighlight(); GetRoomEngine().areaSelectionManager.deactivate(); }, []);
     useEffect(() => {
         if (!trigger) return;
-
-        const params = trigger.intData;
-
-        if (params.length >= 1) setSourceType(params[0]);
-        if (params.length >= 2) setFilterExisting(params[1] === 1);
-        if (params.length >= 3) setInvert(params[2] === 1);
-        if (params.length >= 5) setTargetTile({ x: params[3], y: params[4] });
-        else setTargetTile({ x: 0, y: 0 });
-
-        if (params.length < 6) {
-            setSelectedTiles([]);
-            return;
-        }
-
-        const tileCount = params[5];
-        const nextTiles: Tile[] = [];
-
-        for (let index = 0; index < tileCount; index++) {
-            const tileIndex = 6 + index * 2;
-
-            if (tileIndex + 1 >= params.length) break;
-
-            nextTiles.push({ x: params[tileIndex], y: params[tileIndex + 1] });
-        }
-
-        setSelectedTiles(nextTiles);
+        const params = trigger.intData, users = params[0] === 1, tiles = neighborhoodWordsToTiles(params.slice(3, 3 + NEIGHBORHOOD_WORDS));
+        setUsersAnchor(users);
+        setSourceValue(users ? trigger.userSources[0] ?? 0 : trigger.furniSources[0] ?? 100);
+        setRoot({ x: params[1] ?? 0, y: params[2] ?? 0 });
+        setSelectedTiles(tiles);
+        setMode('add');
+        setBigMode(previous => previous || outsideSmall(tiles));
     }, [trigger]);
-
     useEffect(() => {
-        if (sourceType !== SOURCE_USER_CLICKED) return;
-        if (availableUserSources.some((option) => option.value === SOURCE_USER_CLICKED)) return;
-
-        setSourceType(SOURCE_USER_TRIGGER);
-    }, [availableUserSources, sourceType]);
-
-    const save = useCallback(() => {
-        setIntParams([
-            sourceType,
-            filterExisting ? 1 : 0,
-            invert ? 1 : 0,
-            targetTile.x,
-            targetTile.y,
-            selectedTiles.length,
-            ...selectedTiles.flatMap((tile) => [tile.x, tile.y])
-        ]);
-    }, [filterExisting, invert, selectedTiles, setIntParams, sourceType, targetTile.x, targetTile.y]);
-
-    const setTileSelection = useCallback((x: number, y: number, selected: boolean) => {
-        setSelectedTiles((previous) => {
-            const alreadySelected = tileIncluded(previous, x, y);
-
-            if (selected) {
-                if (alreadySelected) return previous;
-
-                return [...previous, { x, y }];
-            }
-
-            if (!alreadySelected) return previous;
-
-            return previous.filter((tile) => !(tile.x === x && tile.y === y));
-        });
-    }, []);
-
-    const activeSources = useMemo(() => (sourceType <= SOURCE_USER_CLICKED ? availableUserSources : FURNI_SOURCES), [availableUserSources, sourceType]);
-    const isUserGroup = sourceType <= SOURCE_USER_CLICKED;
-    const currentIndex = Math.max(
-        0,
-        activeSources.findIndex((option) => option.value === sourceType)
-    );
-    const currentSourceType = activeSources[currentIndex]?.value ?? sourceType;
-
-    useEffect(() => {
-        if (currentSourceType === sourceType) return;
-
-        setSourceType(currentSourceType);
-    }, [currentSourceType, sourceType]);
-
-    const changeGroup = useCallback(
-        (nextIsUserGroup: boolean) => {
-            if (nextIsUserGroup === isUserGroup) return;
-
-            const nextOptions = nextIsUserGroup ? availableUserSources : FURNI_SOURCES;
-            const nextIndex = Math.min(currentIndex, Math.max(0, nextOptions.length - 1));
-            const nextOption = nextOptions[nextIndex] ?? nextOptions[0];
-
-            if (nextOption) setSourceType(nextOption.value);
-        },
-        [availableUserSources, currentIndex, isUserGroup]
-    );
-
-    const addTile = useCallback(() => {
-        setSelectedTiles((previous) => {
-            if (tileIncluded(previous, curX, curY)) return previous;
-
-            return [...previous, { x: curX, y: curY }];
-        });
-    }, [curX, curY]);
-
-    const removeTile = useCallback(() => {
-        setSelectedTiles((previous) => previous.filter((tile) => !(tile.x === curX && tile.y === curY)));
-    }, [curX, curY]);
-
-    const loadDefaultPattern = useCallback(() => {
-        const nextTiles: Tile[] = [];
-
-        for (let y = -2; y <= 2; y++) {
-            for (let x = -2; x <= 2; x++) {
-                if (x === 0 && y === 0) continue;
-
-                nextTiles.push({ x, y });
-            }
-        }
-
-        setSelectedTiles(nextTiles);
-    }, []);
-
-    const requiresFurni = sourceType === SOURCE_FURNI_PICKED ? WiredFurniType.STUFF_SELECTION_OPTION_BY_ID : WiredFurniType.STUFF_SELECTION_OPTION_NONE;
-
-    return (
-        <WiredSelectorBaseView hasSpecialInput={true} requiresFurni={requiresFurni} save={save} hideDelay={true} cardStyle={{ width: '400px' }}>
-            <div className="flex flex-col gap-2">
-                <Text bold>{LocalizeText('wiredfurni.params.neighborhood_selection')}</Text>
-
-                <div className="flex items-center gap-1">
-                    <Button
-                        variant={targetPlacementMode ? 'success' : 'secondary'}
-                        className="px-2 py-1"
-                        onClick={() => setTargetPlacementMode((value) => !value)}
-                        title={localizeWithFallback('wiredfurni.params.neighborhood.move_target', 'Sposta target')}
-                    >
-                        <span aria-hidden className="relative inline-block h-[14px] w-[14px]">
-                            <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current" />
-                            <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-current" />
-                            <span className="absolute left-1/2 top-1/2 h-[8px] w-[8px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-current" />
-                        </span>
-                    </Button>
-                    <Button variant="success" className="px-2 py-1" onClick={addTile} title={LocalizeText('wiredfurni.tooltip.select.tile')}>
-                        <FaPlus />
-                    </Button>
-                    <Button variant="danger" className="px-2 py-1" onClick={removeTile} title={LocalizeText('wiredfurni.tooltip.remove.tile')}>
-                        <FaMinus />
-                    </Button>
-                    <Button variant="primary" className="px-2 py-1" onClick={loadDefaultPattern} title={LocalizeText('wiredfurni.tooltip.remove.5x5_tile')}>
-                        <MdGridOn />
-                    </Button>
-                    <Button
-                        variant="secondary"
-                        className="px-2 py-1"
-                        onClick={() => setSelectedTiles([])}
-                        title={LocalizeText('wiredfurni.tooltip.remove.clear_tile')}
-                    >
-                        <FaTimes />
-                    </Button>
-                </div>
-
-                <div className="flex justify-center">
-                    <NeighborhoodGrid
-                        selectedTiles={selectedTiles}
-                        targetTile={targetTile}
-                        invert={invert}
-                        onSetTile={setTileSelection}
-                        onMoveTarget={(x, y) => setTargetTile({ x, y })}
-                        targetPlacementMode={targetPlacementMode}
-                    />
-                </div>
-
-                <div className="flex items-center gap-2">
-                    <Text small>X:</Text>
-                    <input
-                        type="number"
-                        className="form-control form-control-sm"
-                        style={{ width: 56 }}
-                        value={curX}
-                        min={-GRID_RANGE}
-                        max={GRID_RANGE}
-                        onChange={(event) => setCurX(parseInt(event.target.value) || 0)}
-                    />
-                    <Text small>Y:</Text>
-                    <input
-                        type="number"
-                        className="form-control form-control-sm"
-                        style={{ width: 56 }}
-                        value={curY}
-                        min={-GRID_RANGE}
-                        max={GRID_RANGE}
-                        onChange={(event) => setCurY(parseInt(event.target.value) || 0)}
-                    />
-                </div>
-
-                <hr className="m-0 bg-dark" />
-
-                <Text bold>{LocalizeText('wiredfurni.params.selector_options_selector')}</Text>
-
-                <label className="flex items-center gap-1">
-                    <input
-                        type="checkbox"
-                        className="form-check-input"
-                        checked={filterExisting}
-                        onChange={(event) => setFilterExisting(event.target.checked)}
-                    />
-                    <Text small>{LocalizeText('wiredfurni.params.selector_option.0')}</Text>
-                </label>
-
-                <label className="flex items-center gap-1">
-                    <input type="checkbox" className="form-check-input" checked={invert} onChange={(event) => setInvert(event.target.checked)} />
-                    <Text small>{LocalizeText('wiredfurni.params.selector_option.1')}</Text>
-                </label>
-
-                <hr className="m-0 bg-dark" />
-
-                <WiredFurniSelectionSourceRow
-                    title="wiredfurni.params.sources.merged.title.neighborhood"
-                    options={activeSources}
-                    value={sourceType}
-                    selectionKind={isUserGroup ? 'primary' : 'secondary'}
-                    selectionActive={sourceType === SOURCE_FURNI_PICKED}
-                    selectionCount={furniIds.length}
-                    selectionLimit={trigger?.maximumItemSelectionCount ?? 20}
-                    selectionEnabledValues={[SOURCE_FURNI_PICKED]}
-                    showSelectionToggle={false}
-                    headerContent={
-                        <div className="nitro-wired__give-var-targets">
-                            {SOURCE_GROUP_BUTTONS.map((button) => (
-                                <button
-                                    key={button.key}
-                                    type="button"
-                                    className={`nitro-wired__give-var-target nitro-wired__give-var-target--${button.key} ${isUserGroup === button.isUserGroup ? 'is-active' : ''}`}
-                                    onClick={() => changeGroup(button.isUserGroup)}
-                                >
-                                    <img src={button.icon} alt={button.key} />
-                                </button>
-                            ))}
-                        </div>
-                    }
-                    onChange={(value) => setSourceType(value)}
-                />
-
-                {sourceType === SOURCE_FURNI_PICKED && (
-                    <Text small className="text-center">
-                        {LocalizeText(
-                            'wiredfurni.pickfurnis.caption',
-                            ['count', 'limit'],
-                            [furniIds.length.toString(), (trigger?.maximumItemSelectionCount ?? 20).toString()]
-                        )}
-                    </Text>
-                )}
+        if (usersAnchor && sourceValue === CLICKED_USER_SOURCE_VALUE && !availableUserSources.some(option => option.value === CLICKED_USER_SOURCE_VALUE)) setSourceValue(0);
+    }, [availableUserSources, sourceValue, usersAnchor]);
+    const save = () => {
+        setIntParams([usersAnchor ? 1 : 0, root.x, root.y, ...tilesToNeighborhoodWords(selectedTiles)]);
+        setUserSources([usersAnchor ? sourceValue : 0]);
+        setFurniSources([usersAnchor ? 100 : sourceValue]);
+    };
+    const options = usersAnchor ? availableUserSources : furniOptions;
+    const sourceIndex = Math.max(0, options.findIndex(option => option.value === sourceValue));
+    const cycleSource = (direction: number) => { if (options.length) setSourceValue(options[(sourceIndex + direction + options.length) % options.length].value); };
+    const tools: Array<{ mode: DrawMode; image: string; label: string }> = [{ mode: 'add', image: addAsset, label: 'Add tiles' }, { mode: 'remove', image: removeAsset, label: 'Remove tiles' }, { mode: 'root', image: referenceAsset, label: 'Set root tile' }];
+    return <WiredSelectorBaseView advancedAlwaysVisible nativeLayout hasSpecialInput requiresFurni={!usersAnchor && sourceValue === 100 ? WiredFurniType.STUFF_SELECTION_OPTION_BY_ID : WiredFurniType.STUFF_SELECTION_OPTION_NONE} selectionPreview={<></>} widthMultiplier={bigMode ? 1.7 : 1} save={save} footerCollapsible={false}
+        footer={<><WiredSection title={LocalizeText('wiredfurni.params.sources.merged.title.neighborhood')} headerOption={<WiredSourceTypeSelector types={['furni', 'user']} value={usersAnchor ? 'user' : 'furni'} onChange={type => { const users = type === 'user'; if (users !== usersAnchor) { setUsersAnchor(users); setSourceValue((users ? availableUserSources : furniOptions)[0]?.value ?? (users ? 0 : 100)); } }} />}>
+            <div className="volt-wired__neighborhood-source-row" style={{ display: 'flex', alignItems: 'center', gap: 5, minHeight: 31 }}>
+                <WiredShellButton shellStyle="illumina" className="volt-wired__icon-button" aria-label="Previous source" onClick={() => cycleSource(-1)}><img src={arrowLeft} alt="" /></WiredShellButton>
+                <span style={{ flex: 1, minWidth: 0, textAlign: 'center' }}><WiredText wrap text={options[sourceIndex] ? LocalizeText(options[sourceIndex].label) : ''} /></span>
+                <WiredShellButton shellStyle="illumina" className="volt-wired__icon-button" aria-label="Next source" onClick={() => cycleSource(1)}><img src={arrowRight} alt="" /></WiredShellButton>
             </div>
-        </WiredSelectorBaseView>
-    );
+        </WiredSection></>}>
+        <WiredSection title={LocalizeText('wiredfurni.params.neighborhood_selection')}>
+            <div className="volt-wired__neighborhood-toolbar" style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                {tools.map(tool => <Fragment key={tool.mode}><WiredShellButton shellStyle="illumina" aria-label={tool.label} aria-pressed={mode === tool.mode} className={`volt-wired__neighborhood-tool ${mode === tool.mode ? 'is-selected' : ''}`} style={{ width: 25, height: 25, minWidth: 25, flex: '0 0 25px', padding: 0, ...(mode === tool.mode ? { '--wired-button-offset-y': '-50px' } : {}) } as CSSProperties} onClick={() => setMode(tool.mode)}><img src={tool.image} alt="" style={{ imageRendering: 'pixelated' }} /></WiredShellButton>{tool.mode === 'remove' && <span className="volt-wired__neighborhood-sep" aria-hidden style={{ width: 2, height: 25, background: 'linear-gradient(to right, #777 0 1px, #fff 1px 2px)' }} />}</Fragment>)}
+                <WiredShellButton shellStyle="illumina" aria-label={bigMode ? 'Small neighborhood' : 'Large neighborhood'} disabled={!smallAllowed} className="volt-wired__neighborhood-tool" style={{ width: 25, height: 25, minWidth: 25, flex: '0 0 25px', padding: 0, marginLeft: 'auto' }} onClick={() => { if (smallAllowed) setBigMode(value => !value); }}><img src={bigMode ? reduceAsset : enlargeAsset} alt="" /></WiredShellButton>
+            </div>
+            <div className="volt-wired__neighborhood-frame" style={{ display: 'flex', justifyContent: 'center', padding: 4, borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent', borderImage: `${frameSkin ?? 'none'} 6 fill / 6px` }}><NeighborhoodGrid selectedTiles={selectedTiles} root={root} radius={bigMode ? 10 : 5} mode={mode} onChange={setSelectedTiles} onRoot={setRoot} /></div>
+            <div className="volt-wired__neighborhood-coords" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 5 }}>
+                <WiredText text="x:" /><WiredNumberInput ariaLabel="Root x" width={20} min={-64} max={64} value={root.x} onChange={x => setRoot(current => ({ ...current, x }))} />
+                <WiredText text="y:" /><WiredNumberInput ariaLabel="Root y" width={20} min={-64} max={64} value={root.y} onChange={y => setRoot(current => ({ ...current, y }))} />
+            </div>
+        </WiredSection>
+        {/* AIR builds the selector options right after the inputs (createSelectorOptions), outside the advanced section. */}
+        <WiredSelectorOptionsSection />
+    </WiredSelectorBaseView>;
 };

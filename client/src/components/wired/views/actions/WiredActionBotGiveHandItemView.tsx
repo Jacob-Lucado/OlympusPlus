@@ -1,98 +1,80 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
-import { NitroInput } from '../../../../layout';
 import { WiredHandItemField } from '../WiredHandItemField';
-import { CLICKED_USER_SOURCE_VALUE, WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredCheckboxGroup, WiredCheckboxOption } from '../WiredOptions';
+import { WiredSection } from '../WiredSection';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredTextInput } from '../WiredTextInput';
 import { WiredActionBaseView } from './WiredActionBaseView';
-
-const USER_SOURCE_OPTIONS: WiredSourceOption[] = [
-    { value: 0, label: 'wiredfurni.params.sources.users.0' },
-    { value: 200, label: 'wiredfurni.params.sources.users.200' },
-    { value: 201, label: 'wiredfurni.params.sources.users.201' }
-];
-
-const BOT_SOURCE_OPTIONS: WiredSourceOption[] = [
-    { value: 0, label: 'wiredfurni.params.sources.users.0' },
-    { value: 100, label: 'wiredfurni.params.sources.users.100' },
-    { value: 200, label: 'wiredfurni.params.sources.users.200' },
-    { value: 201, label: 'wiredfurni.params.sources.users.201' }
-];
-
-const normalizeUserSource = (value: number) =>
-    value === CLICKED_USER_SOURCE_VALUE || USER_SOURCE_OPTIONS.some((option) => option.value === value) ? value : 0;
-const normalizeBotSource = (value: number, hasBotName = false) => (BOT_SOURCE_OPTIONS.some((option) => option.value === value) ? value : hasBotName ? 100 : 0);
+import { normalizeBotSource, WIRED_BOT_NAMED_SOURCE } from '../../../../api';
 
 export const WiredActionBotGiveHandItemView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [handItemId, setHandItemId] = useState(-1);
-    const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
     const [userSource, setUserSource] = useState<number>(0);
-    const [botSource, setBotSource] = useState<number>(100);
+    const [botSource, setBotSource] = useState<number>(WIRED_BOT_NAMED_SOURCE);
+    const { trigger = null, setStringParam = null, setIntParams = null, setUserSources = null } = useWired();
+    const botAllowed = trigger?.inputSources?.usersAllowed[0];
+    const botDefault = trigger?.inputSources?.userDefaults[0] ?? 0;
+    const userAllowed = trigger?.inputSources?.usersAllowed[1];
+    const userDefault = trigger?.inputSources?.userDefaults[1] ?? 0;
 
     const save = () => {
-        setStringParam(botSource === 100 ? botName : '');
-        setIntParams([handItemId, userSource, botSource]);
+        setStringParam(botSource === WIRED_BOT_NAMED_SOURCE ? botName : '');
+        // owned: [hand item]; users: [bot, receiving user].
+        setIntParams([handItemId]);
+        setUserSources([botSource, userSource]);
     };
 
     useEffect(() => {
-        const nextBotName = trigger.stringData || '';
+        if (!trigger) return;
 
+        const nextBotName = trigger.stringData || '';
         setBotName(nextBotName);
-        setHandItemId(trigger.intData.length > 0 ? trigger.intData[0] : 0);
-        setUserSource(trigger.intData.length > 1 ? normalizeUserSource(trigger.intData[1]) : 0);
-        setBotSource(
-            trigger.intData.length > 2 ? normalizeBotSource(trigger.intData[2], nextBotName.length > 0) : normalizeBotSource(-1, nextBotName.length > 0)
-        );
-    }, [trigger]);
+        setHandItemId(trigger.intData.length > 0 ? trigger.intData[0] : -1);
+        setUserSource(normalizeBotSource(trigger.userSources[1] ?? userDefault, userAllowed, userDefault, false));
+        setBotSource(normalizeBotSource(trigger.userSources[0] ?? botDefault, botAllowed, botDefault, nextBotName.length > 0));
+    }, [botAllowed, botDefault, trigger, userAllowed, userDefault]);
 
     return (
         <WiredActionBaseView
             hasSpecialInput={true}
+            nativeLayout={true}
             requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
             save={save}
             footer={
-                <div className="flex flex-col gap-2">
-                    <WiredSourcesSelector showUsers={true} userSource={userSource} userSources={USER_SOURCE_OPTIONS} onChangeUsers={setUserSource} />
-                    <hr className="m-0 bg-dark" />
+                <>
                     <WiredSourcesSelector
                         showUsers={true}
+                        userSlot={0}
                         userSource={botSource}
-                        userSources={BOT_SOURCE_OPTIONS}
                         usersTitle="wiredfurni.params.sources.users.title.bots"
                         allowClickedUserSource={false}
-                        onChangeUsers={(value) => setBotSource(normalizeBotSource(value, botName.length > 0))}
+                        onChangeUsers={(value) => setBotSource(normalizeBotSource(value, botAllowed, botDefault, botName.length > 0))}
                     />
-                </div>
+                    <WiredSourcesSelector
+                        showUsers={true}
+                        userSlot={1}
+                        userSource={userSource}
+                        onChangeUsers={(value) => setUserSource(normalizeBotSource(value, userAllowed, userDefault, false))}
+                    />
+                </>
             }
         >
-            <div className="form-check">
-                <input
-                    checked={botSource === 100}
-                    className="form-check-input"
-                    id="botGiveHandItemUseNamedBot"
-                    type="checkbox"
-                    onChange={(event) => setBotSource(event.target.checked ? 100 : 0)}
-                />
-                <label className="form-check-label" htmlFor="botGiveHandItemUseNamedBot">
-                    {LocalizeText('wiredfurni.params.bot.usage')}
-                </label>
-            </div>
-            {botSource === 100 && (
-                <div className="flex flex-col gap-1">
-                    <Text bold>{LocalizeText('wiredfurni.params.bot.name')}</Text>
-                    <NitroInput maxLength={32} type="text" value={botName} onChange={(event) => setBotName(event.target.value)} />
-                </div>
-            )}
-            {/* Official BOT_GIVE_HAND_ITEM code list includes 1126/1127/1128 (§_-32b§.as DEFAULT_CODES);
-                the condition/selector variants intentionally do NOT, so pass them per-view. */}
-            <WiredHandItemField
-                handItemId={handItemId}
-                extraItemIds={[1126, 1127, 1128]}
-                onChange={setHandItemId}
-                showCopyButton={true}
-            />
+            <WiredSection title={LocalizeText('wiredfurni.params.bot.name')}>
+                <WiredCheckboxGroup>
+                    <WiredCheckboxOption
+                        checked={botSource === WIRED_BOT_NAMED_SOURCE}
+                        label={LocalizeText('wiredfurni.params.bot.usage')}
+                        last={true}
+                        onChange={(checked) => setBotSource(checked ? WIRED_BOT_NAMED_SOURCE : botDefault)}
+                    />
+                </WiredCheckboxGroup>
+                {botSource === WIRED_BOT_NAMED_SOURCE && <WiredTextInput maxLength={32} value={botName} onChange={setBotName} />}
+            </WiredSection>
+            {/* Official BOT_GIVE_HAND_ITEM code list includes 1126/1127/1128. */}
+            <WiredHandItemField handItemId={handItemId} extraItemIds={[1126, 1127, 1128]} captionKey="wiredfurni.tooltip.bot.handitem" nativeSection={true} showCopyButton={true} onChange={setHandItemId} />
         </WiredActionBaseView>
     );
 };

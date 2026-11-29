@@ -7,7 +7,10 @@ import { useWindowFitZoom } from './useWindowFitZoom';
 export interface NitroCardViewProps extends DraggableWindowProps, ColumnProps {
     theme?: string;
     isResizable?: boolean;
-    frameStyle?: number;
+    frameStyle?: number | null;
+    classicScrollbar?: boolean;
+    resizeAxis?: 'both' | 'vertical' | 'horizontal';
+    nativeShadow?: boolean;
 }
 
 export const NitroCardView: FC<NitroCardViewProps> = (props) => {
@@ -27,6 +30,14 @@ export const NitroCardView: FC<NitroCardViewProps> = (props) => {
         offsetLeft,
         offsetTop,
         style,
+        initialPosition,
+        constrainToViewport,
+        unconstrainedPosition,
+        onPositionChange,
+        touchPresentation,
+        classicScrollbar,
+        resizeAxis = 'both',
+        nativeShadow,
         ...rest
     } = props;
     const elementRef = useRef<HTMLDivElement>(null);
@@ -40,10 +51,11 @@ export const NitroCardView: FC<NitroCardViewProps> = (props) => {
 
         if (frameStyle !== null) newClassNames.push(`nitro-card-frame-${frameStyle}`);
         if (zoom !== 1) newClassNames.push('nitro-card-zoomed');
+        if (isResizable && resizeAxis !== 'both') newClassNames.push(`resize-${resizeAxis}`);
         if (classNames.length) newClassNames.push(...classNames);
 
         return newClassNames;
-    }, [classNames, frameStyle, isResizable, zoom]);
+    }, [classNames, frameStyle, isResizable, resizeAxis, zoom]);
 
     return (
         <NitroCardContextProvider value={{ theme }}>
@@ -51,6 +63,11 @@ export const NitroCardView: FC<NitroCardViewProps> = (props) => {
                 disableDrag={disableDrag}
                 dragStyle={dragStyle}
                 handleSelector={handleSelector}
+                initialPosition={initialPosition}
+                constrainToViewport={constrainToViewport}
+                unconstrainedPosition={unconstrainedPosition}
+                onPositionChange={onPositionChange}
+                touchPresentation={touchPresentation}
                 offsetLeft={offsetLeft}
                 offsetTop={offsetTop}
                 uniqueKey={uniqueKey}

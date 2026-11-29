@@ -14,7 +14,11 @@ import { useWiredToolsStore } from './useWiredToolsStore';
 export const useWiredToolsActions = () => {
     const {
         updateAccountPreferences,
+        togglePlayTestMode,
         saveRoomSettings,
+        saveRoomTimezone,
+        reloadRoomWired,
+        rollbackRoomWired,
         requestUserVariables,
         assignUserVariable,
         removeUserVariable,
@@ -30,7 +34,11 @@ export const useWiredToolsActions = () => {
 
     return {
         updateAccountPreferences,
+        togglePlayTestMode,
         saveRoomSettings,
+        saveRoomTimezone,
+        reloadRoomWired,
+        rollbackRoomWired,
         requestUserVariables,
         assignUserVariable,
         removeUserVariable,

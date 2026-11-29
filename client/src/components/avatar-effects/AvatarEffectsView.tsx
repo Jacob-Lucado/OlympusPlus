@@ -134,7 +134,7 @@ export const AvatarEffectsView: FC<{}> = () => {
         if (!selectedId) return;
 
         if (isOwned(selectedId)) activateEffect(selectedId);
-        else GetRoomSession()?.sendChatMessage(`${ENABLE_COMMAND} ${selectedId}`, 0, '');
+        else GetRoomSession()?.sendChatMessage(`${ENABLE_COMMAND} ${selectedId}`, 0);
 
         setIsVisible(false);
     }, [selectedId, isOwned, activateEffect]);

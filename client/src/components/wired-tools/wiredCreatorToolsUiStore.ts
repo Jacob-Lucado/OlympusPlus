@@ -1,22 +1,31 @@
-import { createNitroStore } from '../../state/createNitroStore';
-import { createEmptyMonitorSnapshot } from './WiredCreatorTools.helpers';
+import { createVoltStore } from '../../state/createVoltStore';
 import {
     InspectionElementType,
     InspectionFurniLiveState,
     InspectionFurniSelection,
     InspectionUserLiveState,
     InspectionUserSelection,
-    MonitorSnapshot,
     VariableHighlightOverlay,
     VariableManageEntry,
     VariablesElementType,
     WiredToolsTab
 } from './WiredCreatorTools.types';
 
-type MonitorSeverityFilter = 'ALL' | 'ERROR' | 'WARNING';
 type Updater<T> = T | ((prev: T) => T);
 
 const apply = <T>(prev: T, next: Updater<T>): T => (typeof next === 'function' ? (next as (p: T) => T)(prev) : next);
+
+/** The windows the tools open beside themselves. Like the official menu disposing its error view, they
+ * close with the tools and stay closed when the tools open again. */
+const CLOSED_CHILD_WINDOWS = {
+    isInspectionGiveOpen: false,
+    isVariableManageOpen: false,
+    isArrayInspectorOpen: false,
+    isManagedGiveOpen: false,
+    isRoomLogsOpen: false,
+    isSelfDonationOpen: false,
+    selectedManagedVariableEntry: null
+} satisfies Partial<WiredCreatorToolsUiState>;
 
 interface WiredCreatorToolsUiState {
     isVisible: boolean;
@@ -24,27 +33,12 @@ interface WiredCreatorToolsUiState {
     inspectionType: InspectionElementType;
     variablesType: VariablesElementType;
 
-    isMonitorHistoryOpen: boolean;
-    isMonitorInfoOpen: boolean;
     isInspectionGiveOpen: boolean;
     isVariableManageOpen: boolean;
+    isArrayInspectorOpen: boolean;
     isManagedGiveOpen: boolean;
-
-    monitorHistorySeverityFilter: MonitorSeverityFilter;
-    monitorHistoryTypeFilter: string;
-
-    variableManageTypeFilter: string;
-    variableManageSort: string;
-    variableManagePage: number;
-
-    /**
-     * Latest snapshot pushed by the server through `WiredMonitorDataEvent`.
-     * Held in the store (rather than `useState`) so it survives remount
-     * — e.g. closing and reopening the panel between two server pushes
-     * keeps the last-known stats visible instead of flashing back to the
-     * empty snapshot.
-     */
-    monitorSnapshot: MonitorSnapshot;
+    isRoomLogsOpen: boolean;
+    isSelfDonationOpen: boolean;
 
     /**
      * Inspection selection. The room-event listeners
@@ -101,12 +95,12 @@ interface WiredCreatorToolsUiState {
     selectedVariableKeys: Record<VariablesElementType, string>;
 
     /**
-     * Inspection-tab "Give variable" popover state. `itemId` is the
-     * picked variable definition id (0 = none); `value` is the in-flight
+     * Inspection-tab "Give variable" popover state. `variableId` is the
+     * picked catalogue variable id ("" = none); `value` is the in-flight
      * value text. Both reset to their defaults whenever the inspection
      * target changes (sync effect in WiredCreatorToolsView).
      */
-    inspectionGiveVariableItemId: number;
+    inspectionGiveVariableId: string;
     inspectionGiveValue: string;
 
     /**
@@ -127,21 +121,12 @@ interface WiredCreatorToolsUiState {
     setInspectionType: (next: InspectionElementType) => void;
     setVariablesType: (next: VariablesElementType) => void;
 
-    setIsMonitorHistoryOpen: (next: boolean) => void;
-    setIsMonitorInfoOpen: (next: boolean) => void;
     setIsInspectionGiveOpen: (next: Updater<boolean>) => void;
     setIsVariableManageOpen: (next: boolean) => void;
+    setIsArrayInspectorOpen: (next: boolean) => void;
     setIsManagedGiveOpen: (next: Updater<boolean>) => void;
-
-    setMonitorHistorySeverityFilter: (next: MonitorSeverityFilter) => void;
-    setMonitorHistoryTypeFilter: (next: string) => void;
-
-    setVariableManageTypeFilter: (next: string) => void;
-    setVariableManageSort: (next: string) => void;
-    setVariableManagePage: (next: Updater<number>) => void;
-
-    setMonitorSnapshot: (next: MonitorSnapshot) => void;
-    resetMonitorSnapshot: () => void;
+    setIsRoomLogsOpen: (next: boolean) => void;
+    setIsSelfDonationOpen: (next: boolean) => void;
 
     setSelectedFurni: (next: InspectionFurniSelection | null) => void;
     setSelectedFurniLiveState: (next: Updater<InspectionFurniLiveState | null>) => void;
@@ -160,7 +145,7 @@ interface WiredCreatorToolsUiState {
     setSelectedInspectionVariableKeys: (next: Updater<Record<InspectionElementType, string>>) => void;
     setSelectedVariableKeys: (next: Updater<Record<VariablesElementType, string>>) => void;
 
-    setInspectionGiveVariableItemId: (next: number) => void;
+    setInspectionGiveVariableId: (next: string) => void;
     setInspectionGiveValue: (next: string) => void;
 
     setSelectedManagedVariableEntry: (next: VariableManageEntry | null) => void;
@@ -169,26 +154,18 @@ interface WiredCreatorToolsUiState {
     setManagedGiveValue: (next: string) => void;
 }
 
-export const useWiredCreatorToolsUiStore = createNitroStore<WiredCreatorToolsUiState>()((set) => ({
+export const useWiredCreatorToolsUiStore = createVoltStore<WiredCreatorToolsUiState>()((set) => ({
     isVisible: false,
     activeTab: 'monitor',
     inspectionType: 'furni',
     variablesType: 'furni',
 
-    isMonitorHistoryOpen: false,
-    isMonitorInfoOpen: false,
     isInspectionGiveOpen: false,
     isVariableManageOpen: false,
+    isArrayInspectorOpen: false,
     isManagedGiveOpen: false,
-
-    monitorHistorySeverityFilter: 'ALL',
-    monitorHistoryTypeFilter: 'ALL',
-
-    variableManageTypeFilter: 'ALL',
-    variableManageSort: 'highest_value',
-    variableManagePage: 1,
-
-    monitorSnapshot: createEmptyMonitorSnapshot(),
+    isRoomLogsOpen: false,
+    isSelfDonationOpen: false,
 
     selectedFurni: null,
     selectedFurniLiveState: null,
@@ -207,7 +184,7 @@ export const useWiredCreatorToolsUiStore = createNitroStore<WiredCreatorToolsUiS
     selectedInspectionVariableKeys: { furni: '', user: '', global: '' },
     selectedVariableKeys: { furni: '', user: '', global: '', context: '' },
 
-    inspectionGiveVariableItemId: 0,
+    inspectionGiveVariableId: '',
     inspectionGiveValue: '0',
 
     selectedManagedVariableEntry: null,
@@ -215,26 +192,17 @@ export const useWiredCreatorToolsUiStore = createNitroStore<WiredCreatorToolsUiS
     managedGiveVariableItemId: 0,
     managedGiveValue: '0',
 
-    setIsVisible: (next) => set((state) => ({ isVisible: apply(state.isVisible, next) })),
+    setIsVisible: (next) => set((state) => (apply(state.isVisible, next) ? { isVisible: true } : { isVisible: false, ...CLOSED_CHILD_WINDOWS })),
     setActiveTab: (next) => set({ activeTab: next }),
     setInspectionType: (next) => set({ inspectionType: next }),
     setVariablesType: (next) => set({ variablesType: next }),
 
-    setIsMonitorHistoryOpen: (next) => set({ isMonitorHistoryOpen: next }),
-    setIsMonitorInfoOpen: (next) => set({ isMonitorInfoOpen: next }),
     setIsInspectionGiveOpen: (next) => set((state) => ({ isInspectionGiveOpen: apply(state.isInspectionGiveOpen, next) })),
     setIsVariableManageOpen: (next) => set({ isVariableManageOpen: next }),
+    setIsArrayInspectorOpen: (next) => set({ isArrayInspectorOpen: next }),
+    setIsRoomLogsOpen: (next) => set({ isRoomLogsOpen: next }),
+    setIsSelfDonationOpen: (next) => set({ isSelfDonationOpen: next }),
     setIsManagedGiveOpen: (next) => set((state) => ({ isManagedGiveOpen: apply(state.isManagedGiveOpen, next) })),
-
-    setMonitorHistorySeverityFilter: (next) => set({ monitorHistorySeverityFilter: next }),
-    setMonitorHistoryTypeFilter: (next) => set({ monitorHistoryTypeFilter: next }),
-
-    setVariableManageTypeFilter: (next) => set({ variableManageTypeFilter: next }),
-    setVariableManageSort: (next) => set({ variableManageSort: next }),
-    setVariableManagePage: (next) => set((state) => ({ variableManagePage: apply(state.variableManagePage, next) })),
-
-    setMonitorSnapshot: (next) => set({ monitorSnapshot: next }),
-    resetMonitorSnapshot: () => set({ monitorSnapshot: createEmptyMonitorSnapshot() }),
 
     setSelectedFurni: (next) => set({ selectedFurni: next }),
     setSelectedFurniLiveState: (next) => set((state) => ({ selectedFurniLiveState: apply(state.selectedFurniLiveState, next) })),
@@ -253,7 +221,7 @@ export const useWiredCreatorToolsUiStore = createNitroStore<WiredCreatorToolsUiS
     setSelectedInspectionVariableKeys: (next) => set((state) => ({ selectedInspectionVariableKeys: apply(state.selectedInspectionVariableKeys, next) })),
     setSelectedVariableKeys: (next) => set((state) => ({ selectedVariableKeys: apply(state.selectedVariableKeys, next) })),
 
-    setInspectionGiveVariableItemId: (next) => set({ inspectionGiveVariableItemId: next }),
+    setInspectionGiveVariableId: (next) => set({ inspectionGiveVariableId: next }),
     setInspectionGiveValue: (next) => set({ inspectionGiveValue: next }),
 
     setSelectedManagedVariableEntry: (next) => set({ selectedManagedVariableEntry: next }),
@@ -261,3 +229,33 @@ export const useWiredCreatorToolsUiStore = createNitroStore<WiredCreatorToolsUiS
     setManagedGiveVariableItemId: (next) => set({ managedGiveVariableItemId: next }),
     setManagedGiveValue: (next) => set({ managedGiveValue: next })
 }));
+
+/** AIR tab ids (WiredMenuTabConfigs.as:14-24) and the tools tab each one opens; "info" has no tools tab. */
+const WIRED_MENU_TABS: Record<string, WiredToolsTab> = {
+    monitor: 'monitor',
+    variable_overview: 'variables',
+    inspection: 'inspection',
+    chests: 'chests',
+    settings: 'settings'
+};
+
+/**
+ * AIR WiredMenuController.linkReceived (WIN63-202610131318-860371703, wired_menu/WiredMenuController.as:152-195):
+ * wiredmenu/open shows the menu on its current tab, wiredmenu/open/<tab> also selects that tab, and
+ * wiredmenu/open/variable_overview/<name> focuses that variable.
+ */
+export const openWiredMenuLink = (url: string, definitions: Record<VariablesElementType, ReadonlyArray<{ key: string }>>): boolean => {
+    const [prefix, action, tab, key] = url.split('/');
+    if (prefix !== 'wiredmenu' || action !== 'open') return false;
+    const state = useWiredCreatorToolsUiStore.getState();
+    if (tab && WIRED_MENU_TABS[tab]) state.setActiveTab(WIRED_MENU_TABS[tab]);
+    if (tab === 'variable_overview' && key) {
+        const type = (['furni', 'user', 'global', 'context'] as VariablesElementType[]).find(type => definitions[type].some(variable => variable.key === key));
+        if (type) {
+            state.setVariablesType(type);
+            state.setSelectedVariableKeys(previous => ({ ...previous, [type]: key }));
+        }
+    }
+    state.setIsVisible(true);
+    return true;
+};

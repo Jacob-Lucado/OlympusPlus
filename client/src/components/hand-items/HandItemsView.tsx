@@ -81,7 +81,7 @@ export const HandItemsView: FC<{}> = () => {
     const takeSelected = useCallback(() => {
         if (!selectedId) return;
 
-        GetRoomSession()?.sendChatMessage(`${HAND_ITEM_COMMAND} ${selectedId}`, 0, '');
+        GetRoomSession()?.sendChatMessage(`${HAND_ITEM_COMMAND} ${selectedId}`, 0);
         setIsVisible(false);
     }, [selectedId]);
 

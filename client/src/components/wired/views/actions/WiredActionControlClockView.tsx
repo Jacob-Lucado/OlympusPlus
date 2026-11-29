@@ -1,11 +1,10 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
+import { WiredSection } from '../WiredSection';
+import { WiredRadioGroup } from '../WiredOptions';
 import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-
-const COUNTER_INTERACTION_TYPES = ['game_upcounter', 'game_timer', 'wf_game_upcounter*', 'fball_counter', 'bb_counter', 'es_counter'];
 
 const CONTROL_OPTIONS = [
     { value: 0, label: 'wiredfurni.params.clock_control.0' },
@@ -22,58 +21,36 @@ const normalizeControl = (value: number) => {
 };
 
 export const WiredActionControlClockView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setAllowedInteractionTypes = null, setAllowedInteractionErrorKey = null } = useWired();
+    const { trigger = null, setIntParams = null, setFurniSources = null } = useWired();
     const [control, setControl] = useState(0);
     const [furniSource, setFurniSource] = useState<number>(() => {
-        if (trigger?.intData?.length > 1) return trigger.intData[1];
+        if (trigger?.furniSources?.length) return trigger.furniSources[0];
         return (trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0;
     });
 
     const save = () => {
-        setIntParams([control, furniSource]);
+        setIntParams([control]);
+        setFurniSources([furniSource]);
     };
 
     useEffect(() => {
         if (!trigger) return;
 
         setControl(trigger.intData.length > 0 ? normalizeControl(trigger.intData[0]) : 0);
-        setFurniSource(trigger.intData.length > 1 ? trigger.intData[1] : (trigger.selectedItems?.length ?? 0) > 0 ? 100 : 0);
+        setFurniSource(trigger.furniSources[0] ?? trigger.inputSources?.furniDefaults[0] ?? 100);
     }, [trigger]);
-
-    useEffect(() => {
-        setAllowedInteractionTypes(COUNTER_INTERACTION_TYPES);
-        setAllowedInteractionErrorKey('wiredfurni.error.require_counter_furni');
-
-        return () => {
-            setAllowedInteractionTypes(null);
-            setAllowedInteractionErrorKey(null);
-        };
-    }, [setAllowedInteractionErrorKey, setAllowedInteractionTypes]);
 
     return (
         <WiredActionBaseView
             hasSpecialInput={true}
+            nativeLayout={true}
             requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_BY_TYPE_OR_FROM_CONTEXT}
             save={save}
             footer={<WiredSourcesSelector showFurni={true} furniSource={furniSource} onChangeFurni={setFurniSource} />}
         >
-            <div className="flex flex-col gap-2">
-                {CONTROL_OPTIONS.map((option) => {
-                    return (
-                        <div key={option.value} className="flex items-center gap-1">
-                            <input
-                                checked={control === option.value}
-                                className="form-check-input"
-                                id={`controlClock${option.value}`}
-                                name="controlClock"
-                                type="radio"
-                                onChange={() => setControl(option.value)}
-                            />
-                            <Text>{LocalizeText(option.label)}</Text>
-                        </div>
-                    );
-                })}
-            </div>
+            <WiredSection title={LocalizeText('wiredfurni.params.clock_control')}>
+                <WiredRadioGroup name="controlClock" value={control} onChange={setControl} options={CONTROL_OPTIONS.map(option => ({ id: option.value, label: LocalizeText(option.label) }))} />
+            </WiredSection>
         </WiredActionBaseView>
     );
 };

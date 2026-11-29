@@ -1,59 +1,64 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
-import { NitroInput } from '../../../../layout';
+import { WiredNumberInput } from '../WiredNumberInput';
+import { WiredQuantifierSection } from '../WiredOptions';
+import { WiredSection } from '../WiredSection';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
 interface WiredConditionActorIsWearingEffectViewProps {
     negative?: boolean;
+    /**
+     * The freeze conditions share this dialog for its user source and quantifier, but they ask
+     * WiredFreezeUtil whether someone is frozen — there is no effect to name. They pass false, and the
+     * effect-id box stays out of the window.
+     */
+    showEffect?: boolean;
 }
 
-export const WiredConditionActorIsWearingEffectView: FC<WiredConditionActorIsWearingEffectViewProps> = ({ negative = false }) => {
+// AirSourceOnly (wf_cnd_wearing_effect, wf_cnd_not_wearing_fx): AS3 wired_setup/conditions/class_4227.as
+export const WiredConditionActorIsWearingEffectView: FC<WiredConditionActorIsWearingEffectViewProps> = ({ negative = false, showEffect = true }) => {
     const [effect, setEffect] = useState(-1);
     const [quantifier, setQuantifier] = useState(1);
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null, setUserSources, quantifier: nativeQuantifier, setQuantifier: setNativeQuantifier } = useWired();
     const [userSource, setUserSource] = useState<number>(() => {
-        if (trigger?.intData?.length > 1) return trigger.intData[1];
+        if (trigger?.userSources?.length > 0) return trigger.userSources[0];
         return 0;
     });
 
-    const save = () => setIntParams([effect, userSource, quantifier]);
+    const save = () => {
+        setIntParams([effect]);
+        setUserSources([userSource]);
+        setNativeQuantifier(quantifier);
+    };
 
     useEffect(() => {
         setEffect(trigger?.intData[0] ?? 0);
-        if (trigger?.intData?.length > 1) setUserSource(trigger.intData[1]);
+        if (trigger?.userSources?.length > 0) setUserSource(trigger.userSources[0]);
         else setUserSource(0);
-        setQuantifier(trigger?.intData?.length > 2 ? (trigger.intData[2] === 1 ? 1 : 0) : 1);
-    }, [trigger]);
+        setQuantifier(nativeQuantifier);
+    }, [trigger, nativeQuantifier]);
 
     return (
         <WiredConditionBaseView
             hasSpecialInput={true}
+            nativeLayout={true}
             requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
             save={save}
-            footer={<WiredSourcesSelector showUsers={true} userSource={userSource} onChangeUsers={setUserSource} />}
+            footer={
+                <>
+                    <WiredQuantifierSection kind="users" name="effectQuantifier" negative={negative} value={quantifier} onChange={setQuantifier} />
+                    <WiredSourcesSelector showUsers={true} userSource={userSource} onChangeUsers={setUserSource} />
+                </>
+            }
         >
-            <div className="flex flex-col gap-1">
-                <Text bold>{LocalizeText('wiredfurni.params.quantifier_selection')}</Text>
-                {[0, 1].map((value) => (
-                    <label key={value} className="flex items-center gap-1">
-                        <input
-                            checked={quantifier === value}
-                            className="form-check-input"
-                            name="effectQuantifier"
-                            type="radio"
-                            onChange={() => setQuantifier(value)}
-                        />
-                        <Text>{LocalizeText(`wiredfurni.params.quantifier.users${negative ? '.neg' : ''}.${value}`)}</Text>
-                    </label>
-                ))}
-            </div>
-            <div className="flex flex-col gap-1">
-                <Text bold>{localizeWithFallback('wiredfurni.params.effectid', LocalizeText('wiredfurni.tooltip.effectid'))}</Text>
-                <NitroInput type="number" value={effect} onChange={(event) => setEffect(parseInt(event.target.value))} />
-            </div>
+            {showEffect && (
+                // class_4188: NumberInputParam(0, int min, int max, 200).
+                <WiredSection title={localizeWithFallback('wiredfurni.params.effectid', LocalizeText('wiredfurni.tooltip.effectid'))}>
+                    <WiredNumberInput max={2147483647} min={-2147483648} value={effect} width={200} onChange={setEffect} />
+                </WiredSection>
+            )}
         </WiredConditionBaseView>
     );
 };

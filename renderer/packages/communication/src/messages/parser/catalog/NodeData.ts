@@ -10,6 +10,7 @@ export class NodeData
     private _localization: string;
     private _children: NodeData[];
     private _offerIds: number[];
+    private _parentId: number = -1;
 
     constructor(wrapper: IMessageDataWrapper, depth: number = 0)
     {
@@ -108,7 +109,10 @@ export class NodeData
 
         for(let index = 0; index < totalChildren; index++)
         {
-            this._children.push(new NodeData(wrapper, depth + 1));
+            const child = new NodeData(wrapper, depth + 1);
+
+            child._parentId = this._pageId;
+            this._children.push(child);
         }
 
         return true;
@@ -122,6 +126,12 @@ export class NodeData
     public get icon(): number
     {
         return this._icon;
+    }
+
+    // The page this node sits under, or -1 at the top. The protocol nests children, so it comes from the tree.
+    public get parentId(): number
+    {
+        return this._parentId;
     }
 
     public get pageId(): number

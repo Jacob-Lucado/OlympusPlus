@@ -2,7 +2,9 @@ import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import sourceFurniIcon from '../../../../assets/images/wired/source_furni.png';
 import sourceUserIcon from '../../../../assets/images/wired/source_user.png';
-import { Button, Slider, Text } from '../../../../common';
+import { WiredSliderSection } from '../WiredSlider';
+import { WiredRadioGroup } from '../WiredOptions';
+import { WiredSection } from '../WiredSection';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { sortWiredSourceOptions, useAvailableUserSources } from '../WiredSourcesSelector';
@@ -15,7 +17,6 @@ const SOURCE_SELECTED = 100;
 const COMPARISON_OPTIONS = [0, 1, 2];
 const MIN_QUANTITY = 0;
 const MAX_QUANTITY = 100;
-const QUANTITY_PATTERN = /^\d*$/;
 
 const USER_SOURCES = sortWiredSourceOptions(
     [
@@ -52,12 +53,11 @@ const normalizeSourceType = (value: number, allowed: number[]) => {
 };
 
 export const WiredConditionSelectionQuantityView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setFurniSources, setUserSources } = useWired();
     const rawAvailableUserSources = useAvailableUserSources(trigger, USER_SOURCES);
     const availableUserSources = useMemo(() => sortWiredSourceOptions(rawAvailableUserSources, 'users'), [rawAvailableUserSources]);
     const [comparison, setComparison] = useState(1);
     const [quantity, setQuantity] = useState(0);
-    const [quantityInput, setQuantityInput] = useState('0');
     const [sourceGroup, setSourceGroup] = useState(SOURCE_GROUP_USERS);
     const [userSource, setUserSource] = useState(SOURCE_TRIGGER);
     const [furniSource, setFurniSource] = useState(SOURCE_TRIGGER);
@@ -65,14 +65,13 @@ export const WiredConditionSelectionQuantityView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        const nextComparison = trigger.intData.length > 0 ? trigger.intData[0] : 1;
+        const nextComparison = trigger.intData[2] ?? 1;
         const nextQuantity = clampQuantity(trigger.intData.length > 1 ? trigger.intData[1] : 0);
-        const nextSourceGroup = trigger.intData.length > 2 && trigger.intData[2] === SOURCE_GROUP_FURNI ? SOURCE_GROUP_FURNI : SOURCE_GROUP_USERS;
-        const nextSourceType = trigger.intData.length > 3 ? trigger.intData[3] : SOURCE_TRIGGER;
+        const nextSourceGroup = trigger.intData[0] === 1 ? SOURCE_GROUP_USERS : SOURCE_GROUP_FURNI;
+        const nextSourceType = nextSourceGroup === SOURCE_GROUP_USERS ? (trigger.userSources[0] ?? 0) : (trigger.furniSources[0] ?? 100);
 
         setComparison(COMPARISON_OPTIONS.includes(nextComparison) ? nextComparison : 1);
         setQuantity(nextQuantity);
-        setQuantityInput(nextQuantity.toString());
         setSourceGroup(nextSourceGroup);
         setUserSource(
             nextSourceGroup === SOURCE_GROUP_USERS
@@ -125,66 +124,21 @@ export const WiredConditionSelectionQuantityView: FC<{}> = () => {
         else setFurniSource(nextOption.value);
     };
 
-    const updateQuantity = (value: number) => {
-        const nextValue = clampQuantity(value);
-
-        setQuantity(nextValue);
-        setQuantityInput(nextValue.toString());
-    };
-
-    const updateQuantityInput = (value: string) => {
-        if (!QUANTITY_PATTERN.test(value)) return;
-
-        setQuantityInput(value);
-
-        if (!value.length) {
-            setQuantity(0);
-            return;
-        }
-
-        updateQuantity(parseInt(value));
-    };
-
     const save = () => {
-        setIntParams([comparison, clampQuantity(quantity), sourceGroup, isUserGroup ? userSource : furniSource]);
+        setIntParams([isUserGroup ? 1 : 0, clampQuantity(quantity), comparison]);
+        setFurniSources([furniSource]);
+        setUserSources([userSource]);
         setStringParam('');
 
         if (requiresFurni <= WiredFurniType.STUFF_SELECTION_OPTION_NONE) setFurniIds([]);
     };
 
     return (
-        <WiredConditionBaseView hasSpecialInput={true} requiresFurni={requiresFurni} save={save}>
-            <div className="flex flex-col gap-1">
-                <Text bold>{LocalizeText('wiredfurni.params.comparison_selection')}</Text>
-                {COMPARISON_OPTIONS.map((value) => {
-                    return (
-                        <label key={value} className="flex items-center gap-1">
-                            <input
-                                checked={comparison === value}
-                                className="form-check-input"
-                                name="selectionQuantityComparison"
-                                type="radio"
-                                onChange={() => setComparison(value)}
-                            />
-                            <Text>{LocalizeText(`wiredfurni.params.comparison.${value}`)}</Text>
-                        </label>
-                    );
-                })}
-            </div>
-            <div className="flex flex-col gap-2">
-                <input
-                    className="form-control form-control-sm"
-                    inputMode="numeric"
-                    max={MAX_QUANTITY}
-                    min={MIN_QUANTITY}
-                    type="text"
-                    value={quantityInput}
-                    onBlur={() => setQuantityInput(clampQuantity(quantity).toString())}
-                    onChange={(event) => updateQuantityInput(event.target.value)}
-                />
-                <Slider max={MAX_QUANTITY} min={MIN_QUANTITY} step={1} value={quantity} onChange={(event) => updateQuantity(event as number)} />
-                <Text small>{quantity}</Text>
-            </div>
+        <WiredConditionBaseView nativeLayout={true} hasSpecialInput={true} requiresFurni={requiresFurni} save={save}>
+            <WiredSection title={LocalizeText('wiredfurni.params.comparison_selection')}>
+                <WiredRadioGroup name="selectionQuantityComparison" options={COMPARISON_OPTIONS.map((id) => ({ id, label: LocalizeText(`wiredfurni.params.comparison.${id}`) }))} value={comparison} onChange={setComparison} />
+            </WiredSection>
+            <WiredSliderSection min={MIN_QUANTITY} max={MAX_QUANTITY} step={1} titleKey="wiredfurni.params.setamount2" value={quantity} onChange={setQuantity} />
             <WiredFurniSelectionSourceRow
                 title="wiredfurni.params.sources.merged.title"
                 options={activeSources}
@@ -196,12 +150,12 @@ export const WiredConditionSelectionQuantityView: FC<{}> = () => {
                 selectionEnabledValues={[SOURCE_SELECTED]}
                 showSelectionToggle={false}
                 headerContent={
-                    <div className="nitro-wired__give-var-targets">
+                    <div className="volt-wired__give-var-targets">
                         {SOURCE_GROUP_BUTTONS.map((button) => (
                             <button
                                 key={button.key}
                                 type="button"
-                                className={`nitro-wired__give-var-target nitro-wired__give-var-target--${button.key} ${isUserGroup === button.isUserGroup ? 'is-active' : ''}`}
+                                className={`volt-wired__give-var-target volt-wired__give-var-target--${button.key} ${isUserGroup === button.isUserGroup ? 'is-active' : ''}`}
                                 onClick={() => changeGroup(button.isUserGroup)}
                             >
                                 <img src={button.icon} alt={button.key} />
