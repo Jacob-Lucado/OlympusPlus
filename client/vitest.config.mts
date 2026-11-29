@@ -26,6 +26,7 @@ export default defineConfig({
     resolve: {
         alias: {
             '@olympus/renderer': resolve(__dirname, 'src/olympus-renderer.mock.ts'),
+            '@volt/renderer': resolve(__dirname, 'src/olympus-renderer.mock.ts'),
             'pixi.js': resolve(__dirname, 'src/pixi.mock.ts'),
             '@': resolve(__dirname, 'src'),
             '@layout': resolve(__dirname, 'src/layout')

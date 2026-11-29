@@ -1353,7 +1353,7 @@
     "battlepass.task.level": "Level %level%",
     "battlepass.task.levels": "Levels",
     "battlepass.task.tip.achievement": "Every achievement level you reach counts.",
-    "battlepass.task.tip.add_friend": "Every friend request you accept while the other user is online counts.",
+    "battlepass.task.tip.add_friend": "Every friend request you accept counts.",
     "battlepass.task.tip.chat": "Every message said or shouted in a room counts. Whispers and commands do not.",
     "battlepass.task.tip.dance": "In a room, click your avatar and pick a dance.",
     "battlepass.task.tip.login_days": "Every day you log in counts, from the start of the season.",

@@ -10,6 +10,7 @@ import {
     NitroEventType
 } from '@volt/renderer';
 import { useMemo } from 'react';
+import { PermissionValue } from '../../api/permissions';
 import { useExternalSnapshot } from '../events/useExternalSnapshot';
 
 /**
@@ -227,7 +228,7 @@ export const useUserPermissions = (): ReadonlyMap<string, number> =>
 export const useHasPermission = (key: string): boolean => {
     const permissions = useUserPermissions();
 
-    return useMemo(() => permissions.get(key) === 1, [permissions, key]);
+    return useMemo(() => PermissionValue(permissions, key) === 1, [permissions, key]);
 };
 
 /**
@@ -244,7 +245,7 @@ export const useHasPermission = (key: string): boolean => {
 export const usePermissionValue = (key: string): number => {
     const permissions = useUserPermissions();
 
-    return useMemo(() => permissions.get(key) ?? 0, [permissions, key]);
+    return useMemo(() => PermissionValue(permissions, key), [permissions, key]);
 };
 
 /**

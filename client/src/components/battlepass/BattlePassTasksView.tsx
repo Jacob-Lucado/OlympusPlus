@@ -31,7 +31,7 @@ export interface BattlePassTasksViewProps {
 }
 
 // Italian groups thousands only from five digits unless asked: 1000 next to 10.000.
-export const formatBattlePassNumber = (value: number): string => value.toLocaleString('it-IT', { useGrouping: true });
+export const formatBattlePassNumber = (value: number): string => value.toLocaleString('en-US', { useGrouping: true });
 
 type TaskFilter = 'all' | 'progress' | 'done';
 

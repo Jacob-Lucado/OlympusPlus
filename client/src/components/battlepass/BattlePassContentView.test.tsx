@@ -190,7 +190,7 @@ describe('BattlePassContentView', () => {
         expect(screen.getByTestId('avatar').getAttribute('data-figure')).toBe('hd-180-1');
         expect(screen.getByTestId('battlepass-level').textContent).toBe('3');
         expect(screen.getByText('1 / 8 premi riscattati')).toBeInTheDocument();
-        expect(screen.getByText('+1.000 XP')).toBeInTheDocument();
+        expect(screen.getByText('+1,000 XP')).toBeInTheDocument();
         expect(screen.getByText('+300 XP')).toBeInTheDocument();
         expect(screen.getByText('5 h 0 min')).toBeInTheDocument();
         expect(screen.getByText('+100 XP a ogni accesso giornaliero · +60 XP per ogni ora online')).toBeInTheDocument();
@@ -214,9 +214,9 @@ describe('BattlePassContentView', () => {
         expect(columns.map((column) => column.querySelector('.battlepass-column__xp')?.textContent)).toEqual([
             '400 XP',
             '800 XP',
-            '1.200 XP',
-            '1.600 XP',
-            '2.000 XP'
+            '1,200 XP',
+            '1,600 XP',
+            '2,000 XP'
         ]);
 
         const tiles = (index: number) => [...columns[index].querySelectorAll('.battlepass-tier')].map((tile) => tile.className);
@@ -235,8 +235,8 @@ describe('BattlePassContentView', () => {
         expect(columns[4].querySelector('[data-testid="badge"]')?.getAttribute('data-code')).toBe('ACH_AllTimeHotelPresence10');
         // A furni shows its own icon and is named in the tooltip with the XP it takes.
         expect(columns[3].querySelector('.battlepass-tier__furni')?.getAttribute('src')).toBe('floor/230.png');
-        expect(columns[3].querySelector('.battlepass-tier')?.getAttribute('title')).toBe('Trono · 1.600 XP');
-        expect(columns[4].querySelector('.battlepass-tier')?.getAttribute('title')).toBe('Badge · 2.000 XP');
+        expect(columns[3].querySelector('.battlepass-tier')?.getAttribute('title')).toBe('Trono · 1,600 XP');
+        expect(columns[4].querySelector('.battlepass-tier')?.getAttribute('title')).toBe('Badge · 2,000 XP');
         expect(columns[0].querySelector('.battlepass-tier')?.getAttribute('title')).toBe('400 XP');
 
         const previous = screen.getByRole('button', { name: 'Premi precedenti' }) as HTMLButtonElement;

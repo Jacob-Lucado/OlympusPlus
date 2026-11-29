@@ -101,6 +101,18 @@ describe('useHasPermission + usePermissionValue + useUserPermissions', () => {
         });
     });
 
+    it('reads an Olympus permission name through the PlusEMU key the emulator sends', () => {
+        permissionsSnapshot = new Map([
+            ['fortune_wheel.manage', 1],
+            ['rewardtrack.manage', 1]
+        ]);
+
+        expect(renderHook(() => useHasPermission('acc_wheeladmin')).result.current).toBe(true);
+        expect(renderHook(() => useHasPermission('acc_battlepass_manage')).result.current).toBe(true);
+        expect(renderHook(() => useHasPermission('acc_supporttool')).result.current).toBe(false);
+        expect(renderHook(() => usePermissionValue('acc_wheeladmin')).result.current).toBe(1);
+    });
+
     it('useHasPermission returns true only for ALLOWED (value 1), false for ROOM_OWNER/absent/zero', () => {
         permissionsSnapshot = new Map([
             ['acc_supporttool', 1], // ALLOWED
