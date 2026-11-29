@@ -1,4 +1,4 @@
-import { CloseIssuesMessageComposer, ReleaseIssuesMessageComposer } from '@olympus/renderer';
+import { CloseIssuesMessageComposer, ReleaseIssuesMessageComposer } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { FaBan, FaCheck, FaCommentDots, FaExternalLinkAlt, FaSignOutAlt, FaTrashAlt } from 'react-icons/fa';
 import { GetIssueCategoryName, LocalizeText, SendMessageComposer } from '../../../../api';

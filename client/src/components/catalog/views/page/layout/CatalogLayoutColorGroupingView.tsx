@@ -1,4 +1,4 @@
-import { ColorConverter } from '@olympus/renderer';
+import { ColorConverter } from '@volt/renderer';
 import { FC, useMemo, useState } from 'react';
 import { FaFillDrip } from 'react-icons/fa';
 import { IPurchasableOffer, SanitizeHtml } from '../../../../../api';

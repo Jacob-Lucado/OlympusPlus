@@ -1,4 +1,4 @@
-import { CreateLinkEvent } from '@olympus/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 import { FC } from 'react';
 import { GetConfigurationValue } from '../../api';
 import { Base } from '../../common';

@@ -20,7 +20,7 @@ const rendererTypes = vi.hoisted(() => {
     return { StringDataType };
 });
 
-vi.mock('@olympus/renderer', () => ({ StringDataType: rendererTypes.StringDataType }));
+vi.mock('@volt/renderer', () => ({ StringDataType: rendererTypes.StringDataType }));
 
 vi.mock('../../../../../api', () => ({
     GetConfigurationValue: vi.fn(),

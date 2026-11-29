@@ -1,4 +1,4 @@
-import { GetRoomEngine, Vector3d } from '@olympus/renderer';
+import { GetRoomEngine, Vector3d } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { getLoopFrame, getOfficialTeamReference, GetSessionDataManager, localizeWithFallback, SNOWWAR_ARENA_TEAM_COLORS } from '../../../../api';
 import { SNOWWAR_AIR_ASSETS } from '../../../../assets/images/snowstorm/air';

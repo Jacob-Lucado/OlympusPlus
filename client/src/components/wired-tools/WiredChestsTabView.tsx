@@ -13,7 +13,7 @@ import {
     WiredChestRoomLogsEvent,
     WiredChestTransactionDetailsComposer,
     WiredChestTransactionDetailsEvent,
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, Fragment, JSX, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, ProductImageUtility, SendMessageComposer } from '../../api';
 import { Button, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../common';

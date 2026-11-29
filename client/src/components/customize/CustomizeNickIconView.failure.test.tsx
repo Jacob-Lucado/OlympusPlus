@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { CustomPrefixPurchaseFailedEvent, PurchasePrefixComposer, UserNickIconsEvent } from '@olympus/renderer';
+import { CustomPrefixPurchaseFailedEvent, PurchasePrefixComposer, UserNickIconsEvent } from '@volt/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CustomizeNickIconView } from './CustomizeNickIconView';
@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
     sendMessage: vi.fn()
 }));
 
-vi.mock('@olympus/renderer', () => {
+vi.mock('@volt/renderer', () => {
     class Composer {
         public values: unknown[];
         constructor(...values: unknown[]) {

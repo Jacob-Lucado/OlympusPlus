@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager, GramNewPostEvent, GramPostUpdateEvent } from '@olympus/renderer';
+import { CreateLinkEvent, GetSessionDataManager, GramNewPostEvent, GramPostUpdateEvent } from '@volt/renderer';
 import { FC, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { applyGramPostUpdate, fetchGramFeed, GRAM_FRIENDS_FEED, GramFeedPage, GramPost, GramPostUpdate, LocalizeText, sendGramLike } from '../../../api';
 import { DraggableWindow, DraggableWindowPosition, LayoutAvatarImageView } from '../../../common';

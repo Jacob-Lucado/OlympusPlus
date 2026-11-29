@@ -4,7 +4,7 @@ import {
     CallForHelpFromIMMessageComposer,
     CallForHelpFromPhotoMessageComposer,
     CallForHelpMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC } from 'react';
 import { GetRoomSession, LocalizeText, ReportType, SendMessageComposer } from '../../../api';
 import { Text } from '../../../common';

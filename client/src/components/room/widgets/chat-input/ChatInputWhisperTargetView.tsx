@@ -1,4 +1,4 @@
-import { GetSessionDataManager } from '@olympus/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import * as Popover from '@radix-ui/react-popover';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { FaSearch } from 'react-icons/fa';

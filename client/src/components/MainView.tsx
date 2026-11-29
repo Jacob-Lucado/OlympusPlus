@@ -6,7 +6,7 @@ import {
     ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomSessionEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useEffect, useState } from 'react';
 import { GetConfigurationValue, IsTouchDevice } from '../api';

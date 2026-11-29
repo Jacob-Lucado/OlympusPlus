@@ -1,4 +1,4 @@
-import { NitroLogger } from '@olympus/renderer';
+import { NitroLogger } from '@volt/renderer';
 import { ReactNode, Suspense, useLayoutEffect, useSyncExternalStore } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useStore } from 'zustand';

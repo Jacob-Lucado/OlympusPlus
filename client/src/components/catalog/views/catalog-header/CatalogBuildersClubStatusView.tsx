@@ -1,4 +1,4 @@
-import { GetTickerTime } from '@olympus/renderer';
+import { GetTickerTime } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { CatalogType, FriendlyTime, GetConfigurationValue, LocalizeText, localizeWithFallback } from '../../../../api';
 import { useCatalogData, useCatalogUiState } from '../../../../hooks';

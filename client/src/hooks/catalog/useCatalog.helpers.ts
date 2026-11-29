@@ -1,4 +1,4 @@
-import { NodeData, RoomControllerLevel, RoomObjectCategory, RoomObjectType } from '@olympus/renderer';
+import { NodeData, RoomControllerLevel, RoomObjectCategory, RoomObjectType } from '@volt/renderer';
 import { BuilderFurniPlaceableStatus, CatalogNode, CatalogPage, CatalogType, ICatalogNode, ICatalogPage, IPurchasableOffer } from '../../api';
 
 /**

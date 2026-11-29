@@ -7,12 +7,12 @@ import { isValidJsonMode } from './scripts/json-mode.mjs';
 import { creditsDigest } from './scripts/credits-digest.mjs';
 
 const legacyRendererRoot = resolve(import.meta.dirname, '..', 'renderer');
-const currentRendererRoot = resolve(import.meta.dirname, '..', 'Olympus-renderer');
+const currentRendererRoot = resolve(import.meta.dirname, '..', 'renderer');
 // Checkouts cloned before the repository was renamed still use the lowercase
 // folder, which tsconfig.json also points at. Linux is case sensitive, so the
 // previous name has to stay in the lookup chain or those checkouts resolve to
 // the legacy path and the config throws.
-const previousRendererRoot = resolve(import.meta.dirname, '..', 'olympus-renderer');
+const previousRendererRoot = resolve(import.meta.dirname, '..', 'volt-renderer');
 const rendererRoot = [currentRendererRoot, previousRendererRoot, legacyRendererRoot].find(existsSync) ?? legacyRendererRoot;
 
 // Game assets live outside the repo, in a sibling directory next to Olympus-UI.
@@ -62,7 +62,7 @@ const nitroAssetsServer = () => ({
 if(!existsSync(rendererRoot))
 {
     // Fail fast with a useful message instead of waiting for Rolldown to
-    // report "Failed to resolve import @olympus/renderer" deep
+    // report "Failed to resolve import @volt/renderer" deep
     // inside the bundle pass.
     throw new Error(
         '\n  Olympus Renderer SDK not found.\n\n' +
@@ -141,27 +141,29 @@ export default defineConfig({
             '~': resolve(import.meta.dirname, 'node_modules'),
             // Force the umbrella to the source index.ts. Without this,
             // node-module resolution (via the symlink at
-            // node_modules/@olympus/renderer -> ../olympus-renderer)
+            // node_modules/@volt/renderer -> ../olympus-renderer)
             // can land on the stale `dist/index.js` when one exists in
             // the renderer working tree — leaving the bundle with
             // pre-snapshot-pattern stubs and producing runtime errors
             // like "TypeError: (intermediate value)() is undefined"
             // when newer code calls getUserDataSnapshot() / .subscribe()
             // / NitroEventType.SESSION_DATA_UPDATED etc.
-            '@olympus/renderer': resolve(rendererRoot, 'index.ts'),
-            '@olympus/api': resolve(rendererRoot, 'packages/api/src/index.ts'),
-            '@olympus/assets': resolve(rendererRoot, 'packages/assets/src/index.ts'),
-            '@olympus/avatar': resolve(rendererRoot, 'packages/avatar/src/index.ts'),
-            '@olympus/camera': resolve(rendererRoot, 'packages/camera/src/index.ts'),
-            '@olympus/communication': resolve(rendererRoot, 'packages/communication/src/index.ts'),
-            '@olympus/configuration': resolve(rendererRoot, 'packages/configuration/src/index.ts'),
-            '@olympus/events': resolve(rendererRoot, 'packages/events/src/index.ts'),
-            '@olympus/localization': resolve(rendererRoot, 'packages/localization/src/index.ts'),
-            '@olympus/room': resolve(rendererRoot, 'packages/room/src/index.ts'),
-            '@olympus/session': resolve(rendererRoot, 'packages/session/src/index.ts'),
-            '@olympus/sound': resolve(rendererRoot, 'packages/sound/src/index.ts'),
-            '@olympus/utils/src': resolve(rendererRoot, 'packages/utils/src'),
-            '@olympus/utils': resolve(rendererRoot, 'packages/utils/src/index.ts'),
+            '@volt/renderer': resolve(import.meta.dirname, 'src/renderer.ts'),
+            '@volt-core': resolve(rendererRoot, 'index.ts'),
+            '@volt/api': resolve(rendererRoot, 'packages/api/src/index.ts'),
+            '@volt/assets': resolve(rendererRoot, 'packages/assets/src/index.ts'),
+            '@volt/avatar': resolve(rendererRoot, 'packages/avatar/src/index.ts'),
+            '@volt/camera': resolve(rendererRoot, 'packages/camera/src/index.ts'),
+            '@volt/communication': resolve(rendererRoot, 'packages/communication/src/index.ts'),
+            '@volt/configuration': resolve(rendererRoot, 'packages/configuration/src/index.ts'),
+            '@volt/events': resolve(rendererRoot, 'packages/events/src/index.ts'),
+            '@volt/localization': resolve(rendererRoot, 'packages/localization/src/index.ts'),
+            '@volt/room': resolve(rendererRoot, 'packages/room/src/index.ts'),
+            '@volt/session': resolve(rendererRoot, 'packages/session/src/index.ts'),
+            '@volt/sound': resolve(rendererRoot, 'packages/sound/src/index.ts'),
+            '@volt/utils/src': resolve(rendererRoot, 'packages/utils/src'),
+            '@volt/utils': resolve(rendererRoot, 'packages/utils/src/index.ts'),
+            '@volt/olympus': resolve(rendererRoot, 'packages/olympus/src/index.ts'),
             // Keep Pixi's exported registration entry ahead of the broad
             // package-directory alias, which would otherwise swallow this
             // subpath and resolve it to a directory that does not exist.
@@ -208,7 +210,7 @@ export default defineConfig({
                     if(norm.includes('@emoji-mart')) return 'vendor-emoji';
                     if(norm.includes('jodit') || norm.includes('@react-page')) return 'vendor-editor';
 
-                    if(id.includes('Olympus-renderer') || id.includes(`${ rendererRoot }`))
+                    if(id.includes('renderer') || id.includes(`${ rendererRoot }`))
                     {
                         // Heaviest renderer packages get their own chunks so
                         // pages that don't touch them (login flow, very early
@@ -217,12 +219,12 @@ export default defineConfig({
                         if(id.includes('/packages/communication/')) return 'olympus-renderer-comm';
                         if(id.includes('/packages/room/')) return 'olympus-renderer-room';
                         if(id.includes('/packages/assets/')) return 'olympus-renderer-assets';
-                        return 'olympus-renderer';
+                        return 'volt-renderer';
                     }
 
                     if(id.includes('node_modules'))
                     {
-                        if(id.includes('@olympus/renderer') || id.includes('renderer3')) return 'olympus-renderer';
+                        if(id.includes('@volt/renderer') || id.includes('renderer3')) return 'volt-renderer';
                         if(id.match(/\/react(-dom)?\/|\/scheduler\//) || id.includes('react-error-boundary')) return 'vendor-react';
                         if(id.includes('framer-motion')) return 'vendor-motion';
                         if(id.includes('@tanstack')) return 'vendor-query';

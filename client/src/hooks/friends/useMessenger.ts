@@ -18,7 +18,7 @@ import {
     RoomInviteErrorEvent,
     RoomInviteEvent,
     SendMessageComposer as SendMessageComposerPacket
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getPearPhoneApp } from '@/state/pearPhone';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';

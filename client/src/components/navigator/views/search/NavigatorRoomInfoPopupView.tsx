@@ -1,4 +1,4 @@
-import { GetSessionDataManager, RoomSettingsComposer, UpdateHomeRoomMessageComposer } from '@olympus/renderer';
+import { GetSessionDataManager, RoomSettingsComposer, UpdateHomeRoomMessageComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { FriendlyTime, GetConfigurationValue, GetGroupInformation, GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView, LayoutRoomThumbnailView, UserProfileIconView } from '../../../../common';

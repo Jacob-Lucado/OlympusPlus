@@ -1,4 +1,4 @@
-import { GetRoomEngine } from '@olympus/renderer';
+import { GetRoomEngine } from '@volt/renderer';
 
 export const GetRoomObjectScreenLocation = (roomId: number, objectId: number, category: number, canvasId = 1) => {
     const point = GetRoomEngine().getRoomObjectScreenLocation(roomId, objectId, category, canvasId);

@@ -1,3 +1,3 @@
-import { IEventDispatcher, NitroEvent } from '@olympus/renderer';
+import { IEventDispatcher, NitroEvent } from '@volt/renderer';
 
 export const DispatchEvent = (eventDispatcher: IEventDispatcher, event: NitroEvent) => eventDispatcher.dispatchEvent(event);

@@ -1,4 +1,4 @@
-import { GetSessionDataManager, RoomDataParser } from '@olympus/renderer';
+import { GetSessionDataManager, RoomDataParser } from '@volt/renderer';
 import { FC, KeyboardEvent, MouseEvent } from 'react';
 import { FaBell, FaEyeSlash, FaLock, FaUsers } from 'react-icons/fa';
 import { CreateRoomSession, DoorStateType, LocalizeText, localizeWithFallback, TryVisitRoom } from '../../../../api';

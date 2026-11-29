@@ -1,4 +1,4 @@
-import { CreateLinkEvent } from '@olympus/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 import { FC } from 'react';
 import { attemptItemPlacement, CatalogPageName, LocalizeText } from '../../../../api';
 import { Button, Column, LayoutGiftTagView, LayoutImage, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';

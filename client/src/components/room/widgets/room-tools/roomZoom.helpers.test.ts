@@ -1,4 +1,4 @@
-import { GetRoomEngine } from '@olympus/renderer';
+import { GetRoomEngine } from '@volt/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyRoomZoom, getRoomZoomLevel, getRoomZoomScale, stepRoomZoom } from './roomZoom.helpers';
 

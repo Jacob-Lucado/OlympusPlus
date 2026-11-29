@@ -1,4 +1,4 @@
-import { MouseEventType } from '@olympus/renderer';
+import { MouseEventType } from '@volt/renderer';
 import { FC, MouseEvent, useState } from 'react';
 import { attemptItemPlacement, GroupItem } from '../../../../api';
 import { classNames, InfiniteGrid } from '../../../../layout';

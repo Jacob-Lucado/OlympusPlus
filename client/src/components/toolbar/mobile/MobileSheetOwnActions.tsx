@@ -1,4 +1,4 @@
-import { RoomObjectVariable, RoomSessionDanceEvent } from '@olympus/renderer';
+import { RoomObjectVariable, RoomSessionDanceEvent } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { GetOwnRoomObject, GetSessionDataManager } from '../../../api';
 import { useNitroEvent, useRoom } from '../../../hooks';

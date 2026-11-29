@@ -1,4 +1,4 @@
-import { RECEPTION_IMAGE_CHUNK_BYTES, ReceptionImageResultEvent, ReceptionImagesEvent, ReceptionImagesRequestComposer, ReceptionImageUploadComposer } from '@olympus/renderer';
+import { RECEPTION_IMAGE_CHUNK_BYTES, ReceptionImageResultEvent, ReceptionImagesEvent, ReceptionImagesRequestComposer, ReceptionImageUploadComposer } from '@volt/renderer';
 import { codedError } from '../../api/badges/CustomBadgeApi';
 import { awaitNitroResponse } from '../../api/nitro-query/createNitroQuery';
 import type { ReceptionFolderListing } from './receptionImages';

@@ -8,7 +8,7 @@ import {
     ISoundVolumesSnapshot,
     IUserDataSnapshot,
     NitroEventType
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useMemo } from 'react';
 import { useExternalSnapshot } from '../events/useExternalSnapshot';
 

@@ -1,4 +1,4 @@
-import { WiredActionDefinition } from '@olympus/renderer';
+import { WiredActionDefinition } from '@volt/renderer';
 import { CSSProperties, FC, PropsWithChildren, ReactNode, useEffect } from 'react';
 import { GetWiredTimeLocale, LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';

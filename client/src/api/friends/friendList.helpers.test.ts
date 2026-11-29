@@ -1,4 +1,4 @@
-import { FriendParser } from '@olympus/renderer';
+import { FriendParser } from '@volt/renderer';
 import { describe, expect, it } from 'vitest';
 import { applyFriendListFragment, applyFriendListUpdate, findFriendsComingOnline } from './friendList.helpers';
 import { MessengerFriend } from './MessengerFriend';

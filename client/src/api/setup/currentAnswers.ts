@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 import type { SetupAnswers } from './buildSetupConfig';
 import type { SetupOverrides } from './setupApi';
 

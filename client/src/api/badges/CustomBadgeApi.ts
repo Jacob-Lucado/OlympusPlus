@@ -11,7 +11,7 @@ import {
     GetConfiguration,
     GetLocalizationManager,
     ICustomBadgeInfo
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { awaitNitroResponse } from '../nitro-query/createNitroQuery';
 
 export interface CustomBadgeRecord {

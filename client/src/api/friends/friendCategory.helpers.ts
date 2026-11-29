@@ -1,4 +1,4 @@
-import { FriendCategoryData } from '@olympus/renderer';
+import { FriendCategoryData } from '@volt/renderer';
 import { MessengerFriend } from './MessengerFriend';
 import { MessengerSettings } from './MessengerSettings';
 

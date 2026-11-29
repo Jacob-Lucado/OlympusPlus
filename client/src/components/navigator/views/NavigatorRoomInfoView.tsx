@@ -9,7 +9,7 @@ import {
     RoomSettingsComposer,
     ToggleStaffPickMessageComposer,
     UpdateHomeRoomMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaCamera, FaCog, FaFilter, FaFlag, FaHome, FaLink, FaRegStar, FaStar, FaThumbtack, FaTrophy, FaUserMinus, FaVectorSquare, FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
 import { DispatchUiEvent, GetGroupInformation, LocalizeText, localizeWithFallback, ReportType, SendMessageComposer } from '../../../api';

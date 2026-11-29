@@ -1,4 +1,4 @@
-import { BundleDiscountRuleset, BundleDiscountRulesetMessageEvent, GetBundleDiscountRulesetComposer } from '@olympus/renderer';
+import { BundleDiscountRuleset, BundleDiscountRulesetMessageEvent, GetBundleDiscountRulesetComposer } from '@volt/renderer';
 import { UseQueryResult } from '@tanstack/react-query';
 import { useNitroQuery } from '../../api/nitro-query';
 

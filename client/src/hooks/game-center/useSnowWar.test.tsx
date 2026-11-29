@@ -7,7 +7,7 @@ import {
     SnowWarInitArenaEvent,
     SnowWarStartLobbyCounterEvent,
     WeeklyCompetitiveLeaderboardEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { consumeSnowWarReturnRoom, setSnowWarReturnRoom } from '../../api/snowwar';

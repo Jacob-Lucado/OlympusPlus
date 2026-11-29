@@ -1,4 +1,4 @@
-import { AchievementData, GetLocalizationManager } from '@olympus/renderer';
+import { AchievementData, GetLocalizationManager } from '@volt/renderer';
 import { GetConfigurationValue } from '../nitro';
 import { IAchievementCategory } from './IAchievementCategory';
 

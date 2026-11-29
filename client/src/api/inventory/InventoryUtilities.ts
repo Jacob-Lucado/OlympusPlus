@@ -6,7 +6,7 @@ import {
     RoomObjectCategory,
     RoomObjectPlacementSource,
     RoomObjectType
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { SendMessageComposer } from '../nitro';
 import { FurniCategory } from './FurniCategory';
 import { GroupItem } from './GroupItem';

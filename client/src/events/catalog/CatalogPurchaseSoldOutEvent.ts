@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class CatalogPurchaseSoldOutEvent extends NitroEvent {
     public static SOLD_OUT: string = 'CPSOE_SOLD_OUT';

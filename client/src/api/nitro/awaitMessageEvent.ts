@@ -1,4 +1,4 @@
-import { GetCommunication, IMessageEvent } from '@olympus/renderer';
+import { GetCommunication, IMessageEvent } from '@volt/renderer';
 
 export interface AwaitMessageEventInit<T extends IMessageEvent, R = T> {
     timeoutMs?: number;

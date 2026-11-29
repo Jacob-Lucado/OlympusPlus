@@ -1,3 +1,3 @@
-import { GetCommunication, IMessageComposer } from '@olympus/renderer';
+import { GetCommunication, IMessageComposer } from '@volt/renderer';
 
 export const SendMessageComposer = (event: IMessageComposer<unknown[]>) => GetCommunication().connection.send(event);

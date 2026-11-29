@@ -1,4 +1,4 @@
-import { GetRoomEngine } from '@olympus/renderer';
+import { GetRoomEngine } from '@volt/renderer';
 
 export const GetRoomObjectBounds = (roomId: number, objectId: number, category: number, canvasId = 1) => {
     const rectangle = GetRoomEngine().getRoomObjectBoundingRectangle(roomId, objectId, category, canvasId);

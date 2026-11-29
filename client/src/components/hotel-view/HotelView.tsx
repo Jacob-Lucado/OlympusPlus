@@ -1,4 +1,4 @@
-import type { IHotelViewLandingScene, IHotelViewLandingSlot } from '@olympus/renderer';
+import type { IHotelViewLandingScene, IHotelViewLandingSlot } from '@volt/renderer';
 import {
     CreateLinkEvent,
     GetSessionDataManager,
@@ -8,7 +8,7 @@ import {
     HotelViewLandingSaveComposer,
     HotelViewLandingSaveSceneComposer,
     HotelViewLandingVoteComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { CSSProperties, FC, FormEvent, PointerEvent, useEffect, useRef, useState } from 'react';
 import { BrandText, GetConfigurationValue, SendMessageComposer } from '../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../common';

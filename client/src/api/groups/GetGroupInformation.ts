@@ -1,4 +1,4 @@
-import { GroupInformationComposer } from '@olympus/renderer';
+import { GroupInformationComposer } from '@volt/renderer';
 import { SendMessageComposer } from '../nitro';
 
 export function GetGroupInformation(groupId: number): void {

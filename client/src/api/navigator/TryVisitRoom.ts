@@ -1,4 +1,4 @@
-import { GetGuestRoomMessageComposer } from '@olympus/renderer';
+import { GetGuestRoomMessageComposer } from '@volt/renderer';
 import { SendMessageComposer } from '../nitro';
 
 export function TryVisitRoom(roomId: number): void {

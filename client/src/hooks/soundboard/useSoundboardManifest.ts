@@ -1,4 +1,4 @@
-import { loadGamedata } from '@olympus/renderer';
+import { loadGamedata } from '@volt/renderer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue } from '../../api';

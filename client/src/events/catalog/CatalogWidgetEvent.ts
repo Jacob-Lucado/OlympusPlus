@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class CatalogWidgetEvent extends NitroEvent {
     public static WIDGETS_INITIALIZED: string = 'CWE_CWE_WIDGETS_INITIALIZED';

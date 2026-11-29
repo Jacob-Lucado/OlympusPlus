@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, GetRoomEngine, GetSessionDataManager, ILinkEventTracker, IRareValue, RemoveLinkEventTracker } from '@olympus/renderer';
+import { AddLinkEventTracker, GetRoomEngine, GetSessionDataManager, ILinkEventTracker, IRareValue, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeFormattedNumber, LocalizeText } from '../../api';
 import { Column, Flex, LayoutCurrencyIcon, LayoutImage, Text } from '../../common';

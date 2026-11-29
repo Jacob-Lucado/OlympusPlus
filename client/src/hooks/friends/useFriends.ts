@@ -24,7 +24,7 @@ import {
     RequestFriendRoomsComposer,
     RequestOfflineMessagesComposer,
     SetRelationshipStatusComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {

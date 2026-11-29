@@ -7,7 +7,7 @@ import {
     RecycleItemsMessageComposer,
     RecyclerFinishedMessageEvent,
     RecyclerStatusMessageEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../../../api';
 import { useInventoryFurni, useMessageEvent } from '../../../../../../hooks';

@@ -1,4 +1,4 @@
-import { CreateFlatMessageComposer } from '@olympus/renderer';
+import { CreateFlatMessageComposer } from '@volt/renderer';
 import { FC, useMemo, useState } from 'react';
 import { FaCrown, FaHome, FaThLarge } from 'react-icons/fa';
 import { CreateLinkEvent, GetConfigurationValue, IRoomModel, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../api';

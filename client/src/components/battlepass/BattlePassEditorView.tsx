@@ -8,7 +8,7 @@ import {
     SaveBattlePassSeasonComposer,
     SaveBattlePassTasksComposer,
     SaveBattlePassTiersComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { FaPlus, FaTrash } from 'react-icons/fa';
 import { localizeWithFallback, SendMessageComposer } from '../../api';

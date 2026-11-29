@@ -1,4 +1,4 @@
-import { GroupInformationEvent, GroupInformationParser } from '@olympus/renderer';
+import { GroupInformationEvent, GroupInformationParser } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText } from '../../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../common';

@@ -1,4 +1,4 @@
-import { GetRenderer, GetTicker, NitroLogger, RoomPreviewer, TextureUtils } from '@olympus/renderer';
+import { GetRenderer, GetTicker, NitroLogger, RoomPreviewer, TextureUtils } from '@volt/renderer';
 import { FC, useEffect, useRef } from 'react';
 
 export const LayoutRoomPreviewerView: FC<{

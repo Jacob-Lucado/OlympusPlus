@@ -1,4 +1,4 @@
-import { ReceptionImagesRequestComposer, ReceptionImageUploadComposer } from '@olympus/renderer';
+import { ReceptionImagesRequestComposer, ReceptionImageUploadComposer } from '@volt/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SendMessageComposer } from '../../api/nitro/SendMessageComposer';
 import { mockEventDispatcher } from '../../olympus-renderer.mock';

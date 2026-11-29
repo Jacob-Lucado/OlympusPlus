@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 import { useEffect } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { LocalStorageKeys } from '../../api';

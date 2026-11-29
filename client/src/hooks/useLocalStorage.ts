@@ -1,4 +1,4 @@
-import { NitroLogger } from '@olympus/renderer';
+import { NitroLogger } from '@volt/renderer';
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import { GetLocalStorage, SetLocalStorage } from '../api';
 

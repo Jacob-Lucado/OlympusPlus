@@ -1,4 +1,4 @@
-import { CreateLinkEvent } from '@olympus/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 
 export function OpenMessengerChat(friendId: number = 0): void {
     if (friendId === 0) CreateLinkEvent('friends-messenger/toggle');

@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomObjectCategory } from '@olympus/renderer';
+import { GetRoomEngine, RoomObjectCategory } from '@volt/renderer';
 import { FC, ReactElement, useEffect, useMemo, useState } from 'react';
 import { IsOwnerOfFurniture, LocalizeText } from '../../../../api';
 import {

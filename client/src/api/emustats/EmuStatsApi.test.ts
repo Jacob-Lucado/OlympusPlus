@@ -1,4 +1,4 @@
-import { EmuStatsData, EmuStatsRequestComposer } from '@olympus/renderer';
+import { EmuStatsData, EmuStatsRequestComposer } from '@volt/renderer';
 import { describe, expect, it, vi } from 'vitest';
 import { mockEventDispatcher } from '../../olympus-renderer.mock';
 import { SendMessageComposer } from '../nitro/SendMessageComposer';

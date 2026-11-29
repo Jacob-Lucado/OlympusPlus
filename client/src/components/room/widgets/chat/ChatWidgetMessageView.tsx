@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@olympus/renderer';
+import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatBubbleMessage, GetConfigurationValue } from '../../../../api';
 import { UserIdentityView } from '../../../../common';

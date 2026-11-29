@@ -1,4 +1,4 @@
-import { RoomObjectVariable } from '@olympus/renderer';
+import { RoomObjectVariable } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { GetOwnRoomObject, LocalizeText } from '../../../api';
 import { Button, Text } from '../../../common';

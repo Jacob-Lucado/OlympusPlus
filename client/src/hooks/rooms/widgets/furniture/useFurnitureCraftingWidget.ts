@@ -11,7 +11,7 @@ import {
     GetRoomEngine,
     RoomEngineTriggerWidgetEvent,
     RoomWidgetEnum
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useState } from 'react';
 import { ICraftingIngredient, ICraftingRecipe, LocalizeText, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useNitroEvent } from '../../../events';

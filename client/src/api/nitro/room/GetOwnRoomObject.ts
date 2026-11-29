@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IRoomObjectController, RoomObjectCategory } from '@olympus/renderer';
+import { GetRoomEngine, GetSessionDataManager, IRoomObjectController, RoomObjectCategory } from '@volt/renderer';
 import { GetRoomSession } from '../session';
 
 export function GetOwnRoomObject(): IRoomObjectController {

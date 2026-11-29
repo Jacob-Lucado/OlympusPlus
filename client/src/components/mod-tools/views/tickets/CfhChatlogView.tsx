@@ -1,4 +1,4 @@
-import { CfhChatlogData, CfhChatlogEvent, GetCfhChatlogMessageComposer } from '@olympus/renderer';
+import { CfhChatlogData, CfhChatlogEvent, GetCfhChatlogMessageComposer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaSpinner } from 'react-icons/fa';
 import { LocalizeText, SendMessageComposer } from '../../../../api';

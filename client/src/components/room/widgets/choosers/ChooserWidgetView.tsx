@@ -1,4 +1,4 @@
-import { FurniturePickupAllComposer } from '@olympus/renderer';
+import { FurniturePickupAllComposer } from '@volt/renderer';
 import { FC, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { FaCheck, FaSearch } from 'react-icons/fa';
 import { chooserSelectionVisualizer, LocalizeText, RoomObjectItem, SendMessageComposer } from '../../../../api';

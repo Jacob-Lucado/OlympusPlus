@@ -13,7 +13,7 @@ const rendererMocks = vi.hoisted(() => {
     };
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     BadgeImageReadyEvent: class {
         public static IMAGE_READY = 'badge_image_ready';
     },

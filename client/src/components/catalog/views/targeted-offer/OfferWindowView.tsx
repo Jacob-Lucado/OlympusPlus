@@ -1,4 +1,4 @@
-import { GetTargetedOfferComposer, PurchaseTargetedOfferComposer, TargetedOfferData } from '@olympus/renderer';
+import { GetTargetedOfferComposer, PurchaseTargetedOfferComposer, TargetedOfferData } from '@volt/renderer';
 import { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import {
     clampTargetedOfferQuantity,

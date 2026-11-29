@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { Game2GameNotFoundMessageEvent, GameListMessageEvent } from '@olympus/renderer';
+import { Game2GameNotFoundMessageEvent, GameListMessageEvent } from '@volt/renderer';
 import { consumeSnowWarReturnRoom } from '../../api/snowwar';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

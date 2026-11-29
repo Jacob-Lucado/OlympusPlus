@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
     sprite: null as { offsetX: number; offsetY: number; texture: { source: object; width: number; height: number } } | null
 }));
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetRenderer: () => ({ texture: { getPixels: mocks.getPixels } }),
     GetRoomEngine: () => ({
         getRoomObject: () => ({ visualization: { getSprite: () => mocks.sprite } }),

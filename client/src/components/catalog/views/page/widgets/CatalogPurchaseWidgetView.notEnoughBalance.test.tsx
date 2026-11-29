@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CatalogPurchaseWidgetView } from './CatalogPurchaseWidgetView';
 
-vi.mock('@olympus/renderer', async (importOriginal) => ({
+vi.mock('@volt/renderer', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     GetLocalizationManager: () => ({ hasValue: () => false }),
     NotEnoughBalanceMessageEvent: class NotEnoughBalanceMessageEvent {}

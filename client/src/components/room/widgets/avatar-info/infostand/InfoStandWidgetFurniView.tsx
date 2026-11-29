@@ -16,7 +16,7 @@ import {
     SetObjectDataMessageComposer,
     SongInfoReceivedEvent,
     StringDataType
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaShoppingCart, FaUser } from 'react-icons/fa';
 import {

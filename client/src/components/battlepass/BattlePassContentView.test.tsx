@@ -25,8 +25,8 @@ vi.mock('../../api', async (importOriginal) => {
 });
 
 // Furni data as the hotel serves it: one floor item and one wall item, anything else is unknown.
-vi.mock('@olympus/renderer', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('@olympus/renderer')>()),
+vi.mock('@volt/renderer', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@volt/renderer')>()),
     GetSessionDataManager: () => ({
         getFloorItemDataByName: (name: string) => (name === 'throne' ? { id: 230, name: 'Trono' } : null),
         getWallItemDataByName: (name: string) => (name === 'poster' ? { id: 4001, name: 'Poster' } : null)

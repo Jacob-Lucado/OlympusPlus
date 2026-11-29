@@ -1,4 +1,4 @@
-import { ISoundboardSound } from '@olympus/renderer';
+import { ISoundboardSound } from '@volt/renderer';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 

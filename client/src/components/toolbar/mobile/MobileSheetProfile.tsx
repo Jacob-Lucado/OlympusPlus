@@ -1,4 +1,4 @@
-import { CatalogGroupsComposer, GetSessionDataManager } from '@olympus/renderer';
+import { CatalogGroupsComposer, GetSessionDataManager } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { FaChevronRight, FaStar, FaUsers } from 'react-icons/fa';
 import { AvatarInfoUser, CreateLinkEvent, GetConfigurationValue, GetGroupInformation, GetUserProfile, SendMessageComposer } from '../../../api';

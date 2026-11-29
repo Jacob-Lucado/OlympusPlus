@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, RoomEngineObjectEvent, RoomObjectVariable } from '@olympus/renderer';
+import { GetRoomEngine, GetSessionDataManager, RoomEngineObjectEvent, RoomObjectVariable } from '@volt/renderer';
 
 export function IsFurnitureSelectionDisabled(event: RoomEngineObjectEvent): boolean {
     let result = false;

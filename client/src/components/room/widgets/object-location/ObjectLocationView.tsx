@@ -1,4 +1,4 @@
-import { GetTicker } from '@olympus/renderer';
+import { GetTicker } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { GetRoomObjectBounds, GetRoomSession } from '../../../../api';
 import { BaseProps } from '../../../../common';

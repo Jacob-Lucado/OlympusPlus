@@ -1,4 +1,4 @@
-import { GetCommunication, MessageEvent } from '@olympus/renderer';
+import { GetCommunication, MessageEvent } from '@volt/renderer';
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useMessageEvent } from './useMessageEvent';

@@ -6,7 +6,7 @@ import {
     RoomEngineTriggerWidgetEvent,
     RoomObjectCategory,
     RoomObjectVariable
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useState } from 'react';
 import { IsOwnerOfFurniture, TryJoinGroup, TryVisitRoom } from '../../../../api';
 import { useMessageEvent, useNitroEvent } from '../../../events';

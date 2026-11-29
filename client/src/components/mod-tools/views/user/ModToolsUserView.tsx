@@ -4,7 +4,7 @@ import {
     ModeratorActionResultMessageEvent,
     ModeratorUserInfoData,
     ModeratorUserInfoEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FaBan, FaCommentDots, FaDoorOpen, FaEnvelope, FaExchangeAlt, FaExclamationTriangle, FaGavel, FaSync } from 'react-icons/fa';
 import { FriendlyTime, LocalizeText, SendMessageComposer } from '../../../../api';

@@ -1,4 +1,4 @@
-import { ConnectionStatePhase, IConnectionStateSnapshot } from '@olympus/renderer';
+import { ConnectionStatePhase, IConnectionStateSnapshot } from '@volt/renderer';
 
 type ReconnectSnapshot = Pick<IConnectionStateSnapshot, 'phase' | 'reconnectAttempt' | 'maxReconnectAttempts'>;
 

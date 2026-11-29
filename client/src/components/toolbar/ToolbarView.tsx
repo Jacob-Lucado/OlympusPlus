@@ -9,7 +9,7 @@ import {
     Queue,
     Wait,
     YouTubeRoomSettingsEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { motion, Variants } from 'framer-motion';
 import { CSSProperties, FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {

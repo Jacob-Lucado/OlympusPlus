@@ -8,7 +8,7 @@ import {
     BadgeAdminUploadComposer,
     IBadgeAdminEntry,
     IBadgeAdminPage
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { awaitNitroResponse } from '../nitro-query/createNitroQuery';
 import { BadgeRarityKey, fetchBadgeLeaderboard } from './BadgeLeaderboardApi';
 import { base64ToBytes, CodedError, codedError, CUSTOM_BADGE_HEIGHT, CUSTOM_BADGE_WIDTH } from './CustomBadgeApi';

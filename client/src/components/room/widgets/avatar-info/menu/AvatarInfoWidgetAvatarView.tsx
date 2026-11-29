@@ -1,4 +1,4 @@
-import { RoomObjectCategory } from '@olympus/renderer';
+import { RoomObjectCategory } from '@volt/renderer';
 import { FC } from 'react';
 import { AvatarInfoUser } from '../../../../../api';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';

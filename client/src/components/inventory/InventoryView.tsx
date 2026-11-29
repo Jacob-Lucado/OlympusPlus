@@ -10,7 +10,7 @@ import {
     RoomEngineObjectPlacedEvent,
     RoomPreviewer,
     RoomSessionEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { IconType } from 'react-icons';
 import { FaCouch, FaCube, FaPaw, FaRobot, FaStar } from 'react-icons/fa';

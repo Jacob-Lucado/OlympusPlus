@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetGuestRoomResultEvent, GetRoomEngine, RateFlatMessageComposer, RoomEngineEvent, RoomGeometry } from '@olympus/renderer';
+import { CreateLinkEvent, GetGuestRoomResultEvent, GetRoomEngine, RateFlatMessageComposer, RoomEngineEvent, RoomGeometry } from '@volt/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetLocalStorage, LocalizeText, SendMessageComposer, SetLocalStorage, TryVisitRoom } from '../../../../api';

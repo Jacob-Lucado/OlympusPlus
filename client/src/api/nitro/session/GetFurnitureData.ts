@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IFurnitureData } from '@olympus/renderer';
+import { GetSessionDataManager, IFurnitureData } from '@volt/renderer';
 import { ProductTypeEnum } from '../../catalog';
 
 export function GetFurnitureData(furniClassId: number, productType: string): IFurnitureData {

@@ -1,4 +1,4 @@
-import { IRoomCameraWidgetEffect, IRoomCameraWidgetSelectedEffect } from '@olympus/renderer';
+import { IRoomCameraWidgetEffect, IRoomCameraWidgetSelectedEffect } from '@volt/renderer';
 import { FC } from 'react';
 import { CameraPictureThumbnail } from '../../../../../api';
 import { CameraWidgetEffectListItemView } from './CameraWidgetEffectListItemView';

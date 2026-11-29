@@ -1,4 +1,4 @@
-import { GetCommunication, IConnectionStateSnapshot, NitroEventType } from '@olympus/renderer';
+import { GetCommunication, IConnectionStateSnapshot, NitroEventType } from '@volt/renderer';
 import { useCallback, useState } from 'react';
 import { useNitroEvent } from './useNitroEvent';
 

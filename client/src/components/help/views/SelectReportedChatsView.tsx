@@ -1,4 +1,4 @@
-import { RoomObjectType } from '@olympus/renderer';
+import { RoomObjectType } from '@volt/renderer';
 import { FC, useMemo, useState } from 'react';
 import { ChatEntryType, IChatEntry, LocalizeText, ReportState, ReportType } from '../../../api';
 import { Text } from '../../../common';

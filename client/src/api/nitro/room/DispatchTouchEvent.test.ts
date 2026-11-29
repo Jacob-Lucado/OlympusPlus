@@ -8,7 +8,7 @@ let selectedData: { id: number; category: number; operation: string } = null;
 let ghostLocation: { x: number; y: number; z: number } = null;
 let tileUnderPointer: { x: number; y: number; z: number } = null;
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetRoomEngine: () => ({
         activeRoomId: 7,
         dispatchMouseEvent: (...args: unknown[]) => {

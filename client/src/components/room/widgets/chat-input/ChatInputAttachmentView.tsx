@@ -1,5 +1,5 @@
 import * as Popover from '@radix-ui/react-popover';
-import { SaveVoiceMessageComposer, SendChatGifComposer } from '@olympus/renderer';
+import { SaveVoiceMessageComposer, SendChatGifComposer } from '@volt/renderer';
 import { FC, useCallback, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { ChatGifPickerView } from './ChatGifPickerView';

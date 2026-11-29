@@ -1,4 +1,4 @@
-import { NavigatorSearchResultList, NavigatorSearchSaveComposer } from '@olympus/renderer';
+import { NavigatorSearchResultList, NavigatorSearchSaveComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { FaArrowLeft, FaArrowRight, FaChevronDown, FaChevronRight, FaList, FaThLarge } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback, NavigatorSearchResultViewDisplayMode, SendMessageComposer } from '../../../../api';

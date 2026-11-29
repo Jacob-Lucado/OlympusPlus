@@ -1,4 +1,4 @@
-import { GetSessionDataManager } from '@olympus/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import { FC } from 'react';
 import { GetConfigurationValue, isSafeExternalUrl, LocalizeText, ReportType } from '../../../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../common';

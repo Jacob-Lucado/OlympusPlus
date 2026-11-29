@@ -1,4 +1,4 @@
-import { OpenMysteryTrophyMessageComposer } from '@olympus/renderer';
+import { OpenMysteryTrophyMessageComposer } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { Button, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';

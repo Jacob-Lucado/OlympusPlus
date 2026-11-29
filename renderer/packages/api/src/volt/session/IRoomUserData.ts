@@ -26,4 +26,15 @@ export interface IRoomUserData
     isModerator: boolean;
     roomEntryMethod: string;
     roomEntryTeleportId: number;
+    nickIcon: string;
+    prefixText: string;
+    prefixColor: string;
+    prefixIcon: string;
+    prefixEffect: string;
+    prefixFont: string;
+    displayOrder: string;
+    background: number;
+    stand: number;
+    overlay: number;
+    cardBackground: number;
 }

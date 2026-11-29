@@ -1,4 +1,4 @@
-import { AvatarAction, AvatarScaleType, AvatarSetType, GetAvatarRenderManager } from '@olympus/renderer';
+import { AvatarAction, AvatarScaleType, AvatarSetType, GetAvatarRenderManager } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
 import { LayoutAvatarImageView } from '../../../../common';
 

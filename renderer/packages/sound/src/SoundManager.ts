@@ -257,4 +257,30 @@ export class SoundManager implements ISoundManager
 
         return this._volumesSnapshot;
     }
+
+    private _soundboard: HTMLAudioElement | null = null;
+
+    // Soundboard clips play one at a time at the furni volume.
+    public playSoundboard(url: string): Promise<boolean>
+    {
+        this.stopSoundboard();
+
+        if(!url || (typeof Audio === 'undefined')) return Promise.resolve(false);
+
+        const audio = new Audio(url);
+
+        audio.volume = Math.max(0, Math.min(1, this._volumeFurni));
+        this._soundboard = audio;
+
+        return audio.play().then(() => true, () => false);
+    }
+
+    public stopSoundboard(): void
+    {
+        if(!this._soundboard) return;
+
+        this._soundboard.pause();
+        this._soundboard.src = '';
+        this._soundboard = null;
+    }
 }

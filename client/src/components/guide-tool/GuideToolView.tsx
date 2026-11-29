@@ -15,7 +15,7 @@ import {
     PerkAllowancesMessageEvent,
     PerkEnum,
     RemoveLinkEventTracker
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GuideSessionState, GuideToolMessage, GuideToolMessageGroup, LocalizeText, SendMessageComposer } from '../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../common';

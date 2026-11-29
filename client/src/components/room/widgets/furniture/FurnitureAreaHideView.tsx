@@ -1,4 +1,4 @@
-import { GetRoomEngine } from '@olympus/renderer';
+import { GetRoomEngine } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Button, Column, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';

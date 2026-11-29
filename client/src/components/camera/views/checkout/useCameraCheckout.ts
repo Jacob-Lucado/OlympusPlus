@@ -11,7 +11,7 @@ import {
     PublishPhotoMessageComposer,
     PurchasePhotoMessageComposer,
     ToolbarIconEnum
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { RefObject, useCallback, useEffect, useMemo, useState } from 'react';
 import { GetConfigurationValue, LocalizeText, OpenUrl, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useNotification, usePurse } from '../../../../hooks';

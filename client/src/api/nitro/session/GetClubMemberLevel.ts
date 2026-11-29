@@ -1,4 +1,4 @@
-import { GetSessionDataManager, HabboClubLevelEnum } from '@olympus/renderer';
+import { GetSessionDataManager, HabboClubLevelEnum } from '@volt/renderer';
 import { GetConfigurationValue } from '../GetConfigurationValue';
 
 export function GetClubMemberLevel(): number {

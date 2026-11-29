@@ -8,7 +8,7 @@ import {
     ScrGetKickbackInfoMessageComposer,
     ScrKickbackData,
     ScrSendKickbackInfoMessageEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { ClubStatus, FriendlyTime, GetClubBadge, GetConfigurationValue, GetHotelName, LocalizeText, SanitizeHtml, SendMessageComposer } from '../../api';

@@ -1,4 +1,4 @@
-import { FollowFriendMessageComposer, GetSessionDataManager } from '@olympus/renderer';
+import { FollowFriendMessageComposer, GetSessionDataManager } from '@volt/renderer';
 import { FC, KeyboardEvent, UIEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { FaArrowLeft, FaCopy, FaExclamationTriangle, FaSearch, FaTimes, FaUsers } from 'react-icons/fa';
 import { CopyToClipboard, GetUserProfile, LocalizeText, MessengerConversation, MessengerMessage, MessengerThread, MessengerThreadChat, ReportType, SendMessageComposer, selectConversations, selectMessages } from '../../../../api';

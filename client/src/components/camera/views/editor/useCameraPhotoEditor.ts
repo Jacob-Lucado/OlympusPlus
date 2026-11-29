@@ -4,7 +4,7 @@ import {
     IRoomCameraWidgetSelectedEffect,
     NitroLogger,
     RoomCameraWidgetSelectedEffect
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CameraEditorTabs, CameraPicture, CameraPictureThumbnail, GetHotelName } from '../../../../api';
 

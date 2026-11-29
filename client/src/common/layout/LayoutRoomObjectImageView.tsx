@@ -1,4 +1,4 @@
-import { GetRoomEngine, TextureUtils, Vector3d } from '@olympus/renderer';
+import { GetRoomEngine, TextureUtils, Vector3d } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useMemo, useRef, useState } from 'react';
 import { Base, BaseProps } from '../Base';
 

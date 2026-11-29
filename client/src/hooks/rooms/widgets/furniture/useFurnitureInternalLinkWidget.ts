@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@olympus/renderer';
+import { CreateLinkEvent, GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@volt/renderer';
 import { useNitroEvent } from '../../../events';
 
 const INTERNALLINK = 'internalLink';

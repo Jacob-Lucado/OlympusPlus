@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { AddLinkEventTracker, GetRoomEngine, RoomGeometry } from '@olympus/renderer';
+import { AddLinkEventTracker, GetRoomEngine, RoomGeometry } from '@volt/renderer';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAchievements, useCamera, useNitroEvent, useNotification, useRoom } from '../../hooks';

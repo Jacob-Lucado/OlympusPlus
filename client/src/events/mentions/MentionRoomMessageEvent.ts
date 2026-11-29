@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 /* A mention said in another room, shown as a bubble in the room the target is in. */
 export class MentionRoomMessageEvent extends NitroEvent {

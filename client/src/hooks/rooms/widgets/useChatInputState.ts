@@ -1,4 +1,4 @@
-import { RoomEngineObjectEvent, RoomObjectCategory, RoomSessionChatEvent } from '@olympus/renderer';
+import { RoomEngineObjectEvent, RoomObjectCategory, RoomSessionChatEvent } from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { useNitroEvent } from '../../events';
 import { useObjectSelectedEvent } from '../engine';

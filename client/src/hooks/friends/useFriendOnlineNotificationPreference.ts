@@ -1,4 +1,4 @@
-import { UserSettingsEvent, UserSettingsOnlineIndicatorComposer } from '@olympus/renderer';
+import { UserSettingsEvent, UserSettingsOnlineIndicatorComposer } from '@volt/renderer';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { LocalStorageKeys, MessengerFriend, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';

@@ -1,4 +1,4 @@
-import { GroupBadgePartsComposer, GroupBuyComposer, GroupBuyDataComposer, GroupBuyDataEvent } from '@olympus/renderer';
+import { GroupBadgePartsComposer, GroupBuyComposer, GroupBuyDataComposer, GroupBuyDataEvent } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaUsers } from 'react-icons/fa';
 import { HasHabboClub, IGroupData, LocalizeText, SendMessageComposer } from '../../../api';

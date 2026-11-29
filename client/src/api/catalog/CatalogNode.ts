@@ -1,4 +1,4 @@
-import { NodeData } from '@olympus/renderer';
+import { NodeData } from '@volt/renderer';
 import { ICatalogNode } from './ICatalogNode';
 
 export class CatalogNode implements ICatalogNode {

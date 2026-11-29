@@ -15,7 +15,7 @@ const requests: PetImageRequest[] = [];
 // follows through the listener, so the tests drive both branches.
 let nextResultId = 0;
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetRoomEngine: () => ({
         getRoomObjectPetImage: (
             typeId: number,

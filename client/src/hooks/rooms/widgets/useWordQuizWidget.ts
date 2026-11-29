@@ -1,4 +1,4 @@
-import { AvatarAction, GetRoomEngine, IQuestion, RoomSessionWordQuizEvent } from '@olympus/renderer';
+import { AvatarAction, GetRoomEngine, IQuestion, RoomSessionWordQuizEvent } from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { VoteValue } from '../../../api';
 import { useNitroEvent } from '../../events';

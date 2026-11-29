@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class CatalogEvent extends NitroEvent {
     public static SHOW_CATALOG: string = 'CE_SHOW_CATALOG';

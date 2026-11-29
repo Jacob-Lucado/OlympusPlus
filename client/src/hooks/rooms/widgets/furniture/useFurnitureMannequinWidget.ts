@@ -7,7 +7,7 @@ import {
     HabboClubLevelEnum,
     RoomEngineTriggerWidgetEvent,
     RoomObjectVariable
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useState } from 'react';
 import { MannequinUtilities, SendMessageComposer } from '../../../../api';
 import { useNitroEvent } from '../../../events';

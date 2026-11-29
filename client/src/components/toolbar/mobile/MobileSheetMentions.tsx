@@ -1,4 +1,4 @@
-import { MarkMentionsReadComposer, RequestMentionsComposer } from '@olympus/renderer';
+import { MarkMentionsReadComposer, RequestMentionsComposer } from '@volt/renderer';
 import { FC, useEffect, useMemo } from 'react';
 import { getMentionDateGroup, IMentionEntry, MentionDateGroup, SendMessageComposer } from '../../../api';
 import { useMentionActions, useMentionsSnapshot } from '../../../hooks';

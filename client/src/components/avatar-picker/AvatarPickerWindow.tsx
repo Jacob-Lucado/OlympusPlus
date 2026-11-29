@@ -1,4 +1,4 @@
-import { AvatarDirectionAngle, GetSessionDataManager } from '@olympus/renderer';
+import { AvatarDirectionAngle, GetSessionDataManager } from '@volt/renderer';
 import { ChangeEvent, FC, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaSearch } from 'react-icons/fa';
 import { localizeWithFallback } from '../../api';

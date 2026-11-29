@@ -24,7 +24,7 @@ afterEach(() => {
     mocks.showInspectButton = false;
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     CreateLinkEvent: mocks.createLinkEvent,
     FlatControllerAddedEvent: class {},
     FlatControllerRemovedEvent: class {},

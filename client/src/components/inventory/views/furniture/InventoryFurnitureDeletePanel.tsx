@@ -1,4 +1,4 @@
-import { DeleteItemMessageComposer } from '@olympus/renderer';
+import { DeleteItemMessageComposer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaTrashAlt } from 'react-icons/fa';
 import { GroupItem, LocalizeText, SendMessageComposer } from '../../../../api';

@@ -7,7 +7,7 @@ import {
     ModMessageMessageComposer,
     ModMuteMessageComposer,
     ModTradingLockMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useMemo, useRef, useState } from 'react';
 import { FaBan, FaBolt, FaEnvelope, FaExclamationTriangle, FaGavel, FaHistory, FaUserSlash, FaVolumeMute } from 'react-icons/fa';
 import { ISelectedUser, LocalizeText, ModActionDefinition, NotificationAlertType, SendMessageComposer } from '../../../../api';

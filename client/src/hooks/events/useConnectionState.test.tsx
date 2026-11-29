@@ -1,4 +1,4 @@
-import { GetCommunication, IConnectionStateSnapshot, NitroEventType } from '@olympus/renderer';
+import { GetCommunication, IConnectionStateSnapshot, NitroEventType } from '@volt/renderer';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearMockEventDispatcher, mockEventDispatcher } from '../../olympus-renderer.mock';

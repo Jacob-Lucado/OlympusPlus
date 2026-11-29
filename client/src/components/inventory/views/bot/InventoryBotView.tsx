@@ -1,4 +1,4 @@
-import { IRoomSession, RoomPreviewer } from '@olympus/renderer';
+import { IRoomSession, RoomPreviewer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaCube } from 'react-icons/fa';
 import { attemptBotPlacement, IBotItem, LocalizeText, PREVIEW_FLOOR_ANCHOR, UnseenItemCategory } from '../../../../api';

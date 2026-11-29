@@ -5,7 +5,7 @@ import {
     RedeemItemClothingComposer,
     RoomObjectCategory,
     UserFigureComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { BuildPurchasableClothingFigure, GetFurnitureDataForRoomObject, LocalizeText, SendMessageComposer } from '../../../../../api';
 import { Button, Column, LayoutAvatarImageView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../../common';

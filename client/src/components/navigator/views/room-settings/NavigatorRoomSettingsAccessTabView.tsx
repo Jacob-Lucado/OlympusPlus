@@ -1,4 +1,4 @@
-import { RoomDataParser } from '@olympus/renderer';
+import { RoomDataParser } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { IRoomData, LocalizeText } from '../../../../api';
 import { NavigatorRoomSettingsSectionView } from './NavigatorRoomSettingsSectionView';

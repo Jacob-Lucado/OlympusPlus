@@ -8,7 +8,7 @@ import {
     ILinkEventTracker,
     RemoveLinkEventTracker,
     RequestBattlePassComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useState } from 'react';
 import { FaCog } from 'react-icons/fa';
 import { localizeWithFallback, SendMessageComposer } from '../../api';

@@ -15,7 +15,7 @@ import {
     GroupRemoveMemberComposer,
     ILinkEventTracker,
     RemoveLinkEventTracker
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { FaCheck, FaChevronLeft, FaChevronRight, FaCrown, FaSearch, FaTimes, FaUserMinus, FaUserShield } from 'react-icons/fa';
 import { GetUserProfile, LocalizeText, SendMessageComposer } from '../../../api';

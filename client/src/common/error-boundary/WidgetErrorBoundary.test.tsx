@@ -1,12 +1,12 @@
 /* @vitest-environment jsdom */
 
-import { NitroLogger } from '@olympus/renderer';
+import { NitroLogger } from '@volt/renderer';
 import { cleanup, render, screen } from '@testing-library/react';
 import { FC } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WidgetErrorBoundary } from './WidgetErrorBoundary';
 
-// `import { NitroLogger } from '@olympus/renderer'` resolves to
+// `import { NitroLogger } from '@volt/renderer'` resolves to
 // `src/olympus-renderer.mock.ts` via the alias in vitest.config.mts.
 // The SUT imports the same path, so both reach the same vi.fn instance.
 

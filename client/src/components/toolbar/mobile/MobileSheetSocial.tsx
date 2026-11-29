@@ -1,4 +1,4 @@
-import { GetSessionDataManager, HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent, SendRoomInviteComposer } from '@olympus/renderer';
+import { GetSessionDataManager, HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent, SendRoomInviteComposer } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FaLocationArrow, FaPaperPlane, FaRegCommentDots } from 'react-icons/fa';
 import { GetRoomSession, GetUserProfile, MessengerFriend, OpenMessengerChat, SendMessageComposer } from '../../../api';

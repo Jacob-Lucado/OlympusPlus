@@ -1,4 +1,4 @@
-import { IFurnitureData, RoomObjectCategory } from '@olympus/renderer';
+import { IFurnitureData, RoomObjectCategory } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FurniCategory, GetFurnitureDataForRoomObject, LocalizeText } from '../../../../../api';
 import { Button, Column, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../../common';

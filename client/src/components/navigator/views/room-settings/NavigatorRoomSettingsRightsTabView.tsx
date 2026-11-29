@@ -6,7 +6,7 @@ import {
     RoomGiveRightsComposer,
     RoomTakeRightsComposer,
     RoomUsersWithRightsComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { IRoomData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { UserProfileIconView } from '../../../../common';

@@ -1,4 +1,4 @@
-import { FriendCategoryData } from '@olympus/renderer';
+import { FriendCategoryData } from '@volt/renderer';
 import { FC, MouseEvent, useEffect, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Button, Column, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../common';

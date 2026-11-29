@@ -1,4 +1,4 @@
-import { IssueMessageData, ReleaseIssuesMessageComposer } from '@olympus/renderer';
+import { IssueMessageData, ReleaseIssuesMessageComposer } from '@volt/renderer';
 import { FC, useRef } from 'react';
 import { FaClock, FaInbox, FaSignOutAlt, FaTools, FaUser } from 'react-icons/fa';
 import { GetIssueCategoryName, LocalizeText, SendMessageComposer } from '../../../../api';

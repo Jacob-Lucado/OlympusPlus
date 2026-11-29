@@ -1,4 +1,4 @@
-import { IRoomPreviewAnchor } from '@olympus/renderer';
+import { IRoomPreviewAnchor } from '@volt/renderer';
 
 /**
  * Where the room sits in a previewer drawn over the fixed stage picture

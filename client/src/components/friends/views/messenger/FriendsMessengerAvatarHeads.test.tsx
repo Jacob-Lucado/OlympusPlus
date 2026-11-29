@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { AddLinkEventTracker, GetAvatarRenderManager, GetSessionDataManager } from '@olympus/renderer';
+import { AddLinkEventTracker, GetAvatarRenderManager, GetSessionDataManager } from '@volt/renderer';
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MessengerFriend, MessengerThread, MessengerThreadChat } from '../../../../api';

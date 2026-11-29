@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, ILinkEventTracker, IWheelPrize, RemoveLinkEventTracker } from '@olympus/renderer';
+import { AddLinkEventTracker, ILinkEventTracker, IWheelPrize, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, TransitionEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText } from '../../api';
 import { LayoutAvatarImageView, LayoutCurrencyIcon } from '../../common';

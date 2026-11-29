@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 
 export interface PetDefinition {
     id: number;

@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomEngineObjectEvent, RoomObjectCategory, WiredFeatureCapabilitiesComposer, WiredFurniOpacityEvent } from '@olympus/renderer';
+import { GetRoomEngine, RoomEngineObjectEvent, RoomObjectCategory, WiredFeatureCapabilitiesComposer, WiredFurniOpacityEvent } from '@volt/renderer';
 import { useEffect, useRef } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent, useNitroEvent } from '../events';

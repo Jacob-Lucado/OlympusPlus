@@ -22,8 +22,8 @@ import {
 const createLinkEvent = vi.fn();
 const { dispatchUiEvent } = vi.hoisted(() => ({ dispatchUiEvent: vi.fn() }));
 
-vi.mock('@olympus/renderer', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('@olympus/renderer')>();
+vi.mock('@volt/renderer', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@volt/renderer')>();
 
     return { ...actual, CreateLinkEvent: (link: string) => createLinkEvent(link) };
 });

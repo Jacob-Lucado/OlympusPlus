@@ -1,4 +1,4 @@
-import { HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent } from '@olympus/renderer';
+import { HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent } from '@volt/renderer';
 import { FC, FormEvent, useState } from 'react';
 import { LocalizeText, OpenMessengerChat, SendMessageComposer } from '../../../../api';
 import { LayoutAvatarImageView, UserProfileIconView } from '../../../../common';

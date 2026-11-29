@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager, StringDataType } from '@olympus/renderer';
+import { CreateLinkEvent, GetSessionDataManager, StringDataType } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { Button, Flex } from '../../../../../common';

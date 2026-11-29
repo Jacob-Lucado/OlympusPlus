@@ -144,4 +144,17 @@ export class GroupSettingsParser implements IMessageParser
     {
         return this._membersCount;
     }
+
+    // Fields the interface reads that PlusEMU does not send itself; the plugin fills them in.
+    private _hasForum: boolean = false;
+
+    public get hasForum(): boolean
+    {
+        return this._hasForum;
+    }
+
+    public set hasForum(value: boolean)
+    {
+        this._hasForum = value;
+    }
 }

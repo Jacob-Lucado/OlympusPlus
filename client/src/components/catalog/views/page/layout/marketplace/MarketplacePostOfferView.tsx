@@ -1,4 +1,4 @@
-import { MakeMultipleOffersMessageComposer, MakeOfferMessageComposer } from '@olympus/renderer';
+import { MakeMultipleOffersMessageComposer, MakeOfferMessageComposer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { clampOfferAmount, FurnitureItem, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../../../api';
 import { Button, Column, Grid, LayoutFurniImageView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../../../common';

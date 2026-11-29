@@ -1,4 +1,4 @@
-import { GetAvatarRenderManager, GetRoomContentLoader, GetRoomEngine, GetSessionDataManager, RoomContentLoadedEvent, Vector3d } from '@olympus/renderer';
+import { GetAvatarRenderManager, GetRoomContentLoader, GetRoomEngine, GetSessionDataManager, RoomContentLoadedEvent, Vector3d } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { FurniCategory, GetPreviewResolution, GetProductIconUrl, IProduct, Offer, PREVIEW_FLOOR_ANCHOR, PREVIEW_WALL_ANCHOR, ProductTypeEnum } from '../../../../../api';
 import { AutoGrid, Column, LayoutGridItem, LayoutRoomPreviewerView } from '../../../../../common';

@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@olympus/renderer';
+import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { ChangeEvent, CSSProperties, FC, FormEvent, useEffect, useRef, useState } from 'react';
 import {
     BADGE_ADMIN_MAX_CODE_LENGTH,

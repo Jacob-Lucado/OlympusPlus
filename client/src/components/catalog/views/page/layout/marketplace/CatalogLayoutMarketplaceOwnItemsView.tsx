@@ -8,7 +8,7 @@ import {
     MarketplaceClearOwnHistoryResultEvent,
     MarketplaceOwnOffersEvent,
     RedeemMarketplaceOfferCreditsMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, MarketPlaceOfferState, MarketplaceOfferData, NotificationAlertType, SendMessageComposer } from '../../../../../../api';
 import { Button, Column, Flex, Text } from '../../../../../../common';

@@ -1,4 +1,4 @@
-import { GetRoomEngine, SellablePetPaletteData } from '@olympus/renderer';
+import { GetRoomEngine, SellablePetPaletteData } from '@volt/renderer';
 import { GetConfigurationValue } from '../nitro';
 import { ICatalogNode } from './ICatalogNode';
 import { IProduct } from './IProduct';

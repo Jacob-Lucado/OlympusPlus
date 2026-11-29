@@ -1,4 +1,4 @@
-import { ChatRecordData, GetRoomChatlogMessageComposer, RoomChatlogEvent } from '@olympus/renderer';
+import { ChatRecordData, GetRoomChatlogMessageComposer, RoomChatlogEvent } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaSpinner } from 'react-icons/fa';
 import { LocalizeText, SendMessageComposer } from '../../../../api';

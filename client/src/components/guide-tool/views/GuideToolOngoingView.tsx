@@ -5,7 +5,7 @@ import {
     GuideSessionMessageMessageComposer,
     GuideSessionRequesterRoomMessageEvent,
     GuideSessionResolvedMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../api';
 import { Button, Column, Flex, LayoutAvatarImageView, Text } from '../../../common';

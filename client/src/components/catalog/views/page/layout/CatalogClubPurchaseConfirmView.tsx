@@ -1,4 +1,4 @@
-import { ClubOfferData } from '@olympus/renderer';
+import { ClubOfferData } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../../../api';
 import { LayoutCurrencyIcon, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../../common';

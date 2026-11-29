@@ -1,4 +1,4 @@
-import { BotRemoveComposer } from '@olympus/renderer';
+import { BotRemoveComposer } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { AvatarInfoRentableBot, BotSkillsEnum, LocalizeText, SendMessageComposer } from '../../../../../api';

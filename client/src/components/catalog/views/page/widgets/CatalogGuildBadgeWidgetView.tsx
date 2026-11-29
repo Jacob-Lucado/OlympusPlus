@@ -1,4 +1,4 @@
-import { StringDataType } from '@olympus/renderer';
+import { StringDataType } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { BaseProps, LayoutBadgeImageView } from '../../../../../common';
 import { useCatalogData, useCatalogUiState } from '../../../../../hooks';

@@ -1,4 +1,4 @@
-import { AddLinkEventTracker } from '@olympus/renderer';
+import { AddLinkEventTracker } from '@volt/renderer';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { GameUnloadedMessageComposer } from '@olympus/renderer';
+import { GameUnloadedMessageComposer } from '@volt/renderer';
 import { fireEvent, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameStageView } from './GameStageView';

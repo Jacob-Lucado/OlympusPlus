@@ -1,4 +1,4 @@
-import { EditEventMessageComposer } from '@olympus/renderer';
+import { EditEventMessageComposer } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../../api';
 import { Button, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../../common';

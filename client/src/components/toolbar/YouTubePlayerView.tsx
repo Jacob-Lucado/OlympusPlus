@@ -5,7 +5,7 @@ import {
     YouTubeRoomSettingsEvent,
     YouTubeRoomWatchersEvent,
     YouTubeRoomWatchingComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { CopyToClipboard, GetRoomSession, getYoutubeRoomEnabled, LocalizeText, localizeWithFallback, SendMessageComposer, YoutubeVideoPlaybackStateEnum } from '../../api';
 import { LayoutAvatarImageView, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../common';

@@ -1,4 +1,4 @@
-import { DprResolutionMode, DprScaleModeSetting } from '@olympus/renderer';
+import { DprResolutionMode, DprScaleModeSetting } from '@volt/renderer';
 
 export const DEFAULT_RESOLUTION_MODE: DprResolutionMode = 'ceil';
 

@@ -1,4 +1,4 @@
-import { IWheelPrize } from '@olympus/renderer';
+import { IWheelPrize } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { LocalizeText } from '../../api';
 import { renderPrizeIcon } from './wheelPrizeIcon';

@@ -1,4 +1,4 @@
-import { GetRoomSessionManager, NitroLogger } from '@olympus/renderer';
+import { GetRoomSessionManager, NitroLogger } from '@volt/renderer';
 import { GetRoomSession } from './GetRoomSession';
 import { GoToDesktop } from './GoToDesktop';
 

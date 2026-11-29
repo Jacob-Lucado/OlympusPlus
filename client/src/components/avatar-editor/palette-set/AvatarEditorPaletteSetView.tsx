@@ -1,4 +1,4 @@
-import { IPartColor } from '@olympus/renderer';
+import { IPartColor } from '@volt/renderer';
 import { FC } from 'react';
 import { IAvatarEditorCategory } from '../../../api';
 import { useAvatarEditor } from '../../../hooks';

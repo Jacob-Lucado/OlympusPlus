@@ -4,7 +4,7 @@ import {
     ModerateRoomMessageComposer,
     ModeratorActionMessageComposer,
     ModeratorRoomInfoEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaBullhorn, FaCommentDots, FaDoorOpen, FaExclamationTriangle, FaSignInAlt, FaSync, FaUserShield, FaUsers } from 'react-icons/fa';
 import { LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../../api';

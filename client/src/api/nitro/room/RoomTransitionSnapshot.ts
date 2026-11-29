@@ -1,4 +1,4 @@
-import { GetRenderer, GetStage } from '@olympus/renderer';
+import { GetRenderer, GetStage } from '@volt/renderer';
 
 // Leaving a room for another one disposes the old room instance the moment the new session
 // is added, so there is nothing left on the canvas to fade out. The last frame is grabbed

@@ -1,4 +1,4 @@
-import { AvatarFigurePartType, CreateLinkEvent } from '@olympus/renderer';
+import { AvatarFigurePartType, CreateLinkEvent } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Button, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';

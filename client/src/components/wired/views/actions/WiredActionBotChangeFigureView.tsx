@@ -1,4 +1,4 @@
-import { GetSessionDataManager } from '@olympus/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WIRED_STRING_DELIMETER, WiredFurniType } from '../../../../api';
 import { Button, LayoutAvatarImageView, Text } from '../../../../common';

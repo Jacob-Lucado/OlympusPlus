@@ -1,4 +1,4 @@
-import { NitroTexture } from '@olympus/renderer';
+import { NitroTexture } from '@volt/renderer';
 
 export class CameraPicture {
     constructor(

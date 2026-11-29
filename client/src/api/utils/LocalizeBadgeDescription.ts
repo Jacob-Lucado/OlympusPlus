@@ -1,4 +1,4 @@
-import { GetLocalizationManager } from '@olympus/renderer';
+import { GetLocalizationManager } from '@volt/renderer';
 
 export const LocalizeBadgeDescription = (key: string) => {
     let badgeDesc = GetLocalizationManager().getBadgeDesc(key);

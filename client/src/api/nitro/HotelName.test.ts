@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
     texts: new Map<string, string>()
 }));
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetConfiguration: () => ({
         getValue: (key: string, fallback: unknown) => (mocks.config.has(key) ? mocks.config.get(key) : fallback),
         definitions: mocks.config

@@ -5,7 +5,7 @@ import {
     RoomEngineTriggerWidgetEvent,
     RoomId,
     RoomSessionDimmerPresetsEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useState } from 'react';
 import { DimmerFurnitureWidgetPresetItem, FurnitureDimmerUtilities } from '../../../../api';
 import { useNitroEvent } from '../../../events';

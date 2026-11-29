@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetLocalizationManager, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@olympus/renderer';
+import { CreateLinkEvent, GetLocalizationManager, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCheck, FaGift, FaShoppingCart } from 'react-icons/fa';
 import {

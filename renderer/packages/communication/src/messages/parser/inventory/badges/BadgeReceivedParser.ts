@@ -49,4 +49,12 @@ export class BadgeReceivedParser implements IMessageParser
     {
         return this._badgeRarityId;
     }
+
+    // Fields the interface reads that PlusEMU does not send itself; the plugin fills them in.
+    private _senderName: string = '';
+
+    public get senderName(): string
+    {
+        return this._senderName;
+    }
 }

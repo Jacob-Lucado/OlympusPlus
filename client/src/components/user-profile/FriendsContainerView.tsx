@@ -1,4 +1,4 @@
-import { RelationshipStatusInfoMessageParser } from '@olympus/renderer';
+import { RelationshipStatusInfoMessageParser } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText, SanitizeHtml } from '../../api';
 import { RelationshipsContainerView } from './RelationshipsContainerView';

@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomObjectCategory, RoomObjectVariable } from '@olympus/renderer';
+import { GetRoomEngine, RoomObjectCategory, RoomObjectVariable } from '@volt/renderer';
 import { FC, PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { Button, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../../common';

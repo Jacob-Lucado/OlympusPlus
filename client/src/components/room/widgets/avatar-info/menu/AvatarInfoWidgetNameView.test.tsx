@@ -6,7 +6,7 @@ import { AvatarInfoWidgetNameView, NAME_BUBBLE_DROP, NAME_BUBBLE_GAP } from './A
 
 afterEach(() => cleanup());
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetSessionDataManager: () => ({ userId: 1 })
 }));
 

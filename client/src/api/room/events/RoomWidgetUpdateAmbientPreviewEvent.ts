@@ -1,4 +1,4 @@
-import type { IRoomAmbient } from '@olympus/renderer';
+import type { IRoomAmbient } from '@volt/renderer';
 import { RoomWidgetUpdateEvent } from './RoomWidgetUpdateEvent';
 
 /** The floorplan editor shows an unsaved ambient in the room; `minute` pins the day cycle to one moment, null follows hotel time. */

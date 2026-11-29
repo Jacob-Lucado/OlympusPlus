@@ -4,7 +4,7 @@ import {
     SaveBattlePassSeasonComposer,
     SaveBattlePassTasksComposer,
     SaveBattlePassTiersComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

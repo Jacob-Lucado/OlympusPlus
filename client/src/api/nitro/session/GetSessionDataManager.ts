@@ -1,1 +1,1 @@
-export { GetSessionDataManager } from '@olympus/renderer';
+export { GetSessionDataManager } from '@volt/renderer';

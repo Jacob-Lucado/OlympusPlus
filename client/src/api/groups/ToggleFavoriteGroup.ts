@@ -1,4 +1,4 @@
-import { GroupFavoriteComposer, GroupUnfavoriteComposer, HabboGroupEntryData } from '@olympus/renderer';
+import { GroupFavoriteComposer, GroupUnfavoriteComposer, HabboGroupEntryData } from '@volt/renderer';
 import { SendMessageComposer } from '../nitro';
 
 export const ToggleFavoriteGroup = (group: HabboGroupEntryData) => {

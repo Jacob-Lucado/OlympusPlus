@@ -1,4 +1,4 @@
-import { SelectClubGiftComposer } from '@olympus/renderer';
+import { SelectClubGiftComposer } from '@volt/renderer';
 import { FC, useCallback, useMemo } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../../../api';
 import { AutoGrid, Text } from '../../../../../../common';

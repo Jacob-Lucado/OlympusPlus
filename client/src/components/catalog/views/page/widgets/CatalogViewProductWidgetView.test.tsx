@@ -1,4 +1,4 @@
-import { GetAvatarRenderManager, GetRoomContentLoader, GetRoomEngine, GetSessionDataManager, RoomContentLoadedEvent } from '@olympus/renderer';
+import { GetAvatarRenderManager, GetRoomContentLoader, GetRoomEngine, GetSessionDataManager, RoomContentLoadedEvent } from '@volt/renderer';
 import { act, cleanup, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCatalogData, useCatalogUiState } from '../../../../../hooks';

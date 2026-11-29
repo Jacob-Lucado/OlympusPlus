@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomEngineTriggerWidgetEvent } from '@olympus/renderer';
+import { GetRoomEngine, RoomEngineTriggerWidgetEvent } from '@volt/renderer';
 import { useState } from 'react';
 import { IsOwnerOfFurniture } from '../../../../api';
 import { useNitroEvent } from '../../../events';

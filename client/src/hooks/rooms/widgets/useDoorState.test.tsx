@@ -5,7 +5,7 @@ import {
     GetGuestRoomResultEvent,
     RoomDataParser,
     RoomDoorbellAcceptedEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { DoorStateType } from '../../../api';

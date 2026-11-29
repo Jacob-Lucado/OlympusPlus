@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class CatalogPurchaseFailureEvent extends NitroEvent {
     public static PURCHASE_FAILED: string = 'CPFE_PURCHASE_FAILED';

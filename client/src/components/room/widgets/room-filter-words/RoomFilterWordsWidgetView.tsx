@@ -1,4 +1,4 @@
-import { UpdateRoomFilterMessageComposer } from '@olympus/renderer';
+import { UpdateRoomFilterMessageComposer } from '@volt/renderer';
 import { FC, FormEvent, useState } from 'react';
 import { FaCheck, FaFilter } from 'react-icons/fa';
 import { LocalizeText, SendMessageComposer } from '../../../../api';

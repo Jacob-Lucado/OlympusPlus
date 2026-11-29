@@ -1,4 +1,4 @@
-import { MarkMentionsReadComposer, MentionReceivedEvent, MentionsListEvent, RequestMentionsComposer } from '@olympus/renderer';
+import { MarkMentionsReadComposer, MentionReceivedEvent, MentionsListEvent, RequestMentionsComposer } from '@volt/renderer';
 import { useCallback, useEffect } from 'react';
 import { DispatchUiEvent, GetConfigurationValue, GetRoomSession, IMentionEntry, PlaySound, SendMessageComposer, isMentionSaidHere } from '../../api';
 import { MentionRoomMessageEvent } from '../../events';

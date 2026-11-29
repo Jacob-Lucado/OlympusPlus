@@ -6,7 +6,7 @@ import {
     GuildForumThread,
     ILinkEventTracker,
     RemoveLinkEventTracker
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../common';

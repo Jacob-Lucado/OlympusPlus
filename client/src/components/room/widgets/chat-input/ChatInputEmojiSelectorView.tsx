@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, HabbiconAssetManager, ILinkEventTracker, RemoveLinkEventTracker } from '@olympus/renderer';
+import { AddLinkEventTracker, HabbiconAssetManager, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import * as Popover from '@radix-ui/react-popover';
 import { FC, useEffect, useState } from 'react';
 import { BrandText, useHabbiconCatalog } from '../../../../api';

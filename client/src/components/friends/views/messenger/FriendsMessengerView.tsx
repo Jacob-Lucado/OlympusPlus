@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, FollowFriendMessageComposer, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@olympus/renderer';
+import { AddLinkEventTracker, FollowFriendMessageComposer, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { BrandText, GetUserProfile, HotelAppName, localizeWithFallback, LocalizeText, MessengerFriend, MessengerThread, MessengerThreadChat, ReportType, SendMessageComposer, useHabbiconCatalog } from '../../../../api';
 import { HabbiconsDmIcon } from '../../../../assets/images/habbicons';

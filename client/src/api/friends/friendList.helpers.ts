@@ -1,4 +1,4 @@
-import { FriendParser } from '@olympus/renderer';
+import { FriendParser } from '@volt/renderer';
 import { MessengerFriend } from './MessengerFriend';
 
 const toMessengerFriend = (parser: FriendParser): MessengerFriend => {

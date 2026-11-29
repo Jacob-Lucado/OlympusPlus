@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager, GroupInformationParser, GroupRemoveMemberComposer } from '@olympus/renderer';
+import { CreateLinkEvent, GetSessionDataManager, GroupInformationParser, GroupRemoveMemberComposer } from '@volt/renderer';
 import { FC } from 'react';
 import {
     CatalogPageName,

@@ -21,7 +21,7 @@ import {
     PrepareRenderer,
     SetDesiredResolutionMode,
     SetDesiredScaleMode
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     ApplyHotelNameToTexts,

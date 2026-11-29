@@ -1,4 +1,4 @@
-import { ModMessageMessageComposer } from '@olympus/renderer';
+import { ModMessageMessageComposer } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { FaEnvelope, FaPaperPlane, FaUser } from 'react-icons/fa';
 import { ISelectedUser, LocalizeText, SendMessageComposer } from '../../../../api';

@@ -1,4 +1,4 @@
-import { DeletePetMessageComposer, IRoomSession, RoomPreviewer } from '@olympus/renderer';
+import { DeletePetMessageComposer, IRoomSession, RoomPreviewer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaCube, FaTrashAlt } from 'react-icons/fa';
 import { attemptPetPlacement, IPetItem, LocalizeText, PREVIEW_FLOOR_ANCHOR, SendMessageComposer, UnseenItemCategory } from '../../../../api';

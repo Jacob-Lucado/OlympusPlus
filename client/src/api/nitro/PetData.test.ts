@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const store = new Map<string, unknown>();
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetConfiguration: () => ({
         getValue: (key: string, fallback: unknown = null) => (store.has(key) ? store.get(key) : fallback),
         setValue: (key: string, value: unknown) => {

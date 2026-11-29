@@ -1,4 +1,4 @@
-import { ChatRecordData, CreateLinkEvent } from '@olympus/renderer';
+import { ChatRecordData, CreateLinkEvent } from '@volt/renderer';
 import { FC, Fragment, useMemo, useState } from 'react';
 import { FaCommentDots, FaDoorOpen, FaSearch, FaSignInAlt, FaTimes, FaTools } from 'react-icons/fa';
 import { LocalizeText, TryVisitRoom } from '../../../../api';

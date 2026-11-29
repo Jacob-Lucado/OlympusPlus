@@ -1,4 +1,4 @@
-import { FindNewFriendsMessageComposer, HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent, RemoveFriendComposer, RoomEngineObjectEvent, RoomObjectCategory, RoomSessionEvent, SendRoomInviteComposer } from '@olympus/renderer';
+import { FindNewFriendsMessageComposer, HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent, RemoveFriendComposer, RoomEngineObjectEvent, RoomObjectCategory, RoomSessionEvent, SendRoomInviteComposer } from '@volt/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC, FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';

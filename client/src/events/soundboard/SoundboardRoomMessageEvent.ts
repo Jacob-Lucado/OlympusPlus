@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class SoundboardRoomMessageEvent extends NitroEvent {
     public static readonly ROOM_MESSAGE = 'SOUNDBOARD_ROOM_MESSAGE';

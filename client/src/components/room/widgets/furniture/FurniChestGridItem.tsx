@@ -1,4 +1,4 @@
-import { FurnitureType } from '@olympus/renderer';
+import { FurnitureType } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { ProductImageUtility } from '../../../../api';
 import { LayoutLimitedEditionStyledNumberView, LayoutRarityLevelView } from '../../../../common';

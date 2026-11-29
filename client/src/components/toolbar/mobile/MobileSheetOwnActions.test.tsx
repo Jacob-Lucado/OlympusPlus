@@ -14,7 +14,7 @@ afterEach(() => {
     vi.clearAllMocks();
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     AvatarAction: { POSTURE_STAND: 'std', POSTURE_SWIM: 'swim' },
     AvatarExpressionEnum: { BLOW: { ordinal: 2 }, IDLE: { ordinal: 3 }, LAUGH: { ordinal: 4 }, WAVE: { ordinal: 1 } },
     CreateLinkEvent: mocks.createLinkEvent,

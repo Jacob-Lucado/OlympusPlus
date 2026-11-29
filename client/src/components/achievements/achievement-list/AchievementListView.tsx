@@ -1,4 +1,4 @@
-import { AchievementData } from '@olympus/renderer';
+import { AchievementData } from '@volt/renderer';
 import { FC } from 'react';
 import { AchievementListItemView } from './AchievementListItemView';
 

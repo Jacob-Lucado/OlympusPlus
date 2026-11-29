@@ -6,7 +6,7 @@ import {
     RoomObjectCategory,
     RoomObjectVariable,
     Triggerable
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { GetRoomSession, LocalizeText } from '../../../api';

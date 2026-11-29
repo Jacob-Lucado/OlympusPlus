@@ -14,7 +14,7 @@ const previewMocks = vi.hoisted(() => ({
     render: vi.fn()
 }));
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetRenderer: () => ({
         render: previewMocks.render,
         texture: { getPixels: previewMocks.getPixels }

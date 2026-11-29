@@ -1,4 +1,4 @@
-import { RequestBadgesComposer } from '@olympus/renderer';
+import { RequestBadgesComposer } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { LocalizeText, NotificationBubbleItem, SendMessageComposer } from '../../../../api';
 import { Flex, LayoutNotificationBubbleView, LayoutNotificationBubbleViewProps, Text } from '../../../../common';

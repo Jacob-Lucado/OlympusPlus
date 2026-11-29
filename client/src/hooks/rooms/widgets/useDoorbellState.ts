@@ -1,4 +1,4 @@
-import { RoomSessionDoorbellEvent } from '@olympus/renderer';
+import { RoomSessionDoorbellEvent } from '@volt/renderer';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useNitroEvent } from '../../events';
 

@@ -1,4 +1,4 @@
-import { NavigatorSearchComposer, NavigatorSearchEvent, RoomDataParser } from '@olympus/renderer';
+import { NavigatorSearchComposer, NavigatorSearchEvent, RoomDataParser } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../../hooks';

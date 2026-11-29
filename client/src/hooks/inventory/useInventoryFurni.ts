@@ -5,7 +5,7 @@ import {
     FurnitureListInvalidateEvent,
     FurnitureListItemParser,
     FurnitureListRemovedEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { DispatchUiEvent, getGroupItemKey, GroupItem, mergeFurniFragments, SendMessageComposer, UnseenItemCategory } from '../../api';

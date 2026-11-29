@@ -1,4 +1,4 @@
-import { IWheelAdminPrize, IWheelAdminPrizeEdit } from '@olympus/renderer';
+import { IWheelAdminPrize, IWheelAdminPrizeEdit } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText } from '../../api';
 import { Column, Flex, Text } from '../../common';

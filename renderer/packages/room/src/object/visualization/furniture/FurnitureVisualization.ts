@@ -6,7 +6,8 @@ import { ColorData, LayerData } from '../data';
 import { FurnitureVisualizationData } from './FurnitureVisualizationData';
 import { usesWiredHighlightCompositeSilhouette, WiredHighlightFilterCache } from '../WiredHighlightFilters';
 import { WiredHighlightSilhouette } from '../WiredHighlightSilhouette';
-import { composeFurnitureAlphaMultiplier, furnitureAlphaTolerance } from './WiredOpacityVisualizationPolicy';
+import { DEFAULT_SPRITE_STYLE, IFurniSpriteStyle, isSameSpriteStyle, projectTileOffset, readSpriteStyle } from './FurniStyleVisualizationPolicy';
+import { applyCustomAlpha, composeFurnitureAlphaMultiplier, furnitureAlphaTolerance } from './WiredOpacityVisualizationPolicy';
 
 export class FurnitureVisualization extends RoomObjectSpriteVisualization
 {
@@ -52,6 +53,7 @@ export class FurnitureVisualization extends RoomObjectSpriteVisualization
     private _wiredHighlight: WiredHighlightFilterCache = new WiredHighlightFilterCache();
     private _wiredHighlightSilhouette: WiredHighlightSilhouette = new WiredHighlightSilhouette();
     private _additionalSprites: IRoomObjectSprite[] = [ this._wiredHighlightSilhouette.sprite ];
+    private _spriteStyle: IFurniSpriteStyle = DEFAULT_SPRITE_STYLE;
 
     constructor()
     {
@@ -269,6 +271,15 @@ export class FurnitureVisualization extends RoomObjectSpriteVisualization
 
         if(isNaN(alphaMultiplier)) alphaMultiplier = 1;
         alphaMultiplier = composeFurnitureAlphaMultiplier(alphaMultiplier, (isNaN(wiredOpacity) ? 1 : wiredOpacity) * wiredVisibility);
+        alphaMultiplier *= applyCustomAlpha(model.getValue<number>(RoomObjectVariable.FURNITURE_CUSTOM_ALPHA));
+
+        const spriteStyle = readSpriteStyle(
+            model.getValue<number>(RoomObjectVariable.FURNITURE_CUSTOM_SCALE),
+            model.getValue<number>(RoomObjectVariable.FURNITURE_CUSTOM_OFFSET_X),
+            model.getValue<number>(RoomObjectVariable.FURNITURE_CUSTOM_OFFSET_Y),
+            model.getValue<number>(RoomObjectVariable.FURNITURE_CUSTOM_TINT));
+
+        if(!isSameSpriteStyle(this._spriteStyle, spriteStyle)) this._spriteStyle = spriteStyle;
 
         if((this._alphaMultiplier !== alphaMultiplier) || (this._wiredClickThrough !== wiredClickThrough))
         {
@@ -362,7 +373,8 @@ export class FurnitureVisualization extends RoomObjectSpriteVisualization
                 sprite.flipV = assetData.flipV;
                 sprite.direction = this._direction;
 
-                const sizeScale = ((this._cacheSize >= 32) && (scale > 0)) ? (scale / this._cacheSize) : 1;
+                const sizeScale = (((this._cacheSize >= 32) && (scale > 0)) ? (scale / this._cacheSize) : 1) * this._spriteStyle.scale;
+                const tileOffset = projectTileOffset(this._spriteStyle.offsetX, this._spriteStyle.offsetY, scale);
 
                 sprite.scale = sizeScale;
 
@@ -372,9 +384,9 @@ export class FurnitureVisualization extends RoomObjectSpriteVisualization
                 {
                     sprite.tag = this.getLayerTag(scale, this._direction, layerId);
                     sprite.alpha = this.getLayerAlpha(scale, this._direction, layerId);
-                    sprite.color = this.getLayerColor(scale, layerId, this._selectedColor);
-                    sprite.offsetX = ((assetData.offsetX + this.getLayerXOffset(scale, this._direction, layerId)) * sizeScale);
-                    sprite.offsetY = ((assetData.offsetY + this.getLayerYOffset(scale, this._direction, layerId)) * sizeScale);
+                    sprite.color = (this._spriteStyle.tint >= 0) ? this._spriteStyle.tint : this.getLayerColor(scale, layerId, this._selectedColor);
+                    sprite.offsetX = ((assetData.offsetX + this.getLayerXOffset(scale, this._direction, layerId)) * sizeScale) + tileOffset.x;
+                    sprite.offsetY = ((assetData.offsetY + this.getLayerYOffset(scale, this._direction, layerId)) * sizeScale) + tileOffset.y;
                     sprite.blendMode = this.getLayerBlendMode(scale, this._direction, layerId);
                     sprite.alphaTolerance = furnitureAlphaTolerance(this.getLayerIgnoreMouse(scale, this._direction, layerId), this._wiredClickThrough);
 

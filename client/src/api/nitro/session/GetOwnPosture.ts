@@ -1,4 +1,4 @@
-import { AvatarAction, RoomObjectVariable } from '@olympus/renderer';
+import { AvatarAction, RoomObjectVariable } from '@volt/renderer';
 import { GetOwnRoomObject } from '../room';
 
 export function GetOwnPosture(): string {

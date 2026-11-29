@@ -1,4 +1,4 @@
-import { RoomChatSettings } from '@olympus/renderer';
+import { RoomChatSettings } from '@volt/renderer';
 import { FC } from 'react';
 import { localizeWithFallback } from '../../api';
 import { useChatPreferences } from '../../hooks';

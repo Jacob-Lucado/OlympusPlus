@@ -72,5 +72,6 @@ export * from '@volt/room';
 export * from '@volt/session';
 export * from '@volt/sound';
 export * from '@volt/utils';
+export * from '@volt/olympus';
 export * from './DevTools';
 export * from './pixi-proxy';

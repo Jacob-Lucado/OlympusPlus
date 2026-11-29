@@ -1,4 +1,4 @@
-import { AvatarAction } from '@olympus/renderer';
+import { AvatarAction } from '@volt/renderer';
 
 export type HotelViewAvatarAnimation = '' | 'wave' | 'dance1' | 'dance2' | 'dance3' | 'dance4' | 'laugh' | 'blow' | 'idle' | 'sit' | 'lay';
 

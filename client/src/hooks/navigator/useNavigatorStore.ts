@@ -35,7 +35,7 @@ import {
     UserFlatCatsEvent,
     UserInfoEvent,
     UserPermissionsEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useRef, useState } from 'react';
 import {
     CreateRoomSession,

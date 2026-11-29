@@ -1,4 +1,4 @@
-import { GetProductOfferComposer, IFurnitureData } from '@olympus/renderer';
+import { GetProductOfferComposer, IFurnitureData } from '@volt/renderer';
 import { GetProductDataForLocalization, SendMessageComposer } from '../nitro';
 import { ICatalogPage } from './ICatalogPage';
 import { IProduct } from './IProduct';

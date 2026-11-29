@@ -7,7 +7,7 @@ import {
     PurchaseFromCatalogComposer,
     RoomContentLoadedEvent,
     SellablePetPaletteData
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCheck, FaTimes } from 'react-icons/fa';
 import { DispatchUiEvent, GetPetAvailableColors, GetPetIndexFromLocalization, LocalizeText, SendMessageComposer } from '../../../../../../api';

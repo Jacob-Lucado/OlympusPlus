@@ -1,4 +1,4 @@
-import { CatalogPageMessageOfferData } from '@olympus/renderer';
+import { CatalogPageMessageOfferData } from '@volt/renderer';
 import { FC, useCallback } from 'react';
 import { LocalizeText, ProductImageUtility } from '../../../../../../api';
 import { Button, LayoutGridItem, LayoutImage, Text } from '../../../../../../common';

@@ -1,4 +1,4 @@
-import { GetGameStatusMessageComposer } from '@olympus/renderer';
+import { GetGameStatusMessageComposer } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import {
     CreateLinkEvent,

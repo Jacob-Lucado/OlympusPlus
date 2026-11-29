@@ -7,7 +7,7 @@ import {
     RoomEngineEvent,
     RoomGeometry,
     RoomSessionEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../api';
 import { useAchievements, useCamera, useNitroEvent, useNotification, useRoom } from '../../hooks';

@@ -2,7 +2,7 @@ import {
     GetRecyclerPrizesMessageComposer,
     RecyclerPrizeLevel,
     RecyclerPrizesMessageEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { GetFurnitureData, LocalizeText, SendMessageComposer } from '../../../../../../api';
 import { LayoutFurniImageView } from '../../../../../../common';

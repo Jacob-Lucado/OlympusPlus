@@ -4,7 +4,7 @@ import {
     HabboClubExtendConfirmMessageComposer,
     HabboClubExtendOfferMessageEvent,
     PurchaseFromCatalogComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useMemo, useRef, useState } from 'react';
 import { CatalogPurchaseState, DispatchUiEvent, GetConfigurationValue, LocalizeText, OpenUrl, SanitizeHtml, SendMessageComposer } from '../../../../../api';
 import vipIconMedium from '../../../../../assets/images/catalog/air/vip-icon-medium.png';

@@ -6,7 +6,7 @@ import {
     RoomEngineTriggerWidgetEvent,
     RoomObjectVariable,
     StringDataType
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useState } from 'react';
 import { LocalizeBadgeDescription, LocalizeBadgeName, LocalizeText, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useNitroEvent } from '../../../events';

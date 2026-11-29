@@ -1,4 +1,4 @@
-import { CreateLinkEvent, DeleteBadgeMessageComposer } from '@olympus/renderer';
+import { CreateLinkEvent, DeleteBadgeMessageComposer } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaPaintBrush, FaPencilAlt, FaTrashAlt } from 'react-icons/fa';
 import {

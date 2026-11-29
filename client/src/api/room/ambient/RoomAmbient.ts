@@ -1,4 +1,4 @@
-import type { IRoomAmbient, IRoomAmbientGrade, IRoomAmbientKeyframe } from '@olympus/renderer';
+import type { IRoomAmbient, IRoomAmbientGrade, IRoomAmbientKeyframe } from '@volt/renderer';
 
 // Mirrors com.myares.olympus.rooms.ambient.RoomAmbient: the server clamps the same way.
 export const ROOM_AMBIENT_FIXED = 0;

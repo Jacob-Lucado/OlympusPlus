@@ -1,4 +1,4 @@
-import { HabbiconAssetManager, UseHabbiconComposer } from '@olympus/renderer';
+import { HabbiconAssetManager, UseHabbiconComposer } from '@volt/renderer';
 import { FC, useMemo, useState } from 'react';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { buildHabbiconSections, habbiconSpriteStyle, localizeHabbiconName, localizeWithFallback, SendMessageComposer, useHabbiconCatalog } from '../../../../api';

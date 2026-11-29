@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, RoomEngineTriggerWidgetEvent, RoomObjectCategory, RoomObjectVariable } from '@olympus/renderer';
+import { GetRoomEngine, GetSessionDataManager, RoomEngineTriggerWidgetEvent, RoomObjectCategory, RoomObjectVariable } from '@volt/renderer';
 import { useState } from 'react';
 import { IPhotoData } from '../../../../api';
 import { useNitroEvent } from '../../../events';

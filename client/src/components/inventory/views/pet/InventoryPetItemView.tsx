@@ -1,4 +1,4 @@
-import { MouseEventType } from '@olympus/renderer';
+import { MouseEventType } from '@volt/renderer';
 import { FC, MouseEvent, PropsWithChildren, useState } from 'react';
 import { attemptPetPlacement, IPetItem, UnseenItemCategory } from '../../../../api';
 import { LayoutPetImageView } from '../../../../common';

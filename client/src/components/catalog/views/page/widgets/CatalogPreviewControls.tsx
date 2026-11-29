@@ -1,4 +1,4 @@
-import { RoomPreviewer } from '@olympus/renderer';
+import { RoomPreviewer } from '@volt/renderer';
 import { FC, MouseEvent, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { ProductTypeEnum } from '../../../../../api';
 import previewArrowLeft from '../../../../../assets/images/catalog/air/preview-arrow-left.png';

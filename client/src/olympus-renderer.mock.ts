@@ -1,5 +1,5 @@
 /**
- * Stub of `@olympus/renderer` for Vitest.
+ * Stub of `@volt/renderer` for Vitest.
  *
  * The real package eagerly loads Pixi v8 + a few hundred Habbo message
  * parsers/composers at module import time, which jsdom cannot host:
@@ -935,7 +935,7 @@ export const NitroVersion = stubManager();
 //
 // No need to alias them — TypeScript only consults them in the type
 // system, and the production `tsconfig.json` resolves them against the
-// real renderer via `node_modules/@olympus/renderer/src`.
+// real renderer via `node_modules/@volt/renderer/src`.
 
 // ---------------------------------------------------------------------------
 // Catch-all

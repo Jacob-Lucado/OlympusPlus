@@ -1,4 +1,4 @@
-import { GroupSavePreferencesComposer } from '@olympus/renderer';
+import { GroupSavePreferencesComposer } from '@volt/renderer';
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { Flex, HorizontalRule, Text } from '../../../../common';

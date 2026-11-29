@@ -7,7 +7,7 @@ import {
     ModifyCustomFilterResultEvent,
     RemoveCustomFilterWordMessageComposer,
     RemoveLinkEventTracker
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, KeyboardEvent, useCallback, useEffect, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../common';

@@ -1,4 +1,4 @@
-import { GetRoomEngine } from '@olympus/renderer';
+import { GetRoomEngine } from '@volt/renderer';
 
 export const InitializeRoomInstanceRenderingCanvas = (width: number, height: number, canvasId: number = 1) => {
     const roomEngine = GetRoomEngine();

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { SoundboardPlayDeniedEvent, SoundboardSettingsEvent } from '@olympus/renderer';
+import { SoundboardPlayDeniedEvent, SoundboardSettingsEvent } from '@volt/renderer';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NotificationBubbleType } from '../../api/notification/NotificationBubbleType';
@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
     loadGamedata: vi.fn().mockResolvedValue({})
 }));
 
-vi.mock('@olympus/renderer', () => {
+vi.mock('@volt/renderer', () => {
     class NitroEvent {
         constructor(public type: string) {}
     }

@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GroupDeleteComposer, GroupSaveInformationComposer } from '@olympus/renderer';
+import { CreateLinkEvent, GroupDeleteComposer, GroupSaveInformationComposer } from '@volt/renderer';
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { Column, Text } from '../../../../common';

@@ -1,4 +1,4 @@
-import { AvatarDirectionAngle } from '@olympus/renderer';
+import { AvatarDirectionAngle } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
 import { FaRedo } from 'react-icons/fa';
 import { LayoutAvatarImageView } from '../../common';

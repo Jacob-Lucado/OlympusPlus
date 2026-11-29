@@ -1,4 +1,4 @@
-import { GetSessionDataManager } from '@olympus/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import { ChangeEvent, FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import {

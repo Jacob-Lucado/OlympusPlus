@@ -1,4 +1,4 @@
-import { RoomChatSettings } from '@olympus/renderer';
+import { RoomChatSettings } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { GetClubMemberLevel, IRoomData, LocalizeText } from '../../../../api';
 import { NavigatorRoomSettingsSectionView } from './NavigatorRoomSettingsSectionView';

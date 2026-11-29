@@ -8,7 +8,7 @@ import {
     RemoveLinkEventTracker,
     SetClothingChangeDataMessageComposer,
     UserFigureComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FaDice, FaFire, FaRedo, FaStar, FaTrash } from 'react-icons/fa';
 import { AvatarEditorAction, LocalizeText, SendMessageComposer } from '../../api';

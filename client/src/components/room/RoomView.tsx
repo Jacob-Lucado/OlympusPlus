@@ -1,4 +1,4 @@
-import { GetEventDispatcher, GetRenderer, RoomObjectMouseEvent, RoomObjectTileMouseEvent, RoomSession } from '@olympus/renderer';
+import { GetEventDispatcher, GetRenderer, RoomObjectMouseEvent, RoomObjectTileMouseEvent, RoomSession } from '@volt/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { clearRoomTransitionSnapshot, DispatchMouseEvent, DispatchTouchEvent, getRoomTransitionSnapshot, subscribeRoomTransitionSnapshot } from '../../api';

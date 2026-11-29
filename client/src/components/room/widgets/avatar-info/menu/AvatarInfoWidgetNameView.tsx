@@ -1,4 +1,4 @@
-import { GetSessionDataManager } from '@olympus/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { AvatarInfoName, MessengerFriend } from '../../../../../api';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';

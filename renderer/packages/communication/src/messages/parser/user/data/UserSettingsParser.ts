@@ -240,4 +240,50 @@ export class UserSettingsParser implements IMessageParser
     {
         return this._hasNativeSettingsFields;
     }
+
+    // Fields the interface reads that PlusEMU does not send itself; the plugin fills them in.
+    private _friendRequestsAllowed: boolean = true;
+    private _friendsCanFollow: boolean = true;
+    private _onlineStatusVisible: boolean = true;
+    private _volumeSoundboard: number = 100;
+
+    public get friendRequestsAllowed(): boolean
+    {
+        return this._friendRequestsAllowed;
+    }
+
+    public set friendRequestsAllowed(value: boolean)
+    {
+        this._friendRequestsAllowed = value;
+    }
+
+    public get friendsCanFollow(): boolean
+    {
+        return this._friendsCanFollow;
+    }
+
+    public set friendsCanFollow(value: boolean)
+    {
+        this._friendsCanFollow = value;
+    }
+
+    public get onlineStatusVisible(): boolean
+    {
+        return this._onlineStatusVisible;
+    }
+
+    public set onlineStatusVisible(value: boolean)
+    {
+        this._onlineStatusVisible = value;
+    }
+
+    public get volumeSoundboard(): number
+    {
+        return this._volumeSoundboard;
+    }
+
+    public set volumeSoundboard(value: number)
+    {
+        this._volumeSoundboard = value;
+    }
 }

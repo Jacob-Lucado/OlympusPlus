@@ -1,4 +1,4 @@
-import { GetSessionDataManager, RoomObjectType } from '@olympus/renderer';
+import { GetSessionDataManager, RoomObjectType } from '@volt/renderer';
 import { FC, useMemo, useState } from 'react';
 import { ChatEntryType, IReportedUser, LocalizeText, ReportState } from '../../../api';
 import { Text } from '../../../common';

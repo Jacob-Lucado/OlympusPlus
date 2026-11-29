@@ -1,3 +1,3 @@
-import { NitroVersion } from '@olympus/renderer';
+import { NitroVersion } from '@volt/renderer';
 
 export const GetRendererVersion = () => NitroVersion.RENDERER_VERSION;

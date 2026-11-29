@@ -31,7 +31,7 @@ afterEach(() => {
     mocks.showInspectButton = true;
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     AvatarAction: { POSTURE_STAND: 'std', POSTURE_SWIM: 'swim' },
     AvatarExpressionEnum: {
         BLOW: { ordinal: 2 },

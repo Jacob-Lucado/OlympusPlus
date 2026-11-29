@@ -1,4 +1,4 @@
-import { GroupInformationComposer, GroupSaveBadgeComposer } from '@olympus/renderer';
+import { GroupInformationComposer, GroupSaveBadgeComposer } from '@volt/renderer';
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { GroupBadgePart, IGroupData, SendMessageComposer } from '../../../../api';
 import { Column, Flex, Grid, LayoutBadgeImageView } from '../../../../common';

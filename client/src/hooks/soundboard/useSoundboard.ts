@@ -9,7 +9,7 @@ import {
     SoundboardRequestSettingsComposer,
     SoundboardSetEnabledComposer,
     SoundboardSettingsEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { DispatchUiEvent, GetConfigurationValue, LocalizeText, NotificationBubbleType, SendMessageComposer, setSoundboardRoomEnabled } from '../../api';

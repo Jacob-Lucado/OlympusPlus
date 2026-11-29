@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { GetCommunication, MessageEvent } from '@olympus/renderer';
+import { GetCommunication, MessageEvent } from '@volt/renderer';
 import { mockEventDispatcher } from '../../olympus-renderer.mock';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';

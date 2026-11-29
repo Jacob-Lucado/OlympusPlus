@@ -1,4 +1,4 @@
-import { GroupBadgePart, GroupInformationEvent, GroupSettingsEvent } from '@olympus/renderer';
+import { GroupBadgePart, GroupInformationEvent, GroupSettingsEvent } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { IGroupData, LocalizeText } from '../../../api';
 import { Column, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../common';

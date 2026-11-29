@@ -31,7 +31,7 @@ import {
     RoomObjectVariable,
     RoomPreviewer,
     Vector3d
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import previewBackdrop from '@/assets/images/catalog/preview-backdrop.webp';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';

@@ -1,4 +1,4 @@
-import { CreateLinkEvent } from '@olympus/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 import { CSSProperties, FC, useRef } from 'react';
 import { LocalizeText } from '../../../../api';
 import { LayoutCurrencyIcon } from '../../../../common';

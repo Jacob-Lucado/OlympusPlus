@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useNitroEvent } from './useNitroEvent';
 

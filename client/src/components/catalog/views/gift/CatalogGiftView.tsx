@@ -5,7 +5,7 @@ import {
     NotEnoughBalanceMessageEvent,
     PurchaseFromCatalogAsGiftComposer,
     SecurityLevel
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { ChangeEvent, CSSProperties, FC, KeyboardEvent, MouseEvent, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ColorUtils,

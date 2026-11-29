@@ -7,7 +7,7 @@ import {
     RemoveLinkEventTracker,
     RoomObjectVariable,
     RoomUnitEffectEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { GetOwnRoomObject, GetRoomSession, localizeWithFallback } from '../../api';
 import { useAvatarEffects, useMessageEvent } from '../../hooks';

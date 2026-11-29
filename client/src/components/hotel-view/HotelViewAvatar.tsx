@@ -1,4 +1,4 @@
-import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager } from '@olympus/renderer';
+import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AVATAR_FRAME_MS, AVATAR_MAX_FRAMES, avatarAnimationActions, avatarFrameLoop } from './avatarAnimation';
 import { drawSharpRaster, pixelArtPlan, sharpRasterCssSize, type SharpRasterPlan } from './sharpRaster';

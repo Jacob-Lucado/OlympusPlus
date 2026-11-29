@@ -1,4 +1,4 @@
-import { GetGuestRoomMessageComposer, GetRoomEngine, NitroRenderTexture, ThumbnailStatusMessageEvent } from '@olympus/renderer';
+import { GetGuestRoomMessageComposer, GetRoomEngine, NitroRenderTexture, ThumbnailStatusMessageEvent } from '@volt/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText, RefreshRoomThumbnail, SendMessageComposer } from '../../../../api';
 import { LayoutMiniCameraView } from '../../../../common';

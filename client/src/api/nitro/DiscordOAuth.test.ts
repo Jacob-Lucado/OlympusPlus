@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetConfiguration: () => ({
         getValue: (_key: string, fallback: unknown) => fallback
     })

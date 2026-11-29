@@ -1,4 +1,4 @@
-import { GetSessionDataManager, HabboClubLevelEnum, RoomControllerLevel } from '@olympus/renderer';
+import { GetSessionDataManager, HabboClubLevelEnum, RoomControllerLevel } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChatMessageTypeEnum, GetClubMemberLevel, GetConfigurationValue, LocalizeText, localizeWithFallback, RoomWidgetUpdateChatInputContentEvent } from '../../../../api';

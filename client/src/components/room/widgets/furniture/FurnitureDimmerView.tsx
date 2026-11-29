@@ -1,4 +1,4 @@
-import { RoomEngineTriggerWidgetEvent } from '@olympus/renderer';
+import { RoomEngineTriggerWidgetEvent } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { ColorUtils, FurnitureDimmerUtilities, GetConfigurationValue, LocalizeText } from '../../../../api';
 import {

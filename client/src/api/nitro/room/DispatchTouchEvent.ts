@@ -1,4 +1,4 @@
-import { GetRoomEngine, MouseEventType, RoomObjectOperationType, TouchEventType } from '@olympus/renderer';
+import { GetRoomEngine, MouseEventType, RoomObjectOperationType, TouchEventType } from '@volt/renderer';
 
 const DOUBLE_TAP_MS = 300;
 // Read when first needed: this module is part of the api barrel, and at import time the

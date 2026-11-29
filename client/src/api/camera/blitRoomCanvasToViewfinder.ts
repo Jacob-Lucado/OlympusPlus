@@ -1,4 +1,4 @@
-import { GetRenderer, GetRoomEngine, NitroRectangle, TextureUtils } from '@olympus/renderer';
+import { GetRenderer, GetRoomEngine, NitroRectangle, TextureUtils } from '@volt/renderer';
 
 /**
  * AIR CameraViewFinder.update() snapshots the room display object

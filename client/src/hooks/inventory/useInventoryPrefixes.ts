@@ -6,7 +6,7 @@ import {
     SetActivePrefixComposer,
     UserNickIconsEvent,
     UserPrefixesEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { IPrefixItem, SendMessageComposer, UnseenItemCategory } from '../../api';

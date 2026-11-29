@@ -2,12 +2,22 @@ import { AvatarAction, IGetImageListener, IImageResult, IObjectData, IRoomEngine
 import { FloorHeightMapMessageParser, RoomEntryTileMessageParser } from '@volt/communication';
 import { GetEventDispatcher, RoomEngineEvent, RoomEngineObjectEvent } from '@volt/events';
 import { GetTickerTime, RoomId, Vector3d } from '@volt/utils';
-import { Container, Point, Rectangle, Sprite, Texture } from 'pixi.js';
+import { Container, ImageSource, Point, Rectangle, Sprite, Texture } from 'pixi.js';
 import { RoomEngine } from './RoomEngine';
 import { ObjectRoomMapUpdateMessage } from './messages';
 import { RoomPlaneParser } from './object/RoomPlaneParser';
 import { LegacyWallGeometry } from './utils/LegacyWallGeometry';
 import { IRoomPreviewCapabilities, RoomPreviewMode } from './RoomPreviewCapabilities';
+
+/**
+ * A point to pin the preview camera to, as a plain pair so a caller does not have to reach
+ * for pixi to build one. A pixi Point satisfies it.
+ */
+export interface IRoomPreviewAnchor
+{
+    readonly x: number;
+    readonly y: number;
+}
 
 export class RoomPreviewer
 {
@@ -30,6 +40,8 @@ export class RoomPreviewer
     private static AVATAR_ACTION_WALK: number = 1;
     private static AVATAR_ACTION_WAVE: number = 5;
     private static ZOOM_ENABLED: boolean = true;
+    /** Rows between the top of the visible band and an object still reading as standing in it. */
+    private static PREVIEW_CROP_TOLERANCE: number = 16;
 
     private _roomEngine: IRoomEngine;
     private _planeParser: RoomPlaneParser;
@@ -41,6 +53,7 @@ export class RoomPreviewer
     private _currentPreviewCanvasWidth: number = 0;
     private _currentPreviewCanvasHeight: number = 0;
     private _currentPreviewScale: number = 64;
+    private _previewCanvasScale: number = 1;
     private _currentPreviewNeedsZoomOut: boolean;
     private _automaticStateChange: boolean;
     private _currentAvatarAction: number = RoomPreviewer.AVATAR_ACTION_STAND;
@@ -49,7 +62,17 @@ export class RoomPreviewer
     private _previousAutomaticStateChangeTime: number;
     private _addViewOffset: Point;
     private _centerWallItems: boolean = false;
-    private _backgroundColor: number = 0x000000;
+    private _previewAnchor: IRoomPreviewAnchor | null = null;
+    private _centerPreviewObject: boolean = false;
+    private _previewObjectBounds: Rectangle = null;
+    private _visibleCanvasHeight: number = 0;
+    private _backgroundColor: number | null = 0x000000;
+    private _backgroundImageUrl: string = null;
+    private _backgroundImageTexture: Texture = null;
+    private _backgroundDrawnTexture: Texture = null;
+    private _backgroundDrawnPicture: Texture = null;
+    private _backgroundImageFocus: Point = new Point(0.5, 0.5);
+    private _backgroundImageFollowsZoom: boolean = true;
     private _backgroundSprite: Sprite = null;
     private _disableUpdate: boolean = false;
     private _currentPreviewMode: RoomPreviewMode = 'none';
@@ -88,9 +111,6 @@ export class RoomPreviewer
         this.reset(true);
         this._previewCapabilityListeners.clear();
 
-        // reset() removes the object, but the engine still owns the room and its canvas.
-        if(this.isRoomEngineReady) this._roomEngine.destroyRoom(this._previewRoomId);
-
         if(this.isRoomEngineReady && GetEventDispatcher())
         {
             GetEventDispatcher().removeEventListener(RoomEngineObjectEvent.ADDED, this.onRoomObjectAdded);
@@ -98,12 +118,7 @@ export class RoomPreviewer
             GetEventDispatcher().removeEventListener(RoomEngineEvent.INITIALIZED, this.onRoomInitializedonRoomInitialized);
         }
 
-        if(this._backgroundSprite)
-        {
-            this._backgroundSprite.destroy();
-
-            this._backgroundSprite = null;
-        }
+        this.releaseBackgroundSprite();
 
         if(this._planeParser)
         {
@@ -111,8 +126,6 @@ export class RoomPreviewer
 
             this._planeParser = null;
         }
-
-        this._roomEngine = null;
     }
 
     private createRoomForPreview(): void
@@ -321,8 +334,8 @@ export class RoomPreviewer
 
         if(this.isRoomEngineReady)
         {
-            if((this._currentPreviewObjectCategory === RoomObjectCategory.FLOOR) && (this._currentPreviewObjectType === classId) && (this._currentPreviewObjectData === (extra || ''))) return RoomPreviewer.PREVIEW_OBJECT_ID;
-
+			if((this._currentPreviewObjectCategory === RoomObjectCategory.FLOOR) && (this._currentPreviewObjectType === classId) && (this._currentPreviewObjectData === (extra || ''))) return RoomPreviewer.PREVIEW_OBJECT_ID;
+			
             this.reset(false);
 
             this._currentPreviewObjectType = classId;
@@ -571,21 +584,16 @@ export class RoomPreviewer
         {
             const displayObject = this._roomEngine.getRoomInstanceDisplay(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, width, height, this._currentPreviewScale);
 
-            if(displayObject && (this._backgroundColor !== null))
-            {
-                if(!this._backgroundSprite)
-                {
-                    this._backgroundSprite = new Sprite(Texture.WHITE);
+            if(displayObject) this.updateBackgroundFill(displayObject, width, height);
 
-                    displayObject.addChildAt(this._backgroundSprite, 0);
-                }
+            // The mask is a white sprite the size of the canvas, so it clips nothing a
+            // render target of the same size does not clip already - but a sprite mask makes
+            // Pixi render the room into a target of its own and composite the result. Inside
+            // that target there is nothing under the room, so furni layers declared `ink=ADD`
+            // add to nothing and their black plate comes out opaque over the fill below.
+            this._roomEngine.setRoomInstanceRenderingCanvasMask(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, false);
 
-                this._backgroundSprite.width = width;
-                this._backgroundSprite.height = height;
-                this._backgroundSprite.tint = this._backgroundColor;
-            }
-
-            this._roomEngine.setRoomInstanceRenderingCanvasMask(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, true);
+            this.applyPreviewCanvasScale();
 
             const geometry = this._roomEngine.getRoomInstanceGeometry(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID);
 
@@ -607,24 +615,48 @@ export class RoomPreviewer
             this._currentPreviewCanvasWidth = width;
             this._currentPreviewCanvasHeight = height;
 
-            if(this._backgroundSprite)
-            {
-                this._backgroundSprite.width = width;
-                this._backgroundSprite.height = height;
-            }
+            this.applyBackgroundFill();
 
             this._roomEngine.initializeRoomInstanceRenderingCanvas(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, width, height);
+
+            // A rebuilt canvas is back at scale 1.
+            this.applyPreviewCanvasScale();
         }
+    }
+
+    public get previewCanvasScale(): number
+    {
+        return this._previewCanvasScale;
+    }
+
+    /**
+     * How much of the room the canvas shows: 2 draws the room at twice the size, for a
+     * stage too narrow to read the item at room scale. Only the room display is scaled,
+     * so the background picture stays at its own resolution - scaling the whole canvas
+     * in CSS instead turns the picture to grain.
+     */
+    public set previewCanvasScale(scale: number)
+    {
+        if(this._previewCanvasScale === scale) return;
+
+        this._previewCanvasScale = scale;
+        this._currentPreviewRectangle = null;
+
+        this.applyPreviewCanvasScale();
+        this.applyBackgroundFill();
+        this.updatePreviewRoomView(true);
+    }
+
+    private applyPreviewCanvasScale(): void
+    {
+        if(!this.isRoomEngineReady) return;
+
+        this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, this._previewCanvasScale, null, null, false, true);
     }
 
     public set addViewOffset(point: Point)
     {
         this._addViewOffset = point;
-    }
-
-    public set disableUpdate(value: boolean)
-    {
-        this._disableUpdate = value;
     }
 
     public get addViewOffset(): Point
@@ -637,11 +669,80 @@ export class RoomPreviewer
         this._centerWallItems = value;
     }
 
+    public get previewAnchor(): IRoomPreviewAnchor | null
+    {
+        return this._previewAnchor;
+    }
+
+    /**
+     * Pins the camera to the room instead of framing it on the preview object.
+     *
+     * getCanvasOffset otherwise centres the object's bounding rectangle, nudges the
+     * result by up to 15 pixels depending on how tall the object is, carries that
+     * rectangle over from previously previewed objects, and eases towards the target
+     * ten pixels a frame. That is right for a preview that is only the object, and
+     * wrong for one drawn over a fixed backdrop: every object lands somewhere else.
+     *
+     * With an anchor set, the offset IS the anchor, so the tile the object stands on
+     * is always the same pixel whatever the object is. `null` restores the framing
+     * above, which is what every other previewer in the client uses.
+     */
+    public set previewAnchor(point: IRoomPreviewAnchor | null)
+    {
+        this._previewAnchor = point;
+    }
+
+    public get centerPreviewObject(): boolean
+    {
+        return this._centerPreviewObject;
+    }
+
+    /**
+     * Puts the middle of the object's box in the middle of the visible band, whatever
+     * the object is, in one step.
+     *
+     * The anchor pins the tile, so an object sits as high above the band's middle as it
+     * is tall; the default framing centres the object but nudges it by its height and
+     * eases there ten pixels a frame. Here the offset follows from the box alone, and
+     * the anchor, if one is set, only stands in until the box has been measured.
+     */
+    public set centerPreviewObject(value: boolean)
+    {
+        this._centerPreviewObject = value;
+    }
+
+    public get visibleCanvasHeight(): number
+    {
+        return this._visibleCanvasHeight;
+    }
+
+    /**
+     * How many of the canvas' rows the page actually shows, centred on the canvas.
+     *
+     * The catalog draws into a canvas taller than the box it sits in, so the backdrop
+     * covers the box at any window height, and the box crops the rest. Furniture tall
+     * enough to reach past the crop lost its top: it stands on the anchored tile at the
+     * middle of the canvas and grows upwards, into rows nobody sees, while the rows
+     * below the tile stay empty. Told how tall the visible band is, the anchor gives way
+     * for the objects that reach that far up (see lowerAnchorIntoView).
+     *
+     * 0, the default, means the whole canvas is on screen and the anchor is used as is.
+     */
+    public set visibleCanvasHeight(height: number)
+    {
+        this._visibleCanvasHeight = Math.max(0, height);
+    }
+
     public updatePreviewObjectBoundingRectangle(point: Point = null): void
     {
         if(!point) point = new Point(0, 0);
 
         const objectBounds = this._roomEngine.getRoomObjectBoundingRectangle(this._previewRoomId, RoomPreviewer.PREVIEW_OBJECT_ID, this._currentPreviewObjectCategory, RoomPreviewer.PREVIEW_CANVAS_ID);
+
+        // The engine reports the rectangle the object was last drawn at, offset included.
+        // Kept without the offset it is where the object would land for any other one,
+        // which is what the anchor clamp in getCanvasOffset asks it for.
+        this._previewObjectBounds = objectBounds ? new Rectangle(objectBounds.x - point.x, objectBounds.y - point.y, objectBounds.width, objectBounds.height) : null;
 
         if(objectBounds && point)
         {
@@ -679,9 +780,11 @@ export class RoomPreviewer
             {
                 if(RoomPreviewer.ZOOM_ENABLED)
                 {
-                    if(this._roomEngine.getRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID) !== 0.5)
+                    // Half of what this previewer draws at, not a flat 0.5: a stage that
+                    // asked for 2 falls back to room scale rather than to a thumbnail.
+                    if(this._roomEngine.getRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID) !== (this._previewCanvasScale / 2))
                     {
-                        this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, 0.5, null, null);
+                        this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, (this._previewCanvasScale / 2), null, null, false, true);
 
                         this._currentPreviewScale = RoomPreviewer.SCALE_SMALL;
                         this._currentPreviewNeedsZoomOut = true;
@@ -715,9 +818,9 @@ export class RoomPreviewer
             {
                 if(RoomPreviewer.ZOOM_ENABLED)
                 {
-                    if(this._roomEngine.getRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID) !== 1)
+                    if(this._roomEngine.getRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID) !== this._previewCanvasScale)
                     {
-                        this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, 1, null, null);
+                        this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, this._previewCanvasScale, null, null, false, true);
 
                         this._currentPreviewScale = RoomPreviewer.SCALE_NORMAL;
                     }
@@ -745,7 +848,7 @@ export class RoomPreviewer
         {
             if(RoomPreviewer.ZOOM_ENABLED)
             {
-                this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, 1);
+                this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, this._previewCanvasScale, null, null, false, true);
             }
             else
             {
@@ -768,7 +871,7 @@ export class RoomPreviewer
         {
             if(RoomPreviewer.ZOOM_ENABLED)
             {
-                this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, 0.5);
+                this._roomEngine.setRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID, (this._previewCanvasScale / 2), null, null, false, true);
             }
             else
             {
@@ -895,8 +998,108 @@ export class RoomPreviewer
         if(this.isRoomEngineReady) this._roomEngine.updateRoomInstancePlaneVisibility(this._previewRoomId, wallsVisible, floorsVisible);
     }
 
+    /**
+     * The anchor, lowered until a tall object reads as standing in the visible band.
+     *
+     * Objects reach as far above the tile they stand on as they are tall, so past a
+     * certain height the anchor leaves them pinned against the top of the band - behind
+     * the caption card, or cut - with the rows below the tile empty. One that gets within
+     * PREVIEW_CROP_TOLERANCE of that edge is centred in the band instead, and never
+     * lowered past the rows it has left below it: what cannot fit stays cut at the top
+     * rather than traded for the bottom.
+     *
+     * The same in the other direction: a band short enough to leave the anchored tile at
+     * its bottom edge (a phone held sideways) has the object raised to its middle, and
+     * never past the top of the band.
+     *
+     * Everything that clears both edges is left exactly on the anchored tile, which is what
+     * keeps offers standing on the same spot of the backdrop.
+     */
+    private lowerAnchorIntoView(anchor: IRoomPreviewAnchor): Point
+    {
+        const bounds = this._previewObjectBounds;
+
+        if(!bounds || (bounds.height < 1) || (this._visibleCanvasHeight < 1) || (this._visibleCanvasHeight >= this._currentPreviewCanvasHeight)) return new Point(anchor.x, anchor.y);
+
+        const margin = ((this._currentPreviewCanvasHeight - this._visibleCanvasHeight) / 2);
+        const top = (bounds.top + anchor.y);
+        const bottom = (bounds.bottom + anchor.y);
+        const reachesTop = (top <= (margin + RoomPreviewer.PREVIEW_CROP_TOLERANCE));
+        const reachesBottom = (bottom >= ((this._currentPreviewCanvasHeight - margin) - RoomPreviewer.PREVIEW_CROP_TOLERANCE));
+
+        if(!reachesTop && !reachesBottom) return new Point(anchor.x, anchor.y);
+
+        const centred = (margin + Math.max(0, ((this._visibleCanvasHeight - bounds.height) / 2)));
+
+        if(reachesTop)
+        {
+            const room = ((this._currentPreviewCanvasHeight - margin) - bottom);
+
+            return new Point(anchor.x, (anchor.y + Math.max(0, Math.min(Math.floor(centred - top), Math.floor(room)))));
+        }
+
+        return new Point(anchor.x, (anchor.y + Math.min(0, Math.max(Math.ceil(centred - top), Math.ceil(margin - top)))));
+    }
+
+    /**
+     * The anchor, moved so that drawing at the canvas's current scale magnifies the room
+     * about the middle of the canvas.
+     *
+     * The engine scales the room display about the offset but adds half the canvas to
+     * the room's own coordinates unscaled, so at scale 2 the centre tile lands a whole
+     * canvas further right and down. Pulling the offset back by (1 - scale) * half the
+     * canvas puts it back over the pixel scale 1 drew it on.
+     *
+     * The scale is read off the canvas, not off previewCanvasScale: validatePreviewSize
+     * halves the canvas for an object too big for it, and an anchor still moved for the
+     * full scale then throws that object half a canvas up and to the left.
+     */
+    private scaleAnchorToCanvas(anchor: IRoomPreviewAnchor): Point
+    {
+        const scale = this._roomEngine.getRoomInstanceRenderingCanvasScale(this._previewRoomId, RoomPreviewer.PREVIEW_CANVAS_ID);
+
+        if(scale === 1) return new Point(anchor.x, anchor.y);
+
+        return new Point(
+            Math.floor((scale * anchor.x) + ((1 - scale) * (this._currentPreviewCanvasWidth / 2))),
+            Math.floor((scale * anchor.y) + ((1 - scale) * (this._currentPreviewCanvasHeight / 2))));
+    }
+
+    /**
+     * The offset that centres the object's box in the visible band, or the fallback
+     * while there is no box yet.
+     *
+     * _currentPreviewRectangle is the box relative to the canvas middle with no offset
+     * applied, and it only grows on a change bigger than the room left around it, so an
+     * animation does not make the object wander.
+     */
+    private centrePreviewObject(fallback: Point): Point
+    {
+        const rectangle = this._currentPreviewRectangle;
+
+        if(!rectangle || (rectangle.width < 1) || (rectangle.height < 1)) return fallback;
+
+        const cropped = ((this._visibleCanvasHeight > 0) && (this._visibleCanvasHeight < this._currentPreviewCanvasHeight));
+        const visible = (cropped ? this._visibleCanvasHeight : this._currentPreviewCanvasHeight);
+        const margin = ((this._currentPreviewCanvasHeight - visible) / 2);
+
+        return new Point(
+            Math.round(-((rectangle.left + rectangle.right) / 2)),
+            Math.round(((margin + (visible / 2)) - (this._currentPreviewCanvasHeight / 2)) - ((rectangle.top + rectangle.bottom) / 2)));
+    }
+
     private getCanvasOffset(point: Point): Point
     {
+        if(this._previewAnchor || this._centerPreviewObject)
+        {
+            const anchor = (this._previewAnchor ? this.lowerAnchorIntoView(this.scaleAnchorToCanvas(this._previewAnchor)) : point);
+            const target = (this._centerPreviewObject ? this.centrePreviewObject(anchor) : anchor);
+
+            if((point.x === target.x) && (point.y === target.y)) return null;
+
+            return target;
+        }
+
         if(this._centerWallItems && (this._currentPreviewObjectCategory === RoomObjectCategory.WALL) && ((this._currentPreviewRectangle.width < 1) || (this._currentPreviewRectangle.height < 1)))
         {
             if(this._addViewOffset.x !== point.x) return new Point(this._addViewOffset.x, point.y);
@@ -912,8 +1115,6 @@ export class RoomPreviewer
         let y = (-(this._currentPreviewRectangle.top + this._currentPreviewRectangle.bottom) >> 1);
         const height = ((this._currentPreviewCanvasHeight - this._currentPreviewRectangle.height) >> 1);
 
-        // AIR keeps x and y in ints (RoomPreviewer.as:566-595, WIN63-202610151745-318700621), so a half pixel is cut
-        // here, before the view offset is added.
         if(height > 10)
         {
             y = (y + Math.min(15, (height - 10)));
@@ -922,11 +1123,11 @@ export class RoomPreviewer
         {
             if(this._currentPreviewObjectCategory !== RoomObjectCategory.UNIT)
             {
-                y = Math.trunc(y + (5 - Math.max(0, (height / 2))));
+                y = (y + (5 - Math.max(0, (height / 2))));
             }
             else
             {
-                y = Math.trunc(y - (5 - Math.min(0, (height / 2))));
+                y = (y - (5 - Math.min(0, (height / 2))));
             }
         }
 
@@ -942,8 +1143,8 @@ export class RoomPreviewer
 
             if(distance > 10)
             {
-                x = Math.trunc(point.x + ((offsetX * 10) / distance));
-                y = Math.trunc(point.y + ((offsetY * 10) / distance));
+                x = (point.x + ((offsetX * 10) / distance));
+                y = (point.y + ((offsetY * 10) / distance));
             }
 
             return new Point(x, y);
@@ -1108,7 +1309,7 @@ export class RoomPreviewer
 
     public get isRoomEngineReady(): boolean
     {
-        return !!this._roomEngine;
+        return true;
     }
 
     public get roomId(): number
@@ -1116,14 +1317,231 @@ export class RoomPreviewer
         return this._previewRoomId;
     }
 
-    public get backgroundColor(): number
+    public get backgroundColor(): number | null
     {
         return this._backgroundColor;
     }
 
-    public set backgroundColor(color: number)
+    /**
+     * `null` lays no fill at all, leaving the canvas transparent where the room does
+     * not draw. See `backgroundImageUrl` for why a picture behind the canvas is not
+     * the same thing as a picture in it.
+     */
+    public set backgroundColor(color: number | null)
     {
         this._backgroundColor = color;
+
+        this.applyBackgroundFill();
+    }
+
+    public get backgroundImageUrl(): string
+    {
+        return this._backgroundImageUrl;
+    }
+
+    /**
+     * A picture laid under the room, covering the canvas and magnified with it.
+     *
+     * Furniture layers declared `ink=ADD` - every furni that lights up - add their pixels
+     * to what is behind them, which is how the black plate of a lit sign disappears in a
+     * room. On a transparent canvas there is nothing to add to and the plate comes out
+     * opaque black, so a caller that wants a picture behind the room has to put it in the
+     * canvas rather than behind the canvas.
+     */
+    public set backgroundImageUrl(url: string)
+    {
+        if(this._backgroundImageUrl === url) return;
+
+        this._backgroundImageUrl = url;
+        this._backgroundImageTexture = null;
+
+        if(!url)
+        {
+            // Built around the picture's texture, so it goes with it.
+            this.releaseBackgroundSprite();
+            this.applyBackgroundFill();
+
+            return;
+        }
+
+        const image = new Image();
+
+        image.onload = () =>
+        {
+            if(this._backgroundImageUrl !== url) return;
+
+            // A photo, not pixel art: sampled linear with mipmaps, or shrinking it to a
+            // small stage with the renderer's nearest default leaves it grainy.
+            this._backgroundImageTexture = new Texture({ source: new ImageSource({ resource: image, scaleMode: 'linear', autoGenerateMipmaps: true }) });
+
+            this.applyBackgroundFill();
+        };
+
+        image.src = url;
+    }
+
+    public get backgroundImageFocus(): Point
+    {
+        return this._backgroundImageFocus;
+    }
+
+    /**
+     * Which point of the picture stays in view when cover cropping cuts it: 0/0 the
+     * top-left corner, 1/1 the bottom-right, 0.5/0.5 (the default) its centre.
+     */
+    public set backgroundImageFocus(focus: { x: number; y: number })
+    {
+        this._backgroundImageFocus = new Point(Math.min(Math.max(focus.x, 0), 1), Math.min(Math.max(focus.y, 0), 1));
+
+        this.applyBackgroundFill();
+    }
+
+    public get backgroundImageFollowsZoom(): boolean
+    {
+        return this._backgroundImageFollowsZoom;
+    }
+
+    /**
+     * On, the picture is magnified with the room (previewCanvasScale), as a backdrop
+     * that is part of the scene; off, it just covers the canvas once, however big the
+     * avatar is drawn over it.
+     */
+    public set backgroundImageFollowsZoom(follows: boolean)
+    {
+        this._backgroundImageFollowsZoom = follows;
+
+        this.applyBackgroundFill();
+    }
+
+    private releaseBackgroundSprite(): void
+    {
+        if(this._backgroundSprite)
+        {
+            this._backgroundSprite.destroy();
+            this._backgroundSprite = null;
+        }
+
+        this._backgroundDrawnTexture?.destroy(true);
+        this._backgroundDrawnTexture = null;
+        this._backgroundDrawnPicture = null;
+    }
+
+    /**
+     * Hands the sprite the picture at the size it is drawn at, so the GPU lays it one pixel
+     * on one. Left to shrink it, the GPU blends in a smaller mip level stretched back up,
+     * and a stretched thin diagonal - the grout of the stage floor - comes out beaded at
+     * every size but an exact halving, the one the catalog happens to land on.
+     */
+    private drawBackgroundPicture(picture: Texture, width: number, height: number): void
+    {
+        const stale = this._backgroundDrawnTexture;
+
+        if(!stale || (this._backgroundDrawnPicture !== picture) || (stale.width !== width) || (stale.height !== height))
+        {
+            const image = (picture.source?.resource as CanvasImageSource);
+            const resampled = ((image && ((picture.width !== width) || (picture.height !== height))) ? RoomPreviewer.resamplePicture(image, picture.width, picture.height, width, height) : null);
+
+            this._backgroundDrawnTexture = (resampled ? new Texture({ source: new ImageSource({ resource: resampled, scaleMode: 'linear' }) }) : null);
+            this._backgroundDrawnPicture = picture;
+        }
+
+        const drawn = (this._backgroundDrawnTexture ?? picture);
+
+        if(this._backgroundSprite.texture !== drawn) this._backgroundSprite.texture = drawn;
+
+        if(stale && (stale !== this._backgroundDrawnTexture)) stale.destroy(true);
+    }
+
+    private static resamplePicture(picture: CanvasImageSource, pictureWidth: number, pictureHeight: number, width: number, height: number): HTMLCanvasElement
+    {
+        let source = picture;
+        let sourceWidth = pictureWidth;
+        let sourceHeight = pictureHeight;
+
+        const draw = (toWidth: number, toHeight: number): boolean =>
+        {
+            const canvas = document.createElement('canvas');
+
+            canvas.width = toWidth;
+            canvas.height = toHeight;
+
+            const context = canvas.getContext('2d');
+
+            if(!context) return false;
+
+            context.imageSmoothingQuality = 'high';
+            context.drawImage(source, 0, 0, sourceWidth, sourceHeight, 0, 0, toWidth, toHeight);
+
+            source = canvas;
+            sourceWidth = toWidth;
+            sourceHeight = toHeight;
+
+            return true;
+        };
+
+        // Halved for as long as that leaves it big enough: shrinking by more than half in
+        // one go skips pixels in some browsers, by exactly half it averages them in all.
+        while(((sourceWidth / 2) >= width) && ((sourceHeight / 2) >= height))
+        {
+            if(!draw(Math.ceil(sourceWidth / 2), Math.ceil(sourceHeight / 2))) return null;
+        }
+
+        if(((sourceWidth !== width) || (sourceHeight !== height)) && !draw(width, height)) return null;
+
+        return (source as HTMLCanvasElement);
+    }
+
+    private applyBackgroundFill(): void
+    {
+        const master = this.getRenderingCanvas()?.master;
+
+        if(master) this.updateBackgroundFill(master, this._currentPreviewCanvasWidth, this._currentPreviewCanvasHeight);
+    }
+
+    private updateBackgroundFill(display: Container, width: number, height: number): void
+    {
+        const texture = this._backgroundImageTexture;
+
+        if(!texture && (this._backgroundColor === null))
+        {
+            this.releaseBackgroundSprite();
+
+            return;
+        }
+
+        if(!this._backgroundSprite || this._backgroundSprite.destroyed || (this._backgroundSprite.parent !== display))
+        {
+            // The canvas rebuilds its master on dispose, taking the old sprite with it.
+            this._backgroundSprite = new Sprite(texture ?? Texture.WHITE);
+
+            display.addChildAt(this._backgroundSprite, 0);
+        }
+
+        if(texture)
+        {
+            // Cover: the room is drawn over every pixel of the canvas, never over a gap.
+            // Magnified with the room, about the same centre, so the two keep moving
+            // together; the picture is drawn from its own pixels, so it stays sharp where
+            // scaling the finished canvas in CSS turned it to grain. On whole pixels, or
+            // the picture resampled to this size would be resampled again on the way out.
+            const scale = (Math.max((width / texture.width), (height / texture.height)) * (this._backgroundImageFollowsZoom ? this._previewCanvasScale : 1));
+            const drawnWidth = Math.max(width, Math.round(texture.width * scale));
+            const drawnHeight = Math.max(height, Math.round(texture.height * scale));
+
+            this.drawBackgroundPicture(texture, drawnWidth, drawnHeight);
+
+            this._backgroundSprite.tint = 0xFFFFFF;
+            this._backgroundSprite.width = drawnWidth;
+            this._backgroundSprite.height = drawnHeight;
+            this._backgroundSprite.position.set(Math.round((width - drawnWidth) * this._backgroundImageFocus.x), Math.round((height - drawnHeight) * this._backgroundImageFocus.y));
+
+            return;
+        }
+
+        this._backgroundSprite.tint = this._backgroundColor;
+        this._backgroundSprite.width = width;
+        this._backgroundSprite.height = height;
+        this._backgroundSprite.position.set(0, 0);
     }
 
     public get width(): number

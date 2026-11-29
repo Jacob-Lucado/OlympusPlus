@@ -1,4 +1,4 @@
-import { GetEventDispatcher, NitroToolbarAnimateIconEvent } from '@olympus/renderer';
+import { GetEventDispatcher, NitroToolbarAnimateIconEvent } from '@volt/renderer';
 
 export const CreateTransitionToIcon = (image: HTMLImageElement, fromElement: HTMLElement, icon: string) => {
     const bounds = fromElement.getBoundingClientRect();

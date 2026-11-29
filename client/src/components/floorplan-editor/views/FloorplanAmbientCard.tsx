@@ -1,4 +1,4 @@
-import type { IRoomAmbient, IRoomAmbientGrade } from '@olympus/renderer';
+import type { IRoomAmbient, IRoomAmbientGrade } from '@volt/renderer';
 import { CSSProperties, Dispatch, FC, useEffect, useState } from 'react';
 import { FaPlus, FaTrash } from 'react-icons/fa';
 import {

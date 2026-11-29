@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, RoomObjectCategory, RoomObjectVariable } from '@olympus/renderer';
+import { GetRoomEngine, GetSessionDataManager, RoomObjectCategory, RoomObjectVariable } from '@volt/renderer';
 import { GetRoomSession } from './GetRoomSession';
 
 export function IsOwnerOfFloorFurniture(id: number): boolean {

@@ -6,7 +6,7 @@ import {
     RoomId,
     RoomSessionErrorMessageEvent,
     RoomZoomEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC } from 'react';
 import { DispatchUiEvent, LocalizeText, NotificationAlertType, RoomWidgetUpdateRoomObjectEvent } from '../../../api';
 import { WidgetErrorBoundary } from '../../../common';

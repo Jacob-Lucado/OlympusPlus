@@ -1,4 +1,4 @@
-import { StringDataType } from '@olympus/renderer';
+import { StringDataType } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FaExchangeAlt, FaSyncAlt } from 'react-icons/fa';
 import { Column } from '../../../../../common';

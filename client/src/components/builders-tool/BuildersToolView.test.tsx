@@ -49,7 +49,7 @@ afterEach(() => {
 
 vi.mock('../../assets/images/toolbar-2x/air/buildersclub.png', () => ({ default: 'buildersclub.png' }));
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     AddLinkEventTracker: (tracker: { eventUrlPrefix: string; linkReceived: (url: string) => void }) => mocks.trackers.push(tracker),
     BuildersToolRoomStyleComposer: class {
         constructor(mask: number, style: Record<string, number>) {

@@ -1,4 +1,4 @@
-import { GroupSaveColorsComposer } from '@olympus/renderer';
+import { GroupSaveColorsComposer } from '@volt/renderer';
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { AutoGrid, Column, Grid, Text } from '../../../../common';

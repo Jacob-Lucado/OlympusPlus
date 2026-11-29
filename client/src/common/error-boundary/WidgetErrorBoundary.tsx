@@ -1,4 +1,4 @@
-import { NitroLogger } from '@olympus/renderer';
+import { NitroLogger } from '@volt/renderer';
 import { FC, ReactNode } from 'react';
 import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 

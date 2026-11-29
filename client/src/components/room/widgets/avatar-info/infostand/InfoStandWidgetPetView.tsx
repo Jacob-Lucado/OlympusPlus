@@ -1,4 +1,4 @@
-import { CreateLinkEvent, PetRespectComposer, PetType } from '@olympus/renderer';
+import { CreateLinkEvent, PetRespectComposer, PetType } from '@volt/renderer';
 import { FC, useCallback, useEffect, useState } from 'react';
 import { AvatarInfoPet, ConvertSeconds, GetConfigurationValue, LocalizeText, SendMessageComposer } from '../../../../../api';
 import { LayoutCounterTimeView, LayoutPetImageView, LayoutRarityLevelView, UserProfileIconView } from '../../../../../common';

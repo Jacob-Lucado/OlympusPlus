@@ -15,7 +15,7 @@ afterEach(() => {
     vi.clearAllMocks();
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetSessionDataManager: () => ({ userId: 42 }),
     HabboSearchComposer: class {},
     HabboSearchResultEvent: class {},

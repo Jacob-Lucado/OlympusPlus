@@ -1,4 +1,4 @@
-import { NitroEventType } from '@olympus/renderer';
+import { NitroEventType } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { FaCheck, FaLock, FaStar, FaTimes } from 'react-icons/fa';
 import { AvatarEditorThumbnailsHelper, GetClubMemberLevel, GetConfigurationValue, IAvatarEditorCategoryPartItem } from '../../../api';

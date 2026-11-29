@@ -1,1 +1,1 @@
-export { CreateLinkEvent } from '@olympus/renderer';
+export { CreateLinkEvent } from '@volt/renderer';

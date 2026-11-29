@@ -1,4 +1,4 @@
-import { BotData } from '@olympus/renderer';
+import { BotData } from '@volt/renderer';
 
 export interface IBotItem {
     botData: BotData;

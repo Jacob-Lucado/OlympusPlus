@@ -4,7 +4,7 @@ export {
     HEIGHT_SCHEME,
     MAX_NUM_TILE_PER_AXIS,
     TILE_SIZE
-} from '@olympus/renderer';
+} from '@volt/renderer';
 
 import { SurfaceStyle } from './types';
 

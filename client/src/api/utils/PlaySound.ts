@@ -1,4 +1,4 @@
-import { MouseEventType, NitroSoundEvent } from '@olympus/renderer';
+import { MouseEventType, NitroSoundEvent } from '@volt/renderer';
 import { DispatchMainEvent } from '../events';
 
 let canPlaySound = false;

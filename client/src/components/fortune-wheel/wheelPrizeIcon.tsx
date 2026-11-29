@@ -1,4 +1,4 @@
-import { GetRoomEngine, IWheelPrize } from '@olympus/renderer';
+import { GetRoomEngine, IWheelPrize } from '@volt/renderer';
 import { ReactNode } from 'react';
 import { Column, LayoutBadgeImageView, LayoutCurrencyIcon, LayoutImage } from '../../common';
 

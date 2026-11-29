@@ -6,7 +6,7 @@ import {
     RoomObjectVariable,
     RoomUnitDropHandItemComposer,
     RoomUnitHandItemEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { GetOwnRoomObject, GetRoomSession, localizeWithFallback, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../../hooks';

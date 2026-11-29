@@ -1,4 +1,4 @@
-import { AdvancedMap } from '@olympus/renderer';
+import { AdvancedMap } from '@volt/renderer';
 import { GroupItem } from './GroupItem';
 
 export class TradeUserData {

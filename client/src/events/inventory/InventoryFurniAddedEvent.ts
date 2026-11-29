@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class InventoryFurniAddedEvent extends NitroEvent {
     public static FURNI_ADDED: string = 'IFAE_FURNI_ADDED';

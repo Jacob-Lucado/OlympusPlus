@@ -5,7 +5,7 @@ import {
     AvatarEffectSelectedComposer,
     AvatarEffectSelectedEvent,
     AvatarEffectsEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { SendMessageComposer } from '../../api';

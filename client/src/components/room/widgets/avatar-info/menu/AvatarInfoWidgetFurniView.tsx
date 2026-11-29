@@ -1,4 +1,4 @@
-import { RoomControllerLevel, RoomObjectOperationType } from '@olympus/renderer';
+import { RoomControllerLevel, RoomObjectOperationType } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { FaArrowsAlt, FaSyncAlt, FaTools, FaTrashRestore } from 'react-icons/fa';
 import { AvatarInfoFurni, CreateLinkEvent, GetConfigurationValue, ProcessRoomObjectOperation } from '../../../../../api';

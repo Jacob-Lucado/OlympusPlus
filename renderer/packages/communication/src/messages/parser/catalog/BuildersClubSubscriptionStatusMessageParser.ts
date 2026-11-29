@@ -54,4 +54,18 @@ export class BuildersClubSubscriptionStatusMessageParser implements IMessagePars
     {
         return this._secondsLeftWithGrace;
     }
+
+    // Fields the interface reads that PlusEMU does not send itself; the plugin fills them in.
+    private _placementAllowedInCurrentRoom: boolean = true;
+    private _placementBlockedByVisitors: boolean = false;
+
+    public get placementAllowedInCurrentRoom(): boolean
+    {
+        return this._placementAllowedInCurrentRoom;
+    }
+
+    public get placementBlockedByVisitors(): boolean
+    {
+        return this._placementBlockedByVisitors;
+    }
 }

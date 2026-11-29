@@ -1,4 +1,4 @@
-import { MarkMentionsReadComposer, RequestMentionsComposer } from '@olympus/renderer';
+import { MarkMentionsReadComposer, RequestMentionsComposer } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaSearch, FaSync } from 'react-icons/fa';
 import { getMentionDateGroup, IMentionEntry, LocalizeText, MentionDateGroup, MentionType, SendMessageComposer } from '../../api';

@@ -7,7 +7,7 @@ import { NavigatorRoomSettingsBasicTabView } from './NavigatorRoomSettingsBasicT
 const sendMessageComposer = vi.fn();
 const setSoundboardRoomEnabled = vi.fn();
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     RoomDeleteComposer: class {},
     RoomSettingsSaveErrorEvent: class {},
     RoomSettingsSaveErrorParser: class {},

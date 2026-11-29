@@ -1,4 +1,4 @@
-import { BadgeAdminRequestComposer, BadgeAdminSetRarityComposer, BadgeAdminUploadComposer, GetBadgeLeaderboardComposer } from '@olympus/renderer';
+import { BadgeAdminRequestComposer, BadgeAdminSetRarityComposer, BadgeAdminUploadComposer, GetBadgeLeaderboardComposer } from '@volt/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockEventDispatcher } from '../../olympus-renderer.mock';
 import { SendMessageComposer } from '../nitro/SendMessageComposer';

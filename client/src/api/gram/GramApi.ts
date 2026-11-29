@@ -1,4 +1,4 @@
-import { GetGramCommentsComposer, GetGramFeedComposer, GetGramPhotosComposer, GetGramProfileComposer, GramCommentComposer, GramCommentsEvent, GramDeleteCommentComposer, GramFeedEvent, GramFollowComposer, GramLikeComposer, GramPhotosEvent, GramProfileEvent, GramPublishPhotoComposer, GramPublishTextComposer, HabboSearchComposer, HabboSearchResultEvent, IGramComment, IGramCommentsData, IGramFeedData, IGramNewPost, IGramPhoto, IGramPost, IGramPostUpdate, IGramProfile } from '@olympus/renderer';
+import { GetGramCommentsComposer, GetGramFeedComposer, GetGramPhotosComposer, GetGramProfileComposer, GramCommentComposer, GramCommentsEvent, GramDeleteCommentComposer, GramFeedEvent, GramFollowComposer, GramLikeComposer, GramPhotosEvent, GramProfileEvent, GramPublishPhotoComposer, GramPublishTextComposer, HabboSearchComposer, HabboSearchResultEvent, IGramComment, IGramCommentsData, IGramFeedData, IGramNewPost, IGramPhoto, IGramPost, IGramPostUpdate, IGramProfile } from '@volt/renderer';
 import { SendMessageComposer } from '../nitro/SendMessageComposer';
 import { awaitNitroResponse } from '../nitro-query/createNitroQuery';
 

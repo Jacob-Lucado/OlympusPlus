@@ -48,9 +48,9 @@ import {
     SnowWarWalkComposer,
     WeeklyCompetitiveFriendsLeaderboardEvent,
     WeeklyCompetitiveLeaderboardEvent,
-} from '@olympus/renderer';
-import { GetCommunication, NitroEventType } from '@olympus/renderer';
-import type { ConnectionStatePhase } from '@olympus/renderer';
+} from '@volt/renderer';
+import { GetCommunication, NitroEventType } from '@volt/renderer';
+import type { ConnectionStatePhase } from '@volt/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { CreateRoomSession, GetRoomSession, PlaySound, SendMessageComposer, SoundNames, TryVisitRoom, VisitDesktop } from '../../api';

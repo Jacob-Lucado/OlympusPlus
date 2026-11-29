@@ -1,4 +1,4 @@
-import { GetSessionDataManager, RoomObjectType } from '@olympus/renderer';
+import { GetSessionDataManager, RoomObjectType } from '@volt/renderer';
 import { FC, UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, LocalizeText, SanitizeHtml } from '../../../../api';
 import { DraggableWindowPosition, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../common';

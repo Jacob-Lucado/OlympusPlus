@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomAreaSelectionManager } from '@olympus/renderer';
+import { GetRoomEngine, RoomAreaSelectionManager } from '@volt/renderer';
 import { FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Button, Text } from '../../../../common';

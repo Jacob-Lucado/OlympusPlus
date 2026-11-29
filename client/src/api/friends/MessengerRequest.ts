@@ -1,4 +1,4 @@
-import { FriendRequestData } from '@olympus/renderer';
+import { FriendRequestData } from '@volt/renderer';
 
 export class MessengerRequest {
     private _id: number;

@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class CatalogPurchaseNotAllowedEvent extends NitroEvent {
     public static NOT_ALLOWED: string = 'CPNAE_NOT_ALLOWED';

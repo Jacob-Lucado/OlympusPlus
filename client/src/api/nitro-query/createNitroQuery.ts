@@ -1,4 +1,4 @@
-import { GetCommunication, IMessageComposer, IMessageEvent, MessageEvent } from '@olympus/renderer';
+import { GetCommunication, IMessageComposer, IMessageEvent, MessageEvent } from '@volt/renderer';
 import { QueryKey, UseQueryOptions, UseQueryResult, useQuery } from '@tanstack/react-query';
 import { SendMessageComposer } from '../nitro/SendMessageComposer';
 

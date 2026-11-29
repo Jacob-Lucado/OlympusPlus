@@ -1,4 +1,4 @@
-import { IsFirstLoginOfDayEvent } from '@olympus/renderer';
+import { IsFirstLoginOfDayEvent } from '@volt/renderer';
 import { useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { useMessageEvent } from '../events';

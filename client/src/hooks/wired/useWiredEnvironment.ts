@@ -1,4 +1,4 @@
-import { RoomSessionEvent, WiredEnvironmentEvent } from '@olympus/renderer';
+import { RoomSessionEvent, WiredEnvironmentEvent } from '@volt/renderer';
 import { useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { useMessageEvent, useNitroEvent } from '../events';

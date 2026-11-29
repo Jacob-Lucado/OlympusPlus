@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomGeometry } from '@olympus/renderer';
+import { GetRoomEngine, RoomGeometry } from '@volt/renderer';
 import { GetConfigurationValue } from '../../../../api';
 
 export const ROOM_ZOOM_SCALES = [0.5, 1, 2, 4] as const;

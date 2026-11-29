@@ -1,4 +1,4 @@
-import { DesktopViewEvent, GetSessionDataManager } from '@olympus/renderer';
+import { DesktopViewEvent, GetSessionDataManager } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import { LocalizeText } from '../../../../api';

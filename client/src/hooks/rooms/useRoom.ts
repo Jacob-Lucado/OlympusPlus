@@ -17,7 +17,7 @@ import {
     RoomSessionEvent,
     RoomVariableEnum,
     Vector3d
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {

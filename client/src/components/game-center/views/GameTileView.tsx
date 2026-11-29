@@ -1,4 +1,4 @@
-import { GameConfigurationData, JoinQueueMessageComposer, PurchaseSnowWarGameTokensOfferComposer, SnowWarGameTokenOffer } from '@olympus/renderer';
+import { GameConfigurationData, JoinQueueMessageComposer, PurchaseSnowWarGameTokensOfferComposer, SnowWarGameTokenOffer } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
 import {
     ColorUtils,

@@ -6,7 +6,7 @@ import {
     RequestBotCommandConfigurationComposer,
     RoomObjectCategory,
     RoomObjectType
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import {
     AvatarInfoRentableBot,

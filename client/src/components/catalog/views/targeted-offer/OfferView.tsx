@@ -1,4 +1,4 @@
-import { GetTargetedOfferComposer, TargetedOfferData, TargetedOfferEvent } from '@olympus/renderer';
+import { GetTargetedOfferComposer, TargetedOfferData, TargetedOfferEvent } from '@volt/renderer';
 import { useState } from 'react';
 import { useNitroQuery } from '../../../../api/nitro-query';
 import { OfferBubbleView } from './OfferBubbleView';

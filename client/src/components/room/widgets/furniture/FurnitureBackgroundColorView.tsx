@@ -1,4 +1,4 @@
-import { ColorConverter } from '@olympus/renderer';
+import { ColorConverter } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { ColorUtils, LocalizeText } from '../../../../api';
 import { Button, NitroCardContentView, NitroCardHeaderView, NitroCardView, Slider, Text } from '../../../../common';

@@ -11,7 +11,7 @@ import {
     YoutubeDisplayPlaylist,
     YoutubeDisplayPlaylistsEvent,
     YoutubeDisplayVideoMessageEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useRef, useState } from 'react';
 import { IsOwnerOfFurniture, SendMessageComposer, YoutubeVideoPlaybackStateEnum } from '../../../../api';
 import { useMessageEvent, useNitroEvent } from '../../../events';

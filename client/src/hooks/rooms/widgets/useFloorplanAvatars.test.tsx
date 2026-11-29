@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { RoomObjectType, RoomUnitEvent, RoomUnitRemoveEvent, RoomUnitStatusEvent } from '@olympus/renderer';
+import { RoomObjectType, RoomUnitEvent, RoomUnitRemoveEvent, RoomUnitStatusEvent } from '@volt/renderer';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { addUnits, applyUnitStatuses, FloorplanAvatar, removeUnit, useFloorplanAvatars } from './useFloorplanAvatars';
@@ -10,8 +10,8 @@ type RoomUnit = { id: number; x: number; y: number; type: unknown };
 let roomUnits: RoomUnit[] = [];
 const getRoomObjects = vi.fn((_roomId: number, _category: number) => roomUnits.map((unit) => ({ id: unit.id, getLocation: () => ({ x: unit.x, y: unit.y }) })));
 
-vi.mock('@olympus/renderer', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('@olympus/renderer')>();
+vi.mock('@volt/renderer', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@volt/renderer')>();
 
     return {
         ...actual,

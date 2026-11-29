@@ -1,4 +1,4 @@
-import { GetRoomEngine, MouseEventType } from '@olympus/renderer';
+import { GetRoomEngine, MouseEventType } from '@volt/renderer';
 
 let didMouseMove = false;
 let lastClick = 0;

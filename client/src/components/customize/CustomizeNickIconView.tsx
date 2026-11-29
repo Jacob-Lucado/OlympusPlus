@@ -12,7 +12,7 @@ import {
     SetActivePrefixComposer,
     SetDisplayOrderComposer,
     UserNickIconsEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import {
     getPrefixEffectStyle,

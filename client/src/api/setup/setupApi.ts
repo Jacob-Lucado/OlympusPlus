@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 import { getClientMode } from '../../secure-assets';
 
 export type SetupOverrides = {

@@ -1,4 +1,4 @@
-import { GetAvatarRenderManager, GetConfiguration } from '@olympus/renderer';
+import { GetAvatarRenderManager, GetConfiguration } from '@volt/renderer';
 import { FC, useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { FaDice } from 'react-icons/fa';

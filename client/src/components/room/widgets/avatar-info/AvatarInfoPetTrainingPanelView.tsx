@@ -1,4 +1,4 @@
-import { IRoomUserData, PetTrainingMessageParser, PetTrainingPanelMessageEvent } from '@olympus/renderer';
+import { IRoomUserData, PetTrainingMessageParser, PetTrainingPanelMessageEvent } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Button, Column, Flex, Grid, LayoutPetImageView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';

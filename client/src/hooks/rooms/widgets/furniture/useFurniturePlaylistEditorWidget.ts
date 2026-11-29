@@ -18,7 +18,7 @@ import {
     RoomControllerLevel,
     RoomEngineTriggerWidgetEvent,
     SongDiskInventoryReceivedEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useState } from 'react';
 import { IsOwnerOfFurniture, LocalizeText, NotificationAlertType, NotificationBubbleType, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useNitroEvent } from '../../../events';

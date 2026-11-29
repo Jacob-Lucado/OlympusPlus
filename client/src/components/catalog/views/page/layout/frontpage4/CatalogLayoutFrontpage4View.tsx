@@ -1,4 +1,4 @@
-import { CreateLinkEvent, FrontPageItem } from '@olympus/renderer';
+import { CreateLinkEvent, FrontPageItem } from '@volt/renderer';
 import { FC, useCallback, useEffect } from 'react';
 import { Column, Grid } from '../../../../../../common';
 import { useCatalogData } from '../../../../../../hooks';

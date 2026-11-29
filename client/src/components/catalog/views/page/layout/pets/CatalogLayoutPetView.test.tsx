@@ -26,7 +26,7 @@ const composerTypes = vi.hoisted(() => {
 
 const petAssetState = vi.hoisted(() => ({ colorsReady: true, downloadAsset: vi.fn() }));
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     ApproveNameMessageComposer: composerTypes.ApproveNameMessageComposer,
     ApproveNameMessageEvent: class {},
     ColorConverter: { int2rgb: (color: number) => `#${color.toString(16).padStart(6, '0')}` },

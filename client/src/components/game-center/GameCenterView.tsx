@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, Game2GetAccountGameStatusMessageComposer, GetGameStatusMessageComposer, ILinkEventTracker, RemoveLinkEventTracker } from '@olympus/renderer';
+import { AddLinkEventTracker, Game2GetAccountGameStatusMessageComposer, GetGameStatusMessageComposer, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { useEffect } from 'react';
 import { FaGamepad } from 'react-icons/fa';
 import { localizeWithFallback, SendMessageComposer } from '../../api';

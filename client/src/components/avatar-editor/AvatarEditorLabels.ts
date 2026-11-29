@@ -1,4 +1,4 @@
-import { AvatarEditorFigureCategory, AvatarFigurePartType } from '@olympus/renderer';
+import { AvatarEditorFigureCategory, AvatarFigurePartType } from '@volt/renderer';
 import { LocalizeText } from '../../api';
 
 export const AVATAR_EDITOR_FAVOURITES_PAGE = 'favourites';

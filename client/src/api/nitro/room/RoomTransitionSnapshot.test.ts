@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const extractCanvas = vi.fn();
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetRenderer: () => ({ extract: { canvas: extractCanvas }, screen: 'screen', resolution: 2 }),
     GetStage: () => 'stage'
 }));

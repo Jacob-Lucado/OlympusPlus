@@ -1,4 +1,4 @@
-import { GetSessionDataManager } from '@olympus/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import { RefObject, useCallback, useMemo, useState } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../api';
 import { useRoomUserListSnapshot } from '../../session/useSessionSnapshots';

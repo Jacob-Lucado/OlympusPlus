@@ -12,7 +12,7 @@ import {
     RoomSessionUserBadgesEvent,
     RoomSessionUserDataUpdateEvent,
     RoomSessionUserFigureUpdateEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import {
     AvatarInfoFurni,

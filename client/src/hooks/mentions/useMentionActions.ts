@@ -1,4 +1,4 @@
-import { CreateLinkEvent, DeleteMentionComposer, MarkMentionsReadComposer } from '@olympus/renderer';
+import { CreateLinkEvent, DeleteMentionComposer, MarkMentionsReadComposer } from '@volt/renderer';
 import { useMemo } from 'react';
 import { IMentionEntry, SendMessageComposer } from '../../api';
 import { markRead, removeMention } from './mentionsStore';

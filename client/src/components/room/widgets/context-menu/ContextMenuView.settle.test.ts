@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@olympus/renderer', () => ({ RoomObjectCategory: { UNIT: 100 }, RoomObjectType: {} }));
+vi.mock('@volt/renderer', () => ({ RoomObjectCategory: { UNIT: 100 }, RoomObjectType: {} }));
 vi.mock('../../../../api', () => ({}));
 vi.mock('./ContextMenuCaretView', () => ({ ContextMenuCaretView: () => null }));
 

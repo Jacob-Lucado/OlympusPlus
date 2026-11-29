@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class RoomWidgetThumbnailEvent extends NitroEvent {
     public static SHOW_THUMBNAIL: string = 'NE_SHOW_THUMBNAIL';

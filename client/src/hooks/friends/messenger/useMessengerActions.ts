@@ -1,4 +1,4 @@
-import { GetSessionDataManager } from '@olympus/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import { useRef } from 'react';
 import { SendMessageComposer as SendPacket } from '../../../api';
 import { createMessengerActionsController } from './messengerControllers';

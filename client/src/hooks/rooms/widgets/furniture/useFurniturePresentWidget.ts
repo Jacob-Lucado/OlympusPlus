@@ -10,7 +10,7 @@ import {
     RoomSessionPresentEvent,
     TextureUtils,
     Vector3d
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useMemo, useState } from 'react';
 import { IsOwnerOfFurniture, LocalizeText, ProductTypeEnum } from '../../../../api';
 import { useNitroEvent } from '../../../events';

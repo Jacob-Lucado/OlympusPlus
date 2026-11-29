@@ -18,7 +18,7 @@ import {
     RoomObjectCategory,
     RoomObjectVariable,
     UpdateFurniturePositionComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import {
     FaArrowDown,

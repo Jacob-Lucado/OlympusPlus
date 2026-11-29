@@ -1,4 +1,4 @@
-import { GetSessionDataManager } from '@olympus/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import {
     FriendlyTime,

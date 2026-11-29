@@ -1,4 +1,4 @@
-import { GetRoomEngine, NitroTexture } from '@olympus/renderer';
+import { GetRoomEngine, NitroTexture } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { FaCamera, FaTimes } from 'react-icons/fa';
 import { blitRoomCanvasToViewfinder, getViewfinderRoomFrame, LocalizeText, PlaySound, SoundNames } from '../../api';

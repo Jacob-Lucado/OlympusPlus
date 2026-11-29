@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class SessionEndedEvent extends NitroEvent {
     /** Fired by the purse logout once the hotel session is closed: App takes the client to the expired screen. */

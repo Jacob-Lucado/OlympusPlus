@@ -1,4 +1,4 @@
-import { RelationshipStatusEnum, RelationshipStatusInfo } from '@olympus/renderer';
+import { RelationshipStatusEnum, RelationshipStatusInfo } from '@volt/renderer';
 import { FC } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback } from '../../../../../api';
 import { Flex, Text } from '../../../../../common';

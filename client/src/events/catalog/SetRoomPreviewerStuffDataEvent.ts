@@ -1,4 +1,4 @@
-import { IObjectData, NitroEvent } from '@olympus/renderer';
+import { IObjectData, NitroEvent } from '@volt/renderer';
 import { IPurchasableOffer } from '../../api';
 
 export class SetRoomPreviewerStuffDataEvent extends NitroEvent {

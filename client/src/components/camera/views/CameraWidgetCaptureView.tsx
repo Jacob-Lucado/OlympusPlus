@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomCameraWidgetEffect, NitroTexture, TextureUtils } from '@olympus/renderer';
+import { GetRoomEngine, IRoomCameraWidgetEffect, NitroTexture, TextureUtils } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { CameraPicture, GetRoomSession, getViewfinderRoomFrame, HotelAppName, localizeWithFallback, LocalizeText, PlaySound, SoundNames } from '../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../common';

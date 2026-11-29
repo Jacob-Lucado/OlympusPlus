@@ -1,4 +1,4 @@
-import { MysteryBoxKeysUpdateEvent } from '@olympus/renderer';
+import { MysteryBoxKeysUpdateEvent } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import { ColorUtils, LocalizeText } from '../../../../api';

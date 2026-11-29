@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { LoadingLogo, LoadingScene } from './LoadingScene';
 

@@ -1,4 +1,4 @@
-import { RoomObjectCategory, RoomObjectType } from '@olympus/renderer';
+import { RoomObjectCategory, RoomObjectType } from '@volt/renderer';
 import { FC } from 'react';
 import { FaTimes, FaUserPlus } from 'react-icons/fa';
 import { LocalizeText, MessengerRequest } from '../../../../api';

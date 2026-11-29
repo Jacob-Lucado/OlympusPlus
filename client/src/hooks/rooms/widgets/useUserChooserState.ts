@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomObjectCategory } from '@olympus/renderer';
+import { GetRoomEngine, RoomObjectCategory } from '@volt/renderer';
 import { useState } from 'react';
 import { GetHotelName, GetRoomSession, RoomObjectItem } from '../../../api';
 import { useUserAddedEvent, useUserRemovedEvent } from '../engine';

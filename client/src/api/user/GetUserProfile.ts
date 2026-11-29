@@ -1,4 +1,4 @@
-import { UserProfileComposer } from '@olympus/renderer';
+import { UserProfileComposer } from '@volt/renderer';
 import { SendMessageComposer } from '../nitro';
 
 export function GetUserProfile(userId: number): void {

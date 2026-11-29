@@ -1,4 +1,4 @@
-import { IMessageEvent, MessageEvent } from '@olympus/renderer';
+import { IMessageEvent, MessageEvent } from '@volt/renderer';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useMessageEvent } from './useMessageEvent';
 

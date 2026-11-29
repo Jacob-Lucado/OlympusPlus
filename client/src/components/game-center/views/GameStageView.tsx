@@ -1,4 +1,4 @@
-import { GameUnloadedMessageComposer } from '@olympus/renderer';
+import { GameUnloadedMessageComposer } from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, resolveGameFrame, SendMessageComposer } from '../../../api';
 import { useGameCenter } from '../../../hooks';

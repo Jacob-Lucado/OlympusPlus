@@ -1,4 +1,4 @@
-import { IRoomCameraWidgetEffect } from '@olympus/renderer';
+import { IRoomCameraWidgetEffect } from '@volt/renderer';
 import { FC } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { LocalizeText } from '../../../../../api';

@@ -4,8 +4,8 @@ import { useNavigatorRoomInfoPopupStore } from '../../../../hooks';
 import { NavigatorRoomInfoPopupView } from './NavigatorRoomInfoPopupView';
 import { NavigatorSearchResultItemView } from './NavigatorSearchResultItemView';
 
-vi.mock('@olympus/renderer', async () => {
-    const actual = await vi.importActual<typeof import('@olympus/renderer')>('@olympus/renderer');
+vi.mock('@volt/renderer', async () => {
+    const actual = await vi.importActual<typeof import('@volt/renderer')>('@volt/renderer');
 
     return {
         ...actual,

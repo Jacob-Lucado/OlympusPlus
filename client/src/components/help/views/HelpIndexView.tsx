@@ -1,4 +1,4 @@
-import { GetCfhStatusMessageComposer } from '@olympus/renderer';
+import { GetCfhStatusMessageComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { FaArrowRight, FaChevronRight, FaHandsHelping, FaUserShield } from 'react-icons/fa';
 import { CreateLinkEvent, DispatchUiEvent, GetConfigurationValue, LocalizeText, ReportState, ReportType, SendMessageComposer } from '../../../api';

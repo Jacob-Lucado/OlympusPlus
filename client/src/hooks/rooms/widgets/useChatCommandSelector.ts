@@ -1,4 +1,4 @@
-import { AvailableCommandsEvent, GetCommunication } from '@olympus/renderer';
+import { AvailableCommandsEvent, GetCommunication } from '@volt/renderer';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CommandDefinition, DEFAULT_ICONS_COMMAND, HotelIconsCommand, LocalizeText } from '../../../api';
 import { createNitroStore } from '../../../state/createNitroStore';

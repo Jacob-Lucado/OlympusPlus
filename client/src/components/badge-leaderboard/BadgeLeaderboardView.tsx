@@ -3,7 +3,7 @@ import {
     GetSessionDataManager,
     ILinkEventTracker,
     RemoveLinkEventTracker,
-} from "@olympus/renderer";
+} from "@volt/renderer";
 import { FC, useEffect, useMemo, useState } from "react";
 import {
     BadgeLeaderboardBoard,

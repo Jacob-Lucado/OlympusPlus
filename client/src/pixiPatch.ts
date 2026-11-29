@@ -1,5 +1,5 @@
 import * as PIXI from 'pixi.js';
-import { NitroLogger } from '@olympus/renderer';
+import { NitroLogger } from '@volt/renderer';
 
 type AnyFn = (...args: unknown[]) => unknown;
 

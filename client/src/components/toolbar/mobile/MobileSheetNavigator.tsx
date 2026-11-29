@@ -1,4 +1,4 @@
-import { NavigatorSearchComposer, NavigatorSearchEvent, NavigatorSearchResultList, RoomDataParser } from '@olympus/renderer';
+import { NavigatorSearchComposer, NavigatorSearchEvent, NavigatorSearchResultList, RoomDataParser } from '@volt/renderer';
 import { FC, FormEvent, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer, TryVisitRoom } from '../../../api';
 import { LayoutRoomThumbnailView } from '../../../common';

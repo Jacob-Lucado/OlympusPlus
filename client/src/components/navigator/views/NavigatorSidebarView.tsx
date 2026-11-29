@@ -1,4 +1,4 @@
-import { NavigatorSavedSearch } from '@olympus/renderer';
+import { NavigatorSavedSearch } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { useNavigatorData, useNavigatorRoomInfoPopupStore, useNavigatorUiStore } from '../../../hooks';

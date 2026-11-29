@@ -6,7 +6,7 @@ import {
     RoomSessionUserBadgesEvent,
     RoomSessionUserFigureUpdateEvent,
     UserRelationshipsComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import React, { CSSProperties, Dispatch, FC, FocusEvent, KeyboardEvent, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { FaChevronRight, FaHome, FaPencilAlt, FaStar, FaUsers } from 'react-icons/fa';
 import {

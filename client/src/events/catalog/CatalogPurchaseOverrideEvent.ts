@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 import { CatalogWidgetEvent } from './CatalogWidgetEvent';
 
 export class CatalogPurchaseOverrideEvent extends NitroEvent {

@@ -1,4 +1,4 @@
-import { OfficialRoomEntryData } from '@olympus/renderer';
+import { OfficialRoomEntryData } from '@volt/renderer';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../api', () => ({

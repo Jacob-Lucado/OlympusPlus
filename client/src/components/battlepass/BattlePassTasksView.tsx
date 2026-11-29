@@ -1,4 +1,4 @@
-import { IBattlePassTask } from '@olympus/renderer';
+import { IBattlePassTask } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { IconType } from 'react-icons';
 import {

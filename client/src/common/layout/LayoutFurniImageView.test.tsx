@@ -13,7 +13,7 @@ const requests: FurniImageRequest[] = [];
 // arrives through the listener.
 let nextResult: { id: number; data: string } = { data: 'sofa', id: 0 };
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetRoomEngine: () => ({
         getFurnitureFloorImage: (
             classId: number,

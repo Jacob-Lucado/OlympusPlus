@@ -1,4 +1,4 @@
-import { IRareValue, RareValuesEvent, RequestRareValuesComposer } from '@olympus/renderer';
+import { IRareValue, RareValuesEvent, RequestRareValuesComposer } from '@volt/renderer';
 import { useCallback, useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { SendMessageComposer } from '../../api';

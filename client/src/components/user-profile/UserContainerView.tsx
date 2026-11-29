@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager, RequestFriendComposer, UserProfileParser } from '@olympus/renderer';
+import { CreateLinkEvent, GetSessionDataManager, RequestFriendComposer, UserProfileParser } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaBan, FaChartBar, FaCog, FaRegCalendarAlt, FaRegClock, FaRegSmile, FaTshirt, FaUserPlus } from 'react-icons/fa';
 import { FriendlyTime, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';

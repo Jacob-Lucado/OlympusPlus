@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
     trackers: [] as { eventUrlPrefix: string; linkReceived: (url: string) => void }[]
 }));
 
-vi.mock('@olympus/renderer', () => {
+vi.mock('@volt/renderer', () => {
     class UseHabbiconComposer {
         public habbiconId: number;
         constructor(habbiconId: number) {

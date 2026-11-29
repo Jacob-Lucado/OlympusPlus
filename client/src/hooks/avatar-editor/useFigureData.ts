@@ -1,4 +1,4 @@
-import { AvatarFigurePartType } from '@olympus/renderer';
+import { AvatarFigurePartType } from '@volt/renderer';
 import { useCallback, useMemo, useState } from 'react';
 
 export interface IFigureLayer {

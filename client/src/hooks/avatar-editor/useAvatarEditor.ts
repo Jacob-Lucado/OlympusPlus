@@ -15,7 +15,7 @@ import {
     SaveWardrobeOutfitMessageComposer,
     SetType,
     UserWardrobePageEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {

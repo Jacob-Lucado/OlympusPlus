@@ -1,4 +1,4 @@
-import { TargetedOfferData } from '@olympus/renderer';
+import { TargetedOfferData } from '@volt/renderer';
 import { Dispatch, SetStateAction } from 'react';
 import { GetConfigurationValue } from '../../../../api';
 import { LayoutNotificationBubbleView, Text } from '../../../../common';

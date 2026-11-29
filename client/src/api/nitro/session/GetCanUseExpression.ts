@@ -1,4 +1,4 @@
-import { RoomObjectVariable } from '@olympus/renderer';
+import { RoomObjectVariable } from '@volt/renderer';
 import { GetOwnRoomObject } from '../room';
 
 export function GetCanUseExpression(): boolean {

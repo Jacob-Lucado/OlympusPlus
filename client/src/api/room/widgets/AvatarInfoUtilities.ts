@@ -16,7 +16,7 @@ import {
     RoomObjectVariable,
     RoomTradingLevelEnum,
     RoomWidgetEnumItemExtradataParameter
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { GetRoomSession, IsOwnerOfFurniture } from '../../nitro';
 import { LocalizeText } from '../../utils';
 import { AvatarInfoFurni } from './AvatarInfoFurni';

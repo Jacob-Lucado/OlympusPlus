@@ -1,4 +1,4 @@
-import type { NodeData } from '@olympus/renderer';
+import type { NodeData } from '@volt/renderer';
 import { CatalogNode } from '../../../../api/catalog/CatalogNode';
 import type { ICatalogNode } from '../../../../api/catalog/ICatalogNode';
 import type { CatalogStudioCatalogType, CatalogStudioPageSnapshot } from '../../admin/studio/CatalogStudioTypes';

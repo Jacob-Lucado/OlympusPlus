@@ -1,4 +1,4 @@
-import { IEventDispatcher, NitroEvent } from '@olympus/renderer';
+import { IEventDispatcher, NitroEvent } from '@volt/renderer';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 
 /**

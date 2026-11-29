@@ -1,4 +1,4 @@
-import { FurnitureStackHeightComposer, GetRoomEngine, TextureUtils } from '@olympus/renderer';
+import { FurnitureStackHeightComposer, GetRoomEngine, TextureUtils } from '@volt/renderer';
 import { CreateLinkEvent, GetRoomSession, SendMessageComposer, VisitDesktop } from '../../api';
 
 /**

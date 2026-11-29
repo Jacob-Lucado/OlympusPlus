@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IssueMessageData } from '@olympus/renderer';
+import { GetSessionDataManager, IssueMessageData } from '@volt/renderer';
 import { FC, useMemo, useState } from 'react';
 import { FaCheckSquare, FaInbox, FaListUl, FaUserCheck } from 'react-icons/fa';
 import { LocalizeText } from '../../../../api';

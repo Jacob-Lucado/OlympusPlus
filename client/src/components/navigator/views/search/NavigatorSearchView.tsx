@@ -1,4 +1,4 @@
-import { NavigatorSearchComposer, NavigatorSearchResultSet } from '@olympus/renderer';
+import { NavigatorSearchComposer, NavigatorSearchResultSet } from '@volt/renderer';
 import { FC, FormEvent, useEffect, useState } from 'react';
 import { FaPen, FaSearch, FaSyncAlt, FaTimes } from 'react-icons/fa';
 import { INavigatorSearchFilter, LocalizeText, SearchFilterOptions, SendMessageComposer } from '../../../../api';

@@ -1,4 +1,4 @@
-import { GetRoomVisitsMessageComposer, RoomVisitsData, RoomVisitsEvent } from '@olympus/renderer';
+import { GetRoomVisitsMessageComposer, RoomVisitsData, RoomVisitsEvent } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaClock, FaDoorOpen, FaSignInAlt } from 'react-icons/fa';
 import { LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../../api';

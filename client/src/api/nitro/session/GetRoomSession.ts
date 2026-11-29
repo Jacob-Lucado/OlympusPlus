@@ -1,3 +1,3 @@
-import { GetRoomSessionManager } from '@olympus/renderer';
+import { GetRoomSessionManager } from '@volt/renderer';
 
 export const GetRoomSession = () => GetRoomSessionManager().getSession(-1);

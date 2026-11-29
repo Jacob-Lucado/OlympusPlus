@@ -1,4 +1,4 @@
-import { NavigatorDeleteSavedSearchComposer, NavigatorSavedSearch } from '@olympus/renderer';
+import { NavigatorDeleteSavedSearchComposer, NavigatorSavedSearch } from '@volt/renderer';
 import { FC, MouseEvent } from 'react';
 import { FaBookmark, FaTimes } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';

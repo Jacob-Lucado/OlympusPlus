@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, ILinkEventTracker, NitroLogger, RemoveLinkEventTracker } from '@olympus/renderer';
+import { AddLinkEventTracker, ILinkEventTracker, NitroLogger, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, OpenUrl, SanitizePageHtml } from '../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../common';

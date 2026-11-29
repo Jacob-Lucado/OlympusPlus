@@ -1,4 +1,4 @@
-import { CatalogGroupsComposer, GuildMembershipsMessageEvent, HabboGroupEntryData } from '@olympus/renderer';
+import { CatalogGroupsComposer, GuildMembershipsMessageEvent, HabboGroupEntryData } from '@volt/renderer';
 import { useCallback, useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { SendMessageComposer } from '../../api';

@@ -117,4 +117,12 @@ export class NewConsoleMessageParser implements IMessageParser
     {
         return this._senderFigure;
     }
+
+    // Fields the interface reads that PlusEMU does not send itself; the plugin fills them in.
+    private _extraData: string = '';
+
+    public get extraData(): string
+    {
+        return this._extraData;
+    }
 }

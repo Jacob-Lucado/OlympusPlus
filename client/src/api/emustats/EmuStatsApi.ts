@@ -1,4 +1,4 @@
-import { EmuStatsData, EmuStatsEvent, EmuStatsRequestComposer } from '@olympus/renderer';
+import { EmuStatsData, EmuStatsEvent, EmuStatsRequestComposer } from '@volt/renderer';
 import { awaitNitroResponse } from '../nitro-query/createNitroQuery';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
 

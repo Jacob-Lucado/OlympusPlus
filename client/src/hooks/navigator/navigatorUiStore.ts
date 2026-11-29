@@ -3,7 +3,7 @@ import {
     NavigatorSearchCloseComposer,
     NavigatorSearchOpenComposer,
     NavigatorSettingsSaveComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { SendMessageComposer } from '../../api';
 import { createNitroStore } from '../../state/createNitroStore';
 

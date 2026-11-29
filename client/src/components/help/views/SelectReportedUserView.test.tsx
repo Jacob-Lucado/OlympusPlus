@@ -15,7 +15,7 @@ afterEach(() => {
     mocks.roomUsers = [];
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetSessionDataManager: () => ({ userId: 1 }),
     RoomObjectType: { PET: 3, USER: 1 }
 }));

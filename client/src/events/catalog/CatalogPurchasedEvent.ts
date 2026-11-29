@@ -1,4 +1,4 @@
-import { NitroEvent, PurchaseOKMessageOfferData } from '@olympus/renderer';
+import { NitroEvent, PurchaseOKMessageOfferData } from '@volt/renderer';
 
 export class CatalogPurchasedEvent extends NitroEvent {
     public static PURCHASE_SUCCESS: string = 'CPE_PURCHASE_SUCCESS';

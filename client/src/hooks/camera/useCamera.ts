@@ -4,7 +4,7 @@ import {
     IRoomCameraWidgetEffect,
     RequestCameraConfigurationComposer,
     RoomCameraWidgetManagerEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { CameraPicture, SendMessageComposer } from '../../api';

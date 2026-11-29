@@ -1,4 +1,4 @@
-import { RoomSessionChatEvent, UserSettingsEvent, WiredMenuSettingsComposer } from '@olympus/renderer';
+import { RoomSessionChatEvent, UserSettingsEvent, WiredMenuSettingsComposer } from '@volt/renderer';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { LocalStorageKeys, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';

@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomPreviewAnchor, RoomObjectVariable, RoomPreviewer } from '@olympus/renderer';
+import { GetRoomEngine, IRoomPreviewAnchor, RoomObjectVariable, RoomPreviewer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import previewBackdrop from '../../assets/images/catalog/preview-backdrop.webp';
 import { LayoutRoomPreviewerView } from '../../common';

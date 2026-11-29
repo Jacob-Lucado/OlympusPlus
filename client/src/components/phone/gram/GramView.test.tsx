@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { CreateLinkEvent, GetSessionDataManager, GramNewPostEvent } from '@olympus/renderer';
+import { CreateLinkEvent, GetSessionDataManager, GramNewPostEvent } from '@volt/renderer';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchGramComments, fetchGramFeed, fetchGramProfile, GramNewPost, GramPost, publishGramText } from '../../../api';

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const config = { endpoint: '' as string | null };
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetConfiguration: () => ({
         getValue: (_key: string, fallback: string) => (config.endpoint === null ? fallback : config.endpoint),
         interpolate: (value: string) => value.replace('${api.url}', 'http://api.test')

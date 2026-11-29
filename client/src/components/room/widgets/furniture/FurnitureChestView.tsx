@@ -22,7 +22,7 @@ import {
     FurnitureType,
     GetSessionDataManager,
     IChestFurniStoredItem
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, ProductImageUtility, SendMessageComposer } from '../../../../api';
 import sceneHigh from '../../../../assets/images/chest/light_coins_chest_balance_high.png';

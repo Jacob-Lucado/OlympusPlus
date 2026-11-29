@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 import { clearAccessToken, getAccessTokenExpiresAt, isAccessTokenFor, persistAccessTokenFromPayload } from './accessToken';
 
 const EXPIRY_SLACK_SECONDS = 60;

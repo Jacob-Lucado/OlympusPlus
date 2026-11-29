@@ -22,7 +22,7 @@ const sound = vi.hoisted(() => {
     return { currentOffer, musicController };
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetOfficialSongIdMessageComposer: class {},
     GetSoundManager: () => ({ musicController: sound.musicController }),
     MusicPriorities: { PRIORITY_PURCHASE_PREVIEW: 3 },

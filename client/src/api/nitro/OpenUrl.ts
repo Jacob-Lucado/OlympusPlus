@@ -1,4 +1,4 @@
-import { CreateLinkEvent, HabboWebTools } from '@olympus/renderer';
+import { CreateLinkEvent, HabboWebTools } from '@volt/renderer';
 
 export const OpenUrl = (url: string) => {
     if (!url || !url.length) return;

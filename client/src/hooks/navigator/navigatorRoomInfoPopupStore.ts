@@ -1,4 +1,4 @@
-import { RoomDataParser } from '@olympus/renderer';
+import { RoomDataParser } from '@volt/renderer';
 import { createNitroStore } from '../../state/createNitroStore';
 
 export type NavigatorRoomInfoAnchorKind = 'info' | 'row' | 'tile';

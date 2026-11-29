@@ -1,4 +1,4 @@
-import { RoomObjectCategory } from '@olympus/renderer';
+import { RoomObjectCategory } from '@volt/renderer';
 import { FC } from 'react';
 import { VALUE_KEY_DISLIKE } from '../../../../api';
 import { BaseProps } from '../../../../common';

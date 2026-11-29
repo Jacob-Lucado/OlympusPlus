@@ -1,4 +1,4 @@
-import { ClubOfferData, PurchaseFromCatalogComposer } from '@olympus/renderer';
+import { ClubOfferData, PurchaseFromCatalogComposer } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CatalogPurchaseState, LocalizeText, SanitizeHtml, SendMessageComposer } from '../../../../../api';
 import { Button, Column, Flex, Grid, LayoutCurrencyIcon, LayoutGridItem, LayoutLoadingSpinnerView, Text } from '../../../../../common';

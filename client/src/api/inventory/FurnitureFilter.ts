@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IFurnitureData } from '@olympus/renderer';
+import { GetSessionDataManager, IFurnitureData } from '@volt/renderer';
 import { FurniCategory } from './FurniCategory';
 import { GroupItem } from './GroupItem';
 

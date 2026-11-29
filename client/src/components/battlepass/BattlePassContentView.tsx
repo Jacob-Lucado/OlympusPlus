@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IBattlePassState, IBattlePassTier } from '@olympus/renderer';
+import { GetRoomEngine, GetSessionDataManager, IBattlePassState, IBattlePassTier } from '@volt/renderer';
 import { FC, useMemo, useState } from 'react';
 import { FaAngleDoubleLeft, FaAngleDoubleRight, FaCalendarCheck, FaCheck, FaClock, FaCrown, FaGift, FaLock } from 'react-icons/fa';
 import { localizeWithFallback } from '../../api';

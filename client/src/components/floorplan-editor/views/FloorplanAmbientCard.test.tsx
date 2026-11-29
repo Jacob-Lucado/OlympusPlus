@@ -1,4 +1,4 @@
-import type { IRoomAmbient } from '@olympus/renderer';
+import type { IRoomAmbient } from '@volt/renderer';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,4 +1,4 @@
-import { IFigurePartSet } from '@olympus/renderer';
+import { IFigurePartSet } from '@volt/renderer';
 
 export interface IAvatarEditorCategoryPartItem {
     id?: number;

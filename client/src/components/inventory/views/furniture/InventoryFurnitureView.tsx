@@ -1,5 +1,5 @@
 import { InfiniteGrid } from '@layout/InfiniteGrid';
-import { GetSessionDataManager, IRoomSession, RoomPreviewer, Vector3d } from '@olympus/renderer';
+import { GetSessionDataManager, IRoomSession, RoomPreviewer, Vector3d } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaCube, FaPowerOff, FaSyncAlt, FaTrashAlt } from 'react-icons/fa';
 import { attemptItemPlacement, collectOfferCandidates, DispatchUiEvent, FurniCategory, getGroupItemKey, GroupItem, LocalizeText, PREVIEW_FLOOR_ANCHOR, PREVIEW_WALL_ANCHOR, UnseenItemCategory } from '../../../../api';

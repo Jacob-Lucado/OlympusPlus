@@ -4,8 +4,8 @@ import { Suspense } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { registerSharedHook, SharedHookRegistry, useSharedHook } from './useSharedHook';
 
-vi.mock('@olympus/renderer', async () => {
-    const actual = await vi.importActual<typeof import('@olympus/renderer')>('@olympus/renderer');
+vi.mock('@volt/renderer', async () => {
+    const actual = await vi.importActual<typeof import('@volt/renderer')>('@volt/renderer');
 
     return { ...actual, NitroLogger: { ...actual.NitroLogger, error: vi.fn() } };
 });

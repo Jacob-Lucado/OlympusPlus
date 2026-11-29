@@ -1,4 +1,4 @@
-import { ChangeUserNameMessageComposer, GetSessionDataManager, UserNameChangeMessageEvent } from '@olympus/renderer';
+import { ChangeUserNameMessageComposer, GetSessionDataManager, UserNameChangeMessageEvent } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { useMessageEvent } from '../../../../hooks';

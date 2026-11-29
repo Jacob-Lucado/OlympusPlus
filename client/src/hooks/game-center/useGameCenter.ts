@@ -15,7 +15,7 @@ import {
     SnowWarGameTokensMessageEvent,
     LoadGameUrlEvent,
     RoomEnterEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { GetRoomSession, SendMessageComposer, setSnowWarReturnRoom, snowWarBlockDeadline } from '../../api';

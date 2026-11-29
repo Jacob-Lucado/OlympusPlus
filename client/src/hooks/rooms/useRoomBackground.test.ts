@@ -11,7 +11,7 @@ vi.mock('../events', () => {
     return { useMessageEvent: capture, useNitroEvent: capture, useUiEvent: capture };
 });
 
-import { NitroSprite, RoomEngineEvent, RoomObjectHSLColorEnabledEvent, RoomSurfaceStyleEvent } from '@olympus/renderer';
+import { NitroSprite, RoomEngineEvent, RoomObjectHSLColorEnabledEvent, RoomSurfaceStyleEvent } from '@volt/renderer';
 import { RoomWidgetUpdateBackgroundColorPreviewEvent, RoomWidgetUpdateRoomBackgroundPreviewEvent } from '../../api';
 import { useRoomBackground } from './useRoomBackground';
 

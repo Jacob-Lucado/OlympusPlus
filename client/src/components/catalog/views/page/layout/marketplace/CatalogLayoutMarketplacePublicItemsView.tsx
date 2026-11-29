@@ -3,7 +3,7 @@ import {
     GetMarketplaceOffersMessageComposer,
     MarketPlaceOffersEvent,
     MarketplaceBuyOfferResultEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useMemo, useRef, useState } from 'react';
 import {
     IMarketplaceSearchOptions,

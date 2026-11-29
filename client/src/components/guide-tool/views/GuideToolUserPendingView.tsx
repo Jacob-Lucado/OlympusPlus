@@ -1,4 +1,4 @@
-import { GuideSessionRequesterCancelsMessageComposer } from '@olympus/renderer';
+import { GuideSessionRequesterCancelsMessageComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
 

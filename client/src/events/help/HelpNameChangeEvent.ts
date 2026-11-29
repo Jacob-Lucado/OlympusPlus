@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 
 export class HelpNameChangeEvent extends NitroEvent {
     public static INIT: string = 'HC_NAME_CHANGE_INIT';

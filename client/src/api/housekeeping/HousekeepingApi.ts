@@ -34,7 +34,7 @@ import {
     HousekeepingUserDetailData,
     HousekeepingUserDetailEvent,
     IMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { awaitMessageEvent } from '../nitro/awaitMessageEvent';
 import { SendMessageComposer } from '../nitro/SendMessageComposer';
 import { SerialRequestChannel } from '../nitro/SerialRequestChannel';

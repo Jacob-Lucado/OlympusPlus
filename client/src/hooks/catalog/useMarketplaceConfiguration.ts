@@ -1,4 +1,4 @@
-import { GetMarketplaceConfigurationMessageComposer, MarketplaceConfigurationEvent, MarketplaceConfigurationMessageParser } from '@olympus/renderer';
+import { GetMarketplaceConfigurationMessageComposer, MarketplaceConfigurationEvent, MarketplaceConfigurationMessageParser } from '@volt/renderer';
 import { UseQueryResult } from '@tanstack/react-query';
 import { useNitroQuery } from '../../api/nitro-query';
 

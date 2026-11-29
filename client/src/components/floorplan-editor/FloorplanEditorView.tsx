@@ -19,7 +19,7 @@ import {
     SetRoomAmbientComposer,
     SetRoomSurfaceStyleComposer,
     UpdateFloorPropertiesMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { FaBolt, FaBoxOpen, FaUser } from 'react-icons/fa';
 import {

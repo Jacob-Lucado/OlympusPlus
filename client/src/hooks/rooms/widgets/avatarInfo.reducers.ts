@@ -1,4 +1,4 @@
-import type { RoomSessionFavoriteGroupUpdateEvent, RoomSessionUserBadgesEvent, RoomSessionUserFigureUpdateEvent } from '@olympus/renderer';
+import type { RoomSessionFavoriteGroupUpdateEvent, RoomSessionUserBadgesEvent, RoomSessionUserFigureUpdateEvent } from '@volt/renderer';
 import { dedupeBadges } from '../../../api/avatar/dedupeBadges';
 import type { AvatarInfoName } from '../../../api/room/widgets/AvatarInfoName';
 import { AvatarInfoUser } from '../../../api/room/widgets/AvatarInfoUser';

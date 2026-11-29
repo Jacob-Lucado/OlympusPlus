@@ -19,7 +19,7 @@ const mocks = vi.hoisted(() => ({
     ]
 }));
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetSoundManager: () => ({ playSoundboard: mocks.playSoundboard })
 }));
 

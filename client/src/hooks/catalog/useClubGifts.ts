@@ -1,4 +1,4 @@
-import { ClubGiftInfoEvent, ClubGiftInfoParser, GetClubGiftInfo } from '@olympus/renderer';
+import { ClubGiftInfoEvent, ClubGiftInfoParser, GetClubGiftInfo } from '@volt/renderer';
 import { UseQueryResult } from '@tanstack/react-query';
 import { useNitroEventInvalidator, useNitroQuery } from '../../api/nitro-query';
 

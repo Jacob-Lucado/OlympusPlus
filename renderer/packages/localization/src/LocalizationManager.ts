@@ -382,4 +382,15 @@ export class LocalizationManager implements ILocalizationManager
             .replace('{', '$')
             .replace('}', '$');
     }
+
+    public getKeysWithPrefix(prefix: string): string[]
+    {
+        const keys = new Set<string>();
+
+        for(const key of this._definitions.keys()) if(key.startsWith(prefix)) keys.add(key);
+        for(const key of this._overrideDefinitions.keys()) if(key.startsWith(prefix)) keys.add(key);
+        for(const document of this._baseDocuments) for(const key of Object.keys(document)) if(key.startsWith(prefix)) keys.add(key);
+
+        return Array.from(keys);
+    }
 }

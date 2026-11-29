@@ -1,4 +1,4 @@
-import { GetRoomSessionManager } from '@olympus/renderer';
+import { GetRoomSessionManager } from '@volt/renderer';
 import { captureRoomTransitionSnapshot } from '../room/RoomTransitionSnapshot';
 
 export function CreateRoomSession(roomId: number, password: string = null): void {

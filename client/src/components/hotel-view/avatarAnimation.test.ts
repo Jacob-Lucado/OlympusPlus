@@ -1,4 +1,4 @@
-import { AvatarAction } from '@olympus/renderer';
+import { AvatarAction } from '@volt/renderer';
 import { describe, expect, it } from 'vitest';
 import { AVATAR_ANIMATIONS, avatarAnimationActions, avatarFrameLoop, isAvatarAnimation } from './avatarAnimation';
 

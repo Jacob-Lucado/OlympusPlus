@@ -5,6 +5,7 @@
     getPreviousLevelBadgeId(badgeName: string): string;
     hasValue(key: string): boolean;
     getValue(key: string, doParams?: boolean): string;
+    getKeysWithPrefix(prefix: string): string[];
     getValueWithParameter(key: string, parameter: string, replacement: string): string;
     getValueWithParameters(key: string, parameters: string[], replacements: string[]): string;
     setValue(key: string, value: string): void;

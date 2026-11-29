@@ -1,4 +1,4 @@
-import { BadgeLeaderboardEvent, BadgeLeaderboardRarity, GetBadgeLeaderboardComposer, IBadgeLeaderboardBoard, IBadgeLeaderboardData, IBadgeLeaderboardEntry, IBadgeLeaderboardStat } from '@olympus/renderer';
+import { BadgeLeaderboardEvent, BadgeLeaderboardRarity, GetBadgeLeaderboardComposer, IBadgeLeaderboardBoard, IBadgeLeaderboardData, IBadgeLeaderboardEntry, IBadgeLeaderboardStat } from '@volt/renderer';
 import { awaitNitroResponse } from '../nitro-query/createNitroQuery';
 
 export type BadgeRarityKey = BadgeLeaderboardRarity;

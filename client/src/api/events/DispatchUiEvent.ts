@@ -1,4 +1,4 @@
-import { NitroEvent } from '@olympus/renderer';
+import { NitroEvent } from '@volt/renderer';
 import { DispatchEvent } from './DispatchEvent';
 import { UI_EVENT_DISPATCHER } from './UI_EVENT_DISPATCHER';
 

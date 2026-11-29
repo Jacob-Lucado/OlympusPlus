@@ -1,4 +1,4 @@
-import { NitroLogger } from '@olympus/renderer';
+import { NitroLogger } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { GetConfigurationValue } from '../../api';
 import { PluginEntry, PluginScript, resolvePluginScripts } from '../../api/utils/resolvePluginScripts';

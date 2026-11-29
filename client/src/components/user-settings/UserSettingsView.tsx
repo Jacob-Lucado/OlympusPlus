@@ -11,7 +11,7 @@ import {
     UserSettingsPrivacyComposer,
     UserSettingsRoomInvitesComposer,
     UserSettingsSoundComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, ReactNode, useEffect, useState } from 'react';
 import { DispatchMainEvent, DispatchUiEvent, GetConfigurationValue, GetHotelName, localizeWithFallback, SendMessageComposer } from '../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../common';

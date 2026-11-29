@@ -1,4 +1,4 @@
-import { CreateLinkEvent } from '@olympus/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DispatchUiEvent, SendMessageComposer } from '../../../../../api';
@@ -33,7 +33,7 @@ const composerTypes = vi.hoisted(() => {
     return { HabboClubExtendConfirmMessageComposer, PurchaseFromCatalogAsGiftComposer, PurchaseFromCatalogComposer };
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     CreateLinkEvent: vi.fn(),
     GiftReceiverNotFoundEvent: class {},
     HabboClubExtendConfirmMessageComposer: composerTypes.HabboClubExtendConfirmMessageComposer,

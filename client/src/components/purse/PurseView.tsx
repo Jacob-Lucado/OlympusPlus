@@ -1,4 +1,4 @@
-import { CreateLinkEvent, DisconnectMessageComposer, GetCommunication } from '@olympus/renderer';
+import { CreateLinkEvent, DisconnectMessageComposer, GetCommunication } from '@volt/renderer';
 import { FC, useCallback, useMemo } from 'react';
 import {
     clearAccessToken,

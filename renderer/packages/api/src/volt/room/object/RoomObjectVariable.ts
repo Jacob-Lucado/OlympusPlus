@@ -181,4 +181,9 @@ export class RoomObjectVariable
     public static FURNITURE_FRIENDFURNI_ENGRAVING: string = 'furniture_friendfurni_engraving_type';
     public static SESSION_URL_PREFIX: string = 'session_url_prefix';
     public static SESSION_CURRENT_USER_ID: string = 'session_current_user_id';
+    public static FURNITURE_CUSTOM_ALPHA: string = 'furniture_custom_alpha';
+    public static FURNITURE_CUSTOM_SCALE: string = 'furniture_custom_scale';
+    public static FURNITURE_CUSTOM_OFFSET_X: string = 'furniture_custom_offset_x';
+    public static FURNITURE_CUSTOM_OFFSET_Y: string = 'furniture_custom_offset_y';
+    public static FURNITURE_CUSTOM_TINT: string = 'furniture_custom_tint';
 }

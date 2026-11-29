@@ -1,4 +1,4 @@
-import { ExtendedForumData, PostMessageMessageComposer, PostThreadMessageEvent } from '@olympus/renderer';
+import { ExtendedForumData, PostMessageMessageComposer, PostThreadMessageEvent } from '@volt/renderer';
 import { FC, useCallback, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';

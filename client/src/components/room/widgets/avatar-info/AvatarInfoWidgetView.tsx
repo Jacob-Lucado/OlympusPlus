@@ -7,7 +7,7 @@ import {
     RoomEngineEvent,
     RoomEnterEffect,
     RoomSessionDanceEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import {
     AvatarInfoFurni,

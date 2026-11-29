@@ -1,4 +1,4 @@
-import { GetRoomEngine } from '@olympus/renderer';
+import { GetRoomEngine } from '@volt/renderer';
 import { GetRoomSession } from '../../nitro';
 
 export class FurnitureDimmerUtilities {

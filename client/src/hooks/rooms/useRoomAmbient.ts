@@ -1,4 +1,4 @@
-import { ColorConverter, IRoomAmbient, NitroAdjustmentFilter, RoomAmbientEvent, RoomBackgroundColorEvent, RoomEngineDimmerStateEvent, RoomEngineEvent, RoomId } from '@olympus/renderer';
+import { ColorConverter, IRoomAmbient, NitroAdjustmentFilter, RoomAmbientEvent, RoomBackgroundColorEvent, RoomEngineDimmerStateEvent, RoomEngineEvent, RoomId } from '@volt/renderer';
 import { useEffect, useState } from 'react';
 import {
     applyRoomGrade,

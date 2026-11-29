@@ -1,4 +1,4 @@
-import { CatalogPageMessageProductData, FurnitureType, GetSessionDataManager, IFurnitureData } from '@olympus/renderer';
+import { CatalogPageMessageProductData, FurnitureType, GetSessionDataManager, IFurnitureData } from '@volt/renderer';
 
 export function GetFurnitureDataForProductOffer(offer: CatalogPageMessageProductData): IFurnitureData {
     if (!offer) return null;

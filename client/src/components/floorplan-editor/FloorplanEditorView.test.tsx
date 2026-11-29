@@ -54,7 +54,7 @@ import {
     SetRoomAmbientComposer,
     SetRoomSurfaceStyleComposer,
     UpdateFloorPropertiesMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { GetLocalStorage, RoomWidgetUpdateRoomBackgroundPreviewEvent, SetLocalStorage } from '../../api';
 import { AVATARS_STORAGE_KEY, FloorplanEditorView } from './FloorplanEditorView';
 

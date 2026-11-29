@@ -1,4 +1,4 @@
-import { GetGiftWrappingConfigurationComposer, GiftWrappingConfigurationEvent } from '@olympus/renderer';
+import { GetGiftWrappingConfigurationComposer, GiftWrappingConfigurationEvent } from '@volt/renderer';
 import { UseQueryResult } from '@tanstack/react-query';
 import { GiftWrappingConfiguration } from '../../api';
 import { useNitroQuery } from '../../api/nitro-query';

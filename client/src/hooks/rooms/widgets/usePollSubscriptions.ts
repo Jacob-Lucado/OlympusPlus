@@ -1,4 +1,4 @@
-import { RoomSessionPollEvent } from '@olympus/renderer';
+import { RoomSessionPollEvent } from '@volt/renderer';
 import { DispatchUiEvent, RoomWidgetPollUpdateEvent } from '../../../api';
 import { useNitroEvent } from '../../events';
 

@@ -1,4 +1,4 @@
-import { IObjectData } from '@olympus/renderer';
+import { IObjectData } from '@volt/renderer';
 
 export interface IFurnitureItem {
     id: number;

@@ -1,4 +1,4 @@
-import { IMessageEvent, MessageEvent } from '@olympus/renderer';
+import { IMessageEvent, MessageEvent } from '@volt/renderer';
 import { QueryKey, useQueryClient } from '@tanstack/react-query';
 import { useMessageEvent } from '../../hooks/events/useMessageEvent';
 

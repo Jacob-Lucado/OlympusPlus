@@ -11,7 +11,7 @@ import {
     UserProfileEvent,
     UserProfileParser,
     UserRelationshipsComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaStar, FaUser, FaUserFriends, FaUsers } from 'react-icons/fa';
 import {

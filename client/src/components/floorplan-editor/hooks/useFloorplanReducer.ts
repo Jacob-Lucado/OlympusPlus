@@ -1,4 +1,4 @@
-import type { IRoomAmbient } from '@olympus/renderer';
+import type { IRoomAmbient } from '@volt/renderer';
 import { Dispatch, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { initialState, reducer } from '../state/reducer';
 import { EntryDir, FloorplanAction, FloorplanState, SurfaceStyle, ThicknessLevel } from '../state/types';

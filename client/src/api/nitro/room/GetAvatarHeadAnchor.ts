@@ -1,4 +1,4 @@
-import { GetRenderer, GetRoomEngine, IRoomObjectSpriteVisualization, RoomObjectCategory } from '@olympus/renderer';
+import { GetRenderer, GetRoomEngine, IRoomObjectSpriteVisualization, RoomObjectCategory } from '@volt/renderer';
 
 /**
  * Where the drawn head of an avatar is, relative to the object's screen location

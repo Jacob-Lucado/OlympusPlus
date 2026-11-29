@@ -6,7 +6,7 @@ import {
     RoomSessionConfirmPetBreedingEvent,
     RoomSessionConfirmPetBreedingResultEvent,
     RoomSessionNestBreedingSuccessEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useReducer } from 'react';
 import { GetRoomSession, LocalizeText, SendMessageComposer } from '../../../api';
 import { useNitroEvent } from '../../events';

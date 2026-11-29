@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IRoomObject, RoomObjectVariable } from '@olympus/renderer';
+import { GetSessionDataManager, IRoomObject, RoomObjectVariable } from '@volt/renderer';
 
 export function IsOwnerOfFurniture(roomObject: IRoomObject): boolean {
     if (!roomObject || !roomObject.model) return false;

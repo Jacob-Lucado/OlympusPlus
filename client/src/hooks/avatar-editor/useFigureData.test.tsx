@@ -1,4 +1,4 @@
-import { AvatarFigurePartType } from '@olympus/renderer';
+import { AvatarFigurePartType } from '@volt/renderer';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { AVATAR_EDITOR_MAX_LAYERS, CanLayerSetType, useFigureData } from './useFigureData';

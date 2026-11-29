@@ -1,4 +1,4 @@
-import { CustomBadgeDeleteComposer, CustomBadgeSaveComposer, CustomBadgesRequestComposer, GetLocalizationManager } from '@olympus/renderer';
+import { CustomBadgeDeleteComposer, CustomBadgeSaveComposer, CustomBadgesRequestComposer, GetLocalizationManager } from '@volt/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockEventDispatcher } from '../../olympus-renderer.mock';
 import { SendMessageComposer } from '../nitro/SendMessageComposer';

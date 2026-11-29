@@ -20,7 +20,7 @@ const h = vi.hoisted(() => {
     };
 });
 
-vi.mock('@olympus/renderer', async (importOriginal) => ({
+vi.mock('@volt/renderer', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     GetRoomEngine: () => ({ getRoomObject: () => ({ id: 1, model: { getValue: () => '' } }) }),
     GetGuestRoomResultEvent: class {},
@@ -70,7 +70,7 @@ vi.mock('../../../api', async (importOriginal) => ({
     LocalizeText: (key: string) => key
 }));
 
-import { RoomObjectType } from '@olympus/renderer';
+import { RoomObjectType } from '@volt/renderer';
 import { useChatWidget } from './useChatWidget';
 
 const user = (index: number, figure: string) => ({ roomIndex: index, webID: index, name: `user${index}`, figure, type: RoomObjectType.USER });

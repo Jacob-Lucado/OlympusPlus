@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 import { BrandText, LocalizeText } from '../../../api';
 
 export const t = (key: string, fallback: string, params?: string[], replacements?: string[]): string => {

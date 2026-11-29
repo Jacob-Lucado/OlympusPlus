@@ -32,7 +32,7 @@ import {
     WiredMonitorDataEvent,
     WiredMonitorRequestComposer,
     WiredUserInspectMoveComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     AvatarInfoUtilities,

@@ -1,4 +1,4 @@
-import { GuideSessionFeedbackMessageComposer } from '@olympus/renderer';
+import { GuideSessionFeedbackMessageComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
 

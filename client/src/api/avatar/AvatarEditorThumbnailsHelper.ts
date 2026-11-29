@@ -11,7 +11,7 @@ import {
     NitroContainer,
     NitroSprite,
     TextureUtils
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { IAvatarEditorCategoryPartItem } from './IAvatarEditorCategoryPartItem';
 
 const MAX_CACHE_BYTES = 200 * 1024 * 1024;

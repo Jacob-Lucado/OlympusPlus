@@ -8,7 +8,7 @@ import {
     RoomUnitGiveHandItemComposer,
     SetRelationshipStatusComposer,
     TradingOpenComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useMemo, useState } from 'react';
 import {
     AvatarInfoUser,

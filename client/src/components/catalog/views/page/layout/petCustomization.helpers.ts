@@ -1,4 +1,4 @@
-import { IFurnitureData } from '@olympus/renderer';
+import { IFurnitureData } from '@volt/renderer';
 import { FurniCategory } from '../../../../../api';
 
 const parseNumberList = (value: string | undefined): number[] | null => {

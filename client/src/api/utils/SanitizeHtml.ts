@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 import DOMPurify from 'dompurify';
 
 // Inline styles SanitizeHtml keeps: text formatting only. Chat and alert HTML used to keep any style, so a name or an

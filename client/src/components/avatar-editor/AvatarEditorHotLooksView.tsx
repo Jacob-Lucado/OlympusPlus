@@ -1,4 +1,4 @@
-import { GetHotLooksComposer, HotLooksEvent, IHotLookInfo } from '@olympus/renderer';
+import { GetHotLooksComposer, HotLooksEvent, IHotLookInfo } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { LayoutAvatarImageView } from '../../common';

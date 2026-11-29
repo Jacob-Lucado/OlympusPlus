@@ -1,4 +1,4 @@
-import { EncodeCustomColorId, IPartColor } from '@olympus/renderer';
+import { EncodeCustomColorId, IPartColor } from '@volt/renderer';
 import { ChangeEvent, CSSProperties, FC, useEffect, useMemo, useRef } from 'react';
 import { FaEyeDropper } from 'react-icons/fa';
 import { ColorUtils, CreateLinkEvent, GetClubMemberLevel, IAvatarEditorCategory } from '../../../api';

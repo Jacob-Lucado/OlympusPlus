@@ -6,7 +6,7 @@ import {
     LoveLockFurniStartEvent,
     RoomEngineTriggerWidgetEvent,
     RoomObjectVariable
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useState } from 'react';
 import { SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useNitroEvent } from '../../../events';

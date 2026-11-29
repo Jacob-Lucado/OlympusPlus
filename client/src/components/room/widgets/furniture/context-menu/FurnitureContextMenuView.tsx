@@ -1,4 +1,4 @@
-import { ContextMenuEnum, CustomUserNotificationMessageEvent, GetSessionDataManager, RoomObjectCategory } from '@olympus/renderer';
+import { ContextMenuEnum, CustomUserNotificationMessageEvent, GetSessionDataManager, RoomObjectCategory } from '@volt/renderer';
 import { FC } from 'react';
 import { GetGroupInformation, LocalizeText } from '../../../../../api';
 import {

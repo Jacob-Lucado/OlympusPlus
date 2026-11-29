@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IRoomSession, RoomControllerLevel } from '@olympus/renderer';
+import { GetRoomEngine, GetSessionDataManager, IRoomSession, RoomControllerLevel } from '@volt/renderer';
 import { IsOwnerOfFurniture } from './IsOwnerOfFurniture';
 
 export function CanManipulateFurniture(roomSession: IRoomSession, objectId: number, category: number): boolean {

@@ -19,4 +19,6 @@ export interface ISoundManager
      * volume-slider widgets.
      */
     getVolumesSnapshot(): Readonly<ISoundVolumesSnapshot>;
+    playSoundboard(url: string): Promise<boolean>;
+    stopSoundboard(): void;
 }

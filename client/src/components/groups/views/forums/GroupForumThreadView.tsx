@@ -14,7 +14,7 @@ import {
     UpdateMessageMessageEvent,
     UpdateThreadMessageComposer,
     UpdateThreadMessageEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { GetUserProfile, LocalizeText, SendMessageComposer } from '../../../../api';
 import { Column, Flex, LayoutAvatarImageView, Text } from '../../../../common';

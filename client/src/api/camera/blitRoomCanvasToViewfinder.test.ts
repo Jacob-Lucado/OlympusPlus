@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 // The module reads the renderer at call time only; nothing here needs a WebGL context.
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     GetRenderer: () => null,
     GetRoomEngine: () => null,
     NitroRectangle: class {},

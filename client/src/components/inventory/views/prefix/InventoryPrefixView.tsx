@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager } from '@olympus/renderer';
+import { CreateLinkEvent, GetSessionDataManager } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaPaintBrush, FaTrashAlt } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../../../api';

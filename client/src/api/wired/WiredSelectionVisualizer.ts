@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomObject, IRoomObjectSpriteVisualization, RoomObjectCategory, WiredFilter } from '@olympus/renderer';
+import { GetRoomEngine, IRoomObject, IRoomObjectSpriteVisualization, RoomObjectCategory, WiredFilter } from '@volt/renderer';
 
 export class WiredSelectionVisualizer {
     private static _selectionShader: WiredFilter = new WiredFilter({

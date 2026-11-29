@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomObjectCategory, RoomObjectVariable } from '@olympus/renderer';
+import { GetRoomEngine, RoomObjectCategory, RoomObjectVariable } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { GetUserProfile, IPhotoData, LocalizeText } from '../../../api';
 import { PearPhoneIcons as CameraPhoneIcons } from '../../../common/phone/PearPhoneIcons';

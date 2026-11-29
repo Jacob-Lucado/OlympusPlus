@@ -1,4 +1,4 @@
-import { AvatarAction, AvatarExpressionEnum, CreateLinkEvent, RoomControllerLevel, RoomObjectVariable } from '@olympus/renderer';
+import { AvatarAction, AvatarExpressionEnum, CreateLinkEvent, RoomControllerLevel, RoomObjectVariable } from '@volt/renderer';
 import { useState } from 'react';
 import {
     AvatarInfoUser,

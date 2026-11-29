@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { RoomSessionDoorbellEvent } from '@olympus/renderer';
+import { RoomSessionDoorbellEvent } from '@volt/renderer';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { clearMockEventDispatcher, mockEventDispatcher } from '../../../olympus-renderer.mock';

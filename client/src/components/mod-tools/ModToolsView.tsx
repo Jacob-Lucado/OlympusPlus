@@ -6,7 +6,7 @@ import {
     RoomEngineEvent,
     RoomId,
     RoomObjectCategory,
-    RoomObjectType, HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent } from '@olympus/renderer';
+    RoomObjectType, HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { GetRoomSession, ISelectedUser, LocalizeText, SendMessageComposer } from '../../api';

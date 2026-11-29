@@ -1,4 +1,4 @@
-import { IRoomCameraWidgetEffect } from '@olympus/renderer';
+import { IRoomCameraWidgetEffect } from '@volt/renderer';
 import { CSSProperties, FC } from 'react';
 import { CameraEditorTabs, CameraPicture, localizeWithFallback, LocalizeText } from '../../../../api';
 import { Slider } from '../../../../common';

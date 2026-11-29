@@ -1,4 +1,4 @@
-import { CreateLinkEvent, MarkMentionsReadComposer } from '@olympus/renderer';
+import { CreateLinkEvent, MarkMentionsReadComposer } from '@volt/renderer';
 import { FC, MouseEvent } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { formatMentionTime, LocalizeText, MentionNotificationBubbleItem, MentionType, SendMessageComposer } from '../../../../api';

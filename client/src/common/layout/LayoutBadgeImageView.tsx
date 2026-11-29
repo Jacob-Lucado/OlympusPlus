@@ -1,4 +1,4 @@
-import { BadgeImageReadyEvent, GetDesiredImageResolution, GetEventDispatcher, GetSessionDataManager, NitroSprite, TextureUtils } from '@olympus/renderer';
+import { BadgeImageReadyEvent, GetDesiredImageResolution, GetEventDispatcher, GetSessionDataManager, NitroSprite, TextureUtils } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {

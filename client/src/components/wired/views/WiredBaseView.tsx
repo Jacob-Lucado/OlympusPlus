@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager } from '@olympus/renderer';
+import { GetRoomEngine, GetSessionDataManager } from '@volt/renderer';
 import { CSSProperties, FC, PropsWithChildren, ReactNode, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType, WiredSelectionVisualizer } from '../../../api';
 import wiredBgLeft from '../../../assets/images/wired/wired_bg_left.png';

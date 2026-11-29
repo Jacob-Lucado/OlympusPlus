@@ -1,4 +1,4 @@
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 
 export function GetConfigurationValue<T = string>(key: string, value: T = null): T {
     return GetConfiguration().getValue(key, value);

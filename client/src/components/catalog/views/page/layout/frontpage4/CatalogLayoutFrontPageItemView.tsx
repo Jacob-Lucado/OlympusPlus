@@ -1,4 +1,4 @@
-import { FrontPageItem } from '@olympus/renderer';
+import { FrontPageItem } from '@volt/renderer';
 import { FC, useMemo } from 'react';
 import { GetConfigurationValue } from '../../../../../../api';
 import { LayoutBackgroundImage, LayoutBackgroundImageProps } from '../../../../../../common';

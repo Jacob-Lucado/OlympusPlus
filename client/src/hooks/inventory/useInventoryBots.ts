@@ -5,7 +5,7 @@ import {
     BotRemovedFromInventoryEvent,
     CreateLinkEvent,
     GetBotInventoryComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { cancelRoomObjectPlacement, getPlacingItemId, IBotItem, SendMessageComposer, UnseenItemCategory } from '../../api';

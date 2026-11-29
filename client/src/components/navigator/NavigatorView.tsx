@@ -10,7 +10,7 @@ import {
     NavigatorSettingsEvent,
     RemoveLinkEventTracker,
     RoomSessionEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useRef } from 'react';
 import { FaCalendarAlt, FaChevronRight, FaHome, FaUsers } from 'react-icons/fa';
 import { CreateLinkEvent, LocalizeText, localizeWithFallback, SendMessageComposer, TryVisitRoom } from '../../api';

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { GramLikeComposer } from '@olympus/renderer';
+import { GramLikeComposer } from '@volt/renderer';
 import { SendMessageComposer } from '../nitro/SendMessageComposer';
 import { applyGramPostUpdate, GramPost, sendGramLike } from './GramApi';
 

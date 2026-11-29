@@ -1,4 +1,4 @@
-import { RoomDataParser } from '@olympus/renderer';
+import { RoomDataParser } from '@volt/renderer';
 import { FC, MouseEvent, useRef } from 'react';
 import { FaInfo } from 'react-icons/fa';
 import { LocalizeText } from '../../../../api';

@@ -14,7 +14,7 @@ import {
     RoomZoomEvent,
     TextureUtils,
     UseHabbiconComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback } from 'react';
 import { ChatMessageTypeEnum, GetClubMemberLevel, GetConfigurationValue, HotelIconsCommand, LocalizeText, SendMessageComposer } from '../../../api';
 import { useNotification } from '../../notification';

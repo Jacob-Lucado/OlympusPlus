@@ -5,7 +5,7 @@ import {
     RoomEngineTriggerWidgetEvent,
     RoomObjectVariable,
     SetObjectDataMessageComposer
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useCallback, useEffect, useState } from 'react';
 import { CanManipulateFurniture, SendMessageComposer } from '../../../../api';
 import { useNitroEvent } from '../../../events';

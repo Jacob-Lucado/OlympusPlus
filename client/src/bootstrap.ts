@@ -1,6 +1,6 @@
 import './pixiPatch';
 
-import { GetConfiguration } from '@olympus/renderer';
+import { GetConfiguration } from '@volt/renderer';
 import { adoptLoginTokenFromUrl } from './api/auth/urlToken';
 import { DerivedPetConfig, derivePetConfig, PetDefinition } from './api/nitro/PetData';
 import { detectConfigUnreachable, setBootEmulatorUnreachable } from './api/setup/emulatorUnreachable';

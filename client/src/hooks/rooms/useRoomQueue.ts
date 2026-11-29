@@ -1,4 +1,4 @@
-import { ChangeQueueMessageComposer, RoomQueueSetData, RoomQueueStatusEvent, RoomQueueStatusParser, RoomSessionEvent } from '@olympus/renderer';
+import { ChangeQueueMessageComposer, RoomQueueSetData, RoomQueueStatusEvent, RoomQueueStatusParser, RoomSessionEvent } from '@volt/renderer';
 import { useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent, useNitroEvent } from '../events';

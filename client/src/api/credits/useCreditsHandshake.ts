@@ -1,4 +1,4 @@
-import { CreditsChallengeEvent, CreditsResponseComposer } from '@olympus/renderer';
+import { CreditsChallengeEvent, CreditsResponseComposer } from '@volt/renderer';
 import { useCallback } from 'react';
 import { useMessageEvent } from '../../hooks/events/useMessageEvent';
 import { CREDITS_DIGEST, hmacSha256Hex } from '../../credits';

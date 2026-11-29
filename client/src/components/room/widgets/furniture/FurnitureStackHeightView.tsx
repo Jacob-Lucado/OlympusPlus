@@ -1,4 +1,4 @@
-import { FurnitureStackHeightComposer } from '@olympus/renderer';
+import { FurnitureStackHeightComposer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { Button, NitroCardContentView, NitroCardHeaderView, NitroCardView, Slider, Text } from '../../../../common';

@@ -18,7 +18,7 @@ import {
     TradingOtherNotAllowedEvent,
     TradingUnacceptComposer,
     TradingYouAreNotAllowedEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {

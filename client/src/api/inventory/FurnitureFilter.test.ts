@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@olympus/renderer', () => ({ GetSessionDataManager: () => null }));
+vi.mock('@volt/renderer', () => ({ GetSessionDataManager: () => null }));
 
 import { FurniCategory } from './FurniCategory';
 import { FURNI_MAIN_FILTER, FURNI_TYPE_OPTIONS, matchesMainFilter, matchesTypeFilter } from './FurnitureFilter';

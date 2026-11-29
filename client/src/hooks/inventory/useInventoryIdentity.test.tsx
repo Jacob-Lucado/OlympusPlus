@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { ActivePrefixUpdatedEvent, UserNickIconsEvent } from '@olympus/renderer';
+import { ActivePrefixUpdatedEvent, UserNickIconsEvent } from '@volt/renderer';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useInventoryNickIcons } from './useInventoryNickIcons';
@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
     sendMessage: vi.fn()
 }));
 
-vi.mock('@olympus/renderer', () => {
+vi.mock('@volt/renderer', () => {
     class ActivePrefixUpdatedEvent {}
     class PrefixReceivedEvent {}
     class UserNickIconsEvent {}

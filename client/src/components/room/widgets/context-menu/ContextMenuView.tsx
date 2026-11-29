@@ -1,4 +1,4 @@
-import { GetStage, GetTicker, NitroRectangle, NitroTicker, RoomObjectCategory, RoomObjectType } from '@olympus/renderer';
+import { GetStage, GetTicker, NitroRectangle, NitroTicker, RoomObjectCategory, RoomObjectType } from '@volt/renderer';
 import { CSSProperties, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AvatarHeadAnchor, FixedSizeStack, GetAvatarHeadAnchor, GetRoomObjectBounds, GetRoomObjectScreenLocation, GetRoomSession } from '../../../../api';
 import { BaseProps } from '../../../../common';

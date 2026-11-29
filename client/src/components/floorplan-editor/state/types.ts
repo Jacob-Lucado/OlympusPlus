@@ -1,4 +1,4 @@
-import type { IRoomAmbient } from '@olympus/renderer';
+import type { IRoomAmbient } from '@volt/renderer';
 
 // `blocked` = void tile (no floor, serialized as 'x'). `occupied` = a tile with
 // furniture on it (reported by the server): only a mark, the server settles the

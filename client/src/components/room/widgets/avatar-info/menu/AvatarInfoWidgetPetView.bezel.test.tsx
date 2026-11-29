@@ -34,7 +34,7 @@ afterEach(() => {
     mocks.roomSession.controllerLevel = 0;
 });
 
-vi.mock('@olympus/renderer', () => ({
+vi.mock('@volt/renderer', () => ({
     CreateLinkEvent: vi.fn(),
     PetRespectComposer: class {},
     PetType: { BEAR: 2, CAT: 1, DOG: 0, HORSE: 15, MONSTERPLANT: 16, PIG: 5, TERRIER: 3 },

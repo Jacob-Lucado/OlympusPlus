@@ -8,7 +8,7 @@ import {
     GroupRemoveMemberComposer,
     HabboGroupDeactivatedMessageEvent,
     RoomEntryInfoMessageEvent
-} from '@olympus/renderer';
+} from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { GetGroupInformation, GetGroupManager, GroupMembershipType, GroupType, LocalizeText, SendMessageComposer, TryJoinGroup } from '../../../api';
 import groupBaseIcon from '../../../assets/images/groups/swf/group_base_icon.png';

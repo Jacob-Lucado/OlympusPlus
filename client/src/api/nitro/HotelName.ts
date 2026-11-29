@@ -1,4 +1,4 @@
-import { GetLocalizationManager } from '@olympus/renderer';
+import { GetLocalizationManager } from '@volt/renderer';
 import { GetConfigurationValue } from './GetConfigurationValue';
 
 export const DEFAULT_HOTEL_NAME = 'Habbo';
