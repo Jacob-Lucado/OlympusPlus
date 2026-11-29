@@ -509,7 +509,7 @@ export const EmuStatsView: FC<{}> = () => {
                 <div className="nitro-emustats">
                     <aside className="nitro-emustats__sidebar">
                         <div className="nitro-emustats__sidebar-brand">
-                            <h2>Arcturus</h2>
+                            <h2>PlusEMU</h2>
                             <p>{session?.userName || t('emustats.operatore', 'Operatore')}</p>
                         </div>
                         <nav className="nitro-emustats__nav">
