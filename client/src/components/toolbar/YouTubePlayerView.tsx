@@ -7,7 +7,7 @@ import {
     YouTubeRoomWatchingComposer
 } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { CopyToClipboard, GetRoomSession, getYoutubeRoomEnabled, LocalizeText, localizeWithFallback, SendMessageComposer, YoutubeVideoPlaybackStateEnum } from '../../api';
+import { CopyToClipboard, GetRoomSession, getYoutubeRoomBroadcast, getYoutubeRoomEnabled, getYoutubeRoomWatchers, LocalizeText, localizeWithFallback, SendMessageComposer, YoutubeVideoPlaybackStateEnum } from '../../api';
 import { LayoutAvatarImageView, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../common';
 import { useFurnitureYoutubeWidget, useHasPermission, useMessageEvent } from '../../hooks';
 import ReactPlayer from '../youtube/YoutubeReactPlayer';
@@ -30,9 +30,10 @@ const extractVideoId = (input: string): string => {
 };
 
 export const YouTubePlayerView: FC<{}> = () => {
-    const [isOpen, setIsOpen] = useState(false);
+    // A video already playing when the window mounts opens it, as a broadcast that arrives later does.
+    const [isOpen, setIsOpen] = useState(() => !!getYoutubeRoomBroadcast().videoId);
     const [tab, setTab] = useState<'player' | 'playlist' | 'spectators' | 'settings' | 'history' | 'share'>('player');
-    const [inputValue, setInputValue] = useState('');
+    const [inputValue, setInputValue] = useState(() => getYoutubeRoomBroadcast().videoId);
     const [isRoomMode, setIsRoomMode] = useState(false);
     const [volume, setVolume] = useState(100);
     const [isMuted, setIsMuted] = useState(false);
@@ -45,10 +46,10 @@ export const YouTubePlayerView: FC<{}> = () => {
     const playerRef = useRef<HTMLVideoElement | null>(null);
     const { objectId: youtubeObjectId, videoId: roomVideoId, currentVideoState, hasControl } = useFurnitureYoutubeWidget();
     const [spectators, setSpectators] = useState<{ id: number; name: string; look: string }[]>([]);
-    const [broadcastVideo, setBroadcastVideo] = useState('');
-    const [broadcastSender, setBroadcastSender] = useState('');
-    const [broadcastPlaylist, setBroadcastPlaylist] = useState<string[]>([]);
-    const [watcherIds, setWatcherIds] = useState<Set<number>>(new Set());
+    const [broadcastVideo, setBroadcastVideo] = useState(() => getYoutubeRoomBroadcast().videoId);
+    const [broadcastSender, setBroadcastSender] = useState(() => getYoutubeRoomBroadcast().senderName);
+    const [broadcastPlaylist, setBroadcastPlaylist] = useState<string[]>(() => getYoutubeRoomBroadcast().playlist);
+    const [watcherIds, setWatcherIds] = useState<Set<number>>(() => new Set(getYoutubeRoomWatchers()));
     const [youtubeEnabled, setYoutubeEnabled] = useState(getYoutubeRoomEnabled());
     // Reactive — must sit above the `if (!isOpen) return null` below
     // so the hook order stays stable across renders.
@@ -56,6 +57,11 @@ export const YouTubePlayerView: FC<{}> = () => {
 
     useMessageEvent<YouTubeRoomSettingsEvent>(YouTubeRoomSettingsEvent, (event) => {
         setYoutubeEnabled(event.getParser().youtubeEnabled);
+        // A new room, or the player switched off: the next broadcast, if any, follows this message.
+        setBroadcastVideo('');
+        setBroadcastSender('');
+        setBroadcastPlaylist([]);
+        setWatcherIds(new Set());
     });
     useMessageEvent<YouTubeRoomBroadcastEvent>(YouTubeRoomBroadcastEvent, (event) => {
         const parser = event.getParser();
@@ -359,7 +365,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                         } catch (e) {}
                                     }}
                                     className="px-3 bg-purple-600 rounded text-white text-sm whitespace-nowrap"
-                                    title={localizeWithFallback('youtube.room.play.title', 'Riproduci questo video per tutti nella stanza')}
+                                    title={localizeWithFallback('youtube.room.play.title', 'Play this video for everyone in the room')}
                                 >
                                     📡 {LocalizeText('wiredchests.logs.type.1')}
                                 </button>

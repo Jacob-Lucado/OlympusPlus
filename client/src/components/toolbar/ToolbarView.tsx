@@ -8,7 +8,9 @@ import {
     NitroToolbarAnimateIconEvent,
     Queue,
     Wait,
-    YouTubeRoomSettingsEvent
+    YouTubeRoomBroadcastEvent,
+    YouTubeRoomSettingsEvent,
+    YouTubeRoomWatchersEvent
 } from '@volt/renderer';
 import { motion, Variants } from 'framer-motion';
 import { CSSProperties, FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -19,7 +21,9 @@ import {
     localizeWithFallback,
     MessengerIconState,
     OpenMessengerChat,
+    setYoutubeRoomBroadcast,
     setYoutubeRoomEnabled,
+    setYoutubeRoomWatchers,
     VisitDesktop
 } from '../../api';
 import dividerImg from '../../assets/images/toolbar/air/divider.png';
@@ -177,7 +181,18 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
         const enabled = event.getParser().youtubeEnabled;
         setYoutubeEnabled(enabled);
         setYoutubeRoomEnabled(enabled);
+        // Each room sends its settings first, then its video if one plays.
+        setYoutubeRoomBroadcast({ videoId: '', senderName: '', playlist: [] });
+        setYoutubeRoomWatchers([]);
     });
+
+    useMessageEvent<YouTubeRoomBroadcastEvent>(YouTubeRoomBroadcastEvent, (event) => {
+        const parser = event.getParser();
+
+        setYoutubeRoomBroadcast({ videoId: parser.videoId, senderName: parser.senderName, playlist: parser.playlist });
+    });
+
+    useMessageEvent<YouTubeRoomWatchersEvent>(YouTubeRoomWatchersEvent, (event) => setYoutubeRoomWatchers(event.getParser().watcherIds));
 
     useUiEvent<SoundboardRoomMessageEvent>(SoundboardRoomMessageEvent.ROOM_MESSAGE, () => {
         setSoundboardPulse(true);
