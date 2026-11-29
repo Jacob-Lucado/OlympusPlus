@@ -1,3 +1,4 @@
+import type { IFurniStyle } from '@volt/olympus';
 import { IFurnitureStackingHeightMap, ILegacyWallGeometry, ISelectedRoomObjectData, ITileObjectMap } from '@volt/api';
 import { LegacyWallGeometry } from './LegacyWallGeometry';
 import { RoomCamera } from './RoomCamera';
@@ -6,6 +7,9 @@ import { TileObjectMap } from './TileObjectMap';
 
 export class RoomInstanceData
 {
+    // Styles that arrive before their furni: applied when the furni is added.
+    private _pendingFurniStyles: Map<number, IFurniStyle> = null;
+
     private _roomId: number;
 
     private _modelName: string;
@@ -267,5 +271,23 @@ export class RoomInstanceData
     public get furnitureStackingHeightMap(): IFurnitureStackingHeightMap
     {
         return this._furnitureStackingHeightMap;
+    }
+
+    public setPendingFurniStyle(id: number, style: IFurniStyle): void
+    {
+        if(!this._pendingFurniStyles) this._pendingFurniStyles = new Map();
+
+        this._pendingFurniStyles.set(id, style);
+    }
+
+    public takePendingFurniStyle(id: number): IFurniStyle
+    {
+        const existing = this._pendingFurniStyles?.get(id);
+
+        if(!existing) return null;
+
+        this._pendingFurniStyles.delete(id);
+
+        return existing;
     }
 }

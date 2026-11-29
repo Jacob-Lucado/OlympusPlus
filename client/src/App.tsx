@@ -2,6 +2,7 @@ import {
     GetAssetManager,
     GetAvatarRenderManager,
     GetCommunication,
+    RegisterOlympusMessages,
     GetConfiguration,
     GetDesiredResolution,
     GetLocalizationManager,
@@ -568,6 +569,8 @@ export const App: FC<{}> = (props) => {
 
                 if (!gameInitPromiseRef.current) {
                     gameInitPromiseRef.current = (async () => {
+                        // Before any manager listens: a listener only finds a packet that is already registered.
+                        RegisterOlympusMessages();
                         await GetSessionDataManager().init();
                         bumpProgress(78, taskLabel('loading.task.userdata', 'Loading user data...'));
                         await GetRoomSessionManager().init();

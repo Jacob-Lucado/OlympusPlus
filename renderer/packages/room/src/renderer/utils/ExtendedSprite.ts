@@ -319,7 +319,8 @@ export class ExtendedSprite extends Sprite
 
         if(!point || (this.alphaTolerance > 255) || !texture || (texture === Texture.EMPTY)) return false;
 
-        point = ExtendedSprite.SCRATCH_POINT.set((point.x * this.scale.x), (point.y * this.scale.y));
+        // Undo the sprite's scale to reach texture space. The sign carries the flip; a styled furni can also be resized.
+        point = ExtendedSprite.SCRATCH_POINT.set((point.x / (this.scale.x || 1)), (point.y / (this.scale.y || 1)));
 
         if(!super.containsPoint(point)) return false;
 

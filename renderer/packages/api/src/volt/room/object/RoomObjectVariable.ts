@@ -163,6 +163,10 @@ export class RoomObjectVariable
     public static ROOM_FLOOR_HOLE_UPDATE_TIME: string = 'room_floor_hole_update_time';
     public static ROOM_FLOOR_VISIBILITY: string = 'room_floor_visibility';
     public static ROOM_WALL_VISIBILITY: string = 'room_wall_visibility';
+    public static ROOM_FLOOR_ALPHA: string = 'room_floor_alpha';
+    public static ROOM_FLOOR_TINT: string = 'room_floor_tint';
+    public static ROOM_WALL_ALPHA: string = 'room_wall_alpha';
+    public static ROOM_WALL_TINT: string = 'room_wall_tint';
     public static ROOM_LANDSCAPE_VISIBILITY: string = 'room_landscape_visibility';
     public static ROOM_DOOR_X: string = 'room_door_x';
     public static ROOM_DOOR_Y: string = 'room_door_y';

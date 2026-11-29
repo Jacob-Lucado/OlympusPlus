@@ -91,8 +91,8 @@ const clampThickness = (v: number): ThicknessLevel => {
 };
 
 const applySurfaceToRenderer = (surface: SurfaceStyle) => {
-    const engine = GetRoomEngine() as unknown as { activeRoomId: number; updateRoomSurfaceStyle?: (roomId: number, style: SurfaceStyle) => boolean };
-    if (!engine || typeof engine.updateRoomSurfaceStyle !== 'function') return;
+    const engine = GetRoomEngine();
+    if (!engine) return;
     engine.updateRoomSurfaceStyle(engine.activeRoomId, surface);
 };
 

@@ -1,6 +1,7 @@
 import { AvatarGuideStatus, IConnection, IMessageEvent, IRoomCreator, IRoomObjectController, IRoomObject, IVector3D, LegacyDataType, ObjectRolling, PetType, RoomObjectCategory, RoomObjectType, RoomObjectUserType, RoomObjectVariable } from '@volt/api';
 import { AreaHideMessageEvent, ConfigurationItemStatesEvent, DiceValueMessageEvent, FloorHeightMapEvent, FurnitureAliasesComposer, FurnitureAliasesEvent, FurnitureDataEvent, FurnitureFloorAddEvent, FurnitureFloorDataParser, FurnitureFloorEvent, FurnitureFloorRemoveEvent, FurnitureFloorUpdateEvent, FurnitureWallAddEvent, FurnitureWallDataParser, FurnitureWallEvent, FurnitureWallRemoveEvent, FurnitureWallUpdateEvent, FurniRecolorUpdateEvent, GetCommunication, GuideSessionEndedMessageEvent, GuideSessionErrorMessageEvent, GuideSessionStartedMessageEvent, IgnoreResultEvent, ItemDataUpdateMessageEvent, ObjectsDataUpdateEvent, ObjectsRollingEvent, OneWayDoorStatusMessageEvent, PetExperienceEvent, PetFigureUpdateEvent, RoomEntryTileMessageEvent, RoomEntryTileMessageParser, RoomHeightMapEvent, RoomHeightMapUpdateEvent, RoomPaintEvent, RoomReadyMessageEvent, RoomUnitChatEvent, RoomUnitChatShoutEvent, RoomUnitChatWhisperEvent, RoomUnitDanceEvent, RoomUnitEffectEvent, RoomUnitEvent, RoomUnitExpressionEvent, RoomUseHabbiconEvent, RoomUnitHandItemEvent, RoomUnitIdleEvent, RoomUnitInfoEvent, RoomUnitNumberEvent, RoomUnitRemoveEvent, RoomUnitStatusEvent, RoomUnitStatusMessage, RoomUnitTypingEvent, RoomVisualizationSettingsEvent, UserInfoEvent, WiredFurniHighlightEvent, WiredFurniMovementData, WiredFurniTransparencyEvent, WiredFurniVisualizationStateEvent, WiredMovementsEvent, WiredUserDirectionUpdateData, WiredUserMovementData, WiredUserHighlightEvent, WiredUserTransparencyEvent, WiredUserVisualizationStateEvent, YouArePlayingGameEvent } from '@volt/communication';
 import { GetEventDispatcher, RoomEngineObjectEvent } from '@volt/events';
+import { FurniStyleEvent, RoomSurfaceStyleEvent } from '@volt/olympus';
 import { GetRoomSessionManager, GetSessionDataManager } from '@volt/session';
 import { Vector3d } from '@volt/utils';
 import { FloorHeightMapMessageParser } from '@volt/communication';
@@ -46,6 +47,8 @@ export class RoomMessageHandler
         this._messageEvents = [
             new UserInfoEvent(this.onUserInfoEvent.bind(this)),
             new RoomReadyMessageEvent(this.onRoomReadyMessageEvent.bind(this)),
+            new FurniStyleEvent(this.onFurniStyleEvent.bind(this)),
+            new RoomSurfaceStyleEvent(this.onRoomSurfaceStyleEvent.bind(this)),
             new RoomPaintEvent(this.onRoomPaintEvent.bind(this)),
             new FloorHeightMapEvent(this.onRoomModelEvent.bind(this)),
             new RoomHeightMapEvent(this.onRoomHeightMapEvent.bind(this)),
@@ -174,6 +177,23 @@ export class RoomMessageHandler
         if(!parser) return;
 
         this._ownUserId = parser.userInfo.userId;
+    }
+
+    private onFurniStyleEvent(event: FurniStyleEvent): void
+    {
+        if(!(event instanceof FurniStyleEvent) || !event.connection || !this._roomEngine) return;
+
+        for(const style of event.getParser().styles)
+        {
+            this._roomEngine.updateRoomObjectFurniStyle(this._currentRoomId, style.itemId, style);
+        }
+    }
+
+    private onRoomSurfaceStyleEvent(event: RoomSurfaceStyleEvent): void
+    {
+        if(!(event instanceof RoomSurfaceStyleEvent) || !event.connection || !this._roomEngine) return;
+
+        this._roomEngine.updateRoomSurfaceStyle(this._currentRoomId, event.getParser().style);
     }
 
     private onRoomReadyMessageEvent(event: RoomReadyMessageEvent): void

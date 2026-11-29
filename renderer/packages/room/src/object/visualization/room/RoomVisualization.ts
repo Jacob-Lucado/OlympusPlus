@@ -10,6 +10,7 @@ import { RoomPlaneParser } from '../../RoomPlaneParser';
 import { RoomObjectSpriteVisualization } from '../RoomObjectSpriteVisualization';
 import { RoomPlane } from './RoomPlane';
 import { RoomVisualizationData } from './RoomVisualizationData';
+import { shadeSurfaceTint } from './utils';
 
 export class RoomVisualization extends RoomObjectSpriteVisualization implements IPlaneVisualization
 {
@@ -46,6 +47,11 @@ export class RoomVisualization extends RoomObjectSpriteVisualization implements 
     private _redColor: number = 0xFFFFFF;
     private _greenColor: number = 0xFFFFFF;
     private _blueColor: number = 0xFFFFFF;
+    // Floor and wall opacity in percent and tint as 0xRRGGBB, -1 for none, set per room.
+    private _floorAlpha: number = 100;
+    private _floorTint: number = -1;
+    private _wallAlpha: number = 100;
+    private _wallTint: number = -1;
     private _wallType: string = null;
     private _floorType: string = null;
     private _landscapeType: string = null;
@@ -149,6 +155,8 @@ export class RoomVisualization extends RoomObjectSpriteVisualization implements 
 
         if(this.updatePlaneTexturesAndVisibilities(objectModel)) needsUpdate = true;
 
+        if(this.updateSurfaceStyle(objectModel)) needsUpdate = true;
+
         if(this.updatePlanes(geometry, geometryUpdate, time, needsUpdate)) needsUpdate = true;
 
         if(needsUpdate)
@@ -163,9 +171,12 @@ export class RoomVisualization extends RoomObjectSpriteVisualization implements 
 
                 if(sprite && plane && (plane.type !== RoomPlane.TYPE_LANDSCAPE))
                 {
+                    const tint = (plane.type === RoomPlane.TYPE_FLOOR) ? this._floorTint : this._wallTint;
+                    const baseColor = (tint >= 0) ? shadeSurfaceTint(tint, plane.color) : plane.color;
+
                     if(this._colorBackgroundOnly)
                     {
-                        let colorValue = plane.color;
+                        let colorValue = baseColor;
 
                         const red = (((colorValue & 0xFF) * this._redColor) / 0xFF);
                         const green = ((((colorValue >> 8) & 0xFF) * this._greenColor) / 0xFF);
@@ -178,8 +189,16 @@ export class RoomVisualization extends RoomObjectSpriteVisualization implements 
                     }
                     else
                     {
-                        sprite.color = plane.color;
+                        sprite.color = baseColor;
                     }
+                }
+
+                // A landscape sits in the wall, so it fades with it.
+                if(sprite && plane)
+                {
+                    const alphaPercent = (plane.type === RoomPlane.TYPE_FLOOR) ? this._floorAlpha : this._wallAlpha;
+
+                    sprite.alpha = Math.round((Math.max(0, Math.min(100, alphaPercent)) * 0xFF) / 100);
                 }
 
                 index++;
@@ -189,6 +208,25 @@ export class RoomVisualization extends RoomObjectSpriteVisualization implements 
         if(needsUpdate) this.updateSpriteCounter++;
 
         this.updateModelCounter = objectModel.updateCounter;
+    }
+
+    private updateSurfaceStyle(model: IRoomObjectModel): boolean
+    {
+        if(this.updateModelCounter === model.updateCounter) return false;
+
+        const floorAlpha = model.getValue<number>(RoomObjectVariable.ROOM_FLOOR_ALPHA) ?? 100;
+        const floorTint = model.getValue<number>(RoomObjectVariable.ROOM_FLOOR_TINT) ?? -1;
+        const wallAlpha = model.getValue<number>(RoomObjectVariable.ROOM_WALL_ALPHA) ?? 100;
+        const wallTint = model.getValue<number>(RoomObjectVariable.ROOM_WALL_TINT) ?? -1;
+
+        if((floorAlpha === this._floorAlpha) && (floorTint === this._floorTint) && (wallAlpha === this._wallAlpha) && (wallTint === this._wallTint)) return false;
+
+        this._floorAlpha = floorAlpha;
+        this._floorTint = floorTint;
+        this._wallAlpha = wallAlpha;
+        this._wallTint = wallTint;
+
+        return true;
     }
 
     private updateGeometry(geometry: IRoomGeometry): boolean

@@ -13,6 +13,10 @@ export interface IRoomCreator
     getRoomInstanceGeometry(roomId: number, canvasId?: number): IRoomGeometry;
     updateRoomInstancePlaneVisibility(roomId: number, wallVisible: boolean, floorVisible?: boolean): boolean;
     updateRoomInstancePlaneThickness(roomId: number, wallThickness: number, floorThickness: number): boolean;
+    /** Opacity in percent and tint (0xRRGGBB, -1 for none) of the room's floor and walls. */
+    updateRoomSurfaceStyle(roomId: number, style: { floorAlpha: number; floorTint: number; wallAlpha: number; wallTint: number; backgroundColor?: number }): boolean;
+    /** Opacity and scale in percent, pixel offset and tint (0xRRGGBB, -1 for none) of one floor furni. */
+    updateRoomObjectFurniStyle(roomId: number, objectId: number, style: { alpha: number; scale: number; offsetX: number; offsetY: number; tint: number }): boolean;
     updateRoomInstancePlaneType(roomId: number, floorType?: string, wallType?: string, landscapeType?: string, forceUpdate?: boolean): boolean;
     updateAreaHide(roomId: number, furniId: number, on: boolean, rootX: number, rootY: number, width: number, length: number, invert: boolean): boolean;
     removeRoomInstance(roomId: number): void;

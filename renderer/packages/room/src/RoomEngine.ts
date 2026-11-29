@@ -1,4 +1,6 @@
-import { CanonicalWiredMovement, IsBuildersClubFurniId, IsTemporaryFurniId, IFurnitureMetadata, IFurnitureMetadataEntry, IFurnitureStackingHeightMap, IGetImageListener, IImageResult, ILegacyWallGeometry, IObjectData, IPetColorResult, IPetCustomPart, IRoomAreaSelectionManager, IRoomContentListener, IRoomContentLoader, IRoomCreator, IRoomEngine, IRoomEngineServices, IRoomGeometry, IRoomInstance, IRoomManager, IRoomManagerListener, IRoomObject, IRoomObjectController, IRoomRenderer, IRoomRenderingCanvas, IRoomSessionManager, ISelectedRoomObjectData, ISessionDataManager, ITileObjectMap, IUpdateReceiver, IVector3D, LegacyDataType, MapDataType, MouseEventType, ObjectDataFactory, PetFigureData, RoomControllerLevel, RoomObjectCategory, RoomObjectOperationType, RoomObjectUserType, RoomObjectVariable, RoomObjectVisualizationType, ToolbarIconEnum } from '@volt/api';
+import { DEFAULT_FURNI_STYLE, DEFAULT_ROOM_SURFACE_STYLE } from '@volt/olympus';
+import type { IFurniStyle, IRoomSurfaceStyle } from '@volt/olympus';
+import { CanonicalWiredMovement, IsBuildersClubFurniId, IsTemporaryFurniId, IFurnitureMetadata, IFurnitureMetadataEntry, IFurnitureStackingHeightMap, IGetImageListener, IImageResult, ILegacyWallGeometry, IObjectData, IPetColorResult, IPetCustomPart, IRoomAreaSelectionManager, IRoomContentListener, IRoomContentLoader, IRoomCreator, IRoomEngine, IRoomEngineServices, IRoomGeometry, IRoomInstance, IRoomManager, IRoomManagerListener, IRoomObject, IRoomObjectController, IRoomObjectModel, IRoomRenderer, IRoomRenderingCanvas, IRoomSessionManager, ISelectedRoomObjectData, ISessionDataManager, ITileObjectMap, IUpdateReceiver, IVector3D, LegacyDataType, MapDataType, MouseEventType, ObjectDataFactory, PetFigureData, RoomControllerLevel, RoomObjectCategory, RoomObjectOperationType, RoomObjectUserType, RoomObjectVariable, RoomObjectVisualizationType, ToolbarIconEnum } from '@volt/api';
 import { GetAvatarRenderManager } from '@volt/avatar';
 import { GetCommunication, RenderRoomMessageComposer, RenderRoomThumbnailMessageComposer } from '@volt/communication';
 import { GetConfiguration } from '@volt/configuration';
@@ -266,6 +268,8 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         const instance = this.setupRoomInstance(roomId, roomMap, floorType, wallType, landscapeType, this.getRoomInstanceModelName(roomId));
 
         if(!instance) return;
+
+        if(data?.surfaceStyle) this.applyRoomSurfaceStyle(this.getRoomOwnObject(roomId), data.surfaceStyle);
 
         if(initialCamera && [initialCamera.x, initialCamera.y, initialCamera.z].every(Number.isFinite))
         {
@@ -646,6 +650,80 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
         object.processUpdateMessage(new ObjectRoomPlanePropertyUpdateMessage(ObjectRoomPlanePropertyUpdateMessage.FLOOR_THICKNESS, floorThickness));
 
         return true;
+    }
+
+    /** The style can come with the room entry, before the room object exists: it then waits in RoomData. */
+    public updateRoomSurfaceStyle(roomId: number, style: IRoomSurfaceStyle): boolean
+    {
+        const roomObject = this.getRoomOwnObject(roomId);
+
+        if(!roomObject)
+        {
+            let roomData = this._roomDatas.get(roomId);
+
+            if(!roomData)
+            {
+                roomData = new RoomData(roomId, null);
+
+                this._roomDatas.set(roomId, roomData);
+            }
+
+            roomData.surfaceStyle = style;
+
+            return true;
+        }
+
+        this.applyRoomSurfaceStyle(roomObject, style);
+
+        return true;
+    }
+
+    private applyRoomSurfaceStyle(roomObject: IRoomObjectController, style: IRoomSurfaceStyle): void
+    {
+        const model = roomObject?.model;
+
+        if(!model) return;
+
+        const resolved = { ...DEFAULT_ROOM_SURFACE_STYLE, ...style };
+
+        model.setValue(RoomObjectVariable.ROOM_FLOOR_ALPHA, resolved.floorAlpha);
+        model.setValue(RoomObjectVariable.ROOM_FLOOR_TINT, resolved.floorTint);
+        model.setValue(RoomObjectVariable.ROOM_WALL_ALPHA, resolved.wallAlpha);
+        model.setValue(RoomObjectVariable.ROOM_WALL_TINT, resolved.wallTint);
+    }
+
+    /** A style for a furni not added yet waits in the room until the furni comes. */
+    public updateRoomObjectFurniStyle(roomId: number, objectId: number, style: IFurniStyle): boolean
+    {
+        const object = this.getRoomObjectFloor(roomId, objectId);
+
+        if(!object)
+        {
+            const instanceData = this.getRoomInstanceData(roomId);
+
+            if(!instanceData) return false;
+
+            instanceData.setPendingFurniStyle(objectId, style);
+
+            return true;
+        }
+
+        this.applyFurniStyle(object.model, style);
+
+        return true;
+    }
+
+    private applyFurniStyle(model: IRoomObjectModel, style: IFurniStyle): void
+    {
+        if(!model) return;
+
+        const resolved = { ...DEFAULT_FURNI_STYLE, ...style };
+
+        model.setValue(RoomObjectVariable.FURNITURE_CUSTOM_ALPHA, resolved.alpha);
+        model.setValue(RoomObjectVariable.FURNITURE_CUSTOM_SCALE, resolved.scale);
+        model.setValue(RoomObjectVariable.FURNITURE_CUSTOM_OFFSET_X, resolved.offsetX);
+        model.setValue(RoomObjectVariable.FURNITURE_CUSTOM_OFFSET_Y, resolved.offsetY);
+        model.setValue(RoomObjectVariable.FURNITURE_CUSTOM_TINT, resolved.tint);
     }
 
     public updateRoomInstancePlaneType(roomId: number, floorType: string = null, wallType: string = null, landscapeType: string = null, skipModelUpdate: boolean = false): boolean
@@ -1145,6 +1223,10 @@ export class RoomEngine implements IRoomEngine, IRoomCreator, IRoomEngineService
             model.setValue(RoomObjectVariable.FURNITURE_USAGE_POLICY, data.usagePolicy);
             model.setValue(RoomObjectVariable.FURNITURE_OWNER_ID, data.ownerId);
             model.setValue(RoomObjectVariable.FURNITURE_OWNER_NAME, data.ownerName);
+
+            const pendingStyle = this.getRoomInstanceData(roomId)?.takePendingFurniStyle(id);
+
+            if(pendingStyle) this.applyFurniStyle(model, pendingStyle);
         }
 
         if(!this.updateRoomObjectFloor(roomId, id, data.location, data.direction, data.state, data.data, data.extra)) return false;

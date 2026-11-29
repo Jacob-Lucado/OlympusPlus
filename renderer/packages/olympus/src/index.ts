@@ -330,3 +330,4 @@ export { NitroSprite } from './src/pixi-proxy/NitroSprite';
 export { NitroTexture } from './src/pixi-proxy/NitroTexture';
 export { SetDesiredScaleMode, GetDesiredScaleModeSetting, WithLinearScaleMode, IsLinearScaleModeForced, SetDesiredResolutionMode, GetDesiredResolutionMode, GetDesiredImageResolution } from './utils/DprRenderingMode';
 export type { DprScaleModeSetting, DprResolutionMode } from './utils/DprRenderingMode';
+export * from './communication/OlympusMessages';
