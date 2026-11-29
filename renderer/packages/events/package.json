@@ -1,0 +1,19 @@
+{
+  "name": "@volt/events",
+  "description": "Volt events module",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "GPL-3.0",
+  "scripts": {
+    "compile": "tsc --project ./tsconfig.json --noEmit false"
+  },
+  "main": "./index",
+  "dependencies": {
+    "@volt/api": "1.0.0",
+    "@volt/utils": "1.0.0",
+    "pixi.js": "^8.22.0"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

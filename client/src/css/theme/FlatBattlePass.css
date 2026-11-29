@@ -1,0 +1,1724 @@
+/* Flat skin: the Battle Pass window (rising-line bubble in the purse), laid out
+   like Habbo's reward track. Top: one sky-tinted stage with the season card on
+   the left and the track on the right, a warm free band and a violet premium
+   band either side of a rail of level nodes, read five levels at a time.
+   Bottom: the season's tasks and the detail of the one selected. The accent
+   marks what is ready to claim, the success tint what is already taken, violet
+   what belongs to premium. Card chrome comes from FlatSkin, pills and form
+   fields from FlatForms. */
+
+.nitro-card-shell.battlepass-window {
+    --bp-header-h: 76px;
+    --bp-body-pad: 14px;
+    --bp-band-h: 92px;
+    --bp-rail-h: 30px;
+    --bp-rail: 10px;
+    --bp-node-dot: 24px;
+    --bp-tile: 64px;
+    --bp-nav-h: 40px;
+    --bp-bottom-h: 338px;
+    /* The season card's column: the skyline starts where it ends. */
+    --bp-season-w: 264px;
+    /* Violet is not in the theme: it is mixed from primary and danger along the hue wheel, so it follows the mode. */
+    --bp-premium: color-mix(in oklch, var(--ui-primary) 68%, var(--ui-danger));
+    --bp-sky: color-mix(in srgb, var(--ui-primary) 13%, var(--ui-surface));
+    --bp-sky-deep: color-mix(in srgb, var(--ui-primary) 30%, var(--ui-surface));
+    --bp-building: color-mix(in srgb, var(--ui-primary) 9%, transparent);
+    width: 860px;
+    font-family: var(--ui-font);
+    color: var(--ui-text);
+}
+
+/* ---------- header ---------- */
+
+/* Same brand row as inventory and navigator: title flush left at 22px, no centred caption. */
+.battlepass-window .nitro-card-header-shell {
+    min-height: var(--bp-header-h) !important;
+    max-height: var(--bp-header-h) !important;
+    padding: 0 60px 0 var(--bp-body-pad);
+}
+
+.battlepass-window .nitro-card-header-shell > div {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.battlepass-window .nitro-card-header-shell .nitro-card-title:empty {
+    display: none;
+}
+
+.battlepass-header-brand {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.battlepass-header-title {
+    color: var(--ui-text);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 24px;
+    letter-spacing: -.2px;
+    white-space: nowrap;
+}
+
+.battlepass-window .nitro-card-header-shell .nitro-card-close-button {
+    top: 16px !important;
+    transform: none !important;
+}
+
+.battlepass-window .nitro-card-content-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 6px var(--bp-body-pad) var(--bp-body-pad);
+    /* Fullscreen on phones: without this the flex children shrink and the
+       track clips the tiers instead of letting the body scroll. */
+    min-height: 0;
+}
+
+.battlepass-window .battlepass-empty,
+.battlepass-editor-window .battlepass-empty {
+    padding: 32px 0;
+    color: var(--ui-text-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.battlepass-window .battlepass-top,
+.battlepass-window .battlepass-bottom {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 12px;
+}
+
+/* ---------- stage: sky, sparkles, skyline ---------- */
+
+.battlepass-window .battlepass-top {
+    grid-template-columns: var(--bp-season-w) minmax(0, 1fr);
+    position: relative;
+    isolation: isolate;
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--ui-radius-card);
+    background: linear-gradient(180deg, var(--bp-sky) 0%, var(--bp-sky-deep) 100%);
+    box-shadow: var(--ui-pane-glow);
+}
+
+/* Three dot grids of unrelated periods: together they read as a scattered star field. */
+.battlepass-window .battlepass-top::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    /* Stops above the XP scale so no dot lands on a label. */
+    inset: 0 0 26px;
+    background-image:
+        radial-gradient(circle, var(--ui-text-inverse) 0 1.2px, transparent 1.9px),
+        radial-gradient(circle, var(--ui-text-inverse) 0 .9px, transparent 1.6px),
+        radial-gradient(circle, var(--ui-text-inverse) 0 2px, transparent 2.8px);
+    background-position: 14px 11px, 43px 37px, 88px 52px;
+    background-size: 97px 83px, 61px 71px, 173px 127px;
+    opacity: .8;
+    pointer-events: none;
+    animation: battlepass-twinkle 3.2s ease-in-out infinite alternate;
+}
+
+.battlepass-window .battlepass-top::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: 0;
+    left: var(--bp-season-w);
+    height: 104px;
+    background:
+        linear-gradient(var(--bp-building), var(--bp-building)) 3% 100% / 44px 52px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 11% 100% / 28px 84px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 19% 100% / 52px 40px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 31% 100% / 34px 96px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 42% 100% / 60px 58px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 55% 100% / 30px 78px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 66% 100% / 48px 46px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 78% 100% / 36px 90px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 89% 100% / 56px 62px,
+        linear-gradient(var(--bp-building), var(--bp-building)) 98% 100% / 30px 38px;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* ---------- season card ---------- */
+
+.battlepass-window .battlepass-season {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 30px 12px 14px;
+    /* The right edge bows out into the stage, like the original's card. */
+    border-radius: 0 46px 46px 0 / 0 50% 50% 0;
+    background: color-mix(in srgb, var(--ui-surface) 58%, var(--bp-sky));
+    box-shadow: 1.5px 0 0 color-mix(in srgb, var(--ui-surface) 85%, transparent), 8px 0 22px color-mix(in srgb, var(--ui-primary) 12%, transparent);
+}
+
+.battlepass-window .battlepass-season__head {
+    display: flex;
+    gap: 8px;
+}
+
+.battlepass-window .battlepass-season__avatar {
+    position: relative;
+    width: 60px;
+    height: 104px;
+    flex: 0 0 auto;
+    overflow: hidden;
+}
+
+/* The components-layer .avatar-image pins a 90x130 box: it is centred on the
+   frame and lifted so the frame cuts the empty band above the head. */
+.battlepass-window .battlepass-season__avatar .avatar-image {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    margin-left: -45px;
+}
+
+.battlepass-window .battlepass-season__copy {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.battlepass-window .battlepass-season__name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.2px;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.battlepass-window .battlepass-season__description {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--ui-text);
+    font-size: 11.5px;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.battlepass-window .battlepass-season__ends {
+    display: inline-flex;
+    height: 20px;
+    align-items: center;
+    gap: 5px;
+    margin-top: auto;
+    padding: 0 8px;
+    border-radius: var(--ui-radius-pill);
+    background: color-mix(in srgb, var(--ui-primary) 14%, transparent);
+    color: var(--ui-primary);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.battlepass-window .battlepass-season__collected {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 9px;
+    border-top: 1px solid color-mix(in srgb, var(--ui-primary) 20%, transparent);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.battlepass-window .battlepass-season__collected > svg {
+    color: var(--ui-success);
+}
+
+/* ---------- level + XP bar ---------- */
+
+.battlepass-window .battlepass-level {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-primary) 34%, transparent), 0 6px 16px color-mix(in srgb, var(--ui-primary) 12%, transparent);
+}
+
+.battlepass-window .battlepass-level__badge {
+    display: flex;
+    width: 50px;
+    height: 50px;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--ui-accent);
+    background-image: var(--ui-pill-active-fill);
+    box-shadow: var(--ui-pill-active-glow);
+    color: var(--ui-accent-text);
+}
+
+.battlepass-window .battlepass-level__label {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.battlepass-window .battlepass-level__value {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.battlepass-window .battlepass-level__progress {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.battlepass-window .battlepass-level__xp {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.battlepass-window .battlepass-level__next {
+    color: var(--ui-text-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.battlepass-window .battlepass-bar {
+    display: block;
+    height: 10px;
+    overflow: hidden;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-surface-muted);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-shadow) 14%, transparent);
+}
+
+.battlepass-window .battlepass-bar--sm {
+    min-width: 0;
+    height: 6px;
+    flex: 1 1 auto;
+}
+
+.battlepass-window .battlepass-bar__fill {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-pill-active-fill);
+    transition: width .5s ease;
+    color: var(--ui-accent-text);
+}
+
+.battlepass-window .battlepass-level .battlepass-bar__fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--ui-surface) 75%, transparent) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: battlepass-sheen 2.6s ease-in-out infinite;
+}
+
+/* ---------- reward track ---------- */
+
+.battlepass-window .battlepass-track {
+    display: flex;
+    min-width: 0;
+    /* One column on phones, where the top block stacks as a flex column. */
+    flex: 0 0 auto;
+    align-items: flex-start;
+    align-self: center;
+    gap: 4px;
+    padding: 12px 10px 4px 6px;
+}
+
+.battlepass-window .battlepass-track > .battlepass-empty {
+    flex: 1 1 auto;
+}
+
+.battlepass-window .battlepass-track__nav {
+    display: inline-flex;
+    width: 26px;
+    height: var(--bp-nav-h);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-top: calc(var(--bp-band-h) + (var(--bp-rail-h) - var(--bp-nav-h)) / 2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ui-text);
+    font-size: 24px;
+    cursor: pointer;
+    filter: drop-shadow(0 1px 0 var(--ui-surface));
+    transition: transform .12s ease;
+}
+
+.battlepass-window .battlepass-track__nav:hover:not(:disabled) {
+    transform: scale(1.18);
+}
+
+.battlepass-window .battlepass-track__nav:disabled {
+    opacity: .22;
+    cursor: default;
+}
+
+.battlepass-window .battlepass-track__body {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-width: 0;
+    flex: 1 1 auto;
+    grid-template-columns: 88px minmax(0, 1fr);
+}
+
+/* The two bands run behind the label and the five columns of their row. */
+.battlepass-window .battlepass-track__body::before,
+.battlepass-window .battlepass-track__body.has-premium::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    left: 0;
+    height: var(--bp-band-h);
+    border-radius: var(--ui-radius-md);
+}
+
+.battlepass-window .battlepass-track__body::before {
+    top: 0;
+    background: color-mix(in srgb, var(--ui-accent-soft) 62%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-accent-border) 30%, transparent);
+}
+
+.battlepass-window .battlepass-track__body.has-premium::after {
+    top: calc(var(--bp-band-h) + var(--bp-rail-h));
+    background: color-mix(in srgb, var(--bp-premium) 17%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bp-premium) 30%, transparent);
+}
+
+.battlepass-window .battlepass-track__labels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-rail-h);
+}
+
+.battlepass-window .battlepass-track__label {
+    display: flex;
+    height: var(--bp-band-h);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: var(--ui-radius-md) 0 0 var(--ui-radius-md);
+    background: color-mix(in srgb, var(--ui-surface) 50%, transparent);
+    box-shadow: inset -1.5px 0 0 color-mix(in srgb, var(--ui-accent-border) 30%, transparent);
+    text-align: center;
+}
+
+.battlepass-window .battlepass-track__label.is-premium {
+    box-shadow: inset -1.5px 0 0 color-mix(in srgb, var(--bp-premium) 30%, transparent);
+}
+
+.battlepass-window .battlepass-track__emblem {
+    display: flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+    border-radius: 50%;
+    background: var(--ui-accent);
+    background-image: var(--ui-pill-active-fill);
+    box-shadow: var(--ui-pill-active-glow);
+    color: var(--ui-accent-text);
+    font-size: 17px;
+}
+
+.battlepass-window .battlepass-track__label.is-premium .battlepass-track__emblem,
+.battlepass-window .battlepass-premium__icon {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bp-premium) 68%, var(--ui-surface)) 0%, var(--bp-premium) 100%);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ui-surface) 70%, transparent), 0 6px 16px color-mix(in srgb, var(--bp-premium) 40%, transparent);
+    color: var(--ui-text-inverse);
+}
+
+.battlepass-window .battlepass-track__caption {
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.battlepass-window .battlepass-track__note {
+    color: var(--ui-text-muted);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+/* No gap between the columns: each one carries its stretch of the rail. */
+.battlepass-window .battlepass-track__columns {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.battlepass-window .battlepass-column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+/* Above the tiles' connectors, which end under the rail. */
+.battlepass-window .battlepass-node {
+    position: relative;
+    z-index: 1;
+    height: var(--bp-rail-h);
+}
+
+.battlepass-window .battlepass-node__rail {
+    position: absolute;
+    top: calc((var(--bp-rail-h) - var(--bp-rail)) / 2);
+    right: 0;
+    left: 0;
+    height: var(--bp-rail);
+    overflow: hidden;
+    background: color-mix(in srgb, var(--ui-ink) 36%, var(--ui-surface));
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-shadow) 28%, transparent);
+}
+
+.battlepass-window .battlepass-column:first-child .battlepass-node__rail {
+    border-radius: var(--ui-radius-pill) 0 0 var(--ui-radius-pill);
+}
+
+.battlepass-window .battlepass-column:last-child .battlepass-node__rail {
+    border-radius: 0 var(--ui-radius-pill) var(--ui-radius-pill) 0;
+}
+
+.battlepass-window .battlepass-node__fill {
+    height: 100%;
+    background: var(--ui-accent);
+    background-image: var(--ui-pill-active-fill);
+    transition: width .5s ease;
+}
+
+.battlepass-window .battlepass-node__dot {
+    position: absolute;
+    top: calc((var(--bp-rail-h) - var(--bp-node-dot)) / 2);
+    left: 50%;
+    display: flex;
+    width: var(--bp-node-dot);
+    height: var(--bp-node-dot);
+    align-items: center;
+    justify-content: center;
+    margin-left: calc(var(--bp-node-dot) / -2);
+    border-radius: 50%;
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ui-ink) 42%, var(--ui-surface)), 0 2px 5px color-mix(in srgb, var(--ui-shadow) 22%, transparent);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.battlepass-window .battlepass-node.is-reached .battlepass-node__dot {
+    background: var(--ui-accent);
+    box-shadow: var(--ui-pill-active-glow);
+    color: var(--ui-accent-text);
+}
+
+/* The XP scale under the track: a tick and the XP of the level above it. */
+.battlepass-window .battlepass-column__xp {
+    position: relative;
+    display: block;
+    height: 26px;
+    padding-top: 12px;
+    color: var(--ui-text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.battlepass-window .battlepass-column__xp::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--ui-primary);
+}
+
+/* ---------- reward tiles ---------- */
+
+.battlepass-window .battlepass-tier {
+    position: relative;
+    display: flex;
+    width: var(--bp-tile);
+    height: var(--bp-tile);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto 18px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--ui-surface) 0%, color-mix(in srgb, var(--ui-accent-soft) 60%, var(--ui-surface)) 100%);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-accent-border) 42%, transparent), 0 3px 8px color-mix(in srgb, var(--ui-shadow) 10%, transparent);
+    transition: transform .14s ease;
+    animation: battlepass-pop .3s ease backwards;
+}
+
+.battlepass-window .battlepass-tier.is-premium {
+    margin: 14px auto;
+    background: linear-gradient(180deg, var(--ui-surface) 0%, color-mix(in srgb, var(--bp-premium) 24%, var(--ui-surface)) 100%);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bp-premium) 42%, transparent), 0 3px 8px color-mix(in srgb, var(--ui-shadow) 10%, transparent);
+}
+
+.battlepass-window .battlepass-tier:hover {
+    transform: translateY(-2px);
+}
+
+/* The thin line that ties a reward to its node on the rail. */
+.battlepass-window .battlepass-tier::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 2px;
+    height: calc(18px + var(--bp-rail-h) / 2);
+    margin-left: -1px;
+    background: color-mix(in srgb, var(--ui-ink) 36%, var(--ui-surface));
+}
+
+.battlepass-window .battlepass-tier.is-premium::after {
+    top: auto;
+    bottom: 100%;
+    height: calc(14px + var(--bp-rail-h) / 2);
+}
+
+/* A level without a reward on this track keeps its slot and shows nothing. */
+.battlepass-window .battlepass-tier.is-empty {
+    visibility: hidden;
+}
+
+.battlepass-window .battlepass-column:nth-child(2) .battlepass-tier {
+    animation-delay: .04s;
+}
+
+.battlepass-window .battlepass-column:nth-child(3) .battlepass-tier {
+    animation-delay: .08s;
+}
+
+.battlepass-window .battlepass-column:nth-child(4) .battlepass-tier {
+    animation-delay: .12s;
+}
+
+.battlepass-window .battlepass-column:nth-child(5) .battlepass-tier {
+    animation-delay: .16s;
+}
+
+/* Dimmed child by child: a filter on the wrapper would turn it into the containing block of the ×N chip. */
+.battlepass-window .battlepass-tier.is-locked .battlepass-tier__reward > :not(.battlepass-tier__count) {
+    opacity: .72;
+    filter: saturate(.4);
+}
+
+.battlepass-window .battlepass-tier.is-claimable {
+    box-shadow: inset 0 0 0 2px var(--ui-accent), 0 8px 20px color-mix(in srgb, var(--ui-accent-border) 40%, transparent);
+    animation: battlepass-pop .3s ease backwards, battlepass-pulse 1.7s ease-in-out infinite;
+}
+
+.battlepass-window .battlepass-tier.is-claimable .battlepass-tier__reward {
+    transform: translateY(-5px);
+}
+
+.battlepass-window .battlepass-tier.is-claimed {
+    background: color-mix(in srgb, var(--ui-success) 12%, var(--ui-surface));
+    box-shadow: inset 0 0 0 2px var(--ui-success);
+}
+
+.battlepass-window .battlepass-tier.is-claimed .battlepass-tier__reward > :not(.battlepass-tier__count) {
+    opacity: .5;
+}
+
+.battlepass-window .battlepass-tier__reward {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+.battlepass-window .battlepass-tier__currency {
+    width: 28px;
+    height: 28px;
+    background-size: contain;
+}
+
+.battlepass-window .battlepass-tier__badge {
+    width: 40px;
+    height: 40px;
+}
+
+.battlepass-window .battlepass-tier__furni {
+    max-width: 50px;
+    max-height: 50px;
+    image-rendering: pixelated;
+}
+
+.battlepass-window .battlepass-tier__gift {
+    color: var(--ui-primary);
+    font-size: 26px;
+}
+
+.battlepass-window .battlepass-tier__amount {
+    display: inline-flex;
+    height: 15px;
+    align-items: center;
+    padding: 0 6px;
+    border-radius: var(--ui-radius-pill);
+    background: color-mix(in srgb, var(--ui-ink) 10%, transparent);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.battlepass-window .battlepass-tier__count,
+.battlepass-window .battlepass-tier__mark {
+    position: absolute;
+    right: -6px;
+    display: flex;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ui-radius-pill);
+    box-shadow: 0 0 0 2px var(--ui-surface), 0 2px 5px color-mix(in srgb, var(--ui-shadow) 25%, transparent);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.battlepass-window .battlepass-tier__count {
+    top: -6px;
+    min-width: 22px;
+    padding: 0 5px;
+    background: var(--ui-accent);
+    color: var(--ui-accent-text);
+}
+
+/* Lock or tick on the bottom-right corner, as on the original's premium rewards. */
+.battlepass-window .battlepass-tier__mark {
+    bottom: -6px;
+    width: 22px;
+}
+
+.battlepass-window .battlepass-tier__mark.is-lock {
+    background: var(--bp-premium);
+    color: var(--ui-text-inverse);
+}
+
+.battlepass-window .battlepass-tier__mark.is-claimed {
+    background: var(--ui-success);
+    color: var(--ui-text-inverse);
+}
+
+.battlepass-window .battlepass-tier__claim,
+.battlepass-window .battlepass-claim-all {
+    display: inline-flex;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-accent);
+    background-image: var(--ui-pill-active-fill);
+    box-shadow: var(--ui-pill-active-glow);
+    color: var(--ui-accent-text);
+    font-family: var(--ui-font);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter .12s ease, transform .12s ease;
+}
+
+/* The button hangs from the bottom edge of the tile, over the connector. */
+.battlepass-window .battlepass-tier__claim {
+    position: absolute;
+    z-index: 1;
+    bottom: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.battlepass-window .battlepass-tier__claim:hover,
+.battlepass-window .battlepass-claim-all:hover:not(:disabled) {
+    filter: brightness(1.05);
+}
+
+.battlepass-window .battlepass-tier__claim:active {
+    transform: translate(-50%, 1px);
+}
+
+.battlepass-window .battlepass-claim-all:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+/* ---------- tasks ---------- */
+
+.battlepass-window .battlepass-bottom {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.battlepass-window .battlepass-tasks,
+.battlepass-window .battlepass-detail {
+    display: flex;
+    min-width: 0;
+    /* One fixed height for both: picking a task with fewer levels must not resize the window. */
+    height: var(--bp-bottom-h);
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px;
+    border-radius: var(--ui-radius-card);
+    background: var(--ui-pane);
+    box-shadow: var(--ui-pane-glow);
+}
+
+.battlepass-window .battlepass-tasks__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.battlepass-window .battlepass-tasks__emblem {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-primary-soft);
+    color: var(--ui-primary);
+    font-size: 16px;
+}
+
+.battlepass-window .battlepass-tasks__heading {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.battlepass-window .battlepass-tasks__head .ui-pill-row {
+    margin-left: auto;
+}
+
+.battlepass-window .battlepass-tasks__title,
+.battlepass-window .battlepass-detail__title {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.battlepass-window .battlepass-tasks__count {
+    color: var(--ui-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.battlepass-window .battlepass-tasks__list {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.battlepass-window .battlepass-tasks__list > .battlepass-empty {
+    padding: 24px 0;
+}
+
+.battlepass-window .battlepass-task {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 1px var(--ui-border);
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .12s ease, box-shadow .12s ease;
+}
+
+.battlepass-window .battlepass-task:hover {
+    background: color-mix(in srgb, var(--ui-primary-soft) 55%, var(--ui-surface));
+}
+
+.battlepass-window .battlepass-task.is-active,
+.battlepass-window .battlepass-task-level.is-current {
+    background: var(--ui-primary-soft);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-primary) 55%, transparent);
+}
+
+.battlepass-window .battlepass-task__icon {
+    display: flex;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-soft-fill);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-accent-border) 35%, transparent);
+    color: var(--ui-accent-soft-text);
+    font-size: 17px;
+}
+
+.battlepass-window .battlepass-task__icon--lg {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    font-size: 26px;
+}
+
+.battlepass-window .battlepass-task.is-done .battlepass-task__icon {
+    background: color-mix(in srgb, var(--ui-success) 18%, var(--ui-surface));
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-success) 35%, transparent);
+    color: var(--ui-success);
+}
+
+.battlepass-window .battlepass-task__copy {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.battlepass-window .battlepass-task__title,
+.battlepass-window .battlepass-task__desc {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.battlepass-window .battlepass-task__title {
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.battlepass-window .battlepass-task__desc {
+    color: var(--ui-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.battlepass-window .battlepass-detail .battlepass-task__desc {
+    white-space: normal;
+}
+
+.battlepass-window .battlepass-task__meter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.battlepass-window .battlepass-task__progress {
+    flex: 0 0 auto;
+    color: var(--ui-text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* The XP at stake, boxed like the original's points token. */
+.battlepass-window .battlepass-task__points {
+    display: inline-flex;
+    min-width: 62px;
+    height: 28px;
+    flex: 0 0 auto;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 8px;
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 1px var(--ui-border-strong), var(--ui-shadow-soft);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 28px;
+    white-space: nowrap;
+}
+
+.battlepass-window .battlepass-task__points > small {
+    color: var(--ui-accent-border);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .03em;
+}
+
+.battlepass-window .battlepass-task.is-done .battlepass-task__points,
+.battlepass-window .battlepass-task-level.is-reached .battlepass-task__points {
+    align-items: center;
+    background: var(--ui-success);
+    box-shadow: none;
+    color: var(--ui-text-inverse);
+    font-size: 11px;
+}
+
+.battlepass-window .battlepass-premium {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--ui-radius-md);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--bp-premium) 22%, var(--ui-surface)) 0%, color-mix(in srgb, var(--bp-premium) 9%, var(--ui-surface)) 100%);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bp-premium) 32%, transparent);
+}
+
+.battlepass-window .battlepass-premium__icon {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+.battlepass-window .battlepass-premium__text,
+.battlepass-window .battlepass-tip__text {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.battlepass-window .battlepass-premium__cta {
+    display: inline-flex;
+    height: 28px;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--ui-radius-pill);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bp-premium) 78%, var(--ui-surface)) 0%, var(--bp-premium) 100%);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-surface) 35%, transparent), 0 6px 14px color-mix(in srgb, var(--bp-premium) 35%, transparent);
+    color: var(--ui-text-inverse);
+    font-family: var(--ui-font);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter .12s ease, transform .12s ease;
+}
+
+.battlepass-window .battlepass-premium__cta:hover {
+    filter: brightness(1.08);
+}
+
+.battlepass-window .battlepass-premium__cta:active {
+    transform: translateY(1px);
+}
+
+/* ---------- task detail ---------- */
+
+.battlepass-window .battlepass-detail__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* A legend cut into its rule, like the original's "Levels". */
+.battlepass-window .battlepass-detail__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ui-primary);
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.battlepass-window .battlepass-detail__label::before,
+.battlepass-window .battlepass-detail__label::after {
+    content: '';
+    height: 1px;
+    background: var(--ui-border-strong);
+}
+
+.battlepass-window .battlepass-detail__label::before {
+    width: 12px;
+}
+
+.battlepass-window .battlepass-detail__label::after {
+    flex: 1 1 auto;
+}
+
+.battlepass-window .battlepass-detail__levels {
+    display: flex;
+    min-height: 0;
+    flex: 0 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    padding: 1px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.battlepass-window .battlepass-task-level {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: 62px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 6px 5px 12px;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--ui-border);
+}
+
+.battlepass-window .battlepass-task-level.is-reached {
+    background: color-mix(in srgb, var(--ui-success) 12%, var(--ui-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-success) 35%, transparent);
+}
+
+.battlepass-window .battlepass-task-level__name {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Frank leans in from the left edge; the box cuts him at the waist. */
+.battlepass-window .battlepass-tip {
+    position: relative;
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 8px 10px 8px 64px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 1px var(--ui-border-strong);
+}
+
+.battlepass-window .battlepass-tip__frank {
+    position: absolute;
+    top: 7px;
+    left: 9px;
+    width: 47px;
+    height: 85px;
+    image-rendering: pixelated;
+}
+
+.battlepass-window .battlepass-tip__copy {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.battlepass-window .battlepass-tip__title {
+    color: var(--ui-primary);
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.battlepass-window .battlepass-tip .ui-pill {
+    flex: 0 0 auto;
+}
+
+/* ---------- footer ---------- */
+
+.battlepass-window .battlepass-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+
+.battlepass-window .battlepass-stats {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
+.battlepass-window .battlepass-stat {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 9px;
+    padding: 5px 10px;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 1px var(--ui-border);
+}
+
+.battlepass-window .battlepass-stat__icon {
+    grid-row: 1 / span 2;
+    color: var(--ui-primary);
+    font-size: 15px;
+}
+
+.battlepass-window .battlepass-stat__value {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.battlepass-window .battlepass-stat__label {
+    grid-column: 2;
+    grid-row: 2;
+    color: var(--ui-text-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.battlepass-window .battlepass-stat__xp {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    padding: 3px 8px;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent-soft-text);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.battlepass-window .battlepass-footer__rules {
+    min-width: 0;
+    flex: 1 1 auto;
+    color: var(--ui-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.battlepass-window .battlepass-claim-all {
+    height: 34px;
+    flex: 0 0 auto;
+    padding: 0 18px;
+    font-size: 12.5px;
+}
+
+.battlepass-window .battlepass-claim-all:disabled {
+    background: var(--ui-pill-fill);
+    background-image: none;
+    box-shadow: var(--ui-pill-glow);
+    color: var(--ui-text-muted);
+    cursor: default;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes battlepass-twinkle {
+    from {
+        opacity: .35;
+    }
+
+    to {
+        opacity: .9;
+    }
+}
+
+@keyframes battlepass-sheen {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    55%,
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes battlepass-pop {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(.9);
+    }
+}
+
+@keyframes battlepass-pulse {
+    0%,
+    100% {
+        box-shadow: inset 0 0 0 2px var(--ui-accent), 0 0 0 0 color-mix(in srgb, var(--ui-accent) 60%, transparent);
+    }
+
+    55% {
+        box-shadow: inset 0 0 0 2px var(--ui-accent), 0 0 0 8px color-mix(in srgb, var(--ui-accent) 0%, transparent);
+    }
+}
+
+/* ---------- narrow screens: one column, the body scrolls ---------- */
+
+/* On touch the card is as wide as the screen, and beside the season card the five
+   columns need 860px: a tablet held upright stacks too. */
+@media (max-width: 720px), (pointer: coarse) and (max-width: 859px), (hover: none) and (max-width: 859px) {
+    .battlepass-window .battlepass-top,
+    .battlepass-window .battlepass-bottom {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .battlepass-window .battlepass-season {
+        padding-right: 14px;
+        border-radius: 0;
+    }
+
+    .battlepass-window .battlepass-top::after {
+        left: 0;
+    }
+
+    .battlepass-window .battlepass-track {
+        align-self: stretch;
+    }
+
+    .battlepass-window .battlepass-track__body {
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .battlepass-window .battlepass-tasks,
+    .battlepass-window .battlepass-detail {
+        height: auto;
+    }
+
+    .battlepass-window .battlepass-tasks__list {
+        max-height: 240px;
+        flex: 0 0 auto;
+    }
+
+    .battlepass-window .battlepass-footer {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- touch ---------- */
+
+/* useWindowFitZoom scales a window down to the smallest size it declares. With none, the
+   860px card was zoomed whole to the height of a phone (0.55 held sideways, 0.43 upright)
+   and nothing in it could be read: at this floor it fills the screen at zoom 1. */
+@media (pointer: coarse), (hover: none) {
+    .nitro-card-shell.battlepass-window {
+        --bp-header-h: 52px;
+        --bp-nav-h: 48px;
+        min-width: 320px;
+        min-height: 320px;
+    }
+
+    .battlepass-window .nitro-card-header-shell .nitro-card-close-button {
+        top: 6px !important;
+    }
+
+    /* One scroll, the body's: a list that scrolls inside a page that scrolls traps the thumb. */
+    .battlepass-window .battlepass-tasks,
+    .battlepass-window .battlepass-detail {
+        height: auto;
+    }
+
+    .battlepass-window .battlepass-tasks__list,
+    .battlepass-window .battlepass-detail__levels {
+        max-height: none;
+        flex: 0 0 auto;
+        overflow: visible;
+    }
+
+    .battlepass-window .battlepass-track__nav {
+        width: 40px;
+        font-size: 28px;
+    }
+
+    .battlepass-window .battlepass-tier__claim {
+        bottom: -14px;
+        height: 28px;
+        padding: 0 12px;
+        font-size: 11.5px;
+    }
+
+    .battlepass-window .battlepass-premium__cta {
+        height: 38px;
+        font-size: 12.5px;
+    }
+
+    .battlepass-window .battlepass-claim-all {
+        height: 42px;
+        font-size: 13.5px;
+    }
+
+    /* Reading text a size up: a phone is held further than its pixels suggest. */
+    .battlepass-window .battlepass-season__description,
+    .battlepass-window .battlepass-season__collected,
+    .battlepass-window .battlepass-task__desc,
+    .battlepass-window .battlepass-premium__text,
+    .battlepass-window .battlepass-tip__text,
+    .battlepass-window .battlepass-detail__label {
+        font-size: 12.5px;
+    }
+
+    .battlepass-window .battlepass-season__ends,
+    .battlepass-window .battlepass-level__next,
+    .battlepass-window .battlepass-task__progress,
+    .battlepass-window .battlepass-stat__label {
+        font-size: 11.5px;
+    }
+
+    .battlepass-window .battlepass-season__ends {
+        height: 22px;
+    }
+
+    .battlepass-window .battlepass-tasks__title,
+    .battlepass-window .battlepass-detail__title {
+        font-size: 16px;
+    }
+
+    .battlepass-window .battlepass-task__title,
+    .battlepass-window .battlepass-task__points {
+        font-size: 14px;
+    }
+
+    .battlepass-window .battlepass-tip__title {
+        font-size: 13.5px;
+    }
+
+    .battlepass-window .battlepass-task-level {
+        grid-template-columns: 68px minmax(0, 1fr) auto auto;
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .battlepass-window .battlepass-task-level__name {
+        font-size: 13px;
+    }
+
+    .battlepass-window .battlepass-tasks__count,
+    .battlepass-window .battlepass-stat__xp,
+    .battlepass-window .battlepass-footer__rules {
+        font-size: 12px;
+    }
+}
+
+/* A phone held upright: five columns share about 300px. The tiles shrink, the band
+   labels keep little more than their emblem and the page arrows drop under the track.
+   After the touch block, whose sizes it trims. */
+@media (max-width: 520px) {
+    .nitro-card-shell.battlepass-window {
+        --bp-band-h: 76px;
+        --bp-tile: 48px;
+    }
+
+    .battlepass-window .battlepass-track {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 36px;
+        padding: 10px 6px 6px;
+    }
+
+    .battlepass-window .battlepass-track__body {
+        order: -1;
+        flex: 1 0 100%;
+        grid-template-columns: 46px minmax(0, 1fr);
+    }
+
+    .battlepass-window .battlepass-track__nav {
+        margin-top: 0;
+    }
+
+    .battlepass-window .battlepass-track__emblem {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+    }
+
+    .battlepass-window .battlepass-track__caption {
+        font-size: 9px;
+    }
+
+    .battlepass-window .battlepass-track__note {
+        display: none;
+    }
+
+    .battlepass-window .battlepass-tier__currency {
+        width: 22px;
+        height: 22px;
+    }
+
+    .battlepass-window .battlepass-tier__badge {
+        width: 32px;
+        height: 32px;
+    }
+
+    .battlepass-window .battlepass-tier__furni {
+        max-width: 38px;
+        max-height: 38px;
+    }
+
+    .battlepass-window .battlepass-tier__gift {
+        font-size: 20px;
+    }
+
+    .battlepass-window .battlepass-tier__count,
+    .battlepass-window .battlepass-tier__mark {
+        right: -5px;
+        height: 18px;
+        font-size: 9px;
+    }
+
+    .battlepass-window .battlepass-tier__count {
+        top: -5px;
+        min-width: 18px;
+        padding: 0 4px;
+    }
+
+    .battlepass-window .battlepass-tier__mark {
+        bottom: -5px;
+        width: 18px;
+    }
+
+    /* Lower and slimmer than on a wide screen: on a 48px tile it would sit on the amount. */
+    .battlepass-window .battlepass-tier__claim {
+        bottom: -16px;
+        height: 26px;
+        padding: 0 6px;
+        font-size: 10px;
+    }
+
+    /* The button takes a line of its own instead of squeezing the sentence beside it. */
+    .battlepass-window .battlepass-premium,
+    .battlepass-window .battlepass-tip {
+        flex-wrap: wrap;
+    }
+
+    .battlepass-window .battlepass-premium__text,
+    .battlepass-window .battlepass-tip__copy {
+        flex-basis: 150px;
+    }
+
+    .battlepass-window .battlepass-premium__cta,
+    .battlepass-window .battlepass-tip .ui-pill {
+        margin-left: auto;
+    }
+
+    .battlepass-window .battlepass-stats {
+        flex: 1 1 100%;
+        flex-direction: column;
+    }
+
+    .battlepass-window .battlepass-stat {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .battlepass-window .battlepass-claim-all {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .battlepass-window .battlepass-top::before,
+    .battlepass-window .battlepass-tier,
+    .battlepass-window .battlepass-tier.is-claimable,
+    .battlepass-window .battlepass-level .battlepass-bar__fill::after {
+        animation: none;
+    }
+}
+
+/* ---------- editor (acc_battlepass_manage) ---------- */
+
+.nitro-card-shell.battlepass-editor-window {
+    width: 760px;
+    font-family: var(--ui-font);
+    color: var(--ui-text);
+}
+
+.battlepass-editor-window .nitro-card-content-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+}
+
+.battlepass-editor-window .battlepass-editor__season {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.battlepass-editor-window .battlepass-editor__dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.battlepass-editor-window .battlepass-editor__save {
+    align-self: flex-end;
+}
+
+.battlepass-editor-window .battlepass-editor__list {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.battlepass-editor-window .battlepass-editor__rows {
+    display: flex;
+    height: 300px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.battlepass-editor-window .battlepass-editor__tier {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: 64px 112px 92px 128px 84px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 6px;
+}
+
+.battlepass-editor-window .battlepass-editor__tier--head {
+    padding: 0 12px 0 2px;
+    color: var(--ui-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.battlepass-editor-window .battlepass-editor__task {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 1px var(--ui-border);
+}
+
+.battlepass-editor-window .battlepass-editor__task-head {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 6px;
+}
+
+.battlepass-editor-window .battlepass-editor__level {
+    display: grid;
+    grid-template-columns: 76px repeat(2, minmax(0, 1fr)) 30px;
+    align-items: center;
+    gap: 6px;
+}
+
+.battlepass-editor-window .battlepass-editor__level-name {
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.battlepass-editor-window .battlepass-editor__inline {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--ui-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.battlepass-editor-window .battlepass-editor__add-level {
+    align-self: flex-start;
+}
+
+.battlepass-editor-window .battlepass-editor__remove {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ui-danger);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.battlepass-editor-window .battlepass-editor__remove:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ui-danger) 14%, transparent);
+}
+
+.battlepass-editor-window .battlepass-editor__remove:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.battlepass-editor-window .battlepass-editor__actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+@media (max-width: 720px) {
+    .battlepass-editor-window .battlepass-editor__rows {
+        height: auto;
+        max-height: 320px;
+    }
+
+    .battlepass-editor-window .battlepass-editor__tier {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .battlepass-editor-window .battlepass-editor__tier--head {
+        display: none;
+    }
+
+    .battlepass-editor-window .battlepass-editor__task-head {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px;
+    }
+}

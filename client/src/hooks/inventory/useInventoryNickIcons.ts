@@ -1,0 +1,67 @@
+import { RequestNickIconsComposer, SetActiveNickIconComposer, UserNickIconsEvent } from '@olympus/renderer';
+import { useEffect, useState } from 'react';
+import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { INickIconItem, SendMessageComposer } from '../../api';
+import { useMessageEvent } from '../events';
+import { useSharedVisibility } from '../useSharedVisibility';
+
+const useInventoryNickIconsState = () => {
+    const [needsUpdate, setNeedsUpdate] = useState(true);
+    const [nickIcons, setNickIcons] = useState<INickIconItem[]>([]);
+    const [activeNickIcon, setActiveNickIcon] = useState<INickIconItem | null>(null);
+    const [selectedNickIcon, setSelectedNickIcon] = useState<INickIconItem | null>(null);
+    const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
+
+    useMessageEvent<UserNickIconsEvent>(UserNickIconsEvent, (event) => {
+        const parser = event.getParser();
+        const ownedNickIcons = parser.nickIcons
+            .filter((icon) => icon.owned)
+            .map((icon) => ({
+                id: icon.id,
+                iconKey: icon.iconKey,
+                displayName: icon.displayName,
+                points: icon.points,
+                pointsType: icon.pointsType,
+                owned: true,
+                active: icon.active
+            }));
+
+        setNickIcons(ownedNickIcons);
+        setActiveNickIcon(ownedNickIcons.find((icon) => icon.active) || null);
+    });
+
+    const activateNickIcon = (nickIconId: number) => {
+        SendMessageComposer(new SetActiveNickIconComposer(nickIconId));
+    };
+
+    const deactivateNickIcon = () => {
+        SendMessageComposer(new SetActiveNickIconComposer(0));
+    };
+
+    // Re-read the selection from the list: the object held from before a change carries a stale `active`.
+    useEffect(() => {
+        setSelectedNickIcon((prevValue) => nickIcons.find((icon) => icon.id === prevValue?.id) ?? nickIcons[0] ?? null);
+    }, [nickIcons]);
+
+    useEffect(() => {
+        if (!isVisible || !needsUpdate) return;
+
+        SendMessageComposer(new RequestNickIconsComposer());
+        setNeedsUpdate(false);
+    }, [isVisible, needsUpdate]);
+
+    return {
+        nickIcons,
+        activeNickIcon,
+        selectedNickIcon,
+        setSelectedNickIcon,
+        activateNickIcon,
+        deactivateNickIcon,
+        activate,
+        deactivate
+    };
+};
+
+export const useInventoryNickIcons = () => useSharedHook(useInventoryNickIconsState);
+
+registerSharedHook(useInventoryNickIconsState);

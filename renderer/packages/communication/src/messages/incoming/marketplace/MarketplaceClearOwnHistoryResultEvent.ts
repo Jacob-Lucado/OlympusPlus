@@ -1,0 +1,16 @@
+import { IMessageEvent } from '@volt/api';
+import { MessageEvent } from '@volt/events';
+import { MarketplaceClearOwnHistoryResultParser } from '../../parser';
+
+export class MarketplaceClearOwnHistoryResultEvent extends MessageEvent implements IMessageEvent
+{
+    constructor(callBack: Function)
+    {
+        super(callBack, MarketplaceClearOwnHistoryResultParser);
+    }
+
+    public getParser(): MarketplaceClearOwnHistoryResultParser
+    {
+        return this.parser as MarketplaceClearOwnHistoryResultParser;
+    }
+}

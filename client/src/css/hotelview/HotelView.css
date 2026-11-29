@@ -1,0 +1,1266 @@
+/* The hotel view floats its widgets over sky artwork, so the containers reuse the flat
+   vocabulary (glass card, pill buttons, --ui-* tokens) in a dark variant that reads on any
+   background instead of the light frosted panes used inside windows. */
+.nitro-hotel-view {
+    --hv-glass: rgba(16, 24, 40, .6);
+    --hv-glass-strong: rgba(16, 24, 40, .78);
+    --hv-ring: rgba(255, 255, 255, .16);
+    --hv-blur: blur(14px);
+    --hv-radius: var(--ui-radius-card, 16px);
+    --hv-radius-pill: var(--ui-radius-pill, 999px);
+    --hv-font: var(--ui-font, system-ui, "Segoe UI", Ubuntu, sans-serif);
+    --hv-accent: var(--ui-accent, #ffc638);
+    --hv-accent-text: var(--ui-accent-text, #3d2c00);
+    --hv-shadow: 0 10px 28px rgba(0, 0, 0, .22);
+    --hv-handle-fill: rgba(255, 255, 255, .94);
+    --hv-handle-text: #101828;
+    background: #27afcf;
+    background-image: var(--hotel-view-background);
+    background-position: bottom left;
+    background-repeat: repeat;
+    z-index: 0;
+}
+
+/* The stage is centred by offsets rounded to whole device pixels in HotelView.tsx:
+   a percentage centring lands on half pixels and blurs the 1x artwork. It lies over the
+   scene, so only its widgets take the pointer: left solid, the empty stage swallowed the
+   clicks on the handles under it. */
+.hotelview-stage {
+    position: absolute;
+    top: var(--hotel-view-offset-y);
+    left: var(--hotel-view-offset-x);
+    width: var(--hotel-view-scaled-width);
+    height: var(--hotel-view-scaled-height);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* The edge artwork and the own avatar sit on a second canvas that fills the screen: scaled
+   to its height and as wide as it is, so each layer hangs from its own screen edge on every
+   aspect ratio instead of from the centred stage, and a narrow screen crops the artwork. */
+.hotelview-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* On an integer devicePixelRatio the app root turns on nearest-neighbour sampling for the
+   1x sprites; at the fractional stage scale that breaks artwork into uneven pixels. The
+   layers are pre-rasterised for the device size (sharpRaster.ts), the rest is smoothed.
+   Zoom, not transform: Chrome composites a scaled layer with bilinear filtering on a
+   fractional devicePixelRatio, which blurs the edges of the 1:1 avatar rasters. */
+.hotelview-scene-canvas {
+    position: relative;
+    width: var(--hotel-view-scene-width, 1172px);
+    height: 822px;
+    zoom: var(--hotel-view-scene-scale);
+    image-rendering: auto;
+}
+
+.hotelview {
+    position: relative;
+    width: 1172px;
+    height: 822px;
+    overflow: hidden;
+    color: #fff;
+    font-family: var(--hv-font);
+    zoom: var(--hotel-view-scale);
+    image-rendering: auto;
+}
+
+.hotelview-background {
+    position: absolute;
+    pointer-events: none;
+}
+
+.hotelview-background {
+    inset: 0;
+    background-color: transparent;
+}
+
+.hotelview-edge {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+}
+
+.hotelview-edge > .hotelview-edge-image {
+    display: block;
+}
+
+.hotelview-edge-left {
+    left: 0;
+}
+
+.hotelview-edge-right {
+    right: 0;
+}
+
+.hotelview-edge-drape {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+}
+
+/* Staff handles: one round white pill per action, half outside the card corner. */
+.hotelview-scene-drag-handle,
+.hotelview-slot-drag-handle,
+.hotelview-slot-edit,
+.hotelview-scene-edit,
+.hotelview-goal-edit {
+    position: absolute;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hv-radius-pill);
+    background: var(--hv-handle-fill);
+    box-shadow: inset 0 0 0 1.5px rgba(16, 24, 40, .08), 0 6px 16px rgba(0, 0, 0, .25);
+    color: var(--hv-handle-text);
+    cursor: pointer;
+    font: 800 13px/1 var(--hv-font);
+    pointer-events: auto;
+    transition: background-color .12s ease, transform .12s ease;
+}
+
+.hotelview-scene-drag-handle:hover,
+.hotelview-slot-drag-handle:hover,
+.hotelview-slot-edit:hover,
+.hotelview-scene-edit:hover,
+.hotelview-goal-edit:hover {
+    background: #fff;
+    transform: translateY(-1px);
+}
+
+.hotelview-scene-drag-handle,
+.hotelview-slot-drag-handle {
+    cursor: grab;
+    touch-action: none;
+}
+
+.hotelview-scene-drag-handle {
+    top: 8px;
+    left: 8px;
+}
+
+.hotelview-scene-drag-handle:active {
+    cursor: grabbing;
+}
+
+/* The viewer's own avatar is a layer of its own, painted after the left artwork, so
+   moving or scaling that artwork no longer carries the avatar away with it. The
+   default spot is where the fallback avatar always stood; staff drag it like the images. */
+.hotelview-edge-avatar {
+    bottom: 37px;
+    left: 109px;
+}
+
+.hotelview-avatar {
+    display: block;
+    width: 90px;
+    height: 130px;
+    left: 0;
+    translate: var(--hotelview-avatar-snap-x, 0px) var(--hotelview-avatar-snap-y, 0px);
+    scale: var(--hotelview-avatar-fit-x, 1) var(--hotelview-avatar-fit-y, 1);
+    transform-origin: top left;
+}
+
+.hotelview-slots {
+    position: absolute;
+    inset: 0;
+    width: 1172px;
+    height: 822px;
+}
+
+.hotelview-slot {
+    position: absolute;
+    display: flex;
+    gap: 12px;
+    width: 360px;
+    min-height: 0;
+    padding: 10px 14px 12px;
+    border-radius: var(--hv-radius);
+    pointer-events: auto;
+}
+
+.hotelview-slot-edit {
+    top: -6px;
+    right: 8px;
+    font-size: 14px;
+}
+
+.hotelview-slot-drag-handle {
+    top: -6px;
+    right: 40px;
+}
+
+.hotelview-slot-drag-handle:active {
+    cursor: grabbing;
+}
+
+.hotelview-goal-edit {
+    top: -6px;
+    left: 14px;
+    width: auto;
+    height: 26px;
+    padding: 0 12px;
+    background: var(--hv-accent);
+    color: var(--hv-accent-text);
+    font-size: 11.5px;
+}
+
+.hotelview-goal-edit:hover {
+    background: var(--hv-accent);
+    filter: brightness(1.05);
+}
+
+.hotelview-scene-edit {
+    z-index: 4;
+}
+
+.hotelview-scene-edit-background {
+    top: 12px;
+    right: auto;
+    left: 12px;
+    width: auto;
+    height: 26px;
+    padding: 0 12px;
+    background: var(--hv-glass-strong);
+    box-shadow: inset 0 0 0 1px var(--hv-ring), 0 6px 16px rgba(0, 0, 0, .25);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+.hotelview-scene-edit-background:hover {
+    background: var(--hv-glass-strong);
+}
+
+.hotelview-slot-1 {
+    top: 8px;
+    left: 200px;
+    width: 400px;
+    min-height: 64px;
+    padding: 10px 14px;
+}
+
+.hotelview-slot-2 {
+    top: 155px;
+    left: 200px;
+    width: 380px;
+}
+
+.hotelview-slot-3 {
+    top: 155px;
+    left: 640px;
+    width: 340px;
+}
+
+.hotelview-slot-4 {
+    top: 410px;
+    left: 240px;
+    width: 360px;
+}
+
+.hotelview-slot-5 {
+    top: 410px;
+    left: 640px;
+    width: 340px;
+}
+
+.hotelview-slot-6 {
+    top: 590px;
+    left: 640px;
+    width: 340px;
+}
+
+.hotelview-slot-disabled {
+    display: grid;
+    min-height: 74px;
+    place-items: center;
+    outline: 1.5px dashed rgba(255, 255, 255, .7);
+    outline-offset: -6px;
+    color: rgba(255, 255, 255, .85);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hotelview-slot-2 .hotelview-slot-image {
+    order: 2;
+}
+
+.hotelview-slot-2 .hotelview-slot-copy {
+    order: 1;
+}
+
+.hotelview-slot-image {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    align-self: center;
+}
+
+.hotelview-slot-1 .hotelview-slot-image {
+    flex-basis: auto;
+}
+
+.hotelview-slot-nextlimitedrarecountdown {
+    align-items: center;
+    width: 541px;
+    min-height: 60px;
+    padding: 10px 14px;
+}
+
+.hotelview-slot-6.hotelview-slot-nextlimitedrarecountdown {
+    left: 315px;
+}
+
+.hotelview-ltd-countdown-icon {
+    width: 34px;
+    height: 37px;
+    margin-left: 1px;
+    image-rendering: pixelated;
+}
+
+.hotelview-slot-nextlimitedrarecountdown .hotelview-slot-copy {
+    display: block;
+}
+
+.hotelview-slot-nextlimitedrarecountdown .hotelview-slot-copy h2 {
+    margin-bottom: 2px;
+}
+
+.hotelview-slot-nextlimitedrarecountdown .hotelview-slot-copy p,
+.hotelview-slot-nextlimitedrarecountdown .hotelview-slot-copy > button {
+    width: 230px;
+}
+
+.hotelview-slot-nextlimitedrarecountdown .hotelview-countdown {
+    width: 230px;
+    min-height: 46px;
+    margin: 6px 0 0;
+    padding: 0 4px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .32);
+    box-shadow: inset 0 0 0 1px var(--hv-ring);
+    color: #fff;
+    font-size: 22px !important;
+}
+
+.hotelview-slot-nextlimitedrarecountdown .hotelview-ltd-countdown {
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+
+.hotelview-ltd-countdown-values {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .25px;
+    line-height: 24px;
+}
+
+.hotelview-ltd-countdown small {
+    display: block;
+    color: rgb(255 255 255 / 86%);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 11px;
+    white-space: nowrap;
+}
+
+
+.hotelview-slot-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+/* Slots are transparent over the artwork: a soft shadow keeps the copy legible on light skies. */
+.hotelview-slot h2,
+.hotelview-slot p,
+.hotelview-slot strong {
+    display: block;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+
+.hotelview-slot h2 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.1px;
+    line-height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hotelview-slot p {
+    margin-top: 3px;
+    color: rgba(255, 255, 255, .92);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14px;
+}
+
+.hotelview-slot strong {
+    margin-top: 4px;
+    color: rgba(255, 255, 255, .9);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Slot actions mirror .ui-pill: the primary action carries the accent, the rest stay light glass. */
+.hotelview-slot-copy > button,
+.hotelview-vote-options button {
+    display: inline-flex;
+    width: 100%;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--hv-radius-pill);
+    background: rgba(255, 255, 255, .14);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .18);
+    color: #fff;
+    cursor: pointer;
+    font: 700 12px/1 var(--hv-font);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color .12s ease, box-shadow .12s ease, color .12s ease;
+}
+
+.hotelview-slot-copy > button {
+    margin-top: 10px;
+}
+
+.hotelview-slot-copy > button:first-of-type {
+    background: var(--hv-accent);
+    background-image: var(--ui-pill-active-fill, none);
+    box-shadow: var(--ui-pill-active-glow, inset 0 0 0 2px rgba(255, 255, 255, .85));
+    color: var(--hv-accent-text);
+}
+
+.hotelview-slot-copy > button:hover,
+.hotelview-vote-options button:not(:disabled):hover {
+    background-color: rgba(255, 255, 255, .22);
+}
+
+.hotelview-slot-copy > button:first-of-type:hover {
+    background-color: var(--hv-accent);
+    filter: brightness(1.05);
+}
+
+.hotelview-slot-copy > button:active,
+.hotelview-vote-options button:active {
+    transform: translateY(1px);
+}
+
+.hotelview-slot-copy > button:disabled {
+    cursor: default;
+    filter: grayscale(1);
+    opacity: .55;
+}
+
+.hotelview-slot-copy > button + button {
+    margin-top: 6px;
+}
+
+.hotelview-countdown {
+    padding: 4px 0 0;
+    font-size: 15px !important;
+    letter-spacing: .5px;
+}
+
+.hotelview-vote-options {
+    display: grid;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.hotelview-vote-options button {
+    position: relative;
+}
+
+.hotelview-vote-options span {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    min-width: 22px;
+    height: 18px;
+    padding: 0 7px;
+    border-radius: var(--hv-radius-pill);
+    background: rgba(16, 24, 40, .45);
+    font-size: 10.5px;
+    line-height: 18px;
+    text-align: center;
+    transform: translateY(-50%);
+}
+
+.hotelview-vote-options button:disabled {
+    cursor: default;
+    opacity: .6;
+}
+
+.hotelview-vote-options button.hotelview-vote-selected:disabled {
+    background: var(--hv-accent);
+    box-shadow: var(--ui-pill-active-glow, inset 0 0 0 2px rgba(255, 255, 255, .85));
+    color: var(--hv-accent-text);
+    opacity: 1;
+}
+
+.hotelview-vote-options button.hotelview-vote-selected:disabled span {
+    background: rgba(61, 44, 0, .2);
+}
+
+.hotelview-progress {
+    position: relative;
+    height: 10px;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hv-radius-pill);
+    background: rgba(255, 255, 255, .16);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+    overflow: hidden;
+}
+
+.hotelview-progress span {
+    display: block;
+    height: 100%;
+    border-radius: var(--hv-radius-pill);
+    background: var(--hv-accent);
+    background-image: var(--ui-pill-active-fill, none);
+    transition: width .4s ease;
+}
+
+.hotelview-goal-progress {
+    height: 20px;
+}
+
+.hotelview-goal-progress em {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 10.5px;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: .2px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+    pointer-events: none;
+}
+
+.hotelview-goal-reached span {
+    background: #4fcf7a;
+    background-image: linear-gradient(180deg, #7fe3a0 0%, #4fcf7a 100%);
+}
+
+.hotelview-goal-status {
+    text-align: left !important;
+}
+
+.hotelview-community-progress {
+    display: flex;
+    height: 8px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.hotelview-community-progress span {
+    flex: 0 0 auto;
+    border-radius: 0;
+    background-image: none;
+}
+
+.hotelview-community-progress .hotelview-community-progress-option-1 {
+    background: #58b7e3;
+}
+
+.hotelview-community-progress .hotelview-community-progress-option-2 {
+    background: #f2a93b;
+}
+
+.hotelview-editor-preview {
+    position: relative;
+    grid-column: 1 / -1;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--ui-radius-card, 16px);
+    background: var(--ui-pane, #d8e7e9);
+}
+
+.hotelview-editor-preview-label {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    border-radius: var(--ui-radius-pill, 999px);
+    background: rgba(16, 24, 40, .72);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hotelview-editor-slot-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 90px;
+    padding: 30px 12px 12px;
+}
+
+.hotelview-editor-slot-preview .hotelview-progress {
+    margin-top: 2px;
+    background: rgba(16, 24, 40, .12);
+}
+
+.hotelview-editor-slot-preview .hotelview-progress em {
+    color: var(--ui-text, #101828);
+    text-shadow: none;
+}
+
+.hotelview-editor-slot-preview > img {
+    flex: 0 0 78px;
+    width: auto;
+    max-width: 78px;
+    height: auto;
+    max-height: 68px;
+    object-fit: contain;
+}
+
+.hotelview-editor-slot-preview > div {
+    display: grid;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+}
+
+.hotelview-editor-slot-preview strong {
+    overflow: hidden;
+    color: var(--ui-text, #174e60);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hotelview-editor-slot-preview p {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--ui-text-muted, #24464d);
+    font-size: 11px;
+    line-height: 1.2;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.hotelview-editor-slot-preview button {
+    min-height: 26px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--ui-radius-pill, 999px);
+    background: var(--ui-pill-fill, #e2e7f4);
+    box-shadow: var(--ui-pill-glow, none);
+    color: var(--ui-text, #161616);
+    font: 700 11px var(--ui-font, Ubuntu, Arial, sans-serif);
+    pointer-events: none;
+}
+
+.hotelview-editor-preview-votes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.hotelview-editor-slot-preview > em {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(32 44 47 / 55%);
+    color: #fff;
+    font-weight: 700;
+}
+
+.hotelview-editor-scene-preview {
+    height: 154px;
+    padding-top: 0;
+}
+
+.hotelview-editor-scene-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #4caec7;
+    background-position: center;
+    background-repeat: repeat;
+    background-size: auto;
+}
+
+.hotelview-editor-scene-canvas img {
+    position: absolute;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    max-width: 42%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.hotelview-editor-scene-left {
+    left: 0;
+}
+
+.hotelview-editor-scene-right {
+    right: 0;
+}
+
+.hotelview-editor-scene-drape {
+    top: 0;
+    bottom: auto !important;
+    left: 0;
+    max-width: 50% !important;
+    transform: none;
+}
+
+.hotel-view-editor__form .hotelview-bg-editor {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    border: 0;
+    border-radius: var(--ui-radius-card, 16px);
+    background: var(--ui-pane, #d8e7e9);
+    box-shadow: var(--ui-pane-glow);
+}
+
+.hotelview-bg-editor > legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 0;
+    color: var(--ui-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hotelview-bg-editor__modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hotelview-bg-editor__clear {
+    margin-left: auto;
+}
+
+.hotelview-schedule-editor__clock {
+    float: right;
+    font-weight: 500;
+}
+
+.hotelview-schedule-editor__now {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--ui-success, #1f9d55);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.hotelview-schedule-editor__window {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.hotelview-schedule-editor__remove {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ui-text-muted);
+    font-size: 11px;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+.hotelview-schedule-editor__remove:hover {
+    background: var(--ui-danger, #e5484d);
+    color: #fff;
+}
+
+.hotelview-schedule-editor__bounds {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    color: var(--ui-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hotelview-schedule-editor__bounds > label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hotelview-schedule-editor__bounds > small {
+    flex-basis: 100%;
+    color: var(--ui-text-muted);
+    font-weight: 500;
+}
+
+.hotelview-bg-editor__row {
+    display: grid;
+    gap: 8px;
+}
+
+.hotelview-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hotelview-swatch {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, .85);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .25);
+    cursor: pointer;
+}
+
+.hotelview-swatch.is-selected {
+    outline: 3px solid var(--ui-accent, #f2a93b);
+    outline-offset: 1px;
+}
+
+.hotelview-gradient-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.hotelview-color-input,
+.hotelview-angle-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ui-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hotelview-color-input > input[type="color"] {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, .85);
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hotelview-color-input > input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.hotelview-color-input > input[type="color"]::-webkit-color-swatch {
+    border: 0;
+    border-radius: 7px;
+}
+
+.hotelview-angle-input {
+    flex: 1 1 140px;
+}
+
+.hotelview-angle-input > input[type="range"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    accent-color: var(--ui-accent, #f2a93b);
+}
+
+.hotelview-angle-input > span {
+    min-width: 34px;
+    text-align: right;
+}
+
+/* The card is drawn at its monitor size and useWindowFitZoom shrinks whatever does
+   not fit the viewport: with background, three URLs and the layout sliders in one
+   column the editor shrank to unreadable. Capped here instead, the shell scrolls and
+   the card measures as fitting. */
+.hotel-view-editor .nitro-card-content-shell {
+    max-height: min(80vh, 760px);
+}
+
+.hotel-view-editor__form .hotelview-layout-editor {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    border: 0;
+    border-radius: var(--ui-radius-card, 16px);
+    background: var(--ui-pane, #d8e7e9);
+    box-shadow: var(--ui-pane-glow);
+}
+
+.hotelview-layout-editor__images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.hotelview-layout-editor > legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 2px;
+    padding: 0;
+    color: var(--ui-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hotelview-layout-editor .hotelview-angle-input > span:first-child {
+    min-width: 72px;
+    text-align: left;
+}
+
+.hotelview-layout-editor__avatar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.hotelview-layout-editor__avatar > label {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hotelview-layout-editor__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--ui-text-muted);
+    font-size: 11.5px;
+}
+
+.hotelview-url-field {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+}
+
+.hotelview-url-field > input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.hotelview-url-field > .ui-pill {
+    flex: 0 0 auto;
+    align-self: center;
+}
+
+.hotelview-asset-gallery__empty {
+    margin: 0;
+    color: var(--ui-text-muted);
+    font-size: 12px;
+}
+
+.hotel-view-asset-picker .nitro-card-content-shell {
+    max-height: min(70vh, 640px);
+    padding-top: 4px;
+}
+
+.hotelview-asset-gallery__bar {
+    position: sticky;
+    z-index: 1;
+    /* Sticky insets count from the content box: without the shell's padding-top taken back, tiles show above the bar. */
+    top: -4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: var(--ui-surface, #fff);
+    box-shadow: 0 1px 4px rgba(16, 24, 40, .18);
+}
+
+.hotelview-asset-gallery__current {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.hotelview-asset-gallery__current > img,
+.hotelview-asset-gallery__current > i {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 40px;
+    object-fit: contain;
+    background: repeating-conic-gradient(rgba(16, 24, 40, .08) 0 25%, transparent 0 50%) 0 0 / 12px 12px;
+    border-radius: 6px;
+}
+
+.hotelview-asset-gallery__current > span {
+    display: grid;
+    min-width: 0;
+}
+
+.hotelview-asset-gallery__current small {
+    color: var(--ui-text-muted);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.hotelview-asset-gallery__current strong {
+    overflow: hidden;
+    color: var(--ui-text);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hotelview-asset-gallery__note {
+    font-size: 11.5px;
+}
+
+.hotelview-asset-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 8px;
+    padding: 2px;
+}
+
+.hotelview-asset-tile {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    padding: 6px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .55);
+    color: var(--ui-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 10.5px;
+    text-align: center;
+    position: relative;
+    /* Keeps a tile brought into view clear of the sticky bar. */
+    scroll-margin-top: 72px;
+}
+
+.hotelview-asset-tile:hover {
+    border-color: rgba(16, 24, 40, .2);
+}
+
+.hotelview-asset-tile.is-selected {
+    border-color: var(--ui-accent, #f2a93b);
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--ui-accent-soft, rgba(242, 169, 59, .35));
+}
+
+.hotelview-asset-tile__mark {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--ui-accent, #f2a93b);
+    color: var(--ui-accent-text, #1b2130);
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.hotelview-asset-tile > img {
+    width: 100%;
+    height: 64px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    background: repeating-conic-gradient(rgba(16, 24, 40, .08) 0 25%, transparent 0 50%) 0 0 / 12px 12px;
+    border-radius: 6px;
+}
+
+.hotelview-asset-tile > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hotelview-asset-tile--none > span {
+    display: grid;
+    place-items: center;
+    height: 64px;
+    color: var(--ui-text-muted);
+    font-weight: 700;
+}
+
+.hotelview-hall-of-fame {
+    position: absolute;
+    z-index: 3;
+    bottom: -18px;
+    left: 50%;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    width: min(1304px, 96%);
+    min-height: 148px;
+    padding: 0 12px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* Ranks dragged out of the strip stand on the artwork, on a canvas shaped like the scene's
+   and laid over the stage. They are measured from the left screen edge, like the left
+   artwork and the own avatar: on a canvas centred in the screen the same spot landed
+   elsewhere on the artwork at every aspect ratio. */
+.hotelview-figures {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hotelview-hall-of-fame-free {
+    position: relative;
+    width: var(--hotel-view-scene-width, 1172px);
+    height: 822px;
+    color: #fff;
+    font-family: var(--hv-font);
+    zoom: var(--hotel-view-scene-scale);
+    image-rendering: auto;
+    pointer-events: none;
+}
+
+/* A long top (up to 20) closes ranks to stay on the stage instead of losing its outer ranks off screen. */
+.hotelview-hall-of-fame-user {
+    position: relative;
+    display: flex;
+    flex: 0 1 64px;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 148px;
+}
+
+/* The rank keeps its 64x148 slot in the strip while the figure grows from the slot's
+   bottom centre with the zoom set in HotelView.tsx. No plinth: the avatars stand on the artwork. */
+.hotelview-hall-of-fame-figure {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 64px;
+    height: 148px;
+    translate: -50% 0;
+}
+
+.hotelview-hall-of-fame-user--placed {
+    position: absolute;
+    width: 64px;
+}
+
+.hotelview-hall-of-fame-user--placed > .hotelview-hall-of-fame-figure {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    translate: none;
+}
+
+.hotelview-hall-of-fame-user-drag-handle {
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+}
+
+.hotelview-hall-of-fame-avatar {
+    position: absolute !important;
+    bottom: -6px;
+    left: 50%;
+    z-index: 1;
+    background-position: 50% 0 !important;
+    transform-origin: bottom center;
+    translate: calc(-50% + var(--hotelview-avatar-snap-x, 0px)) var(--hotelview-avatar-snap-y, 0px);
+    scale: var(--hotelview-avatar-fit-x, 1) var(--hotelview-avatar-fit-y, 1);
+}
+
+.hotelview-hall-of-fame-user span {
+    position: absolute;
+    bottom: 104px;
+    left: 50%;
+    max-width: 90px;
+    height: 18px;
+    padding: 0 8px;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--hv-radius-pill);
+    background: var(--hv-glass-strong);
+    box-shadow: inset 0 0 0 1px var(--hv-ring);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    line-height: 18px;
+    text-align: center;
+    text-overflow: ellipsis;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+
+
+
+@media (max-width: 767px) {
+    .hotelview-edge-right,
+    .hotelview-slots,
+    .hotelview-hall-of-fame {
+        display: none;
+    }
+}

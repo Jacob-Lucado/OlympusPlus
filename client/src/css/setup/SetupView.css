@@ -1,0 +1,925 @@
+/* First-run setup: a split-screen onboarding page. Dark rail on the left with
+   the vertical stepper, light column on the right with one step at a time.
+   Own vocabulary (setup-*): hairlines and tints instead of glass and glow, one
+   accent (the client's yellow) for progress, the active step and the focus ring. */
+
+.setup-page {
+    --s-ink: #0f1117;
+    --s-ink-2: #1c2030;
+    --s-paper: #f7f7f8;
+    --s-card: #ffffff;
+    --s-muted: #6b7280;
+    --s-line: rgba(15, 17, 23, .1);
+    --s-line-strong: rgba(15, 17, 23, .22);
+    --s-side-fg: #eef0f4;
+    --s-side-muted: rgba(238, 240, 244, .55);
+    --s-side-line: rgba(238, 240, 244, .14);
+    --s-accent: var(--ui-accent, #ffc638);
+    --s-accent-ink: #3d2c00;
+    --s-ok: #16a34a;
+    --s-bad: #dc2626;
+    --s-radius: 14px;
+    --s-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: minmax(320px, 36%) 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+    background: var(--s-paper);
+    color: var(--s-ink);
+    font-family: var(--ui-font, system-ui, sans-serif);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.setup-page *,
+.setup-page *::before,
+.setup-page *::after {
+    box-sizing: border-box;
+}
+
+/* :where keeps the reset at class specificity so .setup-btn etc. can set
+   their own size and weight. */
+.setup-page :where(button) {
+    font: inherit;
+}
+
+/* ---------- side rail ---------- */
+
+/* The client's loading scene sits behind a dark frosted veil: the sky, city
+   and sprites show through blurred, the copy stays readable on top. */
+.setup-side {
+    position: relative;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+    color: var(--s-side-fg);
+    background: var(--s-ink);
+}
+
+.setup-side__scene.nitro-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.setup-side::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(165deg, rgba(18, 22, 40, .4) 0%, rgba(12, 14, 24, .52) 55%, rgba(8, 9, 14, .66) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.setup-side::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: .3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+}
+
+/* Vertical rhythm scales with the viewport height so the rail and the step
+   always fit without a scrollbar, from a 600px laptop to a tall monitor. */
+.setup-side__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: clamp(16px, 4.5vh, 40px);
+    min-height: 0;
+    padding: clamp(18px, 4.5vh, 40px) 44px;
+    overflow: hidden;
+}
+
+.setup-side__brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.setup-wordmark {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.setup-wordmark__sub {
+    padding-left: 12px;
+    border-left: 1px solid var(--s-side-line);
+    color: var(--s-side-muted);
+    font-size: 12px;
+}
+
+.setup-side__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(12px, 3vh, 28px);
+    min-height: 0;
+}
+
+.setup-side__title {
+    margin: 0;
+    font-size: clamp(22px, min(2.6vw, 4.4vh), 38px);
+    font-weight: 650;
+    letter-spacing: -.025em;
+    line-height: 1.08;
+}
+
+.setup-side__lead {
+    margin: 0;
+    max-width: 40ch;
+    color: var(--s-side-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* ---------- vertical stepper ---------- */
+
+.setup-stepper {
+    --step-pt: clamp(4px, 1vh, 8px);
+    display: flex;
+    flex-direction: column;
+    margin: clamp(0px, 1vh, 8px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.setup-stepper__item {
+    position: relative;
+}
+
+.setup-stepper__item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--step-pt) + 30px);
+    bottom: -2px;
+    left: 15px;
+    width: 1px;
+    background: var(--s-side-line);
+}
+
+.setup-stepper__item.is-done:not(:last-child)::after {
+    background: rgba(255, 198, 56, .6);
+}
+
+.setup-stepper__button {
+    display: flex;
+    width: 100%;
+    gap: 16px;
+    align-items: flex-start;
+    padding: var(--step-pt) 0 clamp(8px, 2.4vh, 18px);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.setup-stepper__button:disabled {
+    cursor: default;
+}
+
+.setup-stepper__index {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--s-side-line);
+    border-radius: 50%;
+    color: var(--s-side-muted);
+    font-family: var(--s-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.setup-stepper__index > svg {
+    font-size: 11px;
+}
+
+.setup-stepper__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 5px;
+    min-width: 0;
+}
+
+.setup-stepper__label {
+    color: var(--s-side-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.setup-stepper__hint {
+    color: var(--s-side-muted);
+    font-size: 12px;
+    opacity: .7;
+}
+
+.setup-stepper__item.is-active .setup-stepper__index {
+    border-color: var(--s-accent);
+    background: var(--s-accent);
+    color: var(--s-accent-ink);
+    font-weight: 700;
+}
+
+.setup-stepper__item.is-active .setup-stepper__label {
+    color: var(--s-side-fg);
+}
+
+.setup-stepper__item.is-done .setup-stepper__index {
+    border-color: rgba(255, 198, 56, .6);
+    color: var(--s-accent);
+}
+
+.setup-stepper__item.is-done .setup-stepper__label {
+    color: var(--s-side-fg);
+}
+
+.setup-stepper__button:not(:disabled):hover .setup-stepper__label {
+    color: var(--s-side-fg);
+}
+
+.setup-side__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding-top: clamp(8px, 2.4vh, 20px);
+    border-top: 1px solid var(--s-side-line);
+    color: var(--s-side-muted);
+    font-family: var(--s-mono);
+    font-size: 11.5px;
+}
+
+/* ---------- main column ---------- */
+
+.setup-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.setup-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--s-line);
+}
+
+.setup-progress > span {
+    display: block;
+    height: 100%;
+    background: var(--s-accent);
+    transition: width .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Centred with auto margins, not justify-content, so a step taller than the
+   viewport scrolls from its top instead of clipping it. */
+.setup-main__scroll {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding: clamp(20px, 6.5vh, 64px) clamp(32px, 7vw, 112px);
+    overflow: hidden;
+}
+
+.setup-content {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2.8vh, 22px);
+    width: 100%;
+    max-width: 580px;
+    margin: auto 0;
+    animation: setup-rise .36s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes setup-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .setup-content {
+        animation: none;
+    }
+}
+
+.setup-eyebrow {
+    margin: 0 0 -14px;
+    color: var(--s-muted);
+    font-family: var(--s-mono);
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.setup-heading {
+    margin: 0;
+    font-size: clamp(22px, min(2.2vw, 3.8vh), 30px);
+    font-weight: 650;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+}
+
+.setup-lead {
+    margin: -8px 0 0;
+    color: var(--s-muted);
+    font-size: 15px;
+}
+
+/* ---------- facts list ---------- */
+
+.setup-facts {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border: 1px solid var(--s-line);
+    border-radius: var(--s-radius);
+    background: var(--s-card);
+    overflow: hidden;
+}
+
+.setup-fact {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    min-height: clamp(44px, 7.2vh, 56px);
+    padding: clamp(6px, 1.5vh, 12px) 18px;
+}
+
+.setup-fact + .setup-fact {
+    border-top: 1px solid var(--s-line);
+}
+
+.setup-fact > dt {
+    color: var(--s-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.setup-fact > dd {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.setup-fact > dd:last-child {
+    grid-column: 2 / -1;
+}
+
+.setup-fact__sub {
+    color: var(--s-muted);
+    font-family: var(--s-mono);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.setup-mono {
+    font-family: var(--s-mono);
+    font-size: 13px !important;
+    font-weight: 400 !important;
+}
+
+.setup-probe {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px !important;
+}
+
+.setup-probe__dot {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--s-line-strong);
+}
+
+.setup-probe--ok {
+    color: var(--s-ok);
+}
+
+.setup-probe--ok .setup-probe__dot {
+    background: var(--s-ok);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, .15);
+}
+
+.setup-probe--fail {
+    color: var(--s-bad);
+}
+
+.setup-probe--fail .setup-probe__dot {
+    background: var(--s-bad);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, .15);
+}
+
+/* ---------- field ---------- */
+
+.setup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.setup-field > label,
+.setup-field__head > label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Label, outcome of the check and the button that runs it, on one line. */
+.setup-field__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    min-height: 26px;
+}
+
+.setup-field__head > label {
+    margin-right: auto;
+}
+
+.setup-field__head > .setup-probe {
+    display: flex;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.setup-input {
+    width: 100%;
+    height: clamp(42px, 6.4vh, 50px);
+    padding: 0 16px;
+    border: 1px solid var(--s-line);
+    border-radius: 12px;
+    background: var(--s-card);
+    color: var(--s-ink);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.setup-input::placeholder {
+    color: var(--s-muted);
+    opacity: .7;
+}
+
+.setup-input:hover {
+    border-color: var(--s-line-strong);
+}
+
+.setup-input:focus {
+    border-color: var(--s-ink);
+    box-shadow: 0 0 0 4px rgba(255, 198, 56, .35);
+}
+
+.setup-input--mono {
+    font-family: var(--s-mono);
+    font-size: 14px;
+}
+
+.setup-hint {
+    color: var(--s-muted);
+    font-size: 13px;
+}
+
+.setup-hint--error {
+    color: #991b1b;
+}
+
+.setup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* ---------- alerts, badges, links ---------- */
+
+.setup-alert {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+}
+
+.setup-alert--error {
+    background: rgba(220, 38, 38, .08);
+    color: #991b1b;
+}
+
+.setup-alert--ok {
+    background: rgba(22, 163, 74, .1);
+    color: #15803d;
+}
+
+.setup-alert--warning {
+    background: rgba(255, 198, 56, .22);
+    color: #6b4b00;
+}
+
+.setup-badge {
+    justify-self: end;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(15, 17, 23, .06);
+    color: var(--s-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    white-space: nowrap;
+}
+
+.setup-badge--accent {
+    background: var(--s-accent);
+    color: var(--s-accent-ink);
+}
+
+.setup-link {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--s-muted);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.setup-link:hover {
+    color: var(--s-ink);
+}
+
+/* Reopened from Settings the page covers the running client, windows and dock included. */
+.setup-page--reopened {
+    z-index: 20000;
+}
+
+.setup-side__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--s-side-muted);
+}
+
+.setup-side__close:hover {
+    color: var(--s-side-fg);
+}
+
+/* ---------- preview ---------- */
+
+/* The caption sits in the corner as a label so the headline alone is what
+   gets centred in the box. */
+.setup-preview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(150px, 24vh, 210px);
+    padding: 44px 28px;
+    border-radius: 18px;
+    background:
+        radial-gradient(420px 220px at 20% 0%, rgba(255, 198, 56, .3), transparent 65%),
+        radial-gradient(360px 220px at 100% 100%, rgba(94, 106, 210, .35), transparent 65%),
+        linear-gradient(160deg, var(--s-ink-2), var(--s-ink));
+    color: #fff;
+    text-align: center;
+}
+
+.setup-preview__caption {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    color: rgba(255, 255, 255, .5);
+    font-family: var(--s-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.setup-preview__text {
+    text-align: center;
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- buttons ---------- */
+
+.setup-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease, opacity .15s ease;
+}
+
+.setup-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.setup-btn:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.setup-btn > svg {
+    font-size: 12px;
+}
+
+/* Same skin as the client's purchase/confirm pill (.ui-pill--accent), on
+   the setup's larger size. */
+.setup-btn--primary {
+    background: var(--ui-accent, var(--s-accent));
+    background-image: var(--ui-pill-active-fill);
+    box-shadow: var(--ui-pill-active-glow);
+    color: var(--ui-accent-text, var(--s-accent-ink));
+    font-weight: 700;
+}
+
+.setup-btn--primary:hover:not(:disabled) {
+    filter: brightness(1.04);
+}
+
+.setup-btn--primary:disabled {
+    box-shadow: none;
+}
+
+.setup-btn--ghost {
+    border-color: var(--s-line-strong);
+    background: transparent;
+    color: var(--s-ink);
+}
+
+.setup-btn--ghost:hover:not(:disabled) {
+    background: rgba(15, 17, 23, .05);
+}
+
+.setup-btn--xs {
+    height: 26px;
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+.setup-actions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.setup-footer {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(10px, 2.5vh, 20px) clamp(32px, 7vw, 112px);
+    border-top: 1px solid var(--s-line);
+    background: var(--s-paper);
+}
+
+/* ---------- emulator unreachable ---------- */
+
+/* Same scene and frosted veil as the rail, across the whole page, with one
+   centred column: the client cannot start, so there is nothing else to show. */
+.setup-down {
+    grid-template-columns: 1fr;
+    color: var(--s-side-fg);
+    background: var(--s-ink);
+}
+
+.setup-down::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(165deg, rgba(18, 22, 40, .55) 0%, rgba(12, 14, 24, .66) 55%, rgba(8, 9, 14, .78) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.setup-down__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2.8vh, 22px);
+    width: 100%;
+    max-width: 620px;
+    max-height: 100%;
+    margin: auto;
+    padding: clamp(20px, 6vh, 48px) clamp(24px, 6vw, 48px);
+    overflow-y: auto;
+    animation: setup-rise .36s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.setup-down .setup-eyebrow {
+    color: var(--s-accent);
+}
+
+.setup-down .setup-heading {
+    color: var(--s-side-fg);
+}
+
+.setup-down .setup-lead {
+    color: var(--s-side-muted);
+}
+
+.setup-down .setup-facts {
+    border-color: var(--s-side-line);
+    background: rgba(255, 255, 255, .05);
+}
+
+.setup-down .setup-fact {
+    grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.setup-down .setup-fact + .setup-fact {
+    border-top-color: var(--s-side-line);
+}
+
+.setup-down .setup-fact > dt {
+    color: var(--s-side-muted);
+}
+
+.setup-down .setup-fact > dd {
+    color: var(--s-side-fg);
+}
+
+.setup-down__checks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.setup-down__checks-title {
+    color: var(--s-side-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.setup-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0 0 0 22px;
+    color: var(--s-side-fg);
+    font-size: 13px;
+    line-height: 1.5;
+    list-style: decimal;
+}
+
+.setup-checklist li::marker {
+    color: var(--s-accent);
+    font-family: var(--s-mono);
+    font-size: 12px;
+}
+
+.setup-down .setup-actions {
+    justify-content: center;
+    padding-top: 6px;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 880px) {
+    .setup-page {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        overflow-y: auto;
+    }
+
+    .setup-side__inner {
+        gap: 20px;
+        padding: 24px 24px 20px;
+    }
+
+    .setup-side__body {
+        gap: 14px;
+    }
+
+    .setup-side__lead,
+    .setup-stepper__hint,
+    .setup-side__meta {
+        display: none;
+    }
+
+    .setup-stepper {
+        flex-direction: row;
+        gap: 14px;
+        overflow-x: auto;
+    }
+
+    .setup-stepper__item::after {
+        display: none;
+    }
+
+    .setup-stepper__button {
+        padding: 4px 0;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .setup-stepper__copy {
+        padding-top: 0;
+    }
+
+    .setup-main__scroll {
+        justify-content: flex-start;
+        padding: 36px 24px;
+    }
+
+    .setup-footer {
+        padding: 16px 24px;
+    }
+
+    .setup-fact {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .setup-badge {
+        justify-self: start;
+    }
+}
+
+/* The column never scrolls: on a short window every step gives up air instead. */
+@media (max-height: 600px) {
+    .setup-side__lead {
+        display: none;
+    }
+
+    .setup-main__scroll {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .setup-content {
+        gap: 12px;
+    }
+
+    .setup-fact {
+        min-height: 38px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    .setup-field {
+        gap: 6px;
+    }
+
+    .setup-input {
+        height: 38px;
+    }
+}

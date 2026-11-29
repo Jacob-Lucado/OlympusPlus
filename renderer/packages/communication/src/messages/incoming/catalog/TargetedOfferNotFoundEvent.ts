@@ -1,0 +1,16 @@
+import { IMessageEvent } from '@volt/api';
+import { MessageEvent } from '@volt/events';
+import { TargetedOfferNotFoundParser } from '../../parser';
+
+export class TargetedOfferNotFoundEvent extends MessageEvent implements IMessageEvent
+{
+    constructor(callBack: Function)
+    {
+        super(callBack, TargetedOfferNotFoundParser);
+    }
+
+    public getParser(): TargetedOfferNotFoundParser
+    {
+        return this.parser;
+    }
+}
