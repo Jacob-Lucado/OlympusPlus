@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@volt/renderer', () => {
-    class UseHabbiconComposer {
+    class TriggerHabbiconComposer {
         public habbiconId: number;
         constructor(habbiconId: number) {
             this.habbiconId = habbiconId;
@@ -27,7 +27,7 @@ vi.mock('@volt/renderer', () => {
         AddLinkEventTracker: (tracker: (typeof mocks.trackers)[number]) => mocks.trackers.push(tracker),
         HabbiconAssetManager: { getInstance: () => ({ preload: mocks.preload }) },
         RemoveLinkEventTracker: (tracker: (typeof mocks.trackers)[number]) => mocks.trackers.splice(mocks.trackers.indexOf(tracker), 1),
-        UseHabbiconComposer
+        TriggerHabbiconComposer
     };
 });
 // The sections come from the real helper, which reads these two localizers.

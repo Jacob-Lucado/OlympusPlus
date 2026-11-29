@@ -996,3 +996,15 @@ export class SnowWarPlayAgainComposer extends StubClass {}
 export class SnowWarGameChatComposer extends StubClass {}
 export class SnowWarJoinQueueComposer extends StubClass {}
 export class SnowWarLeaveQueueComposer extends StubClass {}
+
+export enum HabbiconState { NotOwned = 0, Claimable = 1, Owned = 2, Favorite = 3, Unavailable = 4, Reward = 5 }
+export class HabbiconShopDataEvent extends MessageEvent {}
+export class UserHabbiconsEvent extends MessageEvent {}
+export class UserHabbiconStatusChangedEvent extends MessageEvent {}
+export class GetHabbiconShopDataComposer extends StubClass {}
+export class BuyHabbiconComposer extends StubClass {}
+export class BuyHabbiconCollectionComposer extends StubClass {}
+export class ClaimHabbiconComposer extends StubClass {}
+export class FavoriteHabbiconComposer extends StubClass {}
+export class UnfavoriteHabbiconComposer extends StubClass {}
+export class TriggerHabbiconComposer extends StubClass {}

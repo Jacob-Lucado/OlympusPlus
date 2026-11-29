@@ -208,3 +208,35 @@
 .habbicon-hub-window .habbicon-hub-window__popup .ui-pill {
     flex: 0 0 auto;
 }
+
+/* ---------- Ownership ---------- */
+
+.habbicon-hub-window .habbicon-tile.is-locked > span {
+    opacity: .35;
+    filter: grayscale(1);
+}
+
+.habbicon-hub-window .habbicon-hub-window__page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.habbicon-hub-window .habbicon-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+}
+
+.habbicon-hub-window .habbicon-price > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.habbicon-hub-window .habbicon-hub-window__popup .ui-note {
+    flex: 0 1 auto;
+    white-space: nowrap;
+}

@@ -122,13 +122,7 @@ export const ChatInputEmojiSelectorView: FC<ChatInputEmojiSelectorViewProps> = (
                 </Popover.Content>
             </Popover.Portal>
             {bookVisible && hasHabbicons && (
-                <HabbiconHubView
-                    baseUrl={catalog.baseUrl}
-                    favoriteIds={catalog.favoriteIds}
-                    sets={catalog.sets}
-                    onClose={() => setBookVisible(false)}
-                    onToggleFavorite={catalog.toggleFavorite}
-                />
+                <HabbiconHubView catalog={catalog} onClose={() => setBookVisible(false)} />
             )}
         </Popover.Root>
     );

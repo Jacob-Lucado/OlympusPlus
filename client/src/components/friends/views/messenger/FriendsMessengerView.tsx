@@ -555,13 +555,7 @@ export const FriendsMessengerView: FC<{}> = (props) => {
                 </PearPhoneShell>
             </DraggableWindow>
             {isHabbiconHubVisible && habbiconCatalog.baseUrl && (
-                <HabbiconHubView
-                    baseUrl={habbiconCatalog.baseUrl}
-                    favoriteIds={habbiconCatalog.favoriteIds}
-                    sets={habbiconCatalog.sets}
-                    onClose={() => setIsHabbiconHubVisible(false)}
-                    onToggleFavorite={habbiconCatalog.toggleFavorite}
-                />
+                <HabbiconHubView catalog={habbiconCatalog} onClose={() => setIsHabbiconHubVisible(false)} />
             )}
         </>
     );

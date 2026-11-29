@@ -13,7 +13,7 @@ import {
     RoomShakingEffect,
     RoomZoomEvent,
     TextureUtils,
-    UseHabbiconComposer
+    TriggerHabbiconComposer
 } from '@volt/renderer';
 import { useCallback } from 'react';
 import { ChatMessageTypeEnum, GetClubMemberLevel, GetConfigurationValue, HotelIconsCommand, LocalizeText, SendMessageComposer } from '../../../api';
@@ -131,7 +131,7 @@ export const useChatInputActions = () => {
                         // The ids are positions in the hotel's sheet and nobody knows them: without one the sheet has, the picker opens.
                         // The sheet may still be on its way when the command is typed, so the id is looked up once it is there.
                         void habbicons.preload().then(() => {
-                            if (habbicons.getRuntimeAsset(habbiconId)) SendMessageComposer(new UseHabbiconComposer(habbiconId));
+                            if (habbicons.getRuntimeAsset(habbiconId)) SendMessageComposer(new TriggerHabbiconComposer(habbiconId));
                             else CreateLinkEvent('habbicons/show');
                         });
 

@@ -42,6 +42,8 @@ import { showMessengerBrowserNotification, useMessengerActions, useMessengerHist
 import { useFriends } from './useFriends';
 
 const HABBICON_MESSAGE_PATTERN = /^\uE000\d+$/;
+// The emulator's messenger packet carries habbicons only, as this type with the habbicon id as the text.
+const HABBICON_MESSAGE_TYPE = 4;
 
 const useMessengerState = () => {
     // Still load-bearing after FriendsPersistentMessengerView was removed: the realtime
@@ -154,10 +156,8 @@ const useMessengerState = () => {
 
         if (ownMessage && messageText.length <= 255) {
             // friends go through the persistent messenger (stored, delivered offline too); the Staff Chat keeps the core packet
-            if (thread.participant.id > 0) {
-                const conversation = findConversation(thread.participant.id);
-
-                pendingClientId = persistentActions.sendMessage(conversation?.id > 0 ? conversation.id : 0, thread.participant.id, messageText).clientId;
+            if (thread.participant.id > 0 && HABBICON_MESSAGE_PATTERN.test(messageText)) {
+                pendingClientId = persistentActions.sendMessage(0, thread.participant.id, messageText.slice(1), HABBICON_MESSAGE_TYPE).clientId;
             } else {
                 SendMessageComposer(new SendMessageComposerPacket(thread.participant.id, messageText));
             }
@@ -289,7 +289,10 @@ const useMessengerState = () => {
 
         const now = Math.floor(Date.now() / 1000);
 
-        sendMessage(thread, message.senderId, message.message, Math.max(0, now - message.createdAt), message.metadata || null, message.type, null, message.id);
+        const isHabbicon = message.type === HABBICON_MESSAGE_TYPE;
+        const text = isHabbicon ? `\uE000${message.message}` : message.message;
+
+        sendMessage(thread, message.senderId, text, Math.max(0, now - message.createdAt), message.metadata || null, isHabbicon ? MessengerThreadChat.CHAT : message.type, null, message.id);
 
         const isReading = thread.threadId === activeThreadIdRef.current && getPearPhoneApp() === 'messenger' && !document.hidden;
 
@@ -304,7 +307,7 @@ const useMessengerState = () => {
 
         showMessengerBrowserNotification({
             title: thread.participant.name,
-            body: HABBICON_MESSAGE_PATTERN.test(message.message) ? LocalizeText('messenger.notification.habbicon') : message.message,
+            body: isHabbicon ? LocalizeText('messenger.notification.habbicon') : message.message,
             conversationId: message.conversationId,
             onClick: () => CreateLinkEvent(`friends-messenger/${message.senderId}`)
         });

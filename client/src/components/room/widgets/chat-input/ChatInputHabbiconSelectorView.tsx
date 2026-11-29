@@ -1,4 +1,4 @@
-import { HabbiconAssetManager, UseHabbiconComposer } from '@volt/renderer';
+import { HabbiconAssetManager, TriggerHabbiconComposer } from '@volt/renderer';
 import { FC, useMemo, useState } from 'react';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { buildHabbiconSections, habbiconSpriteStyle, localizeHabbiconName, localizeWithFallback, SendMessageComposer, useHabbiconCatalog } from '../../../../api';
@@ -17,7 +17,7 @@ export const ChatInputHabbiconSelectorView: FC<ChatInputHabbiconSelectorViewProp
 
     const applyHabbicon = async (habbiconId: number, keepOpen: boolean) => {
         await HabbiconAssetManager.getInstance().preload();
-        SendMessageComposer(new UseHabbiconComposer(habbiconId));
+        SendMessageComposer(new TriggerHabbiconComposer(habbiconId));
         catalog.noteUsed(habbiconId);
         onUsed(keepOpen);
     };
