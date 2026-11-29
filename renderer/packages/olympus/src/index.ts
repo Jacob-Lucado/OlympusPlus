@@ -331,3 +331,6 @@ export { NitroTexture } from './src/pixi-proxy/NitroTexture';
 export { SetDesiredScaleMode, GetDesiredScaleModeSetting, WithLinearScaleMode, IsLinearScaleModeForced, SetDesiredResolutionMode, GetDesiredResolutionMode, GetDesiredImageResolution } from './utils/DprRenderingMode';
 export type { DprScaleModeSetting, DprResolutionMode } from './utils/DprRenderingMode';
 export * from './communication/OlympusMessages';
+export { RoomUnitCustomizationEvent } from './communication/messages/incoming/customization/RoomUnitCustomizationEvent';
+export { RoomUnitCustomizationParser } from './communication/messages/parser/customization/RoomUnitCustomizationParser';
+export type { IRoomUnitCustomization } from './communication/messages/parser/customization/RoomUnitCustomizationParser';

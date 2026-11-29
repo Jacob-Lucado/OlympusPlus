@@ -1,5 +1,6 @@
 import { IConnection, IRoomHandlerListener, IRoomUserData } from '@volt/api';
 import { BotErrorEvent, ConfirmBreedingRequestEvent, ConfirmBreedingResultEvent, DoorbellMessageEvent, FavoriteMembershipUpdateMessageEvent, NestBreedingSuccessEvent, NewFriendRequestEvent, PetBreedingMessageEvent, PetBreedingResultEvent, PetFigureUpdateEvent, PetInfoEvent, PetLevelUpdateMessageEvent, PetPlacingErrorEvent, PetStatusUpdateEvent, RoomUnitDanceEvent, RoomUnitEvent, RoomUnitInfoEvent, RoomUnitRemoveEvent, UserCurrentBadgesEvent, UserNameChangeMessageEvent } from '@volt/communication';
+import { RoomUnitCustomizationEvent } from '@volt/olympus';
 import { GetEventDispatcher, RoomSessionConfirmPetBreedingEvent, RoomSessionConfirmPetBreedingResultEvent, RoomSessionDanceEvent, RoomSessionDoorbellEvent, RoomSessionErrorMessageEvent, RoomSessionFavoriteGroupUpdateEvent, RoomSessionFriendRequestEvent, RoomSessionNestBreedingSuccessEvent, RoomSessionPetBreedingEvent, RoomSessionPetBreedingResultEvent, RoomSessionPetFigureUpdateEvent, RoomSessionPetInfoUpdateEvent, RoomSessionPetLevelUpdateEvent, RoomSessionPetStatusUpdateEvent, RoomSessionUserBadgesEvent, RoomSessionUserDataUpdateEvent, RoomSessionUserFigureUpdateEvent } from '@volt/events';
 import { RoomPetData } from '../RoomPetData';
 import { RoomUserData } from '../RoomUserData';
@@ -13,6 +14,7 @@ export class RoomUsersHandler extends BaseHandler
 
         connection.addMessageEvent(new RoomUnitEvent(this.onRoomUnitEvent.bind(this)));
         connection.addMessageEvent(new RoomUnitInfoEvent(this.onRoomUnitInfoEvent.bind(this)));
+        connection.addMessageEvent(new RoomUnitCustomizationEvent(this.onRoomUnitCustomizationEvent.bind(this)));
         connection.addMessageEvent(new RoomUnitRemoveEvent(this.onRoomUnitRemoveEvent.bind(this)));
         connection.addMessageEvent(new RoomUnitDanceEvent(this.onRoomUnitDanceEvent.bind(this)));
         connection.addMessageEvent(new UserCurrentBadgesEvent(this.onUserCurrentBadgesEvent.bind(this)));
@@ -105,7 +107,58 @@ export class RoomUsersHandler extends BaseHandler
         session.userDataManager.updateAchievementScore(parser.unitId, parser.achievementScore);
         session.userDataManager.updateBadgesRank(parser.unitId, parser.badgesRank);
 
-        GetEventDispatcher().dispatchEvent(new RoomSessionUserFigureUpdateEvent(session, parser.unitId, parser.figure, parser.gender, parser.motto, parser.achievementScore, parser.badgesRank));
+        GetEventDispatcher().dispatchEvent(this.withCustomization(new RoomSessionUserFigureUpdateEvent(session, parser.unitId, parser.figure, parser.gender, parser.motto, parser.achievementScore, parser.badgesRank), session.userDataManager.getUserDataByIndex(parser.unitId)));
+    }
+
+    // The Olympus plugin sends what shows around a user's name in a packet of its own; it is kept on the user data.
+    private onRoomUnitCustomizationEvent(event: RoomUnitCustomizationEvent): void
+    {
+        if(!this.listener) return;
+
+        const session = this.listener.getSession(this.roomId);
+        const customization = event.getParser()?.customization;
+
+        if(!session || !customization) return;
+
+        const userData = session.userDataManager.getUserDataByIndex(customization.unitId);
+
+        if(!userData) return;
+
+        userData.background = customization.background;
+        userData.stand = customization.stand;
+        userData.overlay = customization.overlay;
+        userData.cardBackground = customization.cardBackground;
+        userData.border = customization.border;
+        userData.nickIcon = customization.nickIcon;
+        userData.prefixText = customization.prefixText;
+        userData.prefixColor = customization.prefixColor;
+        userData.prefixIcon = customization.prefixIcon;
+        userData.prefixEffect = customization.prefixEffect;
+        userData.prefixFont = customization.prefixFont;
+        userData.displayOrder = customization.displayOrder;
+
+        GetEventDispatcher().dispatchEvent(this.withCustomization(new RoomSessionUserFigureUpdateEvent(session, customization.unitId, userData.figure, userData.sex, userData.custom, userData.activityPoints, userData.badgesRank ?? 0), userData));
+    }
+
+    // A figure update carries what the user data knows, so it never clears a prefix or a decoration.
+    private withCustomization(event: RoomSessionUserFigureUpdateEvent, userData: IRoomUserData): RoomSessionUserFigureUpdateEvent
+    {
+        if(!userData) return event;
+
+        event.nickIcon = userData.nickIcon ?? '';
+        event.prefixText = userData.prefixText ?? '';
+        event.prefixColor = userData.prefixColor ?? '';
+        event.prefixIcon = userData.prefixIcon ?? '';
+        event.prefixEffect = userData.prefixEffect ?? '';
+        event.prefixFont = userData.prefixFont ?? '';
+        event.displayOrder = userData.displayOrder || 'icon-prefix-name';
+        event.backgroundId = userData.background ?? null;
+        event.standId = userData.stand ?? null;
+        event.overlayId = userData.overlay ?? null;
+        event.cardBackgroundId = userData.cardBackground ?? null;
+        event.borderId = userData.border ?? null;
+
+        return event;
     }
 
     private onRoomUnitRemoveEvent(event: RoomUnitRemoveEvent): void

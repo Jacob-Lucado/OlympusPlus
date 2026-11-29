@@ -301,6 +301,7 @@ export class RoomUserData implements IRoomUserData
     private _stand: number = 0;
     private _overlay: number = 0;
     private _cardBackground: number = 0;
+    private _border: number = 0;
 
     public get nickIcon(): string
     {
@@ -410,5 +411,15 @@ export class RoomUserData implements IRoomUserData
     public set cardBackground(value: number)
     {
         this._cardBackground = value;
+    }
+
+    public get border(): number
+    {
+        return this._border;
+    }
+
+    public set border(value: number)
+    {
+        this._border = value;
     }
 }

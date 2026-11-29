@@ -156,6 +156,7 @@ import { RequestRareValuesComposer } from './messages/outgoing/rarevalues/Reques
 import { RoomAmbientEvent } from './messages/incoming/roomambient/RoomAmbientEvent';
 import { RoomSurfaceStyleEvent } from './messages/incoming/roomsurface/RoomSurfaceStyleEvent';
 import { RoomUnitBackgroundComposer } from './messages/outgoing/room/unit/RoomUnitBackgroundComposer';
+import { RoomUnitCustomizationEvent } from './messages/incoming/customization/RoomUnitCustomizationEvent';
 import { SaveBattlePassSeasonComposer } from './messages/outgoing/battlepass/SaveBattlePassSeasonComposer';
 import { SaveBattlePassTasksComposer } from './messages/outgoing/battlepass/SaveBattlePassTasksComposer';
 import { SaveBattlePassTiersComposer } from './messages/outgoing/battlepass/SaveBattlePassTiersComposer';
@@ -277,6 +278,7 @@ export class OlympusMessages implements IMessageConfiguration
         this._events.set(12564, CatalogStudioUndoEvent);
         this._events.set(12565, CatalogStudioValidationEvent);
         this._events.set(12566, CatalogStudioDocumentResultEvent);
+        this._events.set(12567, RoomUnitCustomizationEvent);
 
         this._composers.set(12000, RoomUnitBackgroundComposer);
         this._composers.set(12001, MakeMultipleOffersMessageComposer);

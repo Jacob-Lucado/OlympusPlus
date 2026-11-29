@@ -36,5 +36,6 @@ export interface IRoomUserData
     background: number;
     stand: number;
     overlay: number;
+    border?: number;
     cardBackground: number;
 }

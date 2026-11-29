@@ -98,7 +98,7 @@ const HOTEL_VIEW_WIDTH = SCENE_WIDTH;
 const HOTEL_VIEW_HEIGHT = SCENE_HEIGHT;
 const EMPTY_SCENE: IHotelViewLandingScene = { backgroundUrl: '', leftUrl: '', rightUrl: '', drapeUrl: '', leftX: -1, leftY: -1, rightX: -1, rightY: -1, drapeX: -1, drapeY: -1, hallOfFameX: -1, hallOfFameY: -1, hallOfFameEnabled: false, hallOfFameMode: 'latest_registered', hallOfFameCurrencyType: 0, hallOfFameUsers: [], leftScale: 100, rightScale: 100, drapeScale: 100, avatarX: -1, avatarY: -1, avatarScale: 100, avatarDirection: 2, avatarAnimation: '', hallOfFameLayout: '', backgroundSchedule: '', hallOfFameCount: HALL_OF_FAME_DEFAULT_COUNT };
 const HOTEL_VIEW_ACTIONS = [
-    { value: 'catalog/open', label: 'Open catalogue' },
+    { value: 'catalog/open', label: 'Open catalog' },
     { value: 'catalog/open/credits', label: 'Open credits catalogue' },
     { value: 'navigator/show', label: 'Open navigator' },
     { value: 'navigator/search/hotel_view', label: 'Find rooms' },
