@@ -21,7 +21,7 @@ import {
     UpdateFloorPropertiesMessageComposer
 } from '@volt/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { FaBolt, FaBoxOpen, FaUser } from 'react-icons/fa';
+import { FaBolt, FaUser } from 'react-icons/fa';
 import {
     DEFAULT_ROOM_AMBIENT,
     DispatchUiEvent,
@@ -124,7 +124,6 @@ export const FloorplanEditorView: FC<Props> = ({ externalSession }) => {
     const [liveSync, setLiveSync] = useState(true);
     const [panMode, setPanMode] = useState(false);
     const [preview3d, setPreview3d] = useState(readPreview3dPreference);
-    const [autoPickup, setAutoPickup] = useState(false);
     const [showAvatars, setShowAvatars] = useState(readAvatarsPreference);
     const { state, dispatch, loadFromServer, undo, redo, canUndo, canRedo } = useFloorplanReducer();
     const isExternal = !!externalSession;
@@ -477,22 +476,6 @@ export const FloorplanEditorView: FC<Props> = ({ externalSession }) => {
                                 <span>{LocalizeText('floor.plan.editor.reload')}</span>
                             </button>
                             <div className="nitro-floorplan-editor__actions-end">
-                                {!isExternal && (
-                                    <>
-                                        <button
-                                            type="button"
-                                            data-testid="floorplan-pickup"
-                                            className={`nitro-floorplan-editor__pill nitro-floorplan-editor__pill--toggle${autoPickup ? ' is-on' : ''}`}
-                                            aria-pressed={autoPickup}
-                                            title={localizeWithFallback('floor.plan.editor.pickup.title', "Accesa: i furni sulle caselle eliminate tornano nell'inventario del proprietario. Spenta: restano dove sono. Se cambia solo l'altezza, i furni seguono la casella.")}
-                                            onClick={() => setAutoPickup((v) => !v)}
-                                        >
-                                            <FaBoxOpen />
-                                            <span>{localizeWithFallback('floor.plan.editor.pickup', 'Raccogli furni')}</span>
-                                        </button>
-                                        <span className="nitro-floorplan-editor__divider" />
-                                    </>
-                                )}
                                 <button type="button" className="nitro-floorplan-editor__pill" onClick={() => setImportExportVisible(true)}>
                                     <span>{LocalizeText('floor.plan.editor.import.export')}</span>
                                 </button>

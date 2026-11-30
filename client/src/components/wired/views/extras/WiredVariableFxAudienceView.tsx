@@ -52,7 +52,7 @@ export const WiredVariableFxAudienceView: FC<Props> = ({ entries, initialToken, 
                     </div>
                     <div className="volt-wired__button-row volt-wired-fx-audience__actions">
                         <WiredShellButton shellStyle={shellStyle} disabled={!selected} onClick={() => selected && onSave(token, hasValue && matchValue, value)}>{localizeWithFallback('wiredfurni.params.variablefx.audience_popup.save', 'Save')}</WiredShellButton>
-                        <WiredShellButton shellStyle={shellStyle} onClick={onClose}>{localizeWithFallback('cancel', 'Cancel')}</WiredShellButton>
+                        <WiredShellButton shellStyle={shellStyle} onClick={onClose}>{localizeWithFallback('generic.cancel', 'Cancel')}</WiredShellButton>
                     </div>
                 </div>
             </NitroCardView>

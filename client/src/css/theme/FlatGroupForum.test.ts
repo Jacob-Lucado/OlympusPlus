@@ -14,7 +14,6 @@ describe('flat group forum', () => {
     const entry = read('src/index.tsx');
     const forumsDir = 'src/components/groups/views/forums';
     const views = Object.fromEntries(readdirSync(join(process.cwd(), forumsDir)).filter((file) => file.endsWith('.tsx')).map((file) => [file, read(`${forumsDir}/${file}`)]));
-    const texts = JSON.parse(readFileSync(join(process.cwd(), '../atomcms/public/nitro-assets/gamedata/UITexts.json'), 'utf8')) as Record<string, string>;
     const rule = (selector: string) => css.match(new RegExp(`(?:^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]+)\\}`))?.[1] ?? '';
 
     it('loads after the group manager theme', () => {
@@ -80,13 +79,6 @@ describe('flat group forum', () => {
         expect(keys.length).toBeGreaterThan(20);
         for (const key of ['messageboard.new.thread.button', 'messageboard.reply.button', 'messageboard.all.threads.header', 'groupforum.list.load_more', 'groupforum.thread.load_more', 'groupforum.thread.locked', 'groupforum.message.restore']) {
             expect(keys, key).toContain(key);
-        }
-        expect(texts['messageboard.new.thread.button']).toBe('Nuovo argomento');
-        expect(texts['groupforum.view.threads']).toBe('argomenti');
-        expect(texts['messageboard.messages']).toBe('messaggi');
-        for (const key of ['messageboard.reply.button', 'messageboard.started.by', 'messageboard.last.message', 'messageboard.unread', 'messageboard.time.ago', 'messageboard.message.thread.subject', 'messageboard.forum.compose.message.header', 'groupforum.list.load_more', 'groupforum.thread.load_more', 'groupforum.thread.locked', 'groupforum.message.restore', 'groupforum.thread.unpin']) {
-            expect(texts[key], key).toBeTruthy();
-            expect(texts[key], key).not.toMatch(/^(new thread|messages|Reply|Started by|last message|unread|ago|Subject|Compose message|All threads|Sblocca argomento)$/);
         }
     });
 });

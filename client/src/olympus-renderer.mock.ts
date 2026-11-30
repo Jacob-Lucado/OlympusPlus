@@ -1099,3 +1099,14 @@ export class SaveRewardTrackTextsMessageComposer extends RewardTrackEditorCompos
 // ---------------------------------------------------------------------------
 // Wired creator tools — paged windows (room logs, variable owners)
 // ---------------------------------------------------------------------------
+export class WiredGenerateWebApiKeyComposer
+{
+    constructor(public triggerId = 0, public isReadKey = false) {}
+
+    public getMessageArray() { return [ this.triggerId, this.isReadKey ]; }
+}
+export class WiredWebApiKeyResultEvent extends StubClass {}
+export function wiredVariableFxStatusKey(status: { configId: number; variableId: number; userEntity: boolean; entityId: number }): string
+{
+    return `${ status.configId }|${ status.variableId }|${ status.userEntity ? 'u' : 'f' }|${ status.entityId }`;
+}

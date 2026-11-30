@@ -54,15 +54,6 @@
     return url;
   };
 
-  const renderShell = () => {
-    const root = document.getElementById("root");
-    if(!root || root.firstChild) return;
-    // Match the React LoadingView background so the pre-React shell paints
-    // the same gradient — no light-blue login-skeleton flash before the
-    // loader takes over.
-    root.innerHTML = '<div style="position:fixed;inset:0;background:radial-gradient(#1d1a24,#003a6b);overflow:hidden;z-index:1"></div>';
-  };
-
   const decodeAsset = (bytes) => {
     const output = new Uint8Array(bytes.length);
     for(let index = 0; index < bytes.length; index++) {
@@ -346,7 +337,6 @@
 
   (async () => {
     debug("loader: start");
-    renderShell();
     const mode = await readClientMode();
 
     let jsPath = null;

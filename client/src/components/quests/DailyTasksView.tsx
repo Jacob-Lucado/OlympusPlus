@@ -217,7 +217,7 @@ const UnclaimedButtonView: FC<{ onClick: () => void }> = ({ onClick }) => {
             style={{ left: 412 - width, width }}
             textStyle="u_regular"
             thin
-            title={localizeWithFallback('dailytasks.unclaimed.tooltip', '')}
+            title={localizeWithFallback('dailytasks.unclaimed.tooltip', 'You have task rewards to claim.')}
             width={width}
             onClick={onClick}
         />

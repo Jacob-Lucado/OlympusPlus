@@ -195,7 +195,7 @@ export const buildInspectionRows = (
                 ...row,
                 value: localizeWithFallback('wiredmenu.inspection.flash_restriction.text', 'Hidden'),
                 valueClassName: 'volt-wired-menu__text--hidden',
-                valueTitle: localizeWithFallback('wiredmenu.inspection.flash_restriction.desc', '')
+                valueTitle: localizeWithFallback('wiredmenu.inspection.flash_restriction.desc', 'This value is at the largest or smallest number a variable can hold, so it is hidden.')
             };
         }
 
@@ -208,7 +208,7 @@ export const buildInspectionRows = (
                 value: packed,
                 editable,
                 valueClassName: 'volt-wired-menu__text--packed',
-                valueTitle: `${packed}\n${localizeWithFallback('wiredmenu.inspection.packed_variable.desc', '')}`
+                valueTitle: `${packed}\n${localizeWithFallback('wiredmenu.inspection.packed_variable.desc', 'This variable packs several values into one number.')}`
             };
         }
 

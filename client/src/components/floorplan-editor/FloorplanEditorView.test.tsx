@@ -184,21 +184,9 @@ describe('FloorplanEditorView container', () => {
         expect(composer.tilemap.split(/\r/)[0]).toBe('00');
     });
 
-    it('Save leaves the furni of removed tiles in place unless the pick up pill is on', () => {
+    it('has no pick up pill, because the game server leaves furni on removed tiles in place', () => {
         openEditor();
-        const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
-        act(() => fhmHandler!({ getParser: () => ({ model: '0', wallHeight: 0 }) }));
-        const pill = document.querySelector('[data-testid="floorplan-pickup"]') as HTMLButtonElement;
-        expect(pill.getAttribute('aria-pressed')).toBe('false');
-        sendMessageComposer.mockClear();
-        fireEvent.click(findByExactText('floor.plan.editor.save')!);
-        expect(sendMessageComposer.mock.calls[0][0].autoPickup).toBe(false);
-
-        fireEvent.click(pill);
-        expect(pill.getAttribute('aria-pressed')).toBe('true');
-        sendMessageComposer.mockClear();
-        fireEvent.click(findByExactText('floor.plan.editor.save')!);
-        expect(sendMessageComposer.mock.calls[0][0].autoPickup).toBe(true);
+        expect(document.querySelector('[data-testid="floorplan-pickup"]')).toBeNull();
     });
 
     describe('avatars', () => {

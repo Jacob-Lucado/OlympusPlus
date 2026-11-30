@@ -2,6 +2,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+// These windows draw the original client's own scrollbar skin on their lists.
+const VOLT_SCROLLBAR_SKINS = [
+    'css/volt/FurnitureChestView.css',
+    'css/volt/WiredView.css',
+    'css/quests/RewardTrackView.css',
+    'components/wired-contracts/WiredContractEditorView.css'
+];
+
 describe('interface scrollbar theme', () => {
     const cssRoot = join(process.cwd(), 'src');
 
@@ -71,7 +79,11 @@ describe('interface scrollbar theme', () => {
     });
 
     it('keeps native scrollbar theming to the classic base and its flat override', () => {
-        const themePaths = [join(cssRoot, 'css/common/ClassicScrollbar.css'), join(cssRoot, 'css/theme/FlatScrollbar.css')];
+        const themePaths = [
+            join(cssRoot, 'css/common/ClassicScrollbar.css'),
+            join(cssRoot, 'css/theme/FlatScrollbar.css'),
+            ...VOLT_SCROLLBAR_SKINS.map((path) => join(cssRoot, path))
+        ];
         const competingFiles = cssFiles(cssRoot)
             .filter((path) => !themePaths.includes(path))
             .filter((path) => {
@@ -105,7 +117,12 @@ describe('interface scrollbar theme', () => {
             // Touch strips with their own fade and arrows: the sheet scroller and the tab row of a fullscreen window.
             'css/theme/FlatMobileSheet.css',
             // The phone catalog tab strip: a bar would take its height out of the fixed row, the strip has its own fade and arrows.
-            'css/theme/FlatCatalog.css'
+            'css/theme/FlatCatalog.css',
+            ...VOLT_SCROLLBAR_SKINS,
+            // Hide the native bar under the skinned classic scrollbar control.
+            'css/habbopages/HabboPagesViewer.css',
+            'css/quests/QuestsList.css',
+            'common/dropmenu/HabboDropMenuView.css'
         ]);
         const filesWithHiddenNativeScrollbars = cssFiles(cssRoot)
             .filter((path) => {

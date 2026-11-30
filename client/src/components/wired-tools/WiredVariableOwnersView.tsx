@@ -19,9 +19,9 @@ const REQUEST_PAGE_RATELIMIT = 300;
 /** The user types of the AIR page request. */
 const USER_TYPE_ALL = -1;
 const USER_TYPES = [
-    { value: 1, key: '1', fallback: 'Habbo' },
-    { value: 2, key: '2', fallback: 'Pet' },
-    { value: 4, key: '4', fallback: 'Bot' }
+    { value: 1, key: 'wiredmenu.variable_management.usertype.1', fallback: 'Habbo' },
+    { value: 2, key: 'wiredmenu.variable_management.usertype.2', fallback: 'Pet' },
+    { value: 4, key: 'wiredmenu.variable_management.usertype.4', fallback: 'Bot' }
 ];
 /** The sorts of the AIR page request, in the order of AIR's drop menu. */
 const SORT_HIGHEST_VALUE = 0;
@@ -150,7 +150,7 @@ export const WiredVariableOwnersView = (props: WiredVariableOwnersViewProps) => 
         value: String(userType),
         options: [
             { value: String(USER_TYPE_ALL), label: localizeWithFallback('wiredmenu.variable_management.usertype.all', 'All types') },
-            ...USER_TYPES.map((type) => ({ value: String(type.value), label: localizeWithFallback(`wiredmenu.variable_management.usertype.${type.key}`, type.fallback) }))
+            ...USER_TYPES.map((type) => ({ value: String(type.value), label: localizeWithFallback(type.key, type.fallback) }))
         ],
         onChange: (value: string) => {
             const next = Number(value);

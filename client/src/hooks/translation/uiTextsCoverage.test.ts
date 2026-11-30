@@ -194,6 +194,8 @@ const CALL = new RegExp(`\\b(${HELPERS.join('|')})\\(\\s*${STRING}\\s*,\\s*${STR
 const PREFIXES: Record<string, string> = { bt: 'builders.tool.', ni: 'nickicon.', floorplanText: 'floor.plan.editor.' };
 // `import { floorplanText as text }` and `const text = mobileSheetText;`: the short name stands for the helper in that file only.
 const ALIAS = new RegExp(`\\b(${HELPERS.join('|')}) as (\\w+)|\\bconst (\\w+) = (${HELPERS.join('|')});`, 'g');
+// A file's own `const text = (key, fallback) => localizeWithFallback(`prefix.${key}`, fallback)` adds its prefix.
+const LOCAL_HELPER = /\bconst (\w+) = \([^)]*\)(?:\s*:\s*\w+)?\s*=>\s*localizeWithFallback\(`([\w.]*)\$\{\s*key\s*\}`/g;
 // Tables of `{ key: '…', fallback: '…' }` rows, localized later through a variable.
 const ROW = new RegExp(`\\bkey:\\s*${STRING}\\s*,\\s*fallback:\\s*${STRING}`, 'g');
 
@@ -206,15 +208,19 @@ export const collectFallbackKeys = (root: string): Map<string, string> => {
         const aliases = new Map<string, string>();
 
         for (const match of source.matchAll(ALIAS)) aliases.set(match[2] ?? match[3], match[1] ?? match[4]);
+        const localPrefixes = new Map<string, string>();
+        for (const match of source.matchAll(LOCAL_HELPER)) localPrefixes.set(match[1], match[2]);
 
         for (const match of source.matchAll(CALL)) {
-            const key = (PREFIXES[aliases.get(match[1]) ?? match[1]] ?? '') + (match[2] ?? match[3]);
+            const key = (localPrefixes.get(match[1]) ?? PREFIXES[aliases.get(match[1]) ?? match[1]] ?? '') + (match[2] ?? match[3]);
 
             if (!keys.has(key)) keys.set(key, file);
         }
 
         for (const match of source.matchAll(ROW)) {
             const key = match[1] ?? match[2];
+            // An empty key marks a row whose label is already worked out.
+            if (!key) continue;
 
             if (!keys.has(key)) keys.set(key, file);
         }

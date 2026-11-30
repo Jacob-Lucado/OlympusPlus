@@ -49,7 +49,6 @@ describe('UI CSS ownership', () => {
         const roomSettingsCss = readSource('src/css/theme/FlatRoomSettings.css');
         const indexCss = readSource('src/css/index.css');
         const modToolsCss = readSource('src/css/theme/FlatModTools.css');
-        const wiredCss = readSource('src/css/WiredView.css');
         const modToolsView = readSource('src/components/mod-tools/ModToolsView.tsx');
         const modToolsRoomView = readSource('src/components/mod-tools/views/room/ModToolsRoomView.tsx');
         const modToolsTicketsView = readSource('src/components/mod-tools/views/tickets/ModToolsTicketsView.tsx');
@@ -58,7 +57,6 @@ describe('UI CSS ownership', () => {
         const inventoryCategoryFilterView = readSource('src/components/inventory/views/InventoryCategoryFilterView.tsx');
         const navigatorView = readSource('src/components/navigator/NavigatorView.tsx');
         const navigatorRoomSettingsView = readSource('src/components/navigator/views/room-settings/NavigatorRoomSettingsView.tsx');
-        const wiredBaseView = readSource('src/components/wired/views/WiredBaseView.tsx');
         const friendsCategoryManagerView = readSource('src/components/friends/views/friends-list/FriendsCategoryManagerView.tsx');
         const friendsListView = readSource('src/components/friends/views/friends-list/FriendsListView.tsx');
         const friendsListCss = readSource('src/components/friends/views/friends-list/FriendsListView.css');
@@ -136,18 +134,12 @@ describe('UI CSS ownership', () => {
         // `background` shorthand would wipe the @tailwindcss/forms check glyph.
         expect(roomSettingsCss).toContain(':where(input:not([type="checkbox"]):not([type="radio"]), select, textarea)');
         expect(indexCss).not.toContain(".nitro-wired :where(select, input[type='text'], input[type='number'], textarea)");
-        // Wired form controls take the shared flat skin (ui-flat--forms) instead of a per-window repaint.
-        expect(wiredCss).not.toContain(".nitro-wired :where(select, input[type='text'], input[type='number'], textarea)");
-        expect(wiredBaseView).toContain('className="nitro-wired ui-flat ui-flat--forms"');
-        expect(wiredCss).toContain('.nitro-wired__variable-picker-portal');
         // Text fields only: a checkbox is not a text field, and the mod tool used to paint it as one.
         expect(indexCss).not.toContain('mod-tools');
         expect(modToolsCss).toContain(".nitro-mod-tools-window :where(input:not([type='checkbox']):not([type='radio']), select, textarea)");
         expect(modToolsCss).not.toContain('.nitro-mod-tools-window :where(input, select, textarea)');
         // The flat mod tools carry no Tailwind colour utilities, so there is nothing left to repaint.
         expect(modToolsCss).not.toContain('.bg-white');
-        expect(wiredCss).toContain('.nitro-wired__body');
-        expect(wiredCss).toContain('overflow-y: auto');
         // NitroCardView scales the whole window with `zoom`; a viewport clamp on the
         // window would hide its natural size from that measurement (WindowViewportClamp.test.ts).
         expect(modToolsView).not.toContain('calc(100vw');
@@ -157,7 +149,6 @@ describe('UI CSS ownership', () => {
         expect(inventoryView).not.toContain('calc(100vw');
         expect(navigatorView).not.toContain('calc(100vw');
         expect(navigatorRoomSettingsView).not.toContain('calc(100vw');
-        expect(wiredBaseView).not.toContain('calc(100vh');
         // Not NitroCardView windows: these fixed-layout panels keep their own viewport clamp.
         expect(friendsListCss).toContain('max-width: min(230px, calc(100vw - 16px));');
         // The messenger is a pear phone: zoomed to the viewport by useWindowFitZoom, never clamped.

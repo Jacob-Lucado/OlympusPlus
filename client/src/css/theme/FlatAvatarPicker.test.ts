@@ -19,7 +19,7 @@ describe('flat avatar picker chrome', () => {
     const handItems = read('src/components/hand-items/HandItemsView.tsx');
     const main = read('src/components/MainView.tsx');
     const hook = read('src/hooks/avatar-effects/useAvatarEffects.ts');
-    const previewer = read('../olympus-renderer/packages/room/src/RoomPreviewer.ts');
+    const previewer = read('../renderer/packages/room/src/RoomPreviewer.ts');
     const rule = (selector: string) => css.match(new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]+)\\}`))?.[1] ?? '';
 
     it('is imported by the entry point after the other flat windows', () => {
@@ -71,7 +71,7 @@ describe('flat avatar picker chrome', () => {
     it('draws the stage at twice the size at least, so the photo is not pixelated on 1:1 monitors either', () => {
         const layout = read('src/common/layout/LayoutRoomPreviewerView.tsx');
 
-        expect(layout).toContain('resolution = 1 } = props');
+        expect(layout).toMatch(/resolution = 1,[^}]*\} = props/);
         expect(layout).toContain('TextureUtils.createRenderTexture(canvasWidth, canvasHeight)');
         expect(layout).toContain("resolution === 1 ? 'pixelated' : 'auto'");
         expect(stage).toContain('const STAGE_MIN_RESOLUTION = 2;');

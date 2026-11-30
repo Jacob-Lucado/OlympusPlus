@@ -44,22 +44,34 @@ const useInventoryBadgesState = () => {
         SendMessageComposer(composer);
     };
 
+    // Updaters stay pure, so the slots are worked out here and sent once.
+    const activeBadgeCodesRef = useRef(activeBadgeCodes);
+    activeBadgeCodesRef.current = activeBadgeCodes;
+
+    const updateSlots = (change: (slots: (string | null)[]) => boolean) => {
+        const slots = toFixedSlots(activeBadgeCodesRef.current);
+
+        if (!change(slots)) return;
+
+        activeBadgeCodesRef.current = slots;
+        setActiveBadgeCodes(slots);
+        sendActiveBadges(slots);
+    };
+
     const toggleBadge = (badgeCode: string) => {
-        setActiveBadgeCodes((prevValue) => {
-            const slots = toFixedSlots(prevValue);
+        updateSlots((slots) => {
             const index = slots.indexOf(badgeCode);
 
             if (index === -1) {
                 const emptySlot = slots.indexOf(null);
-                if (emptySlot === -1) return prevValue;
+                if (emptySlot === -1) return false;
 
                 slots[emptySlot] = badgeCode;
             } else {
                 slots[index] = null;
             }
 
-            sendActiveBadges(slots);
-            return slots;
+            return true;
         });
     };
 
@@ -161,59 +173,48 @@ const useInventoryBadgesState = () => {
     }, [isVisible, needsUpdate]);
 
     const setBadgeAtSlot = (badgeCode: string, slotIndex: number) => {
-        setActiveBadgeCodes((prevValue) => {
-            const slots = toFixedSlots(prevValue);
-
-            // Remove badge if already in another slot
+        updateSlots((slots) => {
             const existingIndex = slots.indexOf(badgeCode);
             if (existingIndex >= 0) slots[existingIndex] = null;
 
-            // Place badge at target slot
             slots[slotIndex] = badgeCode;
 
-            sendActiveBadges(slots);
-            return slots;
+            return true;
         });
     };
 
     const removeBadge = (badgeCode: string) => {
-        setActiveBadgeCodes((prevValue) => {
-            const slots = toFixedSlots(prevValue);
+        updateSlots((slots) => {
             const index = slots.indexOf(badgeCode);
-            if (index === -1) return prevValue;
+            if (index === -1) return false;
 
             slots[index] = null;
 
-            sendActiveBadges(slots);
-            return slots;
+            return true;
         });
     };
 
     const reorderBadges = (fromIndex: number, toIndex: number) => {
-        setActiveBadgeCodes((prevValue) => {
-            if (fromIndex === toIndex) return prevValue;
+        updateSlots((slots) => {
+            if (fromIndex === toIndex) return false;
 
-            const slots = toFixedSlots(prevValue);
             const temp = slots[fromIndex];
             slots[fromIndex] = slots[toIndex];
             slots[toIndex] = temp;
 
-            sendActiveBadges(slots);
-            return slots;
+            return true;
         });
     };
 
     const swapBadges = (fromIndex: number, toIndex: number) => {
-        setActiveBadgeCodes((prevValue) => {
-            if (fromIndex === toIndex) return prevValue;
+        updateSlots((slots) => {
+            if (fromIndex === toIndex) return false;
 
-            const slots = toFixedSlots(prevValue);
             const temp = slots[fromIndex];
             slots[fromIndex] = slots[toIndex];
             slots[toIndex] = temp;
 
-            sendActiveBadges(slots);
-            return slots;
+            return true;
         });
     };
 

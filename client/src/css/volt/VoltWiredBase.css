@@ -696,61 +696,6 @@
     box-shadow: none !important;
 }
 
-/* from voltcard/VoltCardView.css */
-.nitro-card,
-.nitro-card-shell:not(.volt-wired) {
-    resize: both;
-    border: 1px solid #0f1b22 !important;
-    border-radius: 6px;
-    background: var(--nitro-card-surface);
-    box-shadow: none;
-    filter: drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.3333333333));
-    color: var(--nitro-card-text);
-    overflow: hidden;
-}
-
-@media (max-width: 991.98px) {
-.nitro-card,
-    .nitro-card-shell:not(.volt-wired) {
-        resize: none !important;
-        max-width: calc(100vw - 16px) !important;
-        max-height: calc(100vh - 16px) !important;
-    }
-
-.nitro-card,
-    .nitro-card-shell:not(.volt-wired) {
-        .nitro-card-header,
-        .nitro-card-header-shell {
-            min-height: 31px;
-            max-height: 31px;
-            padding: 0 34px;
-
-            .nitro-card-header-text,
-            .nitro-card-title {
-                font-size: 13px;
-            }
-        }
-
-        .nitro-card-tabs,
-        .nitro-card-tabs-shell {
-            padding: 2px 3px 0;
-            gap: 0;
-
-            .nav-item,
-            .nitro-card-tab-item {
-                padding: 5px 12px 0;
-                font-size: 12px;
-                line-height: 17px;
-            }
-        }
-
-        .content-area,
-        .nitro-card-content-shell {
-            padding: 8px;
-        }
-    }
-}
-
 /* from habbo/HabboTheme.css */
 
 

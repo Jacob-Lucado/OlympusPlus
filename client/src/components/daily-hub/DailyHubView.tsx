@@ -101,7 +101,7 @@ export const DailyHubView: FC<{}> = () => {
     if (!isVisible) return null;
 
     return (
-        <NitroCardView className="min-w-0 w-[min(400px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)] resize-none" theme="primary-slim">
+        <NitroCardView className="min-w-0 w-[400px] resize-none" theme="primary-slim">
             <NitroCardHeaderView headerText={text('dailyhub.title', 'Daily Hub')} onCloseClick={() => setIsVisible(false)} />
             <NitroCardContentView>
                 {failed && !state && (
@@ -111,7 +111,7 @@ export const DailyHubView: FC<{}> = () => {
                     </Column>
                 )}
                 {state && (
-                    <Column gap={2} className="max-h-[max(200px,min(520px,calc(100vh-480px)))] overflow-y-auto pr-1">
+                    <Column gap={2} className="max-h-[520px] overflow-y-auto pr-1">
                         <Column gap={1} className="p-2 rounded bg-card-grid-item/30">
                             <Text bold>{text('dailyhub.reward', 'Daily reward')}</Text>
                             <Text small>

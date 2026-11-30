@@ -21,7 +21,7 @@ describe('flat inventory chrome', () => {
     const botView = read('src/components/inventory/views/bot/InventoryBotView.tsx');
     const badgeView = read('src/components/inventory/views/badge/InventoryBadgeView.tsx');
     const prefixView = read('src/components/inventory/views/prefix/InventoryPrefixView.tsx');
-    const uiConfig = read('public/configuration/ui-config.json');
+    const uiConfig = read('public/configuration/ui-config.example');
     const EMPTY_SLOT = '.nitro-inventory-window .nitro-inventory-badge-slot.is-empty,\n.nitro-inventory-window .nitro-inventory-prefix-stage.is-empty';
     const rule = (selector: string) => css.match(new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]+)\\}`))?.[1] ?? '';
 
@@ -226,8 +226,8 @@ describe('flat inventory chrome', () => {
         // A worn badge sits on the same tile it was dragged from; an empty slot is a dashed outline.
         expect(badgeView).toContain('nitro-inventory-badge-slot');
         expect(rule('.nitro-inventory-window .nitro-inventory-badge-slots')).toContain('grid-template-columns: repeat(4, minmax(0, 1fr))');
-        // Eight wearable badges: the count is config, the same key the server reads.
-        expect(uiConfig).toContain('"user.badges.max.slots": 8');
+        // The number of worn badges is config, the same key the server reads.
+        expect(uiConfig).toContain('"user.badges.max.slots": 5');
         expect(badgeView).toContain("GetConfigurationValue<number>('user.badges.max.slots', 5)");
         expect(rule('.nitro-inventory-window .nitro-inventory-badge-slot')).toContain('background-image: var(--inventory-tile-fill)');
         expect(rule('.nitro-card-shell.nitro-inventory-window')).toContain('--inventory-tile-selected: inset 0 0 0 3px var(--ui-accent-strong)');

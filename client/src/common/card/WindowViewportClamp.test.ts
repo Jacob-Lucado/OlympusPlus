@@ -33,6 +33,15 @@ const ALLOWED = new Set([
     'css/theme/FlatRoomSettings.css',
     'css/theme/FlatUserSettings.css',
     'css/theme/FlatGroupManager.css',
+    // The wired windows, as before: the PlusEMU wired editor keeps its own width and height caps.
+    'css/volt/WiredView.css',
+    'css/volt/VoltWiredBase.css',
+    // Touch mode lays windows out for the phone screen and does not zoom them.
+    'css/touch/TouchInstall.css',
+    'css/touch/TouchQuests.css',
+    // Not NitroCardView windows: the room stream player and the reward track admin modal.
+    'components/room/widgets/room-stream/RoomStreamWidgetView.css',
+    'css/quests/RewardTrackView.css',
 ]);
 
 const walk = (dir: string, out: string[] = []): string[] => {
@@ -67,7 +76,7 @@ describe('window viewport clamp', () => {
     it('a zoomed window resamples its pixel art bilinearly', () => {
         const view = readFileSync(join(ROOT, 'common/card/NitroCardView.tsx'), 'utf8');
         expect(view).toContain("if (zoom !== 1) newClassNames.push('nitro-card-zoomed');");
-        expect(view).toContain('[classNames, frameStyle, isResizable, zoom]');
+        expect(view).toMatch(/\[classNames, frameStyle, isResizable,[^\]]*zoom\]/);
         const css = readFileSync(join(ROOT, 'css/nitrocard/NitroCardView.css'), 'utf8');
         expect(css).toMatch(/\.nitro-card-shell\.nitro-card-zoomed \*::after \{\s*image-rendering: auto !important;/);
     });
