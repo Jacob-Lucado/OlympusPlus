@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { NotificationBubbleItem, NotificationBubbleType, OpenUrl, SanitizeHtml } from '../../../../api';
 import clubIcon from '../../../../assets/images/notifications/styles/if_icon_hc.png';
 import recyclerIcon from '../../../../assets/images/notifications/styles/if_icon_recycler.png';
@@ -23,7 +23,9 @@ export const NotificationDefaultBubbleView: FC<NotificationDefaultBubbleViewProp
     const { item = null, onClose = null, ...rest } = props;
 
     const htmlText = item.message.replace(/\r\n|\r|\n/g, '<br />');
-    const iconUrl = item.iconUrl || STYLE_ICONS[item.notificationType];
+    const [iconFailed, setIconFailed] = useState(false);
+    const styleIcon = STYLE_ICONS[item.notificationType];
+    const iconUrl = item.iconUrl && !iconFailed ? item.iconUrl : styleIcon;
 
     return (
         <LayoutNotificationBubbleView
@@ -34,7 +36,7 @@ export const NotificationDefaultBubbleView: FC<NotificationDefaultBubbleViewProp
             {...rest}
         >
             <Flex center className="w-[50px] h-[50px]">
-                {iconUrl && <img alt="" className="no-select" src={iconUrl} />}
+                {iconUrl && <img alt="" className="no-select" src={iconUrl} onError={() => setIconFailed(true)} />}
             </Flex>
             <Text wrap dangerouslySetInnerHTML={{ __html: SanitizeHtml(htmlText) }} variant="white" />
         </LayoutNotificationBubbleView>
