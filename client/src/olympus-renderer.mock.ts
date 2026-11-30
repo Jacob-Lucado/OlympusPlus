@@ -1008,3 +1008,4 @@ export class ClaimHabbiconComposer extends StubClass {}
 export class FavoriteHabbiconComposer extends StubClass {}
 export class UnfavoriteHabbiconComposer extends StubClass {}
 export class TriggerHabbiconComposer extends StubClass {}
+export class ConfigurationItemStatesEvent extends MessageEvent {}

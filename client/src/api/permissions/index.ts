@@ -32,7 +32,8 @@ const PLUS_KEYS: Readonly<Record<string, string>> = {
     acc_supporttool: Permission.ModerationTool,
     acc_modtool_room_info: Permission.ModerationTool,
     acc_wheeladmin: 'fortune_wheel.manage',
-    acc_battlepass_manage: Permission.RewardTrackManage
+    acc_battlepass_manage: Permission.RewardTrackManage,
+    acc_soundboard_manage: 'command.update_configuration'
 };
 
 export const PermissionValue = (permissions: ReadonlyMap<string, number>, key: string): number =>

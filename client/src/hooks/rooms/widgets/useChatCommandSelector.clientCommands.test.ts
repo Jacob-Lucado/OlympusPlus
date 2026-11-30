@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -60,14 +60,17 @@ describe('CLIENT_COMMANDS', () => {
         // sheet lacks was relayed by the server and drawn by nobody. The lookup waits for the sheet, or an
         // id typed right after entering the room would open the picker although the sheet has it.
         expect(actions).toMatch(
-            /case ':habbicon': \{[\s\S]*?void habbicons\.preload\(\)\.then\(\(\) => \{\s+if \(habbicons\.getRuntimeAsset\(habbiconId\)\) SendMessageComposer\(new UseHabbiconComposer\(habbiconId\)\);\s+else CreateLinkEvent\('habbicons\/show'\);/
+            /case ':habbicon': \{[\s\S]*?void habbicons\.preload\(\)\.then\(\(\) => \{\s+if \(habbicons\.getRuntimeAsset\(habbiconId\)\) SendMessageComposer\(new TriggerHabbiconComposer\(habbiconId\)\);\s+else CreateLinkEvent\('habbicons\/show'\);/
         );
         expect(picker).toContain("eventUrlPrefix: 'habbicons/'");
         expect(picker).toContain("if (url.split('/')[1] !== 'show') return;");
     });
 
-    it('has an Italian label for every description key', () => {
-        const texts = JSON.parse(readFileSync(resolve(__dirname, '../../../../../atomcms/public/nitro-assets/gamedata/UITexts.json'), 'utf8'));
+    // The texts live in the CMS checkout next to this repository.
+    const textsPath = resolve(__dirname, '../../../../../atomcms/public/nitro-assets/gamedata/UITexts.json');
+
+    it.skipIf(!existsSync(textsPath))('has an Italian label for every description key', () => {
+        const texts = JSON.parse(readFileSync(textsPath, 'utf8'));
 
         for (const { descriptionKey } of clientKeys) expect(texts[descriptionKey], descriptionKey).toBeTruthy();
     });

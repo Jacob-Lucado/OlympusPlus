@@ -3,6 +3,7 @@ import {
     GetRenderer,
     GetRoomEngine,
     GetStage,
+    ConfigurationItemStatesEvent,
     HanditemBlockStateMessageEvent,
     IRoomSession,
     NitroAdjustmentFilter,
@@ -84,6 +85,13 @@ const useRoomState = () => {
                 setIsHandItemBlocked(false);
                 return;
         }
+    });
+
+    // PlusEMU reports a hand item blocker furni through the official room configuration states.
+    useMessageEvent<ConfigurationItemStatesEvent>(ConfigurationItemStatesEvent, (event) => {
+        const parser = event.getParser();
+
+        if (parser) setIsHandItemBlocked(parser.isHanditemControlBlocked);
     });
 
     useMessageEvent<HanditemBlockStateMessageEvent>(HanditemBlockStateMessageEvent, (event) => {

@@ -1,4 +1,4 @@
-import { MakeMultipleOffersMessageComposer, MakeOfferMessageComposer } from '@volt/renderer';
+import { MakeOfferMessageComposer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { clampOfferAmount, FurnitureItem, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../../../api';
 import { Button, Column, Grid, LayoutFurniImageView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../../../common';
@@ -74,7 +74,8 @@ export const MarketplacePostOfferView: FC<{}> = (props) => {
                 if (selectedAmount > 1) {
                     const ids = candidates.slice(0, selectedAmount).map((candidate) => candidate.id);
 
-                    SendMessageComposer(new MakeMultipleOffersMessageComposer(askingPrice, furniType, ids));
+                    // PlusEMU lists several items in one offer request.
+                    SendMessageComposer(new MakeOfferMessageComposer(askingPrice, furniType, ...ids));
                 } else {
                     SendMessageComposer(new MakeOfferMessageComposer(askingPrice, furniType, item.id));
                 }

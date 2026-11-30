@@ -255,8 +255,7 @@ describe('builders tool window', () => {
             'Opacità',
             'Misura',
             'Casella',
-            'Colore',
-            'Avatar'
+            'Colore'
         ]);
 
         openTab('Altezza');
@@ -457,55 +456,14 @@ describe('builders tool window', () => {
         expect(mocks.roomStyleComposers).toHaveLength(2);
     });
 
-    it('sets and removes the avatar walk height of the furni tile', () => {
-        mocks.furniInfo = { ...floorFurni, isRoomOwner: true };
-        mocks.tileHeight = 1.5;
-        render(<BuildersToolView />);
-        open();
-        selectFurni();
-        openTab('Avatar');
-
-        const input = key('Altezza Avatar') as HTMLInputElement;
-
-        expect(input).toHaveValue(1.5);
-        expect(document.querySelector('.nitro-builders-tool__value')).toHaveTextContent('Casella 3,4');
-
-        fireEvent.change(input, { target: { value: '0.25' } });
-        fireEvent.keyDown(input, { key: 'Enter' });
-        expect(mocks.walkComposers.at(-1)).toEqual([3, 4, 0.25]);
-
-        fireEvent.click(Array.from(document.querySelectorAll('.nitro-builders-tool__chip')).find((el) => el.textContent === '2'));
-        expect(mocks.walkComposers.at(-1)).toEqual([3, 4, 2]);
-        expect(input).toHaveValue(2);
-
-        fireEvent.click(Array.from(document.querySelectorAll('.nitro-builders-tool__pill')).find((el) => el.textContent === 'Elimina Altezza Avatar'));
-        expect(mocks.walkComposers.at(-1)).toEqual([3, 4, -1]);
-        expect(input).toHaveValue(2);
-        expect(mocks.styleComposers).toHaveLength(0);
-    });
-
-    it('applies the avatar walk height to the whole room through its own composer', () => {
+    it('has no avatar walk tab, since PlusEMU sets walk heights with the magic tile', () => {
         mocks.furniInfo = { ...floorFurni, isRoomOwner: true };
         render(<BuildersToolView />);
         open();
         selectFurni();
-        openTab('Avatar');
 
-        expect(scopeOption('Solo questa casella')).toHaveAttribute('aria-checked', 'true');
-        fireEvent.click(scopeOption('Tutta la stanza'));
-        expect(document.querySelector('.nitro-builders-tool__value')).toHaveTextContent('Tutta la stanza');
-        expect(document.querySelector('.nitro-builders-tool__scope .nitro-builders-tool__note')).toHaveTextContent('porta esclusa');
-
-        fireEvent.click(Array.from(document.querySelectorAll('.nitro-builders-tool__chip')).find((el) => el.textContent === '1.5'));
-        expect(mocks.roomWalkComposers.at(-1)).toBe(1.5);
-        expect(key('Altezza Avatar')).toHaveValue(1.5);
-
-        fireEvent.click(Array.from(document.querySelectorAll('.nitro-builders-tool__pill')).find((el) => el.textContent === 'Elimina Altezza Avatar'));
-        expect(mocks.roomWalkComposers.at(-1)).toBe(-1);
+        expect(Array.from(document.querySelectorAll('.nitro-builders-tool__tab')).map((el) => el.textContent)).not.toContain('Avatar');
         expect(mocks.walkComposers).toHaveLength(0);
-
-        openTab('Colore');
-        expect(scopeOption('Solo questo furni')).not.toBeUndefined();
-        expect(scopeOption('Tutta la stanza')).toHaveAttribute('aria-checked', 'true');
+        expect(mocks.roomWalkComposers).toHaveLength(0);
     });
 });
