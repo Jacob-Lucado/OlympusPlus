@@ -2,10 +2,7 @@ import { DiscordLinkRequestComposer, DiscordLinkStatusEvent, DiscordStatusReques
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
-    BuildDiscordAuthorizeUrl,
-    CreateDiscordOAuthState,
-    GetDiscordOAuthClientId,
-    GetDiscordOAuthRedirectUri,
+    GetConfigurationValue,
     ParseDiscordCallbackMessage,
     SendMessageComposer
 } from '../../api';
@@ -34,9 +31,7 @@ const useDiscordLinkState = () => {
     const stateRef = useRef('');
     const popupRef = useRef<Window | null>(null);
 
-    const clientId = GetDiscordOAuthClientId();
-    const redirectUri = GetDiscordOAuthRedirectUri();
-    const canLink = status.configured && clientId.length > 0 && redirectUri.length > 0;
+    const canLink = status.configured;
 
     useMessageEvent<DiscordLinkStatusEvent>(DiscordLinkStatusEvent, (event) => {
         const parser = event.getParser();
@@ -88,22 +83,29 @@ const useDiscordLinkState = () => {
 
     const refresh = useCallback(() => SendMessageComposer(new DiscordStatusRequestComposer()), []);
 
+    // The website links the account. Once its window closes the hotel reads the link again.
     const link = useCallback(() => {
         if (!canLink || isBusy) return;
 
-        const state = CreateDiscordOAuthState();
-        const popup = window.open(BuildDiscordAuthorizeUrl(clientId, redirectUri, state), 'olympus-discord-oauth', POPUP_FEATURES);
+        const popup = window.open(GetConfigurationValue<string>('discord.link.url', '/auth/discord'), 'olympus-discord-link', POPUP_FEATURES);
 
         if (!popup) {
             setError('popup_blocked');
             return;
         }
 
-        stateRef.current = state;
         popupRef.current = popup;
         setError('');
         setIsBusy(true);
-    }, [canLink, clientId, isBusy, redirectUri]);
+
+        const timer = window.setInterval(() => {
+            if (!popup.closed) return;
+
+            window.clearInterval(timer);
+            popupRef.current = null;
+            SendMessageComposer(new DiscordStatusRequestComposer());
+        }, 500);
+    }, [canLink, isBusy]);
 
     const unlink = useCallback(() => {
         if (!status.linked || isBusy) return;
