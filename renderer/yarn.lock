@@ -990,6 +990,19 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@volt/olympus@workspace:packages/olympus":
+  version: 0.0.0-use.local
+  resolution: "@volt/olympus@workspace:packages/olympus"
+  dependencies:
+    "@volt/api": "npm:1.0.0"
+    "@volt/communication": "npm:1.0.0"
+    "@volt/events": "npm:1.0.0"
+    "@volt/utils": "npm:1.0.0"
+    pako: "npm:3.0.1"
+    pixi.js: "npm:^8.22.0"
+  languageName: unknown
+  linkType: soft
+
 "@volt/renderer@workspace:.":
   version: 0.0.0-use.local
   resolution: "@volt/renderer@workspace:."
