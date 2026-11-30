@@ -1009,3 +1009,17 @@ export class FavoriteHabbiconComposer extends StubClass {}
 export class UnfavoriteHabbiconComposer extends StubClass {}
 export class TriggerHabbiconComposer extends StubClass {}
 export class ConfigurationItemStatesEvent extends MessageEvent {}
+export class YoutubeDisplayVideoMessageEvent extends MessageEvent {}
+export class GetYoutubeDisplayStatusMessageComposer
+{
+    constructor(public objectId: number) {}
+
+    public getMessageArray() { return [ this.objectId ]; }
+}
+export class RoomStreamMessageEvent extends MessageEvent {}
+export class RoomStreamEndedComposer
+{
+    constructor(public roomId: number, public token: number) {}
+
+    public getMessageArray() { return [ this.roomId, this.token ]; }
+}

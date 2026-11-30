@@ -23,10 +23,12 @@ import { FurnitureWidgetsView } from './furniture/FurnitureWidgetsView';
 import { PetBreedingWidgetView } from './pet-breeding/PetBreedingWidgetView';
 import { PetPackageWidgetView } from './pet-package/PetPackageWidgetView';
 import { RoomKeybindView } from './RoomKeybindView';
+import { RoomStreamWidgetView } from './room-stream/RoomStreamWidgetView';
 import { RoomFilterWordsWidgetView } from './room-filter-words/RoomFilterWordsWidgetView';
 import { RoomThumbnailWidgetView } from './room-thumbnail/RoomThumbnailWidgetView';
 import { RoomToolsWidgetView } from './room-tools/RoomToolsWidgetView';
 import { applyRoomZoom } from './room-tools/roomZoom.helpers';
+import { VideoScreenWidgetView } from './video-screen/VideoScreenWidgetView';
 import { WordQuizWidgetView } from './word-quiz/WordQuizWidgetView';
 
 const MAX_ZOOM_SHIFT = 3;
@@ -175,12 +177,18 @@ export const RoomWidgetsView: FC<{}> = (props) => {
     return (
         <WidgetErrorBoundary name="RoomWidgets">
             <div className="absolute top-0 left-0 pointer-events-none size-full">
+                <WidgetErrorBoundary name="VideoScreens">
+                    <VideoScreenWidgetView />
+                </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="FurnitureWidgets">
                     <FurnitureWidgetsView />
                 </WidgetErrorBoundary>
             </div>
             <WidgetErrorBoundary name="AvatarInfoWidget">
                 <AvatarInfoWidgetView />
+            </WidgetErrorBoundary>
+            <WidgetErrorBoundary name="RoomStreamWidget">
+                <RoomStreamWidgetView />
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="ChatWidget">
                 <ChatWidgetView />

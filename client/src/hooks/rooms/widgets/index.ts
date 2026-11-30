@@ -24,3 +24,4 @@ export * from './useUserChooserState';
 export * from './useUserChooserWidget';
 export * from './useWordQuizWidget';
 export * from './useChatHelpButton';
+export * from './useRoomStreamWidget';
