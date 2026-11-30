@@ -24,6 +24,12 @@ import { PetBreedingWidgetView } from './pet-breeding/PetBreedingWidgetView';
 import { PetPackageWidgetView } from './pet-package/PetPackageWidgetView';
 import { RoomKeybindView } from './RoomKeybindView';
 import { RoomStreamWidgetView } from './room-stream/RoomStreamWidgetView';
+import { FurnitureLabelSettingsView } from './furniture-label/FurnitureLabelSettingsView';
+import { FurnitureLabelWidgetView } from './furniture-label/FurnitureLabelWidgetView';
+import { TouchPlacementView } from './touch-placement/TouchPlacementView';
+import { VariableLeaderboardOverlayView } from './variable-leaderboard/VariableLeaderboardOverlayView';
+import { WalkStickView } from './walk-stick/WalkStickView';
+import { WiredLinkWidgetView } from './wired-link/WiredLinkWidgetView';
 import { RoomFilterWordsWidgetView } from './room-filter-words/RoomFilterWordsWidgetView';
 import { RoomThumbnailWidgetView } from './room-thumbnail/RoomThumbnailWidgetView';
 import { RoomToolsWidgetView } from './room-tools/RoomToolsWidgetView';
@@ -177,6 +183,15 @@ export const RoomWidgetsView: FC<{}> = (props) => {
     return (
         <WidgetErrorBoundary name="RoomWidgets">
             <div className="absolute top-0 left-0 pointer-events-none size-full">
+                <WidgetErrorBoundary name="VariableLeaderboard">
+                    <VariableLeaderboardOverlayView />
+                </WidgetErrorBoundary>
+                <WidgetErrorBoundary name="FurnitureLabel">
+                    <FurnitureLabelWidgetView />
+                </WidgetErrorBoundary>
+                <WidgetErrorBoundary name="WalkStick">
+                    <WalkStickView />
+                </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="VideoScreens">
                     <VideoScreenWidgetView />
                 </WidgetErrorBoundary>
@@ -186,6 +201,15 @@ export const RoomWidgetsView: FC<{}> = (props) => {
             </div>
             <WidgetErrorBoundary name="AvatarInfoWidget">
                 <AvatarInfoWidgetView />
+            </WidgetErrorBoundary>
+            <WidgetErrorBoundary name="TouchPlacement">
+                <TouchPlacementView />
+            </WidgetErrorBoundary>
+            <WidgetErrorBoundary name="FurnitureLabelSettings">
+                <FurnitureLabelSettingsView />
+            </WidgetErrorBoundary>
+            <WidgetErrorBoundary name="WiredLink">
+                <WiredLinkWidgetView />
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="RoomStreamWidget">
                 <RoomStreamWidgetView />

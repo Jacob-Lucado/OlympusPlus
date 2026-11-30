@@ -95,6 +95,7 @@ export const buildMobileSheetGroups = (ctx: MobileSheetContext): MobileSheetGrou
     }
     if (ctx.fortuneWheelEnabled) social.push(item('fortune', 'fortune-wheel', text('mobile.sheet.fortune_wheel', 'Ruota della fortuna'), () => actions.link('fortune-wheel/toggle')));
     social.push(item('achievements', 'progression', text('mobile.sheet.achievements', 'Traguardi'), () => actions.link('achievements/toggle'), ctx.unseenAchievements));
+    social.push(item('dailyhub', 'progression', text('memenu.dailyhub', 'Daily Hub'), () => actions.link('daily-hub/toggle')));
     if (ctx.isMod) social.push(item('modtools', 'modtools', text('modtools.window.title', 'Strumenti Mod'), () => actions.link('mod-tools/toggle'), ctx.openTickets));
     if (ctx.isHousekeeper) social.push(item('housekeeping', 'housekeeping', text('mobile.sheet.housekeeping', 'Housekeeping'), actions.openHousekeeping));
     social.push(item('settings', 'me-settings', text('mobile.sheet.settings', 'Impostazioni'), () => actions.link('user-settings/toggle')));

@@ -1,0 +1,415 @@
+/*
+ * v75 settings windows (HabboToolbarCom): me_menu_sound_settings_xml 312x170, toolbar_chat_settings_xml 257x269,
+ * me_menu_other_settings_xml 242 wide with a content-driven height, custom_word_filter_settings_xml 242x248.
+ * Every window is a borderless style-6 border (#79756e, 8px corners) placed at (1,1) inside a clipping root; controls sit at the
+ * absolute XML coordinates (x/y include that 1px offset). Text is u_regular: Ubuntu 12px, white on the frame.
+ */
+
+.us-window {
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: #ffffff;
+    font-family: HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 17px;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.us-window--audio {
+    width: 312px;
+    height: 170px;
+}
+
+.us-window--chat {
+    width: 257px;
+    height: 269px;
+}
+
+.us-window--other {
+    width: 242px;
+}
+
+.us-window--wordfilter {
+    width: 242px;
+    height: 248px;
+}
+
+.us-chrome {
+    position: absolute;
+    top: 1px;
+    right: -1px;
+    bottom: -1px;
+    left: 1px;
+    border: 0 solid transparent;
+    border-image-source: url('../../assets/images/habbo-skin/slices/border-6-79756e.png');
+    border-image-slice: 8 fill;
+    border-image-width: 8px;
+    border-image-repeat: stretch;
+    pointer-events: none;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.us-window > :not(.us-chrome) {
+    z-index: 1;
+}
+
+.us-at {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+.us-title {
+    position: absolute;
+    top: 6px;
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    cursor: move;
+    font: 400 12px/17px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.us-line {
+    position: absolute;
+    top: 25px;
+    height: 1px;
+    background: #2f2f2f;
+}
+
+.us-text {
+    padding-left: 2px;
+    letter-spacing: 0.1px;
+    color: #ffffff;
+    font: 400 12px/17px HabboAirUbuntu, UbuntuRegular, sans-serif;
+}
+
+.us-text--multi {
+    white-space: normal;
+}
+
+/* button style 3 is the shiny skin (habbo_skin_button_shiny_default_xml) */
+.us-button {
+    box-sizing: border-box;
+    height: 28px;
+    margin: 0;
+    padding: 0 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 5px solid transparent;
+    border-radius: 0;
+    border-image-source: var(--habbo-skin-shiny);
+    border-image-slice: 5 fill;
+    border-image-width: 5px;
+    border-image-repeat: stretch;
+    background: transparent;
+    box-shadow: none;
+    color: #000000;
+    font: 400 12px/15px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.us-button:hover {
+    border-image-source: var(--habbo-skin-shiny-hover);
+}
+
+.us-button:active {
+    border-image-source: var(--habbo-skin-shiny-pressed);
+}
+
+.us-button:disabled {
+    cursor: default;
+    border-image-source: var(--habbo-skin-shiny-disabled);
+}
+
+.us-button:focus-visible,
+.us-check:focus-visible {
+    outline: 1px solid #fff27a;
+    outline-offset: 1px;
+}
+
+/* Dropdown artwork and popup semantics are owned by HabboDropMenuView. */
+.us-window .us-drop.habbo-dropmenu {
+    position: absolute;
+    box-sizing: border-box;
+    height: 24px;
+}
+
+/* checkbox (style 3): habbo_skin_button_checkbox_xml, 15x15 states at (410,0) and (410,16) of habbo_blue_skin_png */
+.us-window input.us-check {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    box-sizing: border-box;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: url('../../assets/images/user-settings/native/checkbox-default.png') 0 0 no-repeat;
+    box-shadow: none;
+    cursor: pointer;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.us-window input.us-check:checked {
+    background-image: url('../../assets/images/user-settings/native/checkbox-checked.png');
+}
+
+.us-check-row {
+    display: flex;
+    height: 16px;
+    align-items: flex-start;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.us-check-row input.us-check {
+    margin-top: 1px;
+}
+
+.us-check-row > span {
+    padding-left: 3px;
+    letter-spacing: 0.15px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* other settings: itemlist at (11,36), spacing 7; Back sits 12px below it and the window ends 12px below Back */
+.us-other-list {
+    position: relative;
+    display: flex;
+    margin: 0 0 0 11px;
+    padding-top: 36px;
+    flex-direction: column;
+    gap: 7px;
+    width: 222px;
+}
+
+.us-other-list .us-label {
+    height: 17px;
+}
+
+.us-window .us-other-list .us-drop.habbo-dropmenu {
+    position: relative;
+    width: 222px;
+}
+
+.us-other-back {
+    position: relative;
+    margin: 12px 0 11px 11px;
+    display: block;
+    width: 60px;
+    height: 28px;
+    /* button_shiny label margins are 8,2,8,3; the caption sits 1px right and 1px high of a centred line */
+    padding: 0 7px 2px 9px;
+}
+
+/* volume rows: 285x28 at (15, 49/77/105) */
+.air-settings-volume-row {
+    position: absolute;
+    left: 15px;
+    width: 285px;
+    height: 28px;
+    color: #ffffff;
+}
+
+.air-settings-volume-row__label {
+    position: absolute;
+    top: 6px;
+    left: 2px;
+    width: 58px;
+    height: 18px;
+    overflow: hidden;
+    color: #ffffff;
+    font: 400 12px/18px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    letter-spacing: -0.3px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.air-settings-volume-row__speaker {
+    position: absolute;
+    top: 0;
+    width: 29px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-position: 0 4px;
+    background-repeat: no-repeat;
+    box-shadow: none;
+    cursor: pointer;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.air-settings-volume-row__speaker--off {
+    left: 60px;
+    background-image: url('../../assets/images/user-settings/air/sounds-off-white.png');
+}
+
+.air-settings-volume-row__speaker--on {
+    left: 251px;
+    background-image: url('../../assets/images/user-settings/air/sounds-on-color.png');
+}
+
+/* a muted row highlights the mute icon instead of the loud one */
+.air-settings-volume-row.is-muted .air-settings-volume-row__speaker--off {
+    background-image: url('../../assets/images/user-settings/air/sounds-off-color.png');
+}
+
+.air-settings-volume-row.is-muted .air-settings-volume-row__speaker--on {
+    background-image: url('../../assets/images/user-settings/air/sounds-on-white.png');
+}
+
+.air-settings-volume-row__slider {
+    position: absolute;
+    top: 0;
+    left: 98px;
+    width: 144px;
+    height: 24px;
+}
+
+.air-settings-volume-row__slider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 2px;
+    width: 139px;
+    height: 20px;
+    background: url('../../assets/images/user-settings/air/slider-base.png') no-repeat 0 0;
+    pointer-events: none;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.air-settings-volume-row input[type='range'] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: absolute;
+    top: 9px;
+    left: 0;
+    box-sizing: border-box;
+    width: 144px;
+    height: 15px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.air-settings-volume-row input[type='range']:focus-visible,
+.air-settings-volume-row__speaker:focus-visible {
+    outline: 1px solid #fff27a;
+    outline-offset: 1px;
+}
+
+.air-settings-volume-row input[type='range']::-webkit-slider-runnable-track {
+    width: 132px;
+    height: 1px;
+    border: 0;
+    background: transparent;
+}
+
+.air-settings-volume-row input[type='range']::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 15px;
+    margin-top: -7px;
+    border: 0;
+    border-radius: 0;
+    background: url('../../assets/images/user-settings/air/slider-button.png') no-repeat 0 0;
+    box-shadow: none;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.air-settings-volume-row input[type='range']::-moz-range-track {
+    width: 132px;
+    height: 1px;
+    border: 0;
+    background: transparent;
+}
+
+.air-settings-volume-row input[type='range']::-moz-range-thumb {
+    width: 12px;
+    height: 15px;
+    border: 0;
+    border-radius: 0;
+    background: url('../../assets/images/user-settings/air/slider-button.png') no-repeat 0 0;
+    box-shadow: none;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+/* word filter: both boxes are `border` style 3 (border_slot, white). Input (3,4) 146x17 in a 152x24 box, add button 66x24, 222x100 list of 18px rows, remove 210x30 */
+.us-filter-input-box,
+.us-filter-list-box {
+    box-sizing: border-box;
+    border: 0 solid transparent;
+    border-image-source: url('../../assets/images/user-settings/native/border-slot-white.png');
+    border-image-slice: 3 fill;
+    border-image-width: 3px;
+    border-image-repeat: stretch;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.us-filter-input {
+    position: absolute;
+    top: 4px;
+    left: 3px;
+    box-sizing: border-box;
+    width: 146px;
+    height: 17px;
+    margin: 0;
+    padding: 0 3px;
+    border: 0;
+    background: transparent;
+    color: #000000;
+    font: 400 12px/17px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    outline: 0;
+}
+
+.us-filter-list {
+    position: absolute;
+    top: 4px;
+    left: 3px;
+    width: 215px;
+    height: 93px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.us-filter-row {
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    width: 222px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    border: 0;
+    border-radius: 0;
+    color: #000000;
+    font: 400 12px/18px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

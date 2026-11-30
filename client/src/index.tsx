@@ -142,6 +142,18 @@ import './css/theme/FlatCredits.css';
 
 import './css/common/ClassicScrollbar.css';
 import './css/theme/FlatScrollbar.css';
+import './css/notification/NewFeatureNotification.css';
+import './css/catalog/CursedDragonAdoption.css';
+import './css/collectibles/CollectiblesHubView.css';
+import './css/habbopages/HabboPagesViewer.css';
+import './css/room/MonsterPlantBreeding.css';
+import './css/room/VariableLeaderboard.css';
+import './css/room/WiredLabelLink.css';
+import './css/vault/VaultView.css';
+import './css/quests/RewardTrackView.css';
+import './css/touch/TouchWalkStick.css';
+import './css/touch/TouchQuests.css';
+import './css/touch/TouchInstall.css';
 
 // Attribution gate: a bundle whose credits were edited or stripped does not mount.
 if(!verifyCredits())

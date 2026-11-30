@@ -114,13 +114,16 @@ describe('useCatalog filter contract', () => {
 
         expect(Object.keys(result.current).sort()).toEqual([
             'activeNodes',
+            'cancelObjectMover',
             'catalogPlaceMultipleObjects',
             'currentType',
             'giftReceiver',
             'isVisible',
             'navigationHidden',
+            'objectMoverRequested',
             'pageId',
             'previousPageId',
+            'purchasableOffer',
             'purchaseOptions',
             'setCatalogPlaceMultipleObjects',
             'setCurrentOffer',

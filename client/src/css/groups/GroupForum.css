@@ -1,0 +1,604 @@
+/* Group forum windows (HabboFriendBarCom groupforum_*): frame 3, client origin 6px right of and 25px below the frame corner. */
+.volt-forum.nitro-card-shell.volt-card-frame-3 {
+    box-sizing: border-box;
+    width: var(--forum-width);
+    min-width: var(--forum-min-width);
+    height: var(--forum-height);
+    min-height: var(--forum-min-height);
+    padding: 0 !important;
+    color: #000;
+    font-family: Ubuntu, sans-serif;
+    font-size: 13px;
+    line-height: 1;
+    image-rendering: pixelated;
+}
+
+.volt-forum button {
+    appearance: none;
+    font-family: inherit;
+}
+
+.volt-forum img {
+    max-width: none;
+}
+
+.volt-forum__client {
+    position: absolute;
+    left: 6px;
+    top: 25px;
+    right: 6px;
+    bottom: 0;
+    z-index: 1;
+}
+
+/* The client is its own stacking context: multiplied labels need the window surface behind them to blend against. */
+.volt-forum__client::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8px;
+    bottom: 0;
+    background: #e9e9e1;
+    z-index: -1;
+}
+
+.volt-forum__client > *,
+.volt-forum__header > *,
+.volt-forum__section > *,
+.volt-forum__section > div > * {
+    position: absolute;
+}
+
+.volt-forum__help {
+    position: absolute;
+    top: 2px;
+    right: 27px;
+    width: 19px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: url('../../assets/images/habbo-skin/slices/help-3-default.png') 0 0 / 19px 20px no-repeat;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.volt-forum__help:hover {
+    background-image: url('../../assets/images/habbo-skin/slices/help-3-hover.png');
+}
+
+.volt-forum__help:active {
+    background-image: url('../../assets/images/habbo-skin/slices/help-3-pressed.png');
+}
+
+/* top_part */
+.volt-forum__header {
+    left: -5px;
+    top: 8px;
+    width: calc(100% + 10px);
+    height: 80px;
+    background: #0e3f52;
+}
+
+.volt-forum__header-click {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.volt-forum__header-icon {
+    left: 0;
+    top: 0;
+    width: 80px;
+    height: 80px;
+    background: #000;
+}
+
+.volt-forum__header-icon > img {
+    position: absolute;
+}
+
+.volt-forum__header-badge {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+}
+
+.volt-forum__header .volt-group-native__text {
+    pointer-events: none;
+}
+
+/*
+ * settings_button: border style 1 (habbo_skin_border_black) tinted with its colour 0x000000. It keeps its right edge and fits its
+ * label: the text at x 17 plus its 3px right margin.
+ */
+.volt-forum__settings {
+    right: 1px;
+    top: 60px;
+    display: flex;
+    align-items: flex-start;
+    box-sizing: border-box;
+    width: auto;
+    height: 18px;
+    margin: 0;
+    padding: 1px 3px 0 17px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.volt-forum__settings::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 6px solid transparent;
+    border-image: url('../../assets/images/reward-track/air/border-black.png') 6 fill / 6px stretch;
+    filter: brightness(0);
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.volt-forum__settings > .volt-group-native__text.is-static {
+    position: static;
+}
+
+.volt-forum__settings > img {
+    position: absolute;
+    left: 3px;
+    top: 2px;
+}
+
+/* shortcuts */
+.volt-forum__shortcuts {
+    left: -5px;
+    top: 88px;
+    width: calc(100% + 10px);
+    height: 25px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-content: start;
+    align-items: start;
+    gap: 5px;
+    padding: 3px 0 0 5px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.volt-forum__shortcuts > .volt-group-native__text {
+    position: static;
+}
+
+.volt-forum__shortcut {
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* list_border (style 7): black outline with chamfered corners, a white line and the grey surface */
+.volt-forum__list {
+    left: 0;
+    top: 140px;
+    right: 0;
+    bottom: 80px;
+}
+
+.volt-forum__list::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 5px solid transparent;
+    border-image: url('../../assets/images/groups/native/forum-list-border.png') 5 fill / 5px stretch;
+    pointer-events: none;
+}
+
+.volt-forum__scroll {
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+}
+
+.volt-forum__scroll:has(> .volt-classic-scrollbar[data-visible='true']) > .volt-classic-scroll-area-viewport {
+    width: calc(100% - 17px);
+}
+
+.volt-forum__scroll-content {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+/* thread rows (groupforum_thread_list_item) and forum rows (groupforum_forum_list_item) */
+.volt-forum__thread,
+.volt-forum__forum {
+    position: relative;
+    flex: none;
+    width: calc(100% - 2px);
+    height: 40px;
+}
+
+.volt-forum__forum {
+    height: 41px;
+}
+
+/* Thread and forum rows only react on their header_region (280x17 over the subject or name), their unread_region and, for a forum, the group badge. */
+.volt-forum__thread-header,
+.volt-forum__forum-header {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.volt-forum__thread-counts,
+.volt-forum__forum-counts {
+    cursor: pointer;
+}
+
+.volt-forum__thread > *,
+.volt-forum__forum > *,
+.volt-forum__thread-flags > *,
+.volt-forum__thread-actions > * {
+    position: absolute;
+}
+
+.volt-forum__thread-flags {
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 40px;
+}
+
+.volt-forum__flag {
+    left: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.volt-forum__flag > img,
+.volt-forum__action > img {
+    position: absolute;
+}
+
+.volt-forum__flag:disabled {
+    cursor: default;
+}
+
+.volt-forum__flag:not(:disabled) {
+    cursor: pointer;
+}
+
+.volt-forum__thread-body,
+.volt-forum__thread-counts,
+.volt-forum__forum-body,
+.volt-forum__forum-counts {
+    top: 0;
+    height: 40px;
+    overflow: hidden;
+}
+
+.volt-forum__thread-counts {
+    width: 140px;
+}
+
+.volt-forum__forum-counts {
+    width: 100px;
+}
+
+.volt-forum__thread-body > .volt-group-native__text,
+.volt-forum__thread-counts > .volt-group-native__text,
+.volt-forum__forum-body > .volt-group-native__text,
+.volt-forum__forum-counts > .volt-group-native__text {
+    position: absolute;
+}
+
+.volt-forum__thread-actions {
+    top: 0;
+    height: 40px;
+}
+
+.volt-forum__action {
+    top: 0;
+    width: 25px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+
+.volt-forum__action.is-hide {
+    left: 0;
+    background: #de4537;
+}
+
+.volt-forum__action.is-report {
+    background: #ff9c65;
+}
+
+.volt-forum__action.is-reply {
+    background: #45a3d9;
+}
+
+.volt-forum__action:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.volt-forum__forum-badge {
+    left: 1px;
+    top: 1px;
+    width: 39px;
+    height: 39px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* messages (groupforum_message_list_item) */
+.volt-forum__message {
+    position: relative;
+    flex: none;
+    width: 515px;
+}
+
+.volt-forum__message-bar {
+    position: relative;
+    height: 26px;
+    background: #227aad;
+}
+
+.volt-forum__message-bar > .volt-group-native__text {
+    position: absolute;
+}
+
+.volt-forum__message-actions {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 26px;
+    display: flex;
+}
+
+.volt-forum__message-actions > .volt-forum__action {
+    position: relative;
+    flex: none;
+    width: 22px;
+    height: 26px;
+}
+
+.volt-forum__message-body {
+    position: relative;
+    display: flex;
+    min-height: 100px;
+}
+
+.volt-forum__message-author {
+    position: relative;
+    flex: none;
+    width: 130px;
+    min-height: 100px;
+    overflow: hidden;
+}
+
+.volt-forum__message-author > .volt-group-native__text {
+    position: absolute;
+}
+
+.volt-forum__message-avatar {
+    position: absolute;
+    left: -18px;
+    top: 18px;
+    width: 90px;
+    height: 130px;
+}
+
+.volt-forum__message-text {
+    position: relative;
+    flex: 1;
+    min-height: 100px;
+}
+
+.volt-forum__message-text > .volt-group-native__text {
+    position: absolute;
+    white-space: normal;
+}
+
+/* footer: Back / Mark As Read, New Thread / Reply and the pager sit 37px above the bottom edge */
+.volt-forum__footer {
+    left: 0;
+    right: 0;
+    bottom: 37px;
+    height: 30px;
+}
+
+/* Forum settings: the buttons sit 12px above the bottom of the 520px client area. */
+.volt-forum__footer.is-settings {
+    bottom: 12px;
+}
+
+/* Measures the client area of a resizable dialog. */
+.volt-forum__client-size {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.volt-forum__footer > * {
+    position: absolute;
+}
+
+.volt-forum__pager {
+    right: 3px;
+    top: 0;
+    width: 165px;
+    height: 30px;
+}
+
+.volt-forum__pager > * {
+    position: absolute;
+}
+
+.volt-forum__status {
+    left: 180px;
+    bottom: 5px;
+    width: 300px;
+    height: 20px;
+}
+
+.volt-forum__status > .volt-group-native__text {
+    position: absolute;
+}
+
+.volt-forum__status.is-list {
+    left: 183px;
+    bottom: 2px;
+}
+
+/* container_button: the shiny thick skin tinted 0xdddddd (grey) or 0x0a9bc5 (blue), or untinted for the pager. The skin sits on a pseudo-element under the label; the disabled skins carry their own 79% alpha. */
+.volt-forum__button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 2px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #000;
+    cursor: pointer;
+    image-rendering: pixelated;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.volt-forum__button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 5px solid transparent;
+    pointer-events: none;
+}
+
+.volt-forum__button > .volt-group-native__text {
+    position: relative;
+}
+
+.volt-forum__button > .volt-group-native__text.is-static {
+    position: relative;
+}
+
+.volt-forum__button:disabled {
+    cursor: default;
+}
+
+.volt-forum__button.is-grey::before {
+    border-image: url('../../assets/images/groups/native/forum-button-default-dddddd.png') 5 fill / 5px stretch;
+}
+
+.volt-forum__button.is-grey:hover:not(:disabled)::before {
+    border-image-source: url('../../assets/images/groups/native/forum-button-hover-dddddd.png');
+}
+
+.volt-forum__button.is-grey:active:not(:disabled)::before {
+    border-image-source: url('../../assets/images/groups/native/forum-button-pressed-dddddd.png');
+}
+
+.volt-forum__button.is-grey:disabled::before {
+    border-image-source: url('../../assets/images/groups/native/forum-button-disabled-dddddd.png');
+}
+
+.volt-forum__button.is-blue::before {
+    border-image: url('../../assets/images/groups/native/forum-button-default-0a9bc5.png') 5 fill / 5px stretch;
+}
+
+.volt-forum__button.is-blue:hover:not(:disabled)::before {
+    border-image-source: url('../../assets/images/groups/native/forum-button-hover-0a9bc5.png');
+}
+
+.volt-forum__button.is-blue:active:not(:disabled)::before {
+    border-image-source: url('../../assets/images/groups/native/forum-button-pressed-0a9bc5.png');
+}
+
+.volt-forum__button.is-blue:disabled::before {
+    border-image-source: url('../../assets/images/groups/native/forum-button-disabled-0a9bc5.png');
+}
+
+.volt-forum__button.is-plain::before {
+    border-image: var(--habbo-skin-shiny-thick) 5 fill / 5px stretch;
+}
+
+.volt-forum__button.is-plain:hover:not(:disabled)::before {
+    border-image-source: var(--habbo-skin-shiny-thick-hover);
+}
+
+.volt-forum__button.is-plain:active:not(:disabled)::before {
+    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+}
+
+.volt-forum__button.is-plain:disabled::before {
+    border-image-source: var(--habbo-skin-shiny-thick-disabled);
+}
+
+/* GroupWindowTitle centers the caption within the opening width. */
+.volt-group-forum-compose > .is-title {
+    margin-left: calc((100% - var(--forum-width)) / 2);
+}
+
+.volt-group-forum-settings .volt-forum__client {
+    clip-path: inset(0 -5px 2px);
+}
+
+/* compose window */
+.volt-forum__compose-bar {
+    left: 0;
+    width: 444px;
+    height: 21px;
+    background: #227aad;
+}
+
+.volt-forum__compose-bar > .volt-group-native__text {
+    position: absolute;
+}
+
+.volt-forum__compose-field {
+    overflow: hidden;
+    background: #fff;
+}
+
+/* formatting_help: a 197px wide auto size "right" html window at (243, 4); it keeps its place when the editor grows. */
+.volt-forum__help-link {
+    position: absolute;
+    left: 243px;
+    top: 4px;
+}
+
+/* settings window */
+.volt-forum__section {
+    left: 3px;
+    width: 444px;
+    height: 100px;
+}
+
+.volt-forum__section .volt-group-native__text {
+    position: absolute;
+}
+
+/* The frame draws its close button flush with the window edge; the forum windows keep it 3px inside. */
+.volt-forum.nitro-card-shell.volt-card-frame-3 > .nitro-card-header-shell .volt-card-close-button {
+    right: 3px !important;
+}

@@ -2,7 +2,9 @@ import { FC } from 'react';
 import { Column } from '../../common';
 import { OfferView } from '../catalog/views/targeted-offer/OfferView';
 import { GroupRoomInformationView } from '../groups/views/GroupRoomInformationView';
+import { NewFeatureNotificationsView } from '../new-feature/NewFeatureNotificationsView';
 import { NotificationCenterView } from '../notification-center/NotificationCenterView';
+import { QuestTrackerView } from '../quests/QuestTrackerView';
 import { PurseView } from '../purse/PurseView';
 import { MysteryBoxExtensionView } from '../room/widgets/mysterybox/MysteryBoxExtensionView';
 import { RoomPromotesWidgetView } from '../room/widgets/room-promotes/RoomPromotesWidgetView';
@@ -17,6 +19,8 @@ export const RightSideView: FC<{}> = (props) => {
                 <OfferView />
                 <RoomPromotesWidgetView />
                 <NotificationCenterView />
+                <NewFeatureNotificationsView />
+                <QuestTrackerView />
             </Column>
         </div>
     );

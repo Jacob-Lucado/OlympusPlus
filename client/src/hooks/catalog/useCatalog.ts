@@ -1266,6 +1266,9 @@ const useCatalogStore = () => {
     }, [currentOffer, loadCatalogPage, pageId]);
 
     return {
+        objectMoverRequested,
+        purchasableOffer,
+        cancelObjectMover,
         isVisible,
         setIsVisible,
         isBusy,
@@ -1392,10 +1395,16 @@ export const useCatalogUiState = () => {
         setCatalogPlaceMultipleObjects,
         setCurrentPage,
         setCurrentOffer,
-        setSearchResult
+        setSearchResult,
+        objectMoverRequested,
+        purchasableOffer,
+        cancelObjectMover
     } = useSharedHook(useCatalogStore);
 
     return {
+        objectMoverRequested,
+        purchasableOffer,
+        cancelObjectMover,
         isVisible,
         setIsVisible,
         pageId,

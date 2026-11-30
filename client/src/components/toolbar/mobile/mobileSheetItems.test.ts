@@ -57,12 +57,12 @@ describe('buildMobileSheetGroups', () => {
         expect(buildMobileSheetGroups(context({ mentionsEnabled: false })).map((group) => group.id)).toEqual(['social', 'hotel']);
     });
 
-    it('orders the main tab look, catalog, inventory, builders tool, fortune wheel, achievements, settings and keeps friend requests on the tab itself', () => {
+    it('orders the main tab look, catalog, inventory, builders tool, fortune wheel, achievements, daily hub, settings and keeps friend requests on the tab itself', () => {
         const groups = buildMobileSheetGroups(context({ friendRequests: 2, messengerVisible: true }));
         const social = groups.find((group) => group.id === 'social');
 
-        expect(social?.items.map((entry) => entry.id)).toEqual(['look', 'catalog', 'inventory', 'buildersclub', 'fortune', 'achievements', 'settings', 'messenger']);
-        expect(social?.items.map((entry) => entry.label)).toEqual(['Cambia Look', 'Catalogo', 'Inventario', 'Builders tool', 'Ruota della fortuna', 'Traguardi', 'Impostazioni', 'Messaggi']);
+        expect(social?.items.map((entry) => entry.id)).toEqual(['look', 'catalog', 'inventory', 'buildersclub', 'fortune', 'achievements', 'dailyhub', 'settings', 'messenger']);
+        expect(social?.items.map((entry) => entry.label)).toEqual(['Cambia Look', 'Catalogo', 'Inventario', 'Builders tool', 'Ruota della fortuna', 'Traguardi', 'Daily Hub', 'Impostazioni', 'Messaggi']);
         expect(social?.count).toBe(2);
         expect(social?.label).toBe('Menù principale');
         expect(groups.find((group) => group.id === 'hotel')?.label).toBe('Navigatore');
@@ -73,7 +73,7 @@ describe('buildMobileSheetGroups', () => {
 
         expect(ids(groups, 'hotel')?.[0]).toBe('hotelview');
         expect(groups.map((group) => group.id)).toEqual(['social', 'avatar', 'hotel', 'mentions']);
-        expect(ids(groups, 'social')).toEqual(['look', 'catalog', 'inventory', 'buildersclub', 'camera', 'wired', 'youtube', 'soundboard', 'buildheight', 'fortune', 'achievements', 'modtools', 'settings']);
+        expect(ids(groups, 'social')).toEqual(['look', 'catalog', 'inventory', 'buildersclub', 'camera', 'wired', 'youtube', 'soundboard', 'buildheight', 'fortune', 'achievements', 'dailyhub', 'modtools', 'settings']);
     });
 
     it('in a room gives the own avatar its chipless tab after the main one, the one the bezel menu shows on desktop', () => {
@@ -87,7 +87,7 @@ describe('buildMobileSheetGroups', () => {
     it('keeps staff tools in the main tab after achievements, outside rooms too', () => {
         const groups = buildMobileSheetGroups(context({ isMod: true, isHousekeeper: true, openTickets: 2 }));
 
-        expect(ids(groups, 'social')).toEqual(['look', 'catalog', 'inventory', 'buildersclub', 'fortune', 'achievements', 'modtools', 'housekeeping', 'settings']);
+        expect(ids(groups, 'social')).toEqual(['look', 'catalog', 'inventory', 'buildersclub', 'fortune', 'achievements', 'dailyhub', 'modtools', 'housekeeping', 'settings']);
         expect(groups.find((group) => group.id === 'social')?.items.find((entry) => entry.id === 'modtools')?.count).toBe(2);
     });
 

@@ -4,7 +4,7 @@ import { applyRoomZoom, getRoomZoomLevel, getRoomZoomScale, stepRoomZoom } from 
 
 const { config } = vi.hoisted(() => ({ config: new Map<string, unknown>() }));
 
-vi.mock('../../../../api', () => ({
+vi.mock('../../../../api/nitro/GetConfigurationValue', () => ({
     GetConfigurationValue: (key: string, fallback: unknown) => (config.has(key) ? config.get(key) : fallback)
 }));
 
@@ -49,7 +49,7 @@ describe('applyRoomZoom below 1x', () => {
 
         expect(geometry.performZoomIn).toHaveBeenCalledTimes(1);
         expect(geometry.performZoomOut).not.toHaveBeenCalled();
-        expect(setScale).toHaveBeenCalledWith(7, 1, 0.5);
+        expect(setScale).toHaveBeenCalledWith(7, 1, 0.5, null);
     });
 
     it('switches to the size-32 geometry at display 1 when native sprites are configured', () => {
@@ -58,7 +58,7 @@ describe('applyRoomZoom below 1x', () => {
         applyRoomZoom(7, 0.5);
 
         expect(geometry.performZoomOut).toHaveBeenCalledTimes(1);
-        expect(setScale).toHaveBeenCalledWith(7, 1, 1);
+        expect(setScale).toHaveBeenCalledWith(7, 1, 1, null);
     });
 
     it('never touches the zoomed-out geometry at 1x and above', () => {
@@ -67,6 +67,6 @@ describe('applyRoomZoom below 1x', () => {
         applyRoomZoom(7, 2);
 
         expect(geometry.performZoomIn).toHaveBeenCalledTimes(1);
-        expect(setScale).toHaveBeenCalledWith(7, 1, 2);
+        expect(setScale).toHaveBeenCalledWith(7, 1, 2, null);
     });
 });

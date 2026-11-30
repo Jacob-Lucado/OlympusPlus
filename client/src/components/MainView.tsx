@@ -57,6 +57,20 @@ import { RightSideView } from './right-side/RightSideView';
 import { RoomView } from './room/RoomView';
 import { RoomQueueView } from './room-queue/RoomQueueView';
 import { SoundboardView } from './soundboard/SoundboardView';
+import { NativeTextHaloFilter } from '../common';
+import { CollectiblesHubView } from './collectibles/CollectiblesHubView';
+import { CollectiblesRewardBoxView } from './collectibles/CollectiblesRewardBoxView';
+import { CursedDragonAdoptionView } from './cursed-dragon-adoption/CursedDragonAdoptionView';
+import { DailyHubView } from './daily-hub/DailyHubView';
+import { HabboPagesViewer } from './habbopages/HabboPagesViewer';
+import { InstallPromptView } from './install-prompt/InstallPromptView';
+import { DailyTasksView } from './quests/DailyTasksView';
+import { QuestCompletedView } from './quests/QuestCompletedView';
+import { QuestsView } from './quests/QuestsView';
+import { RewardTrackView } from './quests/RewardTrackView';
+import { VariablesExplorerView } from './variables-explorer/VariablesExplorerView';
+import { VaultView } from './vault/VaultView';
+import { WiredTransactionLogsView } from './wired-tools/WiredTransactionLogsView';
 import { ToolbarView } from './toolbar/ToolbarView';
 import { WidgetErrorBoundary } from '../common/error-boundary/WidgetErrorBoundary';
 import { TranslationBootstrap } from './translation/TranslationBootstrap';
@@ -233,6 +247,20 @@ export const MainView: FC<{}> = (props) => {
             <WidgetErrorBoundary name="RareValuesView"><RareValuesView /></WidgetErrorBoundary>
             <WidgetErrorBoundary name="FortuneWheelView"><FortuneWheelView /></WidgetErrorBoundary>
             <WidgetErrorBoundary name="SoundboardView"><SoundboardView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="NativeTextHaloFilter"><NativeTextHaloFilter /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="VariablesExplorerView"><VariablesExplorerView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="WiredTransactionLogsView"><WiredTransactionLogsView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="DailyHubView"><DailyHubView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="CursedDragonAdoptionView"><CursedDragonAdoptionView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="CollectiblesHubView"><CollectiblesHubView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="CollectiblesRewardBoxView"><CollectiblesRewardBoxView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="VaultView"><VaultView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="QuestsView"><QuestsView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="QuestCompletedView"><QuestCompletedView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="DailyTasksView"><DailyTasksView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="RewardTrackView"><RewardTrackView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="HabboPagesViewer"><HabboPagesViewer /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="InstallPromptView"><InstallPromptView /></WidgetErrorBoundary>
             <WidgetErrorBoundary name="TraxEditorView"><TraxEditorView /></WidgetErrorBoundary>
             {GetConfigurationValue<boolean>('radio_ui.enabled', false) && !IsTouchDevice() && (
                 <WidgetErrorBoundary name="RadioView">

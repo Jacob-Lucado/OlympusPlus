@@ -280,6 +280,8 @@
     for(const key of Object.keys(manifest)) {
       const entry = manifest[key];
       if(!entry || typeof entry !== "object" || !entry.isEntry) continue;
+      // camera.html is the photo service's own page, never the client.
+      if(/(^|\/)camera\.html$/.test(key) || /(^|\/)camera\.html$/.test(entry.src || "")) continue;
       if(/bootstrap\./.test(key) || /bootstrap\./.test(entry.file || "")) {
         bootstrap = entry;
         break;

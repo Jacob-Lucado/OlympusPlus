@@ -39,3 +39,7 @@ export * from './utils';
 export * from './wired';
 export * from './youtube';
 export * from './touch';
+export * from './collectibles';
+export * from './permissions';
+export * from './quests';
+export * from './hub';

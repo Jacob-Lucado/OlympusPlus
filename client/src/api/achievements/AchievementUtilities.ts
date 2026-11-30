@@ -90,4 +90,17 @@ export class AchievementUtilities {
 
         return achievement.level - 1;
     }
+
+    public static getProgressBarWidth(barWidth: number, amount: number, maxAmount: number): number {
+        if (!(maxAmount > 0)) return 0;
+
+        return Math.max(0, Math.round((barWidth * amount) / maxAmount));
+    }
+
+    /** The bar fills from the start of the level while the caption shows the full score, or a percentage. */
+    public static getProgressBarCaption(amount: number, maxAmount: number, scoreAtStartOfLevel: number = 0, percent: boolean = false): { progress: string; limit: string } {
+        if (percent) return { progress: String(Math.floor((amount / maxAmount) * 100)), limit: String(maxAmount) };
+
+        return { progress: String(amount + scoreAtStartOfLevel), limit: String(maxAmount + scoreAtStartOfLevel) };
+    }
 }

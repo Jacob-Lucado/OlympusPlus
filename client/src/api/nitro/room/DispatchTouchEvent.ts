@@ -1,33 +1,143 @@
-import { GetRoomEngine, MouseEventType, RoomObjectOperationType, TouchEventType } from '@volt/renderer';
+import { CreateLinkEvent, GetRoomEngine, MouseEventType, RoomAreaSelectionManager, RoomObjectCategory, TouchEventType } from '@volt/renderer';
+import { applyRoomZoom, getLogicalRoomZoomScale } from '../../../components/room/widgets/room-tools/roomZoom.helpers';
+import { GetConfigurationValue } from '../GetConfigurationValue';
 
-const DOUBLE_TAP_MS = 300;
-// Read when first needed: this module is part of the api barrel, and at import time the
-// renderer enum can still be mid-initialisation when the two are loaded in a cycle.
-const isPreviewOperation = (operation: string): boolean => operation === RoomObjectOperationType.OBJECT_MOVE || operation === RoomObjectOperationType.OBJECT_PLACE;
+/** Two taps this close together, with no drag in between, also make a double-click. */
+const DOUBLE_TAP_INTERVAL_MS = 300;
+/** A finger that moves further than this pans or drags; lifting it never clicks. */
+const TAP_SLOP_PX = 10;
+const LONG_PRESS_MS = 500;
+const PINCH_IN_RATIO = 1.25;
+const PINCH_OUT_RATIO = 0.8;
+
+interface PinchState {
+    startDistance: number;
+    baseScale: number;
+    applied: boolean;
+}
 
 let didMouseMove = false;
-let isPreviewTap = false;
 let lastTapAt = 0;
-let tapCount = 0;
+let startX = 0;
+let startY = 0;
+let lastPoint: { x: number; y: number } = null;
+let longPressTimer: ReturnType<typeof setTimeout> = null;
+let didLongPress = false;
+let pinch: PinchState = null;
 
-// The furni being moved or placed is drawn half transparent on the tile under the
-// pointer; its location tells which tile that is. Null when nothing is being moved.
-const ghostPosition = (): string => {
-    const roomEngine = GetRoomEngine();
-    const roomId = roomEngine.activeRoomId;
-    const selectedData = roomEngine.getSelectedRoomObjectData(roomId);
+const touchDistance = (a: Touch, b: Touch) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 
-    if (!selectedData || !isPreviewOperation(selectedData.operation)) return null;
+const clearLongPress = () => {
+    if (longPressTimer === null) return;
 
-    const roomObject = roomEngine.getRoomObject(roomId, selectedData.id, selectedData.category);
-
-    if (!roomObject) return `${selectedData.id}:none`;
-
-    const { x, y, z } = roomObject.getLocation();
-
-    return `${selectedData.id}:${x},${y},${z}`;
+    clearTimeout(longPressTimer);
+    longPressTimer = null;
 };
 
+const isAreaSelecting = () => {
+    const state = GetRoomEngine().areaSelectionManager?.areaSelectionState;
+
+    return state === RoomAreaSelectionManager.AWAITING_MOUSE_DOWN || state === RoomAreaSelectionManager.SELECTING;
+};
+
+const findObjectAt = (roomId: number, x: number, y: number) => {
+    const roomEngine = GetRoomEngine();
+
+    for (const category of [RoomObjectCategory.UNIT, RoomObjectCategory.FLOOR, RoomObjectCategory.WALL]) {
+        let found: number = null;
+        let foundArea = Number.POSITIVE_INFINITY;
+
+        for (const roomObject of roomEngine.getRoomObjects(roomId, category) ?? []) {
+            if (!roomObject || roomObject.id < 0) continue;
+
+            const bounds = roomEngine.getRoomObjectBoundingRectangle(roomId, roomObject.id, category, 1);
+
+            if (!bounds || !bounds.contains(x, y)) continue;
+
+            const area = bounds.width * bounds.height;
+
+            if (area < foundArea) {
+                found = roomObject.id;
+                foundArea = area;
+            }
+        }
+
+        if (found !== null) return { id: found, category };
+    }
+
+    return null;
+};
+
+/** A still long press selects what is under the finger and asks for its context menu. It never walks. */
+const onLongPress = () => {
+    longPressTimer = null;
+
+    if (didMouseMove || pinch || isAreaSelecting()) return;
+
+    const roomEngine = GetRoomEngine();
+    const roomId = roomEngine.activeRoomId;
+
+    if (roomEngine.getSelectedRoomObjectData(roomId)?.operation) return;
+
+    didLongPress = true;
+
+    const target = findObjectAt(roomId, startX, startY);
+
+    if (!target) return;
+
+    if (target.category === RoomObjectCategory.UNIT) CreateLinkEvent(`avatar-info/touch-menu/${target.id}`);
+    else CreateLinkEvent(`avatar-info/touch-furni/${target.category}/${target.id}`);
+
+    roomEngine.selectRoomObject(roomId, target.id, target.category);
+};
+
+const startPinch = (event: TouchEvent, canvasId: number) => {
+    clearLongPress();
+
+    if (!pinch && lastPoint) GetRoomEngine().dispatchMouseEvent(canvasId, lastPoint.x, lastPoint.y, MouseEventType.MOUSE_UP, false, false, false, false);
+
+    const roomId = GetRoomEngine().activeRoomId;
+
+    pinch = {
+        startDistance: Math.max(1, touchDistance(event.touches[0], event.touches[1])),
+        baseScale: getLogicalRoomZoomScale(roomId),
+        applied: false
+    };
+};
+
+/** Pinching steps the room between 1x and 2x once per gesture, like the room tools zoom button. */
+const updatePinch = (event: TouchEvent) => {
+    if (pinch.applied || !GetConfigurationValue('room.zoom.enabled', true)) return;
+
+    const [first, second] = [event.touches[0], event.touches[1]];
+    const ratio = touchDistance(first, second) / pinch.startDistance;
+    let target: number = null;
+
+    if (ratio >= PINCH_IN_RATIO && pinch.baseScale < 2) target = pinch.baseScale < 1 ? 1 : 2;
+    else if (ratio <= PINCH_OUT_RATIO && pinch.baseScale > 1) target = pinch.baseScale > 2 ? 2 : 1;
+
+    if (target === null) return;
+
+    pinch.applied = true;
+
+    applyRoomZoom(GetRoomEngine().activeRoomId, target, false, {
+        x: (first.clientX + second.clientX) / 2,
+        y: (first.clientY + second.clientY) / 2
+    });
+};
+
+const blurTextInput = () => {
+    const active = document.activeElement as HTMLElement;
+
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) active.blur();
+};
+
+/**
+ * Touch counterpart of DispatchMouseEvent. A tap is delivered as a click; a quick second
+ * tap is followed by a double-click, the same click-then-double-click order the AIR client
+ * uses for the mouse. A drag pans (or moves the item being placed) and never clicks on
+ * lift, two fingers pinch-zoom, and a still long press opens the context menu.
+ */
 export const DispatchTouchEvent = (
     event: TouchEvent,
     canvasId: number = 1,
@@ -47,72 +157,117 @@ export const DispatchTouchEvent = (
         y = event.changedTouches[0].clientY;
     }
 
-    const dispatch = (type: string) => GetRoomEngine().dispatchMouseEvent(canvasId, x, y, type, altKey, ctrlKey, shiftKey, false);
+    const dispatch = (eventType: string) => GetRoomEngine().dispatchMouseEvent(canvasId, x, y, eventType, altKey, ctrlKey, shiftKey, false);
 
     if (longTouch) {
         dispatch(MouseEventType.MOUSE_DOWN_LONG);
         return;
     }
 
+    // Without this the browser replays the touch as mouse events and the room gets every tap twice.
+    if (event.type !== TouchEventType.TOUCH_START && event.cancelable) event.preventDefault();
+
     switch (event.type) {
-        case TouchEventType.TOUCH_START: {
+        case TouchEventType.TOUCH_START:
+            if (event.touches.length >= 2) {
+                startPinch(event, canvasId);
+                return;
+            }
+
+            if (pinch) return;
+
             didMouseMove = false;
-
-            // A mouse hovers before it presses: hovering is what draws the tile cursor
-            // and carries the ghost of a furni being moved. A finger never hovers, so
-            // the landing has to stand in for it.
-            const ghostBefore = ghostPosition();
-
-            dispatch(MouseEventType.MOUSE_MOVE);
-
-            // Landing on a new tile only previews the furni there; the tap that would
-            // confirm comes once the ghost already sits where the finger lands.
-            isPreviewTap = (ghostBefore !== null) && (ghostPosition() !== ghostBefore);
-
+            didLongPress = false;
+            startX = x;
+            startY = y;
+            lastPoint = { x, y };
             dispatch(MouseEventType.MOUSE_DOWN);
+            clearLongPress();
+            if (!isAreaSelecting()) longPressTimer = setTimeout(onLongPress, LONG_PRESS_MS);
             return;
-        }
         case TouchEventType.TOUCH_MOVE:
-            didMouseMove = true;
+            if (pinch) {
+                if (event.touches.length >= 2) updatePinch(event);
+                return;
+            }
+
+            if (didLongPress) return;
+
+            if (Math.abs(x - startX) > TAP_SLOP_PX || Math.abs(y - startY) > TAP_SLOP_PX) {
+                didMouseMove = true;
+                clearLongPress();
+            }
+
+            lastPoint = { x, y };
             dispatch(MouseEventType.MOUSE_MOVE);
+            return;
+        case TouchEventType.TOUCH_CANCEL:
+            clearLongPress();
+
+            if (pinch) {
+                if (!event.touches.length) pinch = null;
+                return;
+            }
+
+            dispatch(MouseEventType.MOUSE_UP);
             return;
         case TouchEventType.TOUCH_END:
-            break;
-        default:
+        case MouseEventType.MOUSE_CLICK: {
+            clearLongPress();
+
+            if (pinch) {
+                if (!event.touches?.length) pinch = null;
+                return;
+            }
+
+            // RoomEngine commits an area selection on MOUSE_CLICK; a dragged touch normally only sends MOUSE_UP.
+            const areaState = GetRoomEngine().areaSelectionManager?.areaSelectionState;
+
+            if (areaState === RoomAreaSelectionManager.SELECTING) {
+                dispatch(MouseEventType.MOUSE_UP);
+                dispatch(MouseEventType.MOUSE_CLICK);
+                lastTapAt = 0;
+                return;
+            }
+
+            if (areaState === RoomAreaSelectionManager.AWAITING_MOUSE_DOWN) {
+                dispatch(MouseEventType.MOUSE_UP);
+                lastTapAt = 0;
+                return;
+            }
+
+            if (didMouseMove || didLongPress) {
+                dispatch(MouseEventType.MOUSE_UP);
+                lastTapAt = 0;
+                return;
+            }
+
+            blurTextInput();
+
+            const now = Date.now();
+            const isDoubleTap = lastTapAt > 0 && now - lastTapAt <= DOUBLE_TAP_INTERVAL_MS;
+
+            dispatch(MouseEventType.MOUSE_CLICK);
+
+            if (isDoubleTap) {
+                dispatch(MouseEventType.DOUBLE_CLICK);
+                lastTapAt = 0;
+            } else {
+                lastTapAt = now;
+            }
             return;
+        }
     }
+};
 
-    // A mouse lifts with `mouseup` and only then `click`: the room engine pins the
-    // camera where a drag left it on the first and swallows the second. A finger
-    // lifting must send both or the camera snaps back onto a walking avatar.
-    dispatch(MouseEventType.MOUSE_UP);
+/**
+ * Drops the item being placed or moved where its preview is now: a click at the last
+ * point the finger touched the room, which is the tile the preview follows.
+ */
+export const CommitRoomTouchPlacement = (canvasId: number = 1): boolean => {
+    if (!lastPoint) return false;
 
-    // Dragging a furni ghost around leaves it where the finger lifted; the user
-    // confirms with a tap on it, not by lifting.
-    if (isPreviewTap || (didMouseMove && (ghostPosition() !== null))) {
-        isPreviewTap = false;
-        lastTapAt = 0;
-        tapCount = 0;
-        return;
-    }
+    GetRoomEngine().dispatchMouseEvent(canvasId, lastPoint.x, lastPoint.y, MouseEventType.MOUSE_CLICK, false, false, false, false);
 
-    let clickType = MouseEventType.MOUSE_CLICK;
-    const now = Date.now();
-
-    if (lastTapAt) {
-        tapCount = 1;
-
-        if (lastTapAt >= now - DOUBLE_TAP_MS) tapCount++;
-    }
-
-    lastTapAt = now;
-
-    if (tapCount === 2) {
-        if (!didMouseMove) clickType = MouseEventType.DOUBLE_CLICK;
-
-        tapCount = 0;
-        lastTapAt = 0;
-    }
-
-    dispatch(clickType);
+    return true;
 };

@@ -1327,6 +1327,17 @@ export class RoomPreviewer
      * not draw. See `backgroundImageUrl` for why a picture behind the canvas is not
      * the same thing as a picture in it.
      */
+    public get disableUpdate(): boolean
+    {
+        return this._disableUpdate;
+    }
+
+    /** While set, the preview only redraws when the caller asks for it. */
+    public set disableUpdate(flag: boolean)
+    {
+        this._disableUpdate = flag;
+    }
+
     public set backgroundColor(color: number | null)
     {
         this._backgroundColor = color;

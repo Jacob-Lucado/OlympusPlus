@@ -13,7 +13,7 @@ import {
     YouTubeRoomWatchersEvent
 } from '@volt/renderer';
 import { motion, Variants } from 'framer-motion';
-import { CSSProperties, FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     GetConfigurationValue,
     getHousekeepingExternalUrl,
@@ -35,6 +35,8 @@ import { closePearPhone, getPearPhoneApp, openPearPhoneApp } from '../../state/p
 import { SoundboardRoomMessageEvent } from '../../events';
 import {
     useAchievements,
+    useDailyTasks,
+    useRewardTracks,
     useBuildHeight,
     useFriends,
     useHasPermission,
@@ -54,6 +56,7 @@ import { resolveDockScale } from './dockScale';
 import { trackKeyboardInset } from './keyboardInset';
 import { RADIAL_OUTER_SEATS, RADIAL_SEAT_ORDER, RADIAL_SLOT_SIZE, RADIAL_WIDE_SEATS, RADIAL_WIDE_SLOT_SIZE, resolveRadialDockLayout } from './radialDockLayout';
 import { ToolbarItemView } from './ToolbarItemView';
+import { ToolbarProgressionView } from './ToolbarProgressionView';
 import { MobileSheetView } from './mobile/MobileSheetView';
 import { buildMobileSheetGroups } from './mobile/mobileSheetItems';
 import { YouTubePlayerView } from './YouTubePlayerView';
@@ -107,6 +110,12 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
     const { userFigure = null } = useSessionInfo();
     const { getFullCount = 0 } = useInventoryUnseenTracker();
     const { getTotalUnseen = 0 } = useAchievements();
+    const { unseenCount: unseenDailyTaskCount = 0 } = useDailyTasks();
+    const { tracks: rewardTracks = [], unseenCount: unseenRewardTrackCount = 0 } = useRewardTracks();
+    const [progressionOpen, setProgressionOpen] = useState(false);
+    const progressionCount = getTotalUnseen + unseenDailyTaskCount + unseenRewardTrackCount;
+    const closeProgression = useCallback(() => setProgressionOpen(false), []);
+    const progressionRef = useRef<HTMLDivElement>(null);
     const { requests = [] } = useFriends();
     const { iconState = MessengerIconState.HIDDEN } = useMessenger();
     const { unreadCount: mentionsUnread = 0 } = useMentionsSnapshot();
@@ -518,9 +527,10 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     <motion.div variants={itemVariants} className="tb-slot">
                         <ToolbarItemView icon="rooms" onClick={() => CreateLinkEvent('navigator/toggle')} className="tb-icon" />
                     </motion.div>
-                    <motion.div variants={itemVariants} className="relative tb-slot">
-                        <ToolbarItemView icon="progression" onClick={() => CreateLinkEvent('achievements/toggle')} className="tb-icon" />
-                        {getTotalUnseen > 0 && <LayoutItemCountView skin="flat" count={getTotalUnseen} className="-right-1 -top-1" />}
+                    <motion.div ref={progressionRef} variants={itemVariants} className="relative tb-slot">
+                        <ToolbarItemView icon="progression" onClick={() => setProgressionOpen((value) => !value)} className="tb-icon" />
+                        {progressionCount > 0 && <LayoutItemCountView skin="flat" count={progressionCount} className="-right-1 -top-1" />}
+                        {progressionOpen && <ToolbarProgressionView achievementCount={getTotalUnseen} dailyTaskCount={unseenDailyTaskCount} rewardTracks={rewardTracks} anchorRef={progressionRef} onClose={closeProgression} />}
                     </motion.div>
                     {GetConfigurationValue('game.center.enabled') && (
                         <motion.div variants={itemVariants} className="tb-slot">

@@ -168,6 +168,7 @@ export default defineConfig({
             // package-directory alias, which would otherwise swallow this
             // subpath and resolve it to a directory that does not exist.
             'pixi.js/advanced-blend-modes': resolve(rendererRoot, 'node_modules/pixi.js/lib/advanced-blend-modes/init.mjs'),
+            'pixi.js/browser': resolve(rendererRoot, 'node_modules/pixi.js/lib/environment-browser/browserAll.mjs'),
             'pixi.js': resolve(rendererRoot, 'node_modules/pixi.js'),
             'pixi-filters': resolve(rendererRoot, 'node_modules/pixi-filters'),
             'howler': resolve(rendererRoot, 'node_modules/howler'),
@@ -184,6 +185,12 @@ export default defineConfig({
         rollupOptions: {
             checks: {
                 pluginTimings: false
+            },
+            // camera.html is the page the hotel's camera service draws photos with, so it ships with the same
+            // renderer as the client. A single bundle has one entry only and leaves it out.
+            input: nitroSingleBundle ? resolve(import.meta.dirname, 'index.html') : {
+                index: resolve(import.meta.dirname, 'index.html'),
+                camera: resolve(import.meta.dirname, 'camera.html')
             },
             output: nitroSingleBundle ? {
                 assetFileNames: 'src/assets/[name]-[hash].[ext]',

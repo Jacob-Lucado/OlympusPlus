@@ -1,7 +1,7 @@
 import { GetEventDispatcher, GetRenderer, RoomObjectMouseEvent, RoomObjectTileMouseEvent, RoomSession } from '@volt/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
-import { clearRoomTransitionSnapshot, DispatchMouseEvent, DispatchTouchEvent, getRoomTransitionSnapshot, subscribeRoomTransitionSnapshot } from '../../api';
+import { clearRoomTransitionSnapshot, DispatchMouseEvent, DispatchTouchEvent, DispatchWheelEvent, getRoomTransitionSnapshot, subscribeRoomTransitionSnapshot } from '../../api';
 import { useRoom, useRoomCameraMoveSpeed, useRoomKeyboardMovement } from '../../hooks';
 import { classNames } from '../../layout';
 import { RoomSpectatorView } from './spectator/RoomSpectatorView';
@@ -37,10 +37,47 @@ export const RoomView: FC<{}> = (props) => {
 
         if (!canvas) return;
 
+        // A room drag released over the UI must still end, or the next click is swallowed.
+        let isPressed = false;
+        let lastPointer = { clientX: 0, clientY: 0 };
+
+        const rememberPointer = (event: MouseEvent) => (lastPointer = { clientX: event.clientX, clientY: event.clientY });
+
         canvas.onclick = (event) => DispatchMouseEvent(event);
-        canvas.onmousemove = (event) => DispatchMouseEvent(event);
-        canvas.onmousedown = (event) => DispatchMouseEvent(event);
-        canvas.onmouseup = (event) => DispatchMouseEvent(event);
+        canvas.ondblclick = (event) => DispatchMouseEvent(event);
+        canvas.onmousemove = (event) => {
+            rememberPointer(event);
+            DispatchMouseEvent(event);
+        };
+        canvas.onmousedown = (event) => {
+            rememberPointer(event);
+            isPressed = true;
+            DispatchMouseEvent(event);
+        };
+        canvas.onmouseup = (event) => {
+            isPressed = false;
+            DispatchMouseEvent(event);
+        };
+
+        const onWindowMouseUp = (event: MouseEvent) => {
+            if (!isPressed || event.target === canvas) return;
+
+            isPressed = false;
+            DispatchMouseEvent(event);
+        };
+
+        const onWindowBlur = () => {
+            if (!isPressed) return;
+
+            isPressed = false;
+            DispatchMouseEvent(new MouseEvent('mouseup', lastPointer));
+        };
+
+        const onWheel = (event: WheelEvent) => DispatchWheelEvent(event, roomSession.roomId);
+
+        window.addEventListener('mouseup', onWindowMouseUp, true);
+        window.addEventListener('blur', onWindowBlur);
+        canvas.addEventListener('wheel', onWheel, { passive: false });
 
         canvas.ontouchstart = (event) => DispatchTouchEvent(event);
         canvas.ontouchmove = (event) => DispatchTouchEvent(event);
@@ -106,13 +143,15 @@ export const RoomView: FC<{}> = (props) => {
 
         const element = elementRef.current;
 
-        if (!element) return;
-
-        canvas.classList.add('bg-black');
-
-        element.appendChild(canvas);
+        if (element) {
+            canvas.classList.add('bg-black');
+            element.appendChild(canvas);
+        }
 
         return () => {
+            window.removeEventListener('mouseup', onWindowMouseUp, true);
+            window.removeEventListener('blur', onWindowBlur);
+            canvas.removeEventListener('wheel', onWheel);
             canvas.removeEventListener('touchstart', onTouchStart);
             canvas.removeEventListener('touchmove', onTouchMove);
             canvas.removeEventListener('touchend', onTouchEnd);

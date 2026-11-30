@@ -10,3 +10,4 @@ export * from './ProcessRoomObjectOperation';
 export * from './RoomTransitionSnapshot';
 export * from './SetActiveRoomId';
 export * from './AddAnimationTickerCallback';
+export * from './DispatchWheelEvent';
