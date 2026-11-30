@@ -61,14 +61,14 @@ const AIR_SIGNS: AirSign[] = [
     { id: 8, icon: 'sign-8', label: '8' },
     { id: 9, icon: 'sign-9', label: '9' },
     { id: 10, icon: 'sign-10', label: '10' },
-    { id: 11, icon: 'sign-heart', label: 'Cuore' },
-    { id: 12, icon: 'sign-skull', label: 'Teschio' },
+    { id: 11, icon: 'sign-heart', label: 'Heart' },
+    { id: 12, icon: 'sign-skull', label: 'Skull' },
     { id: 0, icon: 'sign-0', label: '0' },
-    { id: 13, icon: 'sign-exclamation', label: 'Esclamativo' },
-    { id: 15, icon: 'sign-smile', label: 'Sorriso' },
-    { id: 14, icon: 'sign-soccer', label: 'Pallone' },
-    { id: 17, icon: 'sign-yellow', label: 'Cartellino giallo' },
-    { id: 16, icon: 'sign-red', label: 'Cartellino rosso' }
+    { id: 13, icon: 'sign-exclamation', label: 'Exclamation' },
+    { id: 15, icon: 'sign-smile', label: 'Smile' },
+    { id: 14, icon: 'sign-soccer', label: 'Ball' },
+    { id: 17, icon: 'sign-yellow', label: 'Yellow card' },
+    { id: 16, icon: 'sign-red', label: 'Red card' }
 ];
 export const SIGN_PAGES = Math.ceil(AIR_SIGNS.length / SIGNS_PER_PAGE);
 
@@ -76,7 +76,7 @@ export const isSignItem = (id: string): boolean => id.startsWith('sign_');
 
 /* Everything the menu over the own avatar can do, as a list of items for the
    current mode: the bezel draws it as a ring on desktop, the mobile sheet as a
-   contact card in its "Gestione Avatar" tab. */
+   contact card in its "Avatar options" tab. */
 export const useAvatarOwnMenu = (subject: AvatarOwnMenuSubject, isDancing: boolean, onClose: () => void, options: AvatarOwnMenuOptions = {}) => {
     const { inlineMore = false, allSigns = false, decorate = () => CreateLinkEvent('avatar-info/decorate') } = options;
     const hasClub = HasHabboClub();
@@ -244,7 +244,7 @@ export const useAvatarOwnMenu = (subject: AvatarOwnMenuSubject, isDancing: boole
 
         if (allSigns) return entries;
 
-        return [...entries, item('signs_next', 'chevron-right', `${localizeWithFallback('widget.memenu.signs_next', 'Altri segnali')} ${signsPage + 1}/${SIGN_PAGES}`)];
+        return [...entries, item('signs_next', 'chevron-right', `${localizeWithFallback('widget.memenu.signs_next', 'More signs')} ${signsPage + 1}/${SIGN_PAGES}`)];
     };
 
     const buildItems = (): BezelItem[] => {
@@ -294,7 +294,7 @@ export const useAvatarOwnMenu = (subject: AvatarOwnMenuSubject, isDancing: boole
                     item('change_looks', 'tshirt', LocalizeText('widget.memenu.myclothes')),
                     effectsEnabled && !isRidingHorse && item('avatar_effect', 'sparkles', LocalizeText('widget.memenu.effects')),
                     !isRidingHorse && item('hand_items', 'mug', localizeWithFallback('widget.memenu.hand_items', 'Handitem')),
-                    ...(inlineMore ? moreItems() : [item('more', 'dots', localizeWithFallback('widget.memenu.more', 'Altro'), { hasSub: true })])
+                    ...(inlineMore ? moreItems() : [item('more', 'dots', localizeWithFallback('widget.memenu.more', 'Other'), { hasSub: true })])
                 ]);
         }
     };
@@ -302,7 +302,7 @@ export const useAvatarOwnMenu = (subject: AvatarOwnMenuSubject, isDancing: boole
     const titleFor = (): string => {
         switch (mode) {
             case MODE_MORE:
-                return localizeWithFallback('widget.memenu.more', 'Altro');
+                return localizeWithFallback('widget.memenu.more', 'Other');
             case MODE_EXPRESSIONS:
                 return LocalizeText('infostand.link.expressions');
             case MODE_CLUB_DANCES:

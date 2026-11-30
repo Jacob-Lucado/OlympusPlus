@@ -14,15 +14,15 @@ const MIME_CANDIDATES = ['audio/webm;codecs=opus', 'audio/webm'];
 const pickMimeType = (): string => MIME_CANDIDATES.find((type) => MediaRecorder.isTypeSupported(type)) || '';
 
 const DENIAL_TEXT: Record<string, [string, string]> = {
-    NotAllowedError: ['chat.attachments.voice.blocked', "Permesso microfono negato: sbloccalo dal lucchetto accanto all'indirizzo"],
-    SecurityError: ['chat.attachments.voice.blocked', "Permesso microfono negato: sbloccalo dal lucchetto accanto all'indirizzo"],
-    NotFoundError: ['chat.attachments.voice.nodevice', 'Nessun microfono trovato'],
-    DevicesNotFoundError: ['chat.attachments.voice.nodevice', 'Nessun microfono trovato'],
-    NotReadableError: ['chat.attachments.voice.busy', 'Microfono occupato da un altro programma']
+    NotAllowedError: ['chat.attachments.voice.blocked', "Microphone blocked: allow it from the lock next to the address bar"],
+    SecurityError: ['chat.attachments.voice.blocked', "Microphone blocked: allow it from the lock next to the address bar"],
+    NotFoundError: ['chat.attachments.voice.nodevice', 'No microphone found'],
+    DevicesNotFoundError: ['chat.attachments.voice.nodevice', 'No microphone found'],
+    NotReadableError: ['chat.attachments.voice.busy', 'Another program is using the microphone']
 };
 
 const denialText = (errorName: string): string => {
-    const [key, fallback] = DENIAL_TEXT[errorName] || ['chat.attachments.voice.denied', 'Microfono non disponibile'];
+    const [key, fallback] = DENIAL_TEXT[errorName] || ['chat.attachments.voice.denied', 'Microphone not available'];
 
     return localizeWithFallback(key, fallback);
 };
@@ -162,12 +162,12 @@ export const ChatInputVoiceRecorderView: FC<ChatInputVoiceRecorderViewProps> = (
     };
 
     return (
-        <div className="swf-chat-voice" role="dialog" aria-label={localizeWithFallback('chat.attachments.voice.title', 'Messaggio vocale')}>
+        <div className="swf-chat-voice" role="dialog" aria-label={localizeWithFallback('chat.attachments.voice.title', 'Voice message')}>
             <button
                 type="button"
                 className="swf-chat-voice-cancel"
-                aria-label={localizeWithFallback('generic.cancel', 'Annulla')}
-                title={localizeWithFallback('generic.cancel', 'Annulla')}
+                aria-label={localizeWithFallback('generic.cancel', 'Cancel')}
+                title={localizeWithFallback('generic.cancel', 'Cancel')}
                 onClick={onCancel}
             >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
@@ -185,8 +185,8 @@ export const ChatInputVoiceRecorderView: FC<ChatInputVoiceRecorderViewProps> = (
             <button
                 type="button"
                 className={`swf-chat-voice-record${state === 'recording' ? ' is-live' : ''}`}
-                aria-label={localizeWithFallback('chat.attachments.voice.send', 'Invia il vocale')}
-                title={localizeWithFallback('chat.attachments.voice.send', 'Invia il vocale')}
+                aria-label={localizeWithFallback('chat.attachments.voice.send', 'Send voice message')}
+                title={localizeWithFallback('chat.attachments.voice.send', 'Send voice message')}
                 disabled={state !== 'recording'}
                 onClick={finish}
             >

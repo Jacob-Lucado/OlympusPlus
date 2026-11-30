@@ -267,7 +267,7 @@ export const BadgeLeaderboardView: FC<{}> = (props) => {
             <NitroCardHeaderView
                 headerText={localizeOr(
                     "badge_leaderboard.window.title",
-                    "Classifica Distintivi",
+                    "Badge Leaderboard",
                 )}
                 onCloseClick={() => setIsVisible(false)}
             />
@@ -279,14 +279,14 @@ export const BadgeLeaderboardView: FC<{}> = (props) => {
                     <div className="ui-alert ui-alert--error">
                         {localizeOr(
                             "badge_leaderboard.load_error",
-                            "Classifica non disponibile al momento.",
+                            "The leaderboard is not available right now.",
                         )}
                         <button
                             type="button"
                             className="ui-pill ui-pill--sm"
                             onClick={() => setVersion((value) => value + 1)}
                         >
-                            {localizeOr("generic.retry", "Riprova")}
+                            {localizeOr("generic.retry", "Try again")}
                         </button>
                     </div>
                 )}
@@ -296,7 +296,7 @@ export const BadgeLeaderboardView: FC<{}> = (props) => {
                             <span className="ui-field__label">
                                 {localizeOr(
                                     "badge_leaderboard.category",
-                                    "Classifica",
+                                    "Leaderboard",
                                 )}
                             </span>
                             <select
@@ -347,7 +347,7 @@ export const BadgeLeaderboardView: FC<{}> = (props) => {
                                 <p className="ui-note">
                                     {localizeOr(
                                         "badge_leaderboard.empty",
-                                        "Nessun giocatore in classifica.",
+                                        "No players on the leaderboard.",
                                     )}
                                 </p>
                             )}

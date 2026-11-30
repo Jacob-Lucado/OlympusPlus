@@ -80,7 +80,7 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = (pro
 
         if (!parser.success) {
             simpleAlert(
-                localizeWithFallback('shop.marketplace.recall.failed', 'Ritiro fallito.'),
+                localizeWithFallback('shop.marketplace.recall.failed', 'Could not take it back.'),
                 NotificationAlertType.DEFAULT,
                 null,
                 null,
@@ -104,7 +104,7 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = (pro
 
         if (!parser.success) {
             simpleAlert(
-                localizeWithFallback('shop.marketplace.clear.history.failed', 'Non è stato possibile svuotare la lista.'),
+                localizeWithFallback('shop.marketplace.clear.history.failed', 'Could not clear the list.'),
                 NotificationAlertType.DEFAULT,
                 null,
                 null,
@@ -143,13 +143,13 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = (pro
 
     const recallAllOffers = () =>
         runBatch(
-            localizeWithFallback('shop.marketplace.recall.all.items', 'Sei sicuro/a di voler ritirare tutte le tue offerte dal mercatino?'),
+            localizeWithFallback('shop.marketplace.recall.all.items', 'Are you sure you want to take back all your Marketplace offers?'),
             () => SendMessageComposer(new CancelAllMarketplaceOffersMessageComposer())
         );
 
     const clearExpiredOffers = () =>
         runBatch(
-            localizeWithFallback('shop.marketplace.clear.history.expired', 'Ritirare tutte le offerte scadute? I Furni torneranno nel tuo inventario.'),
+            localizeWithFallback('shop.marketplace.clear.history.expired', 'Take back all expired offers? The furni will go back to your inventory.'),
             () => SendMessageComposer(new ClearOwnMarketplaceHistoryMessageComposer(MarketPlaceOfferState.EXPIRED))
         );
 
@@ -217,12 +217,12 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = (pro
                         <Flex gap={1}>
                             {openOffers.length > 1 && (
                                 <Button variant="secondary" onClick={recallAllOffers}>
-                                    {localizeWithFallback('shop.marketplace.recall.all.button', 'Ritira tutto')}
+                                    {localizeWithFallback('shop.marketplace.recall.all.button', 'Take back all')}
                                 </Button>
                             )}
                             {expiredOffers.length > 1 && (
                                 <Button variant="secondary" onClick={clearExpiredOffers}>
-                                    {localizeWithFallback('shop.marketplace.clear.history.expired.button', 'Ritira scadute')}
+                                    {localizeWithFallback('shop.marketplace.clear.history.expired.button', 'Take back expired')}
                                 </Button>
                             )}
                         </Flex>

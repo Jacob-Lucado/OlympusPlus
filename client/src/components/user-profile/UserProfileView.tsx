@@ -60,12 +60,12 @@ export const UserProfileView: FC<{}> = () => {
 
         showConfirm(
             // The pack stores the line breaks as literal "\n".
-            localizeWithFallback(`${key}.desc`, isBlocked ? 'Sbloccare questo utente?' : 'Bloccare questo utente?').replace(/\\n/g, '\n'),
+            localizeWithFallback(`${key}.desc`, isBlocked ? 'Unblock this user?' : 'Block this user?').replace(/\\n/g, '\n'),
             apply,
             null,
             null,
             null,
-            localizeWithFallback(`${key}.title`, isBlocked ? 'Sblocca utente' : 'Blocca utente')
+            localizeWithFallback(`${key}.title`, isBlocked ? 'Unblock user' : 'Block user')
         );
     };
 
@@ -175,7 +175,7 @@ export const UserProfileView: FC<{}> = () => {
                             className="nitro-extended-profile__blocked-text"
                             dangerouslySetInnerHTML={{
                                 __html: SanitizeHtml(
-                                    localizeWithFallback('extendedprofile.blocked', 'Stai bloccando questo utente. <a href="event:profile/unblock">Sblocca</a>')
+                                    localizeWithFallback('extendedprofile.blocked', 'You are blocking this user. <a href="event:profile/unblock">Unblock</a>')
                                         .split(' href="event:profile/unblock"')
                                         .join('')
                                 )
@@ -195,7 +195,7 @@ export const UserProfileView: FC<{}> = () => {
                 {isHiddenProfile && (
                     <div className="nitro-extended-profile-window__body">
                         <p className="nitro-extended-profile__hidden">
-                            {localizeWithFallback('profile.full_profile_hidden', 'Il profilo completo di questo utente è nascosto')}
+                            {localizeWithFallback('profile.full_profile_hidden', 'This user\'s full profile is hidden')}
                         </p>
                     </div>
                 )}
@@ -210,11 +210,11 @@ export const UserProfileView: FC<{}> = () => {
                             </button>
                             <button type="button" className={tabClass('friends')} onClick={() => setTab('friends')}>
                                 <FaUserFriends className="nitro-extended-profile__tab-icon" />
-                                <span>{profileText('friendlist.friends', 'Amici')}</span>
+                                <span>{profileText('friendlist.friends', 'Friends')}</span>
                             </button>
                             <button type="button" className={tabClass('groups')} onClick={() => setTab('groups')}>
                                 <FaUsers className="nitro-extended-profile__tab-icon" />
-                                <span>{profileText('extendedprofile.groups', 'Gruppi')}</span>
+                                <span>{profileText('extendedprofile.groups', 'Groups')}</span>
                             </button>
                             <button type="button" className={tabClass('rooms')} onClick={() => setTab('rooms')}>
                                 <img className="nitro-extended-profile__tab-icon nitro-extended-profile__tab-icon--rooms" src={profileRoomsIcon} alt="" />

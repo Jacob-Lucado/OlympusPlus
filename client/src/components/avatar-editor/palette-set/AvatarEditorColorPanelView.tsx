@@ -139,7 +139,7 @@ export const AvatarEditorColorPanelView: FC<{
                     <span className="nitro-avatar-editor__pill is-mono">{hexColor}</span>
                     <button type="button" className="nitro-avatar-editor__pill is-button" onClick={openPicker}>
                         <FaEyeDropper />
-                        {AvatarEditorText('avatareditor.color.custom', 'Personalizzato')}
+                        {AvatarEditorText('avatareditor.color.custom', 'Custom')}
                         <input ref={inputRef} type="color" tabIndex={-1} value={hexColor} onChange={onPickerChange} />
                     </button>
                 </div>
@@ -148,7 +148,7 @@ export const AvatarEditorColorPanelView: FC<{
                     <input
                         type="range"
                         className="nitro-avatar-editor__hue"
-                        aria-label={AvatarEditorText('avatareditor.color.hue', 'Tonalità')}
+                        aria-label={AvatarEditorText('avatareditor.color.hue', 'Hue')}
                         min={0}
                         max={359}
                         step={1}

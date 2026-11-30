@@ -127,7 +127,7 @@ describe('other-avatar bezel menu', () => {
             'infostand.button.respect',
             'infostand.button.ignore',
             'infostand.button.report',
-            'Altro'
+            'Other'
         ]);
     });
 
@@ -145,7 +145,7 @@ describe('other-avatar bezel menu', () => {
         const onClose = vi.fn();
 
         renderMenu(onClose);
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
         expect(segmentLabels()).toEqual(['generic.back', 'infostand.link.moderate']);
 
         fireEvent.click(segment('infostand.link.moderate'));
@@ -174,12 +174,12 @@ describe('other-avatar bezel menu', () => {
         const onClose = vi.fn();
 
         renderMenu(onClose, { amIOwner: false, canBeBanned: false, canBeKicked: false, isAmbassador: true });
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
         expect(segmentLabels()).toEqual(['generic.back', 'infostand.link.moderate']);
         expect(segment('infostand.link.ambassador')).toBeNull();
 
         fireEvent.click(segment('infostand.link.moderate'));
-        expect(segmentLabels()).toEqual(['generic.back', 'infostand.button.kick', 'infostand.button.mute', 'infostand.button.ban', 'Avvisa']);
+        expect(segmentLabels()).toEqual(['generic.back', 'infostand.button.kick', 'infostand.button.mute', 'infostand.button.ban', 'Notify']);
 
         fireEvent.click(segment('infostand.button.mute'));
         expect(segmentLabels()).toEqual([
@@ -197,9 +197,9 @@ describe('other-avatar bezel menu', () => {
 
         cleanup();
         renderMenu(onClose, { isAmbassador: true });
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
         fireEvent.click(segment('infostand.link.moderate'));
-        fireEvent.click(segment('Avvisa'));
+        fireEvent.click(segment('Notify'));
         expect(mocks.sendAmbassadorAlertMessage).toHaveBeenCalledWith(10);
     });
 
@@ -207,11 +207,11 @@ describe('other-avatar bezel menu', () => {
         const onClose = vi.fn();
 
         renderMenu(onClose, { amIAnyRoomController: true, amIOwner: false, canBeBanned: false, canBeKicked: false });
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
         fireEvent.click(segment('infostand.link.moderate'));
-        expect(segmentLabels()).toEqual(['generic.back', 'infostand.button.kick', 'infostand.button.mute', 'infostand.button.ban', 'Avvisa']);
+        expect(segmentLabels()).toEqual(['generic.back', 'infostand.button.kick', 'infostand.button.mute', 'infostand.button.ban', 'Notify']);
 
-        fireEvent.click(segment('Avvisa'));
+        fireEvent.click(segment('Notify'));
         expect(mocks.createLinkEvent).toHaveBeenCalledWith('mod-tools/open-user-info/10');
         expect(mocks.sendAmbassadorAlertMessage).not.toHaveBeenCalled();
         expect(onClose).toHaveBeenCalledTimes(1);
@@ -219,7 +219,7 @@ describe('other-avatar bezel menu', () => {
 
     it('hides the alert from owners who are neither staff nor ambassadors, since the emulator flags them as scripters', () => {
         renderMenu(vi.fn(), { canBeBanned: false, canBeKicked: false });
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
         fireEvent.click(segment('infostand.link.moderate'));
         expect(segmentLabels()).toEqual([
             'generic.back',

@@ -61,10 +61,10 @@ const PALETTE: number[] = [
 ];
 
 const currencyName = (type: number): string => {
-    if (type === -1) return t('badgecreator.currency.credits', 'crediti');
+    if (type === -1) return t('badgecreator.currency.credits', 'credits');
     if (type === 0) return t('badgecreator.currency.duckets', 'duckets');
-    if (type === 5) return t('badgecreator.currency.diamonds', 'diamanti');
-    return t('badgecreator.currency.other', 'valuta n. %type%', ['type'], [String(type)]);
+    if (type === 5) return t('badgecreator.currency.diamonds', 'diamonds');
+    return t('badgecreator.currency.other', 'currency no. %type%', ['type'], [String(type)]);
 };
 
 type Tool = 'paint' | 'erase' | 'picker' | 'fill';
@@ -221,7 +221,7 @@ export const BadgeCreatorView: FC<{}> = () => {
         } catch (err) {
             if (request !== refreshRequestRef.current) return;
             setBadges([]);
-            setError(errorText(err, 'badgecreator.error.list', 'Impossibile caricare i distintivi.'));
+            setError(errorText(err, 'badgecreator.error.list', 'Could not load badges.'));
         }
     }, []);
 
@@ -289,7 +289,7 @@ export const BadgeCreatorView: FC<{}> = () => {
             setGrid(loaded);
         } catch (err) {
             if (request !== editRequestRef.current) return;
-            setError(errorText(err, 'badgecreator.error.load', 'Impossibile caricare il distintivo.'));
+            setError(errorText(err, 'badgecreator.error.load', 'Could not upload the badge.'));
             setGrid(emptyGrid());
         }
     }, []);
@@ -431,11 +431,11 @@ export const BadgeCreatorView: FC<{}> = () => {
     const handleSave = useCallback(async () => {
         if (submitting) return;
         if (isEmpty) {
-            setError(t('badgecreator.error.empty', 'Disegna qualcosa prima di salvare.'));
+            setError(t('badgecreator.error.empty', 'Draw something before saving.'));
             return;
         }
         if (!editingBadgeId && !canCreateMore) {
-            setError(t('badgecreator.error.limit', 'Hai già %max% distintivi personalizzati.', ['max'], [String(maxBadges)]));
+            setError(t('badgecreator.error.limit', 'You already have %max% custom badges.', ['max'], [String(maxBadges)]));
             return;
         }
 
@@ -444,7 +444,7 @@ export const BadgeCreatorView: FC<{}> = () => {
         try {
             const { b64, bytes } = await gridToPngBase64(grid);
             if (bytes > maxBytes) {
-                setError(t('badgecreator.error.too_large', 'Immagine troppo grande (%bytes% / %max% byte).', ['bytes', 'max'], [String(bytes), String(maxBytes)]));
+                setError(t('badgecreator.error.too_large', 'Image too large (%bytes% / %max% bytes).', ['bytes', 'max'], [String(bytes), String(maxBytes)]));
                 return;
             }
             const body = { name: name.trim(), description: description.trim(), image: b64 };
@@ -454,7 +454,7 @@ export const BadgeCreatorView: FC<{}> = () => {
             refreshCustomBadgeTexts();
             resetEditor();
         } catch (err) {
-            setError(errorText(err, 'badgecreator.error.save', 'Impossibile salvare il distintivo.'));
+            setError(errorText(err, 'badgecreator.error.save', 'Could not save the badge.'));
         } finally {
             setSubmitting(false);
         }
@@ -463,7 +463,7 @@ export const BadgeCreatorView: FC<{}> = () => {
     const handleDelete = useCallback(
         (badge: CustomBadgeRecord) => {
             showConfirm(
-                t('badgecreator.delete.confirm', 'Eliminare «%name%»?', ['name'], [badge.name || badge.badgeId]),
+                t('badgecreator.delete.confirm', 'Delete "%name%"?', ['name'], [badge.name || badge.badgeId]),
                 async () => {
                     try {
                         await deleteCustomBadge(badge.badgeId);
@@ -471,13 +471,13 @@ export const BadgeCreatorView: FC<{}> = () => {
                         await refresh();
                         refreshCustomBadgeTexts();
                     } catch (err) {
-                        setError(errorText(err, 'badgecreator.error.delete', 'Impossibile eliminare il distintivo.'));
+                        setError(errorText(err, 'badgecreator.error.delete', 'Could not delete the badge.'));
                     }
                 },
                 null,
                 null,
                 null,
-                t('badgecreator.delete.title', 'Elimina distintivo')
+                t('badgecreator.delete.title', 'Delete badge')
             );
         },
         [showConfirm, editingBadgeId, refresh, resetEditor]
@@ -492,23 +492,23 @@ export const BadgeCreatorView: FC<{}> = () => {
     );
 
     const saveLabel = submitting
-        ? t('badgecreator.saving', 'Salvataggio…')
+        ? t('badgecreator.saving', 'Saving…')
         : editingBadgeId
-          ? t('badgecreator.save.edit', 'Salva modifiche')
+          ? t('badgecreator.save.edit', 'Save changes')
           : priceBadge > 0
             ? t(
                   'badgecreator.save.create.priced',
-                  'Crea distintivo (%price% %currency%)',
+                  'Create badge (%price% %currency%)',
                   ['price', 'currency'],
                   [String(priceBadge), currencyName(currencyType)]
               )
-            : t('badgecreator.save.create', 'Crea distintivo');
+            : t('badgecreator.save.create', 'Create badge');
 
     const swatchBackground = (color: number) => (color === TRANSPARENT ? 'repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 50% / 8px 8px' : argbToCss(color));
 
     return (
         <NitroCardView className="nitro-badge-creator ui-flat w-[700px]" isResizable={false} theme="primary-slim" uniqueKey="badge-creator">
-            <NitroCardHeaderView headerText={t('badgecreator.title', 'Crea distintivo')} onCloseClick={() => setIsVisible(false)} />
+            <NitroCardHeaderView headerText={t('badgecreator.title', 'Create badge')} onCloseClick={() => setIsVisible(false)} />
             <NitroCardContentView>
                 <div className="nitro-badge-creator__main">
                     <div className="nitro-badge-creator__board">
@@ -533,23 +533,23 @@ export const BadgeCreatorView: FC<{}> = () => {
                             </div>
                         </div>
                         <div className="ui-pill-row nitro-badge-creator__tools">
-                            {toolPill('paint', t('badgecreator.tool.paint', 'Pennello'))}
-                            {toolPill('fill', t('badgecreator.tool.fill', 'Riempi'))}
-                            {toolPill('erase', t('badgecreator.tool.erase', 'Gomma'))}
-                            {toolPill('picker', t('badgecreator.tool.picker', 'Contagocce'))}
+                            {toolPill('paint', t('badgecreator.tool.paint', 'Brush'))}
+                            {toolPill('fill', t('badgecreator.tool.fill', 'Fill'))}
+                            {toolPill('erase', t('badgecreator.tool.erase', 'Eraser'))}
+                            {toolPill('picker', t('badgecreator.tool.picker', 'Eyedropper'))}
                             <button type="button" className="ui-pill ui-pill--sm" onClick={() => setShowGrid((g) => !g)}>
-                                {showGrid ? t('badgecreator.tool.gridoff', 'Nascondi griglia') : t('badgecreator.tool.gridon', 'Mostra griglia')}
+                                {showGrid ? t('badgecreator.tool.gridoff', 'Hide grid') : t('badgecreator.tool.gridon', 'Show grid')}
                             </button>
                             <button type="button" className="ui-pill ui-pill--sm ui-pill--danger" onClick={clearCanvas}>
-                                {t('badgecreator.tool.clear', 'Pulisci')}
+                                {t('badgecreator.tool.clear', 'Clear')}
                             </button>
                         </div>
                     </div>
                     <div className="nitro-badge-creator__side">
                         <div className="ui-pane">
                             <div className="ui-inline ui-inline--between">
-                                <div className="ui-pane__title">{t('badgecreator.palette', 'Tavolozza')}</div>
-                                <div className="nitro-badge-creator__preview" title={t('badgecreator.preview', 'Anteprima')}>
+                                <div className="ui-pane__title">{t('badgecreator.palette', 'Palette')}</div>
+                                <div className="nitro-badge-creator__preview" title={t('badgecreator.preview', 'Preview')}>
                                     <canvas ref={previewCanvasRef} width={GRID_WIDTH} height={GRID_HEIGHT} />
                                 </div>
                             </div>
@@ -559,7 +559,7 @@ export const BadgeCreatorView: FC<{}> = () => {
                                         key={idx}
                                         type="button"
                                         className={`ui-swatch${color === selectedColor ? ' is-active' : ''}`}
-                                        title={color === TRANSPARENT ? t('badgecreator.color.transparent', 'Trasparente') : argbToHex(color).toUpperCase()}
+                                        title={color === TRANSPARENT ? t('badgecreator.color.transparent', 'Transparent') : argbToHex(color).toUpperCase()}
                                         style={{ background: swatchBackground(color) }}
                                         onClick={() => {
                                             setSelectedColor(color);
@@ -578,23 +578,23 @@ export const BadgeCreatorView: FC<{}> = () => {
                                 />
                                 <span className="ui-note ui-inline__grow">{argbToHex(selectedColor).toUpperCase()}</span>
                                 <button type="button" className="ui-pill ui-pill--sm" onClick={openColorPicker}>
-                                    {t('badgecreator.color.custom', 'Altro colore')}
+                                    {t('badgecreator.color.custom', 'More colors')}
                                 </button>
                                 <input ref={colorInputRef} type="color" className="nitro-badge-creator__color-input" onChange={handleColorPicked} />
                             </div>
                         </div>
                         <label className="ui-field">
-                            <span className="ui-field__label">{t('badgecreator.name', 'Nome')}</span>
+                            <span className="ui-field__label">{t('badgecreator.name', 'Name')}</span>
                             <input
                                 className="ui-input"
                                 maxLength={64}
                                 value={name}
-                                placeholder={t('badgecreator.name.placeholder', 'Il mio distintivo')}
+                                placeholder={t('badgecreator.name.placeholder', 'My badge')}
                                 onChange={(e) => setName(e.target.value)}
                             />
                         </label>
                         <label className="ui-field">
-                            <span className="ui-field__label">{t('badgecreator.description', 'Descrizione')}</span>
+                            <span className="ui-field__label">{t('badgecreator.description', 'Description')}</span>
                             <input className="ui-input" maxLength={255} value={description} onChange={(e) => setDescription(e.target.value)} />
                         </label>
                         {error && <div className="ui-alert ui-alert--error">{error}</div>}
@@ -606,7 +606,7 @@ export const BadgeCreatorView: FC<{}> = () => {
                         <div className="ui-actions">
                             {editingBadgeId && (
                                 <button type="button" className="ui-pill" onClick={resetEditor}>
-                                    {t('generic.cancel', 'Annulla')}
+                                    {t('generic.cancel', 'Cancel')}
                                 </button>
                             )}
                             <button type="button" className="ui-pill ui-pill--accent" disabled={submitting} onClick={handleSave}>
@@ -617,10 +617,10 @@ export const BadgeCreatorView: FC<{}> = () => {
                 </div>
                 <div className="ui-pane nitro-badge-creator__list">
                     <div className="ui-pane__title">
-                        {t('badgecreator.list.title', 'I tuoi distintivi (%count%/%max%)', ['count', 'max'], [String(badges?.length ?? 0), String(maxBadges)])}
+                        {t('badgecreator.list.title', 'Your badges (%count%/%max%)', ['count', 'max'], [String(badges?.length ?? 0), String(maxBadges)])}
                     </div>
-                    {badges === null && <p className="ui-note">{t('badgecreator.list.loading', 'Caricamento…')}</p>}
-                    {badges !== null && !badges.length && <p className="ui-note">{t('badgecreator.list.empty', 'Non hai ancora creato nessun distintivo.')}</p>}
+                    {badges === null && <p className="ui-note">{t('badgecreator.list.loading', 'Loading…')}</p>}
+                    {badges !== null && !badges.length && <p className="ui-note">{t('badgecreator.list.empty', 'You haven\'t made any badges yet.')}</p>}
                     {badges !== null &&
                         badges.map((badge) => (
                             <div key={badge.badgeId} className="ui-row">
@@ -636,10 +636,10 @@ export const BadgeCreatorView: FC<{}> = () => {
                                     {badge.description && <div className="ui-row__desc truncate">{badge.description}</div>}
                                 </div>
                                 <button type="button" className="ui-pill ui-pill--sm" onClick={() => startEdit(badge)}>
-                                    {t('generic.edit', 'Modifica')}
+                                    {t('generic.edit', 'Edit')}
                                 </button>
                                 <button type="button" className="ui-pill ui-pill--sm ui-pill--danger" onClick={() => handleDelete(badge)}>
-                                    {t('generic.delete', 'Elimina')}
+                                    {t('generic.delete', 'Delete')}
                                 </button>
                             </div>
                         ))}

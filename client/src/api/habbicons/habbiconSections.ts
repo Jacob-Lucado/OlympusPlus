@@ -24,7 +24,7 @@ export const buildHabbiconSections = ({ entries, favoriteIds, recentIds, sets }:
                 localizeHabbiconName(entry).toLowerCase().includes(query) || entry.nameKey.toLowerCase().includes(query) || entry.id.toString().includes(query)
         );
 
-        return matches.length ? [{ id: 'search', title: localizeWithFallback('habbicon.search.results', 'Risultati della ricerca'), entries: matches }] : [];
+        return matches.length ? [{ id: 'search', title: localizeWithFallback('habbicon.search.results', 'Search results'), entries: matches }] : [];
     }
 
     const byId = new Map(entries.map((entry) => [entry.id, entry]));
@@ -33,8 +33,8 @@ export const buildHabbiconSections = ({ entries, favoriteIds, recentIds, sets }:
     const recent = known(recentIds);
     const sections: HabbiconSection[] = [];
 
-    if (favorites.length) sections.push({ id: 'favorites', title: localizeWithFallback('habbicons.favourites.title', 'Preferiti'), entries: favorites });
-    if (recent.length) sections.push({ id: 'recent', title: localizeWithFallback('habbicon.recently.used', 'Usati di recente'), entries: recent });
+    if (favorites.length) sections.push({ id: 'favorites', title: localizeWithFallback('habbicons.favourites.title', 'Favorites'), entries: favorites });
+    if (recent.length) sections.push({ id: 'recent', title: localizeWithFallback('habbicon.recently.used', 'Recently used'), entries: recent });
 
     for (const set of sets) {
         if (set.entries.length) sections.push({ id: set.id, title: set.title, entries: set.entries });

@@ -6,7 +6,7 @@ import { useMessageEvent } from '../events';
 
 // spriteId -> catalog value, fetched once from the server (RareValuesComposer).
 // Shared across all consumers via Zustand so the request fires a single time.
-// Read by both the furni infostand and the toolbar "Valore Rari" panel.
+// Read by both the furni infostand and the toolbar "Rare Values" panel.
 const useRareValuesState = () => {
     const [values, setValues] = useState<Map<number, IRareValue>>(() => new Map());
     const [loaded, setLoaded] = useState(false);

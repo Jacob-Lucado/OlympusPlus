@@ -173,7 +173,7 @@ export const App: FC<{}> = (props) => {
 
         const baseUrl = window.location.origin + '/';
         setHomeUrl(baseUrl);
-        setErrorMessage(localizeWithFallback('loading.error.session_expired', "La sessione è scaduta.\nAccedi di nuovo per entrare nell'hotel."));
+        setErrorMessage(localizeWithFallback('loading.error.session_expired', "Your session has expired.\nLog in again to enter the hotel."));
         setIsReady(false);
         setShowLogin(false);
         setIsEnteringHotel(false);

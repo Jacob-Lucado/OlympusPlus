@@ -58,16 +58,16 @@ const SCALE_MAX = 300;
 const SCALE_PRESETS = [50, 75, 100, 150, 200];
 const OFFSET_STEPS = [5, 10, 25];
 const TINT_PRESETS: { id: string; label: string; value: number }[] = [
-    { id: 'red', label: 'Rosso', value: 0xff4b4b },
-    { id: 'orange', label: 'Arancio', value: 0xff9b2f },
-    { id: 'yellow', label: 'Giallo', value: 0xffe14b },
-    { id: 'green', label: 'Verde', value: 0x4bd66b },
-    { id: 'cyan', label: 'Ciano', value: 0x4bd6e0 },
-    { id: 'blue', label: 'Blu', value: 0x4b7bff },
-    { id: 'purple', label: 'Viola', value: 0x9b5bff },
-    { id: 'pink', label: 'Rosa', value: 0xff7bd6 },
-    { id: 'grey', label: 'Grigio', value: 0x9a9a9a },
-    { id: 'black', label: 'Nero', value: 0x2b2b2b }
+    { id: 'red', label: 'Red', value: 0xff4b4b },
+    { id: 'orange', label: 'Orange', value: 0xff9b2f },
+    { id: 'yellow', label: 'Yellow', value: 0xffe14b },
+    { id: 'green', label: 'Green', value: 0x4bd66b },
+    { id: 'cyan', label: 'Cyan', value: 0x4bd6e0 },
+    { id: 'blue', label: 'Blue', value: 0x4b7bff },
+    { id: 'purple', label: 'Purple', value: 0x9b5bff },
+    { id: 'pink', label: 'Pink', value: 0xff7bd6 },
+    { id: 'grey', label: 'Grey', value: 0x9a9a9a },
+    { id: 'black', label: 'Black', value: 0x2b2b2b }
 ];
 const WALK_PRESETS = [0, 0.5, 1, 1.5, 2];
 
@@ -77,19 +77,19 @@ type StyleScope = 'item' | 'room';
 const STYLE_TABS: BuildersTab[] = ['opacity', 'scale', 'offset', 'tint'];
 const SCOPED_TABS: BuildersTab[] = [...STYLE_TABS, 'walk'];
 const scopeOptions = (tab: BuildersTab): { id: StyleScope; label: string }[] => [
-    { id: 'item', label: tab === 'walk' ? bt('scope.tile', 'Solo questa casella') : bt('scope.item', 'Solo questo furni') },
-    { id: 'room', label: bt('scope.room', 'Tutta la stanza') }
+    { id: 'item', label: tab === 'walk' ? bt('scope.tile', 'Only this tile') : bt('scope.item', 'Only this furni') },
+    { id: 'room', label: bt('scope.room', 'Whole room') }
 ];
 const scopeNote = (tab: BuildersTab) =>
-    tab === 'walk' ? bt('scope.note.walk', 'La quota vale per ogni casella della stanza, porta esclusa.') : bt('scope.note.style', 'Ogni modifica vale per tutti i furni della stanza.');
+    tab === 'walk' ? bt('scope.note.walk', 'The height applies to every tile in the room except the door.') : bt('scope.note.style', 'Each change applies to every furni in the room.');
 
 const TABS: { id: BuildersTab; label: string; icon: ReactNode }[] = [
-    { id: 'move', label: 'Sposta', icon: <FaArrowsAlt /> },
-    { id: 'height', label: 'Altezza', icon: <FaLayerGroup /> },
-    { id: 'opacity', label: 'Opacità', icon: <FaEye /> },
-    { id: 'scale', label: 'Misura', icon: <FaExpandArrowsAlt /> },
-    { id: 'offset', label: 'Casella', icon: <FaThLarge /> },
-    { id: 'tint', label: 'Colore', icon: <FaPalette /> }
+    { id: 'move', label: 'Move', icon: <FaArrowsAlt /> },
+    { id: 'height', label: 'Height', icon: <FaLayerGroup /> },
+    { id: 'opacity', label: 'Opacity', icon: <FaEye /> },
+    { id: 'scale', label: 'Size', icon: <FaExpandArrowsAlt /> },
+    { id: 'offset', label: 'Tile', icon: <FaThLarge /> },
+    { id: 'tint', label: 'Color', icon: <FaPalette /> }
     // PlusEMU sets the avatar height on a tile with the official magic tile furni, so the walk tab stays hidden.
 ];
 
@@ -107,14 +107,14 @@ const hexToTint = (hex: string) => {
 /* Same pad for whole tiles (Sposta) and fractions of a tile (Casella): up/down follow X,
    left/right follow Y, which is how the isometric neighbours read on screen. */
 const PAD_KEYS: { id: string; dx: number; dy: number; label: string; icon: ReactNode }[] = [
-    { id: 'nw', dx: -1, dy: 1, label: 'Su-sinistra', icon: <FaArrowUp /> },
-    { id: 'n', dx: -1, dy: 0, label: 'Su', icon: <FaArrowUp /> },
-    { id: 'ne', dx: -1, dy: -1, label: 'Su-destra', icon: <FaArrowUp /> },
-    { id: 'w', dx: 0, dy: 1, label: 'Sinistra', icon: <FaArrowLeft /> },
-    { id: 'e', dx: 0, dy: -1, label: 'Destra', icon: <FaArrowRight /> },
-    { id: 'sw', dx: 1, dy: 1, label: 'Giù-sinistra', icon: <FaArrowUp /> },
-    { id: 's', dx: 1, dy: 0, label: 'Giù', icon: <FaArrowDown /> },
-    { id: 'se', dx: 1, dy: -1, label: 'Giù-destra', icon: <FaArrowUp /> }
+    { id: 'nw', dx: -1, dy: 1, label: 'Up-left', icon: <FaArrowUp /> },
+    { id: 'n', dx: -1, dy: 0, label: 'Up', icon: <FaArrowUp /> },
+    { id: 'ne', dx: -1, dy: -1, label: 'Up-right', icon: <FaArrowUp /> },
+    { id: 'w', dx: 0, dy: 1, label: 'Left', icon: <FaArrowLeft /> },
+    { id: 'e', dx: 0, dy: -1, label: 'Right', icon: <FaArrowRight /> },
+    { id: 'sw', dx: 1, dy: 1, label: 'Down-left', icon: <FaArrowUp /> },
+    { id: 's', dx: 1, dy: 0, label: 'Down', icon: <FaArrowDown /> },
+    { id: 'se', dx: 1, dy: -1, label: 'Down-right', icon: <FaArrowUp /> }
 ];
 
 const padLabel = (key: (typeof PAD_KEYS)[number], step: number, unit: string) => {
@@ -404,7 +404,7 @@ export const BuildersToolView: FC<{}> = () => {
                     <div className="nitro-builders-tool__brand-copy">
                         <span className="nitro-builders-tool__brand-title">Builders Tool</span>
                         <span className="nitro-builders-tool__brand-subtitle">
-                            {furni ? furni.name : localizeWithFallback('builders.tool.no.selection', 'Seleziona un furni nella stanza')}
+                            {furni ? furni.name : localizeWithFallback('builders.tool.no.selection', 'Select a furni in the room')}
                         </span>
                     </div>
                 </div>
@@ -412,7 +412,7 @@ export const BuildersToolView: FC<{}> = () => {
             <NitroCardContentView className="nitro-builders-tool__content" overflow="auto">
                 {!furni && (
                     <p className="nitro-builders-tool__hint">
-                        {localizeWithFallback('builders.tool.hint', 'Clicca un furni nella stanza: qui trovi posizione, rotazione e altezza.')}
+                        {localizeWithFallback('builders.tool.hint', 'Click a furni in the room to see its position, rotation and height here.')}
                     </p>
                 )}
                 {furni && (
@@ -448,12 +448,12 @@ export const BuildersToolView: FC<{}> = () => {
                                 )}
                                 {!canBuild && (
                                     <span className="nitro-builders-tool__note">
-                                        {localizeWithFallback('builders.tool.rights.needed', 'Servono i diritti della stanza')}
+                                        {localizeWithFallback('builders.tool.rights.needed', 'You need room rights')}
                                     </span>
                                 )}
                                 {canBuild && !isFloorItem && (
                                     <span className="nitro-builders-tool__note">
-                                        {localizeWithFallback('builders.tool.wall.item', 'Gli oggetti a parete si spostano dal menu del furni.')}
+                                        {localizeWithFallback('builders.tool.wall.item', 'Wall items are moved from the furni menu.')}
                                     </span>
                                 )}
                             </div>
@@ -477,7 +477,7 @@ export const BuildersToolView: FC<{}> = () => {
                         {canBuild && isFloorItem && (
                             <div className="nitro-builders-tool__panel">
                                 {SCOPED_TABS.includes(tab) && (
-                                    <div aria-label={bt('scope.aria', 'Ambito')} className="nitro-builders-tool__scope" role="radiogroup">
+                                    <div aria-label={bt('scope.aria', 'Scope')} className="nitro-builders-tool__scope" role="radiogroup">
                                         {scopeOptions(tab).map((entry) => (
                                             <button
                                                 key={entry.id}
@@ -567,10 +567,10 @@ export const BuildersToolView: FC<{}> = () => {
                                 {canBuild && isFloorItem && tab === 'opacity' && (
                                     <div className="nitro-builders-tool__groups">
                                         <section className="nitro-builders-tool__group nitro-builders-tool__group--wide nitro-builders-tool__group--start">
-                                            <span className="nitro-builders-tool__group-title">{bt('opacity.title', 'Opacità furni')}</span>
+                                            <span className="nitro-builders-tool__group-title">{bt('opacity.title', 'Furni opacity')}</span>
                                             <div className="nitro-builders-tool__slider-row">
                                                 <input
-                                                    aria-label={bt('opacity.aria', 'Opacità')}
+                                                    aria-label={bt('opacity.aria', 'Opacity')}
                                                     className="nitro-builders-tool__slider"
                                                     max={100}
                                                     min={0}
@@ -595,10 +595,10 @@ export const BuildersToolView: FC<{}> = () => {
                                                     </button>
                                                 ))}
                                             </div>
-                                            <span className="nitro-builders-tool__note">{bt('opacity.note', 'Solo grafica: il furni resta cliccabile e occupa la sua casella.')}</span>
+                                            <span className="nitro-builders-tool__note">{bt('opacity.note', 'Looks only: the furni stays clickable and keeps its tile.')}</span>
                                             <div className="nitro-builders-tool__actions">
                                                 <button type="button" className="nitro-builders-tool__pill" onClick={() => setAlpha(alphaDraft)}>
-                                                    {bt('apply', 'Applica')}
+                                                    {bt('apply', 'Apply')}
                                                 </button>
                                                 <button
                                                     type="button"
@@ -614,10 +614,10 @@ export const BuildersToolView: FC<{}> = () => {
                                 {canBuild && isFloorItem && tab === 'scale' && (
                                     <div className="nitro-builders-tool__groups">
                                         <section className="nitro-builders-tool__group nitro-builders-tool__group--wide nitro-builders-tool__group--start">
-                                            <span className="nitro-builders-tool__group-title">{bt('scale.title', 'Misura del furni')}</span>
+                                            <span className="nitro-builders-tool__group-title">{bt('scale.title', 'Furni size')}</span>
                                             <div className="nitro-builders-tool__slider-row">
                                                 <input
-                                                    aria-label={bt('scale.aria', 'Misura')}
+                                                    aria-label={bt('scale.aria', 'Size')}
                                                     className="nitro-builders-tool__slider"
                                                     max={SCALE_MAX}
                                                     min={SCALE_MIN}
@@ -643,11 +643,11 @@ export const BuildersToolView: FC<{}> = () => {
                                                 ))}
                                             </div>
                                             <span className="nitro-builders-tool__note">
-                                                {bt('scale.note', "Solo grafica: il furni scala dal centro della casella, l'ingombro non cambia.")}
+                                                {bt('scale.note', "Looks only: the furni scales from the center of the tile, its footprint doesn't change.")}
                                             </span>
                                             <div className="nitro-builders-tool__actions">
                                                 <button type="button" className="nitro-builders-tool__pill" onClick={() => setScale(scaleDraft)}>
-                                                    {bt('apply', 'Applica')}
+                                                    {bt('apply', 'Apply')}
                                                 </button>
                                                 <button
                                                     type="button"
@@ -663,11 +663,11 @@ export const BuildersToolView: FC<{}> = () => {
                                 {canBuild && isFloorItem && tab === 'offset' && (
                                     <div className="nitro-builders-tool__groups">
                                         <section className="nitro-builders-tool__group">
-                                            <span className="nitro-builders-tool__group-title">{bt('offset.title', 'Posizione nella casella')}</span>
+                                            <span className="nitro-builders-tool__group-title">{bt('offset.title', 'Position on the tile')}</span>
                                             <DirectionPad step={offsetStep} unit="%" onMove={nudgeOffset} />
                                         </section>
                                         <section className="nitro-builders-tool__group nitro-builders-tool__group--start">
-                                            <span className="nitro-builders-tool__group-title">{bt('offset.step', 'Passo')}</span>
+                                            <span className="nitro-builders-tool__group-title">{bt('offset.step', 'Step')}</span>
                                             <div className="nitro-builders-tool__presets">
                                                 {OFFSET_STEPS.map((step) => (
                                                     <button
@@ -686,7 +686,7 @@ export const BuildersToolView: FC<{}> = () => {
                                                 {style.offsetY}%
                                             </span>
                                             <span className="nitro-builders-tool__note">
-                                                {bt('offset.note', "Solo grafica: sposta il disegno dentro la casella, il furni resta dov'è.")}
+                                                {bt('offset.note', "Looks only: moves the drawing within the tile, the furni stays where it is.")}
                                             </span>
                                             <div className="nitro-builders-tool__actions">
                                                 <button
@@ -703,17 +703,17 @@ export const BuildersToolView: FC<{}> = () => {
                                 {canBuild && isFloorItem && tab === 'tint' && (
                                     <div className="nitro-builders-tool__groups">
                                         <section className="nitro-builders-tool__group nitro-builders-tool__group--wide nitro-builders-tool__group--start">
-                                            <span className="nitro-builders-tool__group-title">{bt('tint.title', 'Colore del furni')}</span>
+                                            <span className="nitro-builders-tool__group-title">{bt('tint.title', 'Furni color')}</span>
                                             <div className="nitro-builders-tool__slider-row">
                                                 <input
-                                                    aria-label={bt('tint.aria', 'Colore')}
+                                                    aria-label={bt('tint.aria', 'Color')}
                                                     className="nitro-builders-tool__color"
                                                     type="color"
                                                     value={tintDraft}
                                                     onChange={(event) => setTintDraft(event.target.value)}
                                                 />
                                                 <input
-                                                    aria-label={bt('tint.hex.aria', 'Colore esadecimale')}
+                                                    aria-label={bt('tint.hex.aria', 'Hex color')}
                                                     className="nitro-builders-tool__height-input nitro-builders-tool__hex-input"
                                                     maxLength={7}
                                                     spellCheck={false}
@@ -722,7 +722,7 @@ export const BuildersToolView: FC<{}> = () => {
                                                     onChange={(event) => setTintDraft(event.target.value)}
                                                     onKeyDown={(event) => event.key === 'Enter' && hexToTint(tintDraft) >= 0 && setTint(hexToTint(tintDraft))}
                                                 />
-                                                <span className="nitro-builders-tool__value">{style.tint < 0 ? bt('tint.value.none', 'Nessuno') : tintToHex(style.tint)}</span>
+                                                <span className="nitro-builders-tool__value">{style.tint < 0 ? bt('tint.value.none', 'None') : tintToHex(style.tint)}</span>
                                             </div>
                                             <div className="nitro-builders-tool__presets">
                                                 {TINT_PRESETS.map((preset) => (
@@ -738,7 +738,7 @@ export const BuildersToolView: FC<{}> = () => {
                                                 ))}
                                             </div>
                                             <span className="nitro-builders-tool__note">
-                                                {bt('tint.note', "Solo grafica: il colore si moltiplica sul disegno, il bianco lascia il furni com'è.")}
+                                                {bt('tint.note', "Looks only: the color tints the drawing, white leaves the furni as it is.")}
                                             </span>
                                             <div className="nitro-builders-tool__actions">
                                                 <button
@@ -747,14 +747,14 @@ export const BuildersToolView: FC<{}> = () => {
                                                     disabled={hexToTint(tintDraft) < 0}
                                                     onClick={() => setTint(hexToTint(tintDraft))}
                                                 >
-                                                    {bt('apply', 'Applica')}
+                                                    {bt('apply', 'Apply')}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     className="nitro-builders-tool__pill nitro-builders-tool__pill--ghost"
                                                     onClick={() => setTint(-1)}
                                                 >
-                                                    {bt('tint.none', "Nessun colore")}
+                                                    {bt('tint.none', "No color")}
                                                 </button>
                                             </div>
                                         </section>
@@ -763,10 +763,10 @@ export const BuildersToolView: FC<{}> = () => {
                                 {canBuild && isFloorItem && tab === 'walk' && (
                                     <div className="nitro-builders-tool__groups">
                                         <section className="nitro-builders-tool__group nitro-builders-tool__group--wide nitro-builders-tool__group--start">
-                                            <span className="nitro-builders-tool__group-title">{bt('walk.title', 'Altezza Avatar sulla casella')}</span>
+                                            <span className="nitro-builders-tool__group-title">{bt('walk.title', 'Avatar height on the tile')}</span>
                                             <div className="nitro-builders-tool__slider-row">
                                                 <input
-                                                    aria-label={bt('walk.aria', 'Altezza Avatar')}
+                                                    aria-label={bt('walk.aria', 'Avatar height')}
                                                     className="nitro-builders-tool__height-input"
                                                     max={MAX_HEIGHT}
                                                     min={0}
@@ -779,7 +779,7 @@ export const BuildersToolView: FC<{}> = () => {
                                                 />
                                                 {location && (
                                                     <span className="nitro-builders-tool__value">
-                                                        {styleScope === 'room' ? bt('scope.room', 'Tutta la stanza') : bt('scope.tile.at', 'Casella %x%,%y%').replace('%x%', String(location.x)).replace('%y%', String(location.y))}
+                                                        {styleScope === 'room' ? bt('scope.room', 'Whole room') : bt('scope.tile.at', 'Tile %x%,%y%').replace('%x%', String(location.x)).replace('%y%', String(location.y))}
                                                     </span>
                                                 )}
                                             </div>
@@ -796,7 +796,7 @@ export const BuildersToolView: FC<{}> = () => {
                                                 ))}
                                             </div>
                                             <span className="nitro-builders-tool__note">
-                                                {bt('walk.note', "L'avatar cammina su questa casella a questa quota: alza il furni con «Altezza» e lo passa sotto.")}
+                                                {bt('walk.note', "Avatars walk on this tile at this height: raise the furni with \"Height\" and they pass under it.")}
                                             </span>
                                             <div className="nitro-builders-tool__actions">
                                                 <button
@@ -804,14 +804,14 @@ export const BuildersToolView: FC<{}> = () => {
                                                     className="nitro-builders-tool__pill"
                                                     onClick={() => setWalkHeight(parseFloat(walkDraft))}
                                                 >
-                                                    {bt('walk.set', 'Imposta')}
+                                                    {bt('walk.set', 'Set')}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     className="nitro-builders-tool__pill nitro-builders-tool__pill--ghost"
                                                     onClick={() => setWalkHeight(-1)}
                                                 >
-                                                    {bt('walk.remove', "Elimina Altezza Avatar")}
+                                                    {bt('walk.remove', "Remove avatar height")}
                                                 </button>
                                             </div>
                                         </section>

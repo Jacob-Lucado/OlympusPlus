@@ -155,7 +155,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                                 onClick={() => processAction('open_room_thumbnail_camera')}
                             >
                                 <FaCamera />
-                                <span>{localizeWithFallback('navigator.roominfo.camera.button', 'Scatta una foto')}</span>
+                                <span>{localizeWithFallback('navigator.roominfo.camera.button', 'Take a photo')}</span>
                             </button>
                         )}
                     </div>

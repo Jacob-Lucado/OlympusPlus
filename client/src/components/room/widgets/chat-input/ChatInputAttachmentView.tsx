@@ -41,7 +41,7 @@ export const ChatInputAttachmentView: FC<ChatInputAttachmentViewProps> = ({ chat
     const sendVoice = useCallback(
         async (recording: Blob) => {
             if (recording.size > MAX_VOICE_BYTES) {
-                setNotice(localizeWithFallback('chat.attachments.voice.toolarge', 'Il vocale è troppo pesante, registrane uno più corto.'));
+                setNotice(localizeWithFallback('chat.attachments.voice.toolarge', 'The voice message is too large. Record a shorter one.'));
                 return;
             }
 
@@ -58,8 +58,8 @@ export const ChatInputAttachmentView: FC<ChatInputAttachmentViewProps> = ({ chat
                     <button
                         type="button"
                         className="swf-chat-attach-trigger cursor-pointer select-none"
-                        aria-label={localizeWithFallback('chat.attachments.title', 'Aggiungi al messaggio')}
-                        title={localizeWithFallback('chat.attachments.title', 'Aggiungi al messaggio')}
+                        aria-label={localizeWithFallback('chat.attachments.title', 'Add to message')}
+                        title={localizeWithFallback('chat.attachments.title', 'Add to message')}
                     >
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
                             <path d="M12 5v14M5 12h14" />
@@ -75,7 +75,7 @@ export const ChatInputAttachmentView: FC<ChatInputAttachmentViewProps> = ({ chat
                         collisionPadding={12}
                         arrowPadding={16}
                     >
-                        <span className="swf-chat-attach-menu-title">{localizeWithFallback('chat.attachments.title', 'Aggiungi al messaggio')}</span>
+                        <span className="swf-chat-attach-menu-title">{localizeWithFallback('chat.attachments.title', 'Add to message')}</span>
                         <button type="button" className="swf-chat-attach-item" disabled={!voiceEnabled || !canRecord()} onClick={() => openPanel('voice')}>
                             <span className="swf-chat-attach-item-icon" aria-hidden>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
@@ -84,9 +84,9 @@ export const ChatInputAttachmentView: FC<ChatInputAttachmentViewProps> = ({ chat
                                 </svg>
                             </span>
                             <span className="swf-chat-attach-item-copy">
-                                <span className="swf-chat-attach-item-title">{localizeWithFallback('chat.attachments.voice.title', 'Messaggio vocale')}</span>
+                                <span className="swf-chat-attach-item-title">{localizeWithFallback('chat.attachments.voice.title', 'Voice message')}</span>
                                 <span className="swf-chat-attach-item-subtitle">
-                                    {localizeWithFallback('chat.attachments.voice.subtitle', 'Registra e invia un audio')}
+                                    {localizeWithFallback('chat.attachments.voice.subtitle', 'Record and send a voice message')}
                                 </span>
                             </span>
                         </button>
@@ -99,11 +99,11 @@ export const ChatInputAttachmentView: FC<ChatInputAttachmentViewProps> = ({ chat
                                 </svg>
                             </span>
                             <span className="swf-chat-attach-item-copy">
-                                <span className="swf-chat-attach-item-title">{localizeWithFallback('chat.attachments.gif.title', 'Invia una GIF')}</span>
+                                <span className="swf-chat-attach-item-title">{localizeWithFallback('chat.attachments.gif.title', 'Send a GIF')}</span>
                                 <span className="swf-chat-attach-item-subtitle">
                                     {gifEnabled
-                                        ? localizeWithFallback('chat.attachments.gif.subtitle', 'Scegli dal catalogo')
-                                        : localizeWithFallback('chat.attachments.gif.unavailable', 'Non disponibile')}
+                                        ? localizeWithFallback('chat.attachments.gif.subtitle', 'Choose from the catalog')
+                                        : localizeWithFallback('chat.attachments.gif.unavailable', 'Not available')}
                                 </span>
                             </span>
                         </button>

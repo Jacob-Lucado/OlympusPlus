@@ -2,6 +2,8 @@ import { AchievementData, GetLocalizationManager } from '@volt/renderer';
 import { GetConfigurationValue } from '../nitro';
 import { IAchievementCategory } from './IAchievementCategory';
 
+const BUNDLED_ACHIEVEMENT_IMAGES = import.meta.glob('../../assets/images/achievements/*.png', { eager: true, import: 'default' }) as Record<string, string>;
+
 export class AchievementUtilities {
     public static getAchievementBadgeCode(achievement: AchievementData): string {
         if (!achievement) return null;
@@ -22,6 +24,11 @@ export class AchievementUtilities {
     }
 
     public static getAchievementCategoryImageUrl(category: IAchievementCategory, progress: number = null, icon: boolean = false): string {
+        // The client ships the category art, so it shows even when the image library lacks it.
+        const bundled = BUNDLED_ACHIEVEMENT_IMAGES[`../../assets/images/achievements/${icon ? 'achicon_' : 'ach_category_'}${category.code}.png`];
+
+        if (bundled) return bundled;
+
         let imageName = icon ? 'achicon_' : 'achcategory_';
 
         imageName += category.code;

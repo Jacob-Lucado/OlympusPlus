@@ -24,7 +24,7 @@ export const FriendsRemoveConfirmationView: FC<FriendsRemoveConfirmationViewProp
 
     return (
         <NitroCardView className="ui-flat ui-flat--forms nitro-friends-remove-confirmation min-w-0" theme="primary-slim" isResizable={false}>
-            <NitroCardHeaderView headerText={dockText('friendlist.removefriendconfirm.title.short', 'Rimuovi amicizia')} onCloseClick={onCloseClick} />
+            <NitroCardHeaderView headerText={dockText('friendlist.removefriendconfirm.title.short', 'Remove friend')} onCloseClick={onCloseClick} />
             <NitroCardContentView className="nitro-friends-remove-confirmation-content text-black">
                 {showFriends ? (
                     <ul className="nitro-friends-remove-confirmation-friends">
@@ -48,8 +48,8 @@ export const FriendsRemoveConfirmationView: FC<FriendsRemoveConfirmationViewProp
                 )}
                 <p className="nitro-friends-remove-confirmation-note">
                     {many
-                        ? dockText('friendlist.removefriendconfirm.note.many', 'Spariranno dalla tua lista amici e non potrete più scrivervi. Potrai sempre inviare una nuova richiesta.')
-                        : dockText('friendlist.removefriendconfirm.note', 'Sparirà dalla tua lista amici e non potrete più scrivervi. Potrai sempre inviare una nuova richiesta.')}
+                        ? dockText('friendlist.removefriendconfirm.note.many', 'They will be removed from your friends list and you won\'t be able to message each other. You can always send a new request.')
+                        : dockText('friendlist.removefriendconfirm.note', 'They will be removed from your friends list and you won\'t be able to message each other. You can always send a new request.')}
                 </p>
                 <div className="nitro-friends-remove-confirmation-actions">
                     <Button fullWidth variant="secondary" onClick={onCloseClick}>
@@ -57,7 +57,7 @@ export const FriendsRemoveConfirmationView: FC<FriendsRemoveConfirmationViewProp
                     </Button>
                     <Button fullWidth disabled={selectedFriendsIds.length === 0} variant="danger" onClick={removeSelectedFriends}>
                         <FaUserMinus />
-                        {dockText('friendlist.removefriendconfirm.remove', 'Rimuovi')}
+                        {dockText('friendlist.removefriendconfirm.remove', 'Remove')}
                     </Button>
                 </div>
             </NitroCardContentView>

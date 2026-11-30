@@ -111,7 +111,7 @@ export const MobileSheetView: FC<MobileSheetViewProps> = ({ groups, isInRoom }) 
                 >
                     <span className="mobile-sheet__handle-pill">
                         <FaChevronUp className="mobile-sheet__handle-arrow" />
-                        <span>{mobileSheetText('mobile.sheet.open_hint', 'Scorri su per il menu')}</span>
+                        <span>{mobileSheetText('mobile.sheet.open_hint', 'Swipe up for the menu')}</span>
                         {badgeTotal > 0 && <LayoutItemCountView skin="flat" count={badgeTotal} className="mobile-sheet__handle-badge" />}
                     </span>
                 </button>
@@ -125,7 +125,7 @@ export const MobileSheetView: FC<MobileSheetViewProps> = ({ groups, isInRoom }) 
                         {peer && (
                             <div className="mobile-sheet__main">
                                 <div className="mobile-sheet__header">
-                                    <h3 className="mobile-sheet__peer-name">{mobileSheetText('mobile.sheet.peer.actions', 'Azioni')}</h3>
+                                    <h3 className="mobile-sheet__peer-name">{mobileSheetText('mobile.sheet.peer.actions', 'Actions')}</h3>
                                 </div>
                                 <div className="mobile-sheet__body">
                                     <MobileSheetPeerActions peer={peer} onClose={close} />

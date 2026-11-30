@@ -116,7 +116,7 @@ describe('chat bar emoji / habbicons bubble', () => {
 
         expect(tab('Habbicons')).toHaveClass('is-active');
         expect(q('.emoji-picker-stub')).toBeNull();
-        expect(titles()).toEqual(['Preferiti', 'Usati di recente', 'Anatricons', 'Frankicons']);
+        expect(titles()).toEqual(['Favorites', 'Recently used', 'Anatricons', 'Frankicons']);
         expect(all('.habbicon-tile')).toHaveLength(5);
     });
 
@@ -158,11 +158,11 @@ describe('chat bar emoji / habbicons bubble', () => {
         const input = q('.swf-chat-habbicons__bar input.ui-input') as HTMLInputElement;
 
         fireEvent.change(input, { target: { value: 'felice' } });
-        expect(titles()).toEqual(['Risultati della ricerca']);
+        expect(titles()).toEqual(['Search results']);
         expect(all('.habbicon-tile').map((node) => node.title)).toEqual(['Anatroccolo Felice']);
 
         fireEvent.change(input, { target: { value: 'zzz' } });
-        expect(q('.swf-chat-habbicons__empty').textContent).toBe('Nessun habbicon trovato');
+        expect(q('.swf-chat-habbicons__empty').textContent).toBe('No habbicons found');
 
         fireEvent.click(q('.ui-input-wrap__action'));
         expect(input.value).toBe('');

@@ -6,9 +6,9 @@ export type ChatMode = 'speak' | 'whisper' | 'shout';
 export const CHAT_MODES: ReadonlyArray<ChatMode> = ['speak', 'whisper', 'shout'];
 
 export const CHAT_MODE_LABELS: Record<ChatMode, string> = {
-    speak: 'Parla',
-    whisper: 'Sussurra',
-    shout: 'Urla'
+    speak: 'Talk',
+    whisper: 'Whisper',
+    shout: 'Shout'
 };
 
 export interface ChatModePrefixes {
@@ -21,7 +21,7 @@ export interface ResolvedChatMessage {
     mode: ChatMode;
     recipient: string;
     text: string;
-    /** the mode came from a typed prefix (`:sussurra nome`), not from the switch */
+    /** the mode came from a typed prefix (`:whisper name`), not from the switch */
     fromPrefix: boolean;
 }
 

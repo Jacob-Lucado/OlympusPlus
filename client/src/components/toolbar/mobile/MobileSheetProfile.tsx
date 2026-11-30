@@ -69,7 +69,7 @@ export const MobileSheetProfile: FC<{ onAction: () => void; peer?: AvatarInfoUse
     if (!card) return null;
 
     const slots = Array.from({ length: GetConfigurationValue<number>('user.badges.max.slots', 8) }, (_, index) => card.badges[index] ?? null);
-    const emptyMotto = peer ? '' : mobileSheetText('mobile.sheet.profile.motto_empty', 'Scrivi un motto');
+    const emptyMotto = peer ? '' : mobileSheetText('mobile.sheet.profile.motto_empty', 'Write a motto');
 
     const open = (action: () => void) => {
         onAction();
@@ -87,7 +87,7 @@ export const MobileSheetProfile: FC<{ onAction: () => void; peer?: AvatarInfoUse
             <button
                 type="button"
                 className="mobile-sheet__profile-score"
-                title={mobileSheetText('mobile.sheet.profile.achievements', 'Traguardi')}
+                title={mobileSheetText('mobile.sheet.profile.achievements', 'Achievements')}
                 onClick={() => open(() => (peer ? GetUserProfile(card.userId) : CreateLinkEvent('achievements/toggle')))}
             >
                 <FaStar className="mobile-sheet__profile-score-star" />
@@ -103,11 +103,11 @@ export const MobileSheetProfile: FC<{ onAction: () => void; peer?: AvatarInfoUse
                     {card.group ? <LayoutBadgeImageView badgeCode={card.group.badgeCode} customTitle={card.group.groupName} isGroup={true} /> : <FaUsers />}
                 </span>
                 <span className="mobile-sheet__profile-group-name">
-                    {card.group ? card.group.groupName : mobileSheetText(peer ? 'mobile.sheet.profile.peer_no_group' : 'mobile.sheet.profile.no_group', peer ? 'Nessun gruppo' : 'Nessun gruppo preferito')}
+                    {card.group ? card.group.groupName : mobileSheetText(peer ? 'mobile.sheet.profile.peer_no_group' : 'mobile.sheet.profile.no_group', peer ? 'No groups' : 'No favorite group')}
                 </span>
                 <FaChevronRight className="mobile-sheet__profile-group-chevron" />
             </button>
-            <div className="mobile-sheet__profile-badges" aria-label={mobileSheetText('mobile.sheet.profile.badges', 'Badge indossati')}>
+            <div className="mobile-sheet__profile-badges" aria-label={mobileSheetText('mobile.sheet.profile.badges', 'Worn badges')}>
                 {slots.map((badgeCode, index) => (
                     <span key={index} className={`mobile-sheet__profile-badge ${badgeCode ? '' : 'is-empty'}`}>
                         {badgeCode && <LayoutBadgeImageView badgeCode={badgeCode} />}

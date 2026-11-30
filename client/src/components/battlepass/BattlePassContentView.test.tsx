@@ -65,7 +65,7 @@ const task = (id: number, type: string, progress: number, levels: [number, numbe
     id,
     type,
     title: `Compito ${id}`,
-    description: `Descrizione ${id}`,
+    description: `Description ${id}`,
     progress,
     levels: levels.map(([goal, points]) => ({ goal, points }))
 });
@@ -75,7 +75,7 @@ const now = 1_700_000_000_000;
 const state = {
     active: true,
     seasonId: 1,
-    name: 'Stagione 1',
+    name: 'Season 1',
     description: 'Raccogli XP e sblocca i premi.',
     endsAt: Math.floor(now / 1000) + 12 * 86400 + 60,
     xp: 1300,
@@ -176,35 +176,35 @@ describe('BattlePassContentView', () => {
 
     it('shows the placeholder states before data and without a season', () => {
         const { rerender } = render(<BattlePassContentView state={null} {...noop} />);
-        expect(screen.getByText('Caricamento…')).toBeInTheDocument();
+        expect(screen.getByText('Loading…')).toBeInTheDocument();
 
         rerender(<BattlePassContentView state={{ ...state, active: false }} {...noop} />);
-        expect(screen.getByText('Nessuna stagione attiva al momento.')).toBeInTheDocument();
+        expect(screen.getByText('No active season right now.')).toBeInTheDocument();
     });
 
     it('renders the season card with the avatar, the level and the XP sources', () => {
         render(<BattlePassContentView state={state} figure="hd-180-1" {...noop} />);
 
-        expect(screen.getByText('Stagione 1')).toBeInTheDocument();
+        expect(screen.getByText('Season 1')).toBeInTheDocument();
         expect(screen.getByText('Raccogli XP e sblocca i premi.')).toBeInTheDocument();
         expect(screen.getByTestId('avatar').getAttribute('data-figure')).toBe('hd-180-1');
         expect(screen.getByTestId('battlepass-level').textContent).toBe('3');
-        expect(screen.getByText('1 / 8 premi riscattati')).toBeInTheDocument();
+        expect(screen.getByText('1 / 8 rewards claimed')).toBeInTheDocument();
         expect(screen.getByText('+1,000 XP')).toBeInTheDocument();
         expect(screen.getByText('+300 XP')).toBeInTheDocument();
         expect(screen.getByText('5 h 0 min')).toBeInTheDocument();
-        expect(screen.getByText('+100 XP a ogni accesso giornaliero · +60 XP per ogni ora online')).toBeInTheDocument();
+        expect(screen.getByText('+100 XP for each daily login · +60 XP for each hour online')).toBeInTheDocument();
 
         // 1300 XP sits between tier 3 (1200) and tier 4 (1600): a quarter of the way.
         expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('25');
-        expect(screen.getByText('300 XP al livello 4')).toBeInTheDocument();
+        expect(screen.getByText('300 XP to level 4')).toBeInTheDocument();
     });
 
     it('lays the rewards on two rows either side of the rail, five levels at a time', () => {
         const { container } = render(<BattlePassContentView state={state} {...noop} />);
         const track = screen.getByTestId('battlepass-track');
 
-        expect(within(track).getByText('Gratis')).toBeInTheDocument();
+        expect(within(track).getByText('Free')).toBeInTheDocument();
         expect(within(track).getByText('Premium')).toBeInTheDocument();
 
         const columns = [...container.querySelectorAll('.battlepass-column')];
@@ -224,8 +224,8 @@ describe('BattlePassContentView', () => {
         expect(tiles(1)).toEqual(['battlepass-tier is-claimable', 'battlepass-tier is-empty']);
         expect(tiles(3)).toEqual(['battlepass-tier is-locked', 'battlepass-tier is-empty']);
         // Level 1 is reached, but its premium reward stays shut without the premium pass.
-        expect(within(columns[0].querySelectorAll<HTMLElement>('.battlepass-tier')[1]).getByLabelText('Solo Premium')).toHaveClass('is-lock');
-        expect(within(columns[0].querySelectorAll<HTMLElement>('.battlepass-tier')[0]).getByLabelText('Riscattato')).toHaveClass('is-claimed');
+        expect(within(columns[0].querySelectorAll<HTMLElement>('.battlepass-tier')[1]).getByLabelText('Premium only')).toHaveClass('is-lock');
+        expect(within(columns[0].querySelectorAll<HTMLElement>('.battlepass-tier')[0]).getByLabelText('Claimed')).toHaveClass('is-claimed');
         // The free track has no lock: a reward not reached yet is only dimmed.
         expect(columns[3].querySelector('.battlepass-tier__mark')).toBeNull();
 
@@ -239,8 +239,8 @@ describe('BattlePassContentView', () => {
         expect(columns[4].querySelector('.battlepass-tier')?.getAttribute('title')).toBe('Badge · 2,000 XP');
         expect(columns[0].querySelector('.battlepass-tier')?.getAttribute('title')).toBe('400 XP');
 
-        const previous = screen.getByRole('button', { name: 'Premi precedenti' }) as HTMLButtonElement;
-        const next = screen.getByRole('button', { name: 'Premi successivi' }) as HTMLButtonElement;
+        const previous = screen.getByRole('button', { name: 'Previous rewards' }) as HTMLButtonElement;
+        const next = screen.getByRole('button', { name: 'Next rewards' }) as HTMLButtonElement;
         expect(previous.disabled).toBe(true);
 
         fireEvent.click(next);
@@ -278,14 +278,14 @@ describe('BattlePassContentView', () => {
         const premium = { ...state, premium: true, tiers: state.tiers.map((entry) => (entry.premium && entry.level === 1 ? { ...entry, claimable: true } : entry)) };
         render(<BattlePassContentView state={premium} onClaim={onClaim} onClaimAll={onClaimAll} onLink={vi.fn()} />);
 
-        const claimButtons = screen.getAllByRole('button', { name: 'Riscatta' });
+        const claimButtons = screen.getAllByRole('button', { name: 'Claim' });
         expect(claimButtons).toHaveLength(3);
         fireEvent.click(claimButtons[0]);
         expect(onClaim).toHaveBeenLastCalledWith(1, true);
         fireEvent.click(claimButtons[2]);
         expect(onClaim).toHaveBeenLastCalledWith(3, false);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Riscatta tutti (3)' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Claim all (3)' }));
         expect(onClaimAll).toHaveBeenCalledTimes(1);
     });
 
@@ -293,7 +293,7 @@ describe('BattlePassContentView', () => {
         const idle = { ...state, tiers: state.tiers.map((entry) => ({ ...entry, claimable: false })) };
         render(<BattlePassContentView state={idle} {...noop} />);
 
-        const button = screen.getByRole('button', { name: 'Riscatta tutti' }) as HTMLButtonElement;
+        const button = screen.getByRole('button', { name: 'Claim all' }) as HTMLButtonElement;
         expect(button.disabled).toBe(true);
     });
 
@@ -313,30 +313,30 @@ describe('BattlePassContentView', () => {
         // The first task is selected until another is picked.
         expect(within(detail).getByText('Compito 1')).toBeInTheDocument();
         expect(detail.querySelectorAll('.battlepass-task-level')).toHaveLength(2);
-        expect(within(detail).getByText('Livello 2')).toBeInTheDocument();
+        expect(within(detail).getByText('Level 2')).toBeInTheDocument();
         // 3 of 5: the first level is the one being worked on, none is reached yet.
         expect([...detail.querySelectorAll('.battlepass-task-level')].map((level) => level.className)).toEqual([
             'battlepass-task-level is-current',
             'battlepass-task-level'
         ]);
-        expect(within(detail).getByText('Suggerimento')).toBeInTheDocument();
-        fireEvent.click(within(detail).getByRole('button', { name: 'Apri il navigatore' }));
+        expect(within(detail).getByText('Tip')).toBeInTheDocument();
+        fireEvent.click(within(detail).getByRole('button', { name: 'Open the navigator' }));
         expect(onLink).toHaveBeenLastCalledWith('navigator/show');
 
         fireEvent.click(within(list).getByText('Compito 3'));
-        expect(within(detail).getByText('Conta ogni acquisto fatto dal catalogo.')).toBeInTheDocument();
-        fireEvent.click(within(detail).getByRole('button', { name: 'Apri il catalogo' }));
+        expect(within(detail).getByText('Counts every catalog purchase.')).toBeInTheDocument();
+        fireEvent.click(within(detail).getByRole('button', { name: 'Open the catalog' }));
         expect(onLink).toHaveBeenLastCalledWith('catalog/show');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Completati' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Completed' }));
         expect(titles()).toEqual(['Compito 2']);
         expect(detail.querySelectorAll('.battlepass-task-level.is-reached')).toHaveLength(2);
         expect(detail.querySelector('.battlepass-task-level.is-current')).toBeNull();
 
-        fireEvent.click(screen.getByRole('button', { name: 'In corso' }));
+        fireEvent.click(screen.getByRole('button', { name: 'In progress' }));
         expect(titles()).toEqual(['Compito 1', 'Compito 3']);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Tutti' }));
+        fireEvent.click(screen.getByRole('button', { name: 'All' }));
         expect(titles()).toHaveLength(3);
         expect(container.querySelector('.battlepass-task.is-active .battlepass-task__title')?.textContent).toBe('Compito 3');
     });
@@ -357,44 +357,44 @@ describe('BattlePassContentView', () => {
         expect(within(detail).queryByRole('button')).toBeNull();
 
         fireEvent.click(within(list).getByText('Compito 3'));
-        expect(within(detail).getByText('Conta ogni livello di traguardo che raggiungi.')).toBeInTheDocument();
-        fireEvent.click(within(detail).getByRole('button', { name: 'Apri i traguardi' }));
+        expect(within(detail).getByText('Counts every achievement level you reach.')).toBeInTheDocument();
+        fireEvent.click(within(detail).getByRole('button', { name: 'Open achievements' }));
         expect(onLink).toHaveBeenLastCalledWith('achievements/show');
     });
 
     it('says so when the season has no tasks or the filter leaves none', () => {
         const { rerender } = render(<BattlePassContentView state={{ ...state, tasks: [] }} {...noop} />);
-        expect(screen.getByText('Questa stagione non ha compiti.')).toBeInTheDocument();
+        expect(screen.getByText('This season has no tasks.')).toBeInTheDocument();
         expect(screen.getByTestId('battlepass-task-detail').textContent).toBe('');
 
         rerender(<BattlePassContentView state={{ ...state, tasks: [state.tasks[0]] }} {...noop} />);
-        fireEvent.click(screen.getByRole('button', { name: 'Completati' }));
-        expect(screen.getByText('Nessun compito in questo elenco.')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Completed' }));
+        expect(screen.getByText('No tasks in this list.')).toBeInTheDocument();
     });
 
     it('sends who is not premium to the club and tells who is that the extra rewards are open', () => {
         const onLink = vi.fn();
         const { rerender } = render(<BattlePassContentView state={state} onClaim={vi.fn()} onClaimAll={vi.fn()} onLink={onLink} />);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Ottieni Premium' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Get Premium' }));
         expect(onLink).toHaveBeenCalledWith('habboUI/open/hccenter');
 
         rerender(<BattlePassContentView state={{ ...state, premium: true }} onClaim={vi.fn()} onClaimAll={vi.fn()} onLink={onLink} />);
-        expect(screen.queryByRole('button', { name: 'Ottieni Premium' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Get Premium' })).toBeNull();
         // The locks come off the premium rewards with the pass.
-        expect(screen.queryByLabelText('Solo Premium')).toBeNull();
-        expect(screen.getByText('Premium attivo: puoi riscattare anche i premi extra.')).toBeInTheDocument();
+        expect(screen.queryByLabelText('Premium only')).toBeNull();
+        expect(screen.getByText('Premium is active: you can also claim the extra rewards.')).toBeInTheDocument();
     });
     it('says the season is over once its end has passed, instead of counting zero days', () => {
         const seconds = Math.floor(Date.now() / 1000);
         const { rerender } = render(<BattlePassContentView state={{ ...state, endsAt: seconds - 60 }} {...noop} />);
 
-        expect(screen.getByText('Stagione terminata')).toBeInTheDocument();
+        expect(screen.getByText('Season over')).toBeInTheDocument();
 
         rerender(<BattlePassContentView state={{ ...state, endsAt: seconds + 3600 }} {...noop} />);
-        expect(screen.getByText('Termina domani')).toBeInTheDocument();
+        expect(screen.getByText('Ends tomorrow')).toBeInTheDocument();
 
         rerender(<BattlePassContentView state={{ ...state, endsAt: seconds + 3 * 86400 - 3600 }} {...noop} />);
-        expect(screen.getByText('Termina tra 3 giorni')).toBeInTheDocument();
+        expect(screen.getByText('Ends in 3 days')).toBeInTheDocument();
     });
 });

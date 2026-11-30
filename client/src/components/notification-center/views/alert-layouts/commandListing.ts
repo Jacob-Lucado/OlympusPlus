@@ -25,16 +25,16 @@ export interface CommandCategory {
 }
 
 export const COMMAND_CATEGORIES: CommandCategory[] = [
-    { id: 'all', key: 'commands.category.all', fallback: 'Tutti i comandi' },
-    { id: 'me', key: 'commands.category.me', fallback: 'Il mio avatar' },
-    { id: 'social', key: 'commands.category.social', fallback: 'Social e divertimento' },
-    { id: 'room', key: 'commands.category.room', fallback: 'Stanza e arredi' },
-    { id: 'economy', key: 'commands.category.economy', fallback: 'Banca e giochi' },
-    { id: 'rewards', key: 'commands.category.rewards', fallback: 'Premi e valute' },
-    { id: 'announce', key: 'commands.category.announce', fallback: 'Annunci' },
-    { id: 'moderation', key: 'commands.category.moderation', fallback: 'Moderazione' },
-    { id: 'system', key: 'commands.category.system', fallback: 'Sistema' },
-    { id: 'other', key: 'commands.category.other', fallback: 'Altro' }
+    { id: 'all', key: 'commands.category.all', fallback: 'All commands' },
+    { id: 'me', key: 'commands.category.me', fallback: 'My avatar' },
+    { id: 'social', key: 'commands.category.social', fallback: 'Social and fun' },
+    { id: 'room', key: 'commands.category.room', fallback: 'Room and furni' },
+    { id: 'economy', key: 'commands.category.economy', fallback: 'Bank and games' },
+    { id: 'rewards', key: 'commands.category.rewards', fallback: 'Rewards and currencies' },
+    { id: 'announce', key: 'commands.category.announce', fallback: 'Announcements' },
+    { id: 'moderation', key: 'commands.category.moderation', fallback: 'Moderation' },
+    { id: 'system', key: 'commands.category.system', fallback: 'System' },
+    { id: 'other', key: 'commands.category.other', fallback: 'Other' }
 ];
 
 /* Arcturus ships the listing as flat text, so the grouping lives here, keyed by

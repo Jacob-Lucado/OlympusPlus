@@ -12,7 +12,7 @@ const send = vi.mocked(SendMessageComposer);
 type MockSave = { badgeId: string; name: string; description: string; png: Uint8Array };
 type MockDelete = { badgeId: string };
 
-const badge = (badgeId: string) => ({ badgeId, name: 'Nome', description: 'Desc', dateCreated: 100, dateEdit: 200 });
+const badge = (badgeId: string) => ({ badgeId, name: 'Name', description: 'Desc', dateCreated: 100, dateEdit: 200 });
 
 const replyList = (badges = [ badge('CUSTAB12C-1') ]) =>
     mockEventDispatcher.dispatchEvent({ type: 'CustomBadgesEvent', getParser: () => ({ max: 5, maxBadgeSizeBytes: 40960, price: 50, currencyType: 0, badges }) } as any);
@@ -45,18 +45,18 @@ describe('CustomBadgeApi', () => {
         expect(result.currencyType).toBe(0);
         expect(result.badgeWidth).toBe(40);
         expect(result.badges).toHaveLength(1);
-        expect(result.badges[0]).toMatchObject({ badgeId: 'CUSTAB12C-1', badgeCode: 'CUSTAB12C-1', name: 'Nome', url: customBadgeUrl('CUSTAB12C-1') });
+        expect(result.badges[0]).toMatchObject({ badgeId: 'CUSTAB12C-1', badgeCode: 'CUSTAB12C-1', name: 'Name', url: customBadgeUrl('CUSTAB12C-1') });
         expect(result.badges[0].url).toContain('CUSTAB12C-1');
     });
 
     it('decodes the base64 png into raw bytes and sends an empty id to create', async () => {
-        const pending = createCustomBadge({ name: 'Nome', description: 'Desc', image: PNG_B64 });
+        const pending = createCustomBadge({ name: 'Name', description: 'Desc', image: PNG_B64 });
 
         expect(send).toHaveBeenCalledTimes(1);
         const composer = send.mock.calls[0][0] as unknown as MockSave;
         expect(composer).toBeInstanceOf(CustomBadgeSaveComposer);
         expect(composer.badgeId).toBe('');
-        expect(composer.name).toBe('Nome');
+        expect(composer.name).toBe('Name');
         expect(Array.from(composer.png.slice(0, 4))).toEqual([ 0x89, 0x50, 0x4e, 0x47 ]);
 
         replyResult(0, true, { badge: badge('CUSTNEW01-7') });
@@ -95,12 +95,12 @@ describe('CustomBadgeApi', () => {
 
         mockEventDispatcher.dispatchEvent({
             type: 'CustomBadgeTextsEvent',
-            getParser: () => ({ texts: [ { badgeId: 'CUSTAB12C-1', name: 'Nome', description: '' }, { badgeId: 'CUSTAB12C-2', name: '', description: 'Solo desc' } ] })
+            getParser: () => ({ texts: [ { badgeId: 'CUSTAB12C-1', name: 'Name', description: '' }, { badgeId: 'CUSTAB12C-2', name: '', description: 'Solo desc' } ] })
         } as any);
 
         await pending;
 
-        expect(setValue).toHaveBeenCalledWith('badge_name_CUSTAB12C-1', 'Nome');
+        expect(setValue).toHaveBeenCalledWith('badge_name_CUSTAB12C-1', 'Name');
         expect(setValue).toHaveBeenCalledWith('badge_desc_CUSTAB12C-1', '');
         expect(setValue).toHaveBeenCalledWith('badge_name_CUSTAB12C-2', 'CUSTAB12C-2');
         expect(setValue).toHaveBeenCalledWith('badge_desc_CUSTAB12C-2', 'Solo desc');

@@ -121,7 +121,7 @@ describe('EmuStatsApi', () => {
 
         reply(null);
 
-        await expect(pending).rejects.toThrow('Non hai i permessi per vedere le statistiche.');
+        await expect(pending).rejects.toThrow('You don\'t have permission to see the stats.');
     });
 
     it('rejects when no reply arrives', async () => {
@@ -129,7 +129,7 @@ describe('EmuStatsApi', () => {
 
         try {
             const pending = fetchEmuStats(true);
-            const outcome = expect(pending).rejects.toThrow("L'emulatore non ha risposto alla richiesta delle statistiche.");
+            const outcome = expect(pending).rejects.toThrow("The emulator did not answer the stats request.");
 
             await vi.advanceTimersByTimeAsync(5000);
             await outcome;

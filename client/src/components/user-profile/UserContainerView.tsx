@@ -65,7 +65,7 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                         />
                         <span
                             className={`nitro-extended-profile__presence${isOnline ? ' is-online' : ''}${isHiddenPresence ? ' is-hidden' : ''}`}
-                            title={isHiddenPresence ? localizeWithFallback('extendedprofile.hidden', 'Stato online nascosto') : undefined}
+                            title={isHiddenPresence ? localizeWithFallback('extendedprofile.hidden', 'Online status hidden') : undefined}
                             aria-hidden={!isHiddenPresence}
                         />
                     </div>
@@ -96,8 +96,8 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                             <FaBan className="nitro-extended-profile__chip-icon" />
                             <span className="nitro-extended-profile__chip-value">
                                 {isBlocked
-                                    ? localizeWithFallback('extendedprofile.unblock_player.title', 'Sblocca utente')
-                                    : localizeWithFallback('extendedprofile.block_player.title', 'Blocca utente')}
+                                    ? localizeWithFallback('extendedprofile.unblock_player.title', 'Unblock user')
+                                    : localizeWithFallback('extendedprofile.block_player.title', 'Block user')}
                             </span>
                         </button>
                     )}

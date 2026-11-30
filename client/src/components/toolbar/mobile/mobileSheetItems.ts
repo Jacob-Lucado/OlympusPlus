@@ -72,42 +72,42 @@ export const buildMobileSheetGroups = (ctx: MobileSheetContext): MobileSheetGrou
     const hotel: MobileSheetItem[] = [];
     const social: MobileSheetItem[] = [];
 
-    if (ctx.isInRoom) hotel.push(item('hotelview', 'habbo', text('mobile.sheet.hotel_view', 'Vista hotel'), actions.visitDesktop));
-    hotel.push(item('home', 'house', text('mobile.sheet.home_room', 'La mia Base'), () => actions.link('navigator/goto/home')));
-    hotel.push(item('create', 'rooms', text('mobile.sheet.create_room', 'Crea stanza'), () => actions.link('navigator/create')));
-    hotel.push(item('random', 'joinroom', text('mobile.sheet.random_room', 'Un posto nuovo'), () => actions.link('navigator/goto/random_friending_room')));
-    if (ctx.gamesEnabled) hotel.push(item('games', 'game', text('mobile.sheet.games', 'Giochi'), () => actions.link('games/toggle')));
+    if (ctx.isInRoom) hotel.push(item('hotelview', 'habbo', text('mobile.sheet.hotel_view', 'Hotel view'), actions.visitDesktop));
+    hotel.push(item('home', 'house', text('mobile.sheet.home_room', 'My Home'), () => actions.link('navigator/goto/home')));
+    hotel.push(item('create', 'rooms', text('mobile.sheet.create_room', 'Create room'), () => actions.link('navigator/create')));
+    hotel.push(item('random', 'joinroom', text('mobile.sheet.random_room', 'Somewhere new'), () => actions.link('navigator/goto/random_friending_room')));
+    if (ctx.gamesEnabled) hotel.push(item('games', 'game', text('mobile.sheet.games', 'Games'), () => actions.link('games/toggle')));
     if (ctx.storiesEnabled) hotel.push(item('stories', 'stories', text('mobile.sheet.stories', 'Stories'), () => actions.link('stories/toggle')));
 
     /* One main menu: the own look first, then the shops, the room tools (only in a
        room), the fortune wheel, achievements, staff tools and settings; friends, friend
        search and mentions are listed inline (below the chips and in their own tab). */
-    social.push(item('look', 'me-clothing', text('mobile.sheet.look', 'Cambia Look'), () => actions.link('avatar-editor/toggle')));
-    social.push(item('catalog', 'catalog', text('mobile.sheet.catalog', 'Catalogo'), () => actions.link('catalog/toggle/normal')));
-    social.push(item('inventory', 'inventory', text('mobile.sheet.inventory', 'Inventario'), () => actions.link('inventory/toggle'), ctx.unseenInventory));
+    social.push(item('look', 'me-clothing', text('mobile.sheet.look', 'Change look'), () => actions.link('avatar-editor/toggle')));
+    social.push(item('catalog', 'catalog', text('mobile.sheet.catalog', 'Catalog'), () => actions.link('catalog/toggle/normal')));
+    social.push(item('inventory', 'inventory', text('mobile.sheet.inventory', 'Inventory'), () => actions.link('inventory/toggle'), ctx.unseenInventory));
     if (ctx.buildersClubEnabled) social.push(item('buildersclub', 'buildersclub', text('mobile.sheet.builders_tool', 'Builders tool'), () => actions.link('builders-tool/toggle')));
     if (ctx.isInRoom) {
-        social.push(item('camera', 'camera', text('mobile.sheet.camera', 'Fotocamera'), () => actions.link('camera/toggle')));
+        social.push(item('camera', 'camera', text('mobile.sheet.camera', 'Camera'), () => actions.link('camera/toggle')));
         if (ctx.wiredAvailable) social.push(item('wired', 'wired-tools', text('mobile.sheet.wired', 'Wired'), actions.openWired));
         if (ctx.youtubeAvailable) social.push(item('youtube', 'youtube', text('mobile.sheet.youtube', 'YouTube'), actions.openYouTube));
         if (ctx.soundboardAvailable) social.push(item('soundboard', 'soundboard', text('mobile.sheet.soundboard', 'Soundboard'), () => actions.link('soundboard/toggle')));
-        if (ctx.buildHeightAvailable) social.push(item('buildheight', 'buildheight', text('widget.buildheight.title', 'Altezza di costruzione'), actions.toggleBuildHeight));
+        if (ctx.buildHeightAvailable) social.push(item('buildheight', 'buildheight', text('widget.buildheight.title', 'Build height'), actions.toggleBuildHeight));
     }
-    if (ctx.fortuneWheelEnabled) social.push(item('fortune', 'fortune-wheel', text('mobile.sheet.fortune_wheel', 'Ruota della fortuna'), () => actions.link('fortune-wheel/toggle')));
-    social.push(item('achievements', 'progression', text('mobile.sheet.achievements', 'Traguardi'), () => actions.link('achievements/toggle'), ctx.unseenAchievements));
+    if (ctx.fortuneWheelEnabled) social.push(item('fortune', 'fortune-wheel', text('mobile.sheet.fortune_wheel', 'Fortune wheel'), () => actions.link('fortune-wheel/toggle')));
+    social.push(item('achievements', 'progression', text('mobile.sheet.achievements', 'Achievements'), () => actions.link('achievements/toggle'), ctx.unseenAchievements));
     social.push(item('dailyhub', 'progression', text('memenu.dailyhub', 'Daily Hub'), () => actions.link('daily-hub/toggle')));
-    if (ctx.isMod) social.push(item('modtools', 'modtools', text('modtools.window.title', 'Strumenti Mod'), () => actions.link('mod-tools/toggle'), ctx.openTickets));
+    if (ctx.isMod) social.push(item('modtools', 'modtools', text('modtools.window.title', 'Mod tools'), () => actions.link('mod-tools/toggle'), ctx.openTickets));
     if (ctx.isHousekeeper) social.push(item('housekeeping', 'housekeeping', text('mobile.sheet.housekeeping', 'Housekeeping'), actions.openHousekeeping));
-    social.push(item('settings', 'me-settings', text('mobile.sheet.settings', 'Impostazioni'), () => actions.link('user-settings/toggle')));
-    if (ctx.messengerVisible) social.push(item('messenger', 'message', text('mobile.sheet.messenger', 'Messaggi'), actions.openMessenger));
+    social.push(item('settings', 'me-settings', text('mobile.sheet.settings', 'Settings'), () => actions.link('user-settings/toggle')));
+    if (ctx.messengerVisible) social.push(item('messenger', 'message', text('mobile.sheet.messenger', 'Messages'), actions.openMessenger));
 
     const groups: MobileSheetGroup[] = [
-        { id: 'social', label: text('mobile.sheet.tab.main', 'Menù principale'), items: social, ...(ctx.friendRequests > 0 ? { count: ctx.friendRequests } : {}) },
+        { id: 'social', label: text('mobile.sheet.tab.main', 'Main menu'), items: social, ...(ctx.friendRequests > 0 ? { count: ctx.friendRequests } : {}) },
         /* No chips: the tab body is the own avatar's menu, the one the bezel shows on desktop. */
-        ...(ctx.isInRoom ? [{ id: 'avatar' as const, label: text('mobile.sheet.tab.avatar', 'Gestione Avatar'), items: [] }] : []),
-        { id: 'hotel', label: text('mobile.sheet.tab.hotel', 'Navigatore'), items: hotel },
+        ...(ctx.isInRoom ? [{ id: 'avatar' as const, label: text('mobile.sheet.tab.avatar', 'Avatar options'), items: [] }] : []),
+        { id: 'hotel', label: text('mobile.sheet.tab.hotel', 'Navigator'), items: hotel },
         /* No chips: the tab body is the mention list itself. */
-        ...(ctx.mentionsEnabled ? [{ id: 'mentions' as const, label: text('mobile.sheet.tab.mentions', 'Menzioni'), items: [], ...(ctx.mentionsUnread > 0 ? { count: ctx.mentionsUnread } : {}) }] : [])
+        ...(ctx.mentionsEnabled ? [{ id: 'mentions' as const, label: text('mobile.sheet.tab.mentions', 'Mentions'), items: [], ...(ctx.mentionsUnread > 0 ? { count: ctx.mentionsUnread } : {}) }] : [])
     ];
 
     return groups.filter((group) => group.id === 'mentions' || group.id === 'avatar' || group.items.length > 0);

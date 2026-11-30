@@ -1,6 +1,6 @@
-import { GetGuestRoomMessageComposer, GetRoomEngine, NitroRenderTexture, ThumbnailStatusMessageEvent } from '@volt/renderer';
+import { GetGuestRoomMessageComposer, ThumbnailStatusMessageEvent } from '@volt/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
-import { LocalizeText, RefreshRoomThumbnail, SendMessageComposer } from '../../../../api';
+import { CameraViewport, LocalizeText, RefreshRoomThumbnail, SendMessageComposer, sendTrustedCameraRequest } from '../../../../api';
 import { LayoutMiniCameraView } from '../../../../common';
 import { RoomWidgetThumbnailEvent } from '../../../../events';
 import { useMessageEvent, useNotification, useRoom, useUiEvent } from '../../../../hooks';
@@ -41,7 +41,7 @@ export const RoomThumbnailWidgetView: FC<{}> = (props) => {
         }
     });
 
-    const receiveTexture = async (texture: NitroRenderTexture) => {
+    const receiveViewport = async (viewport: CameraViewport) => {
         if (isSaving) return;
 
         setIsSaving(true);
@@ -53,7 +53,7 @@ export const RoomThumbnailWidgetView: FC<{}> = (props) => {
         }, THUMBNAIL_UPLOAD_TIMEOUT_MS);
 
         try {
-            await GetRoomEngine().saveTextureAsScreenshot(texture, true);
+            sendTrustedCameraRequest({ v: 1, action: 'capture', requestId: crypto.randomUUID(), viewport }, true);
         } catch {
             clearUploadTimeout();
             setIsSaving(false);
@@ -91,7 +91,8 @@ export const RoomThumbnailWidgetView: FC<{}> = (props) => {
     return (
         <LayoutMiniCameraView
             roomId={roomSession.roomId}
-            textureReceiver={receiveTexture}
+            viewportReceiver={receiveViewport}
+            onCaptureError={() => simpleAlert(LocalizeText('camera.error.creation'))}
             isSaving={isSaving}
             onClose={() => !isSaving && setIsVisible(false)}
         />

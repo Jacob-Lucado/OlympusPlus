@@ -7,13 +7,13 @@ export const AVATAR_EDITOR_HOT_LOOKS_PAGE = 'hotlooks';
 // The external texts stop at the AIR tabs: the Polaris-only categories and the
 // two pages this editor adds fall back to a fixed label.
 const FALLBACK_LABELS: Record<string, string> = {
-    [AvatarEditorFigureCategory.GENERIC]: 'Faccia & Corpo',
-    [AvatarEditorFigureCategory.MISC]: 'Vari',
+    [AvatarEditorFigureCategory.GENERIC]: 'Face & Body',
+    [AvatarEditorFigureCategory.MISC]: 'Misc',
     [AvatarEditorFigureCategory.PETS]: 'Pet',
     [AvatarEditorFigureCategory.NFT]: 'NFT',
-    [AVATAR_EDITOR_FAVOURITES_PAGE]: 'Preferiti',
+    [AVATAR_EDITOR_FAVOURITES_PAGE]: 'Favorites',
     [AVATAR_EDITOR_HOT_LOOKS_PAGE]: 'Hot looks',
-    [AvatarFigurePartType.MISC]: 'Vari',
+    [AvatarFigurePartType.MISC]: 'Misc',
     [AvatarFigurePartType.PET]: 'Pet'
 };
 

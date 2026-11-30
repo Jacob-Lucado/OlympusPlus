@@ -73,12 +73,12 @@ describe('BadgeCreatorView', () => {
         render(<BadgeCreatorView />);
         await link('show');
 
-        expect(screen.getByText('Caricamento…')).toBeInTheDocument();
+        expect(screen.getByText('Loading…')).toBeInTheDocument();
 
         await act(async () => list.resolve(listOf('Corona')));
 
         expect(screen.getByText('Corona')).toBeInTheDocument();
-        expect(screen.getByText('I tuoi distintivi (1/5)')).toBeInTheDocument();
+        expect(screen.getByText('Your badges (1/5)')).toBeInTheDocument();
     });
 
     it('drops the list asked before the window was closed and shows the one asked on reopening', async () => {
@@ -95,7 +95,7 @@ describe('BadgeCreatorView', () => {
         await act(async () => stale.resolve(listOf('Vecchio')));
 
         expect(screen.queryByText('Vecchio')).toBeNull();
-        expect(screen.getByText('Caricamento…')).toBeInTheDocument();
+        expect(screen.getByText('Loading…')).toBeInTheDocument();
 
         await act(async () => current.resolve(listOf('Nuovo')));
 
@@ -114,7 +114,7 @@ describe('BadgeCreatorView', () => {
         pendingList();
         await link('show');
 
-        expect(screen.queryByText('Impossibile caricare i distintivi.')).toBeNull();
-        expect(screen.getByText('Caricamento…')).toBeInTheDocument();
+        expect(screen.queryByText('Could not load badges.')).toBeNull();
+        expect(screen.getByText('Loading…')).toBeInTheDocument();
     });
 });

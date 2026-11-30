@@ -19,15 +19,15 @@ const getDiscordServers = (): DiscordServer[] => {
 };
 
 const ERROR_FALLBACKS: Record<string, string> = {
-    not_configured: 'Il collegamento non è ancora attivo su questo hotel.',
-    exchange_failed: 'Discord non ha confermato il collegamento. Riprova.',
-    already_linked: 'Questo account Discord è già collegato a un altro utente.',
-    storage: 'Errore nel salvataggio del collegamento.',
-    popup_blocked: 'Il browser ha bloccato la finestra di Discord: consenti i popup e riprova.',
-    access_denied: 'Hai annullato il collegamento su Discord.'
+    not_configured: 'Linking is not set up on this hotel yet.',
+    exchange_failed: 'Discord did not confirm the link. Try again.',
+    already_linked: 'This Discord account is already linked to another user.',
+    storage: 'Could not save the link.',
+    popup_blocked: 'Your browser blocked the Discord window: allow pop-ups and try again.',
+    access_denied: 'You cancelled the link on Discord.'
 };
 
-const errorText = (code: string) => localizeWithFallback(`discord.error.${code}`, ERROR_FALLBACKS[code] ?? 'Collegamento non riuscito.');
+const errorText = (code: string) => localizeWithFallback(`discord.error.${code}`, ERROR_FALLBACKS[code] ?? 'Linking failed.');
 
 const DiscordButton: FC<{ label: string; disabled?: boolean; muted?: boolean; onClick: () => void }> = ({ label, disabled, muted, onClick }) => (
     <button
@@ -51,7 +51,7 @@ const AccountSection: FC = () => {
     if (!isLoaded) {
         return (
             <Text small className="text-[var(--ui-text-muted)] px-1">
-                {localizeWithFallback('discord.account.loading', 'Caricamento…')}
+                {localizeWithFallback('discord.account.loading', 'Loading…')}
             </Text>
         );
     }
@@ -59,7 +59,7 @@ const AccountSection: FC = () => {
     if (!canLink && !status.linked) {
         return (
             <Text small className="text-[var(--ui-text-muted)] px-1">
-                {localizeWithFallback('discord.account.unconfigured', "Il collegamento dell'account non è ancora attivo su questo hotel.")}
+                {localizeWithFallback('discord.account.unconfigured', "Account linking is not set up on this hotel yet.")}
             </Text>
         );
     }
@@ -71,23 +71,23 @@ const AccountSection: FC = () => {
                     <img alt="" src={DiscordAvatarUrl(status.discordId, status.avatar)} className="w-[32px] h-[32px] rounded-full shrink-0" />
                     <div className="flex flex-col leading-tight grow min-w-0">
                         <Text small className="text-[var(--ui-text-muted)]">
-                            {localizeWithFallback('discord.account.linked_as', 'Collegato come')}
+                            {localizeWithFallback('discord.account.linked_as', 'Linked as')}
                         </Text>
                         <Text bold truncate className="text-[var(--ui-text)]">
                             {status.username || status.discordId}
                         </Text>
                     </div>
-                    <DiscordButton muted disabled={isBusy} label={localizeWithFallback('discord.unlink', 'Scollega')} onClick={unlink} />
+                    <DiscordButton muted disabled={isBusy} label={localizeWithFallback('discord.unlink', 'Unlink')} onClick={unlink} />
                 </div>
             ) : (
                 <>
                     <Text small className="text-[var(--ui-text-muted)] px-1">
                         {localizeWithFallback(
                             'discord.account.unlinked',
-                            'Collega il tuo account Discord: ne verranno letti solo nome e avatar, niente messaggi né server.'
+                            'Link your Discord account: only your name and avatar are read, no messages or servers.'
                         )}
                     </Text>
-                    <DiscordButton disabled={isBusy} label={localizeWithFallback('discord.link', 'Collega Discord')} onClick={link} />
+                    <DiscordButton disabled={isBusy} label={localizeWithFallback('discord.link', 'Link Discord')} onClick={link} />
                 </>
             )}
             {error && (
@@ -151,7 +151,7 @@ export const DiscordSettingsView: FC = () => {
                         {localizeWithFallback('discord.header', `${hotelName} su Discord`)}
                     </Text>
                     <Text small className="text-white/80">
-                        {localizeWithFallback('discord.subtitle', 'Unisciti ai server della community')}
+                        {localizeWithFallback('discord.subtitle', 'Join the community servers')}
                     </Text>
                 </div>
             </div>
@@ -167,7 +167,7 @@ export const DiscordSettingsView: FC = () => {
                 </Text>
                 {servers.length === 0 ? (
                     <Text small className="text-[var(--ui-text-muted)] px-1">
-                        {localizeWithFallback('discord.servers.empty', 'Nessun server configurato.')}
+                        {localizeWithFallback('discord.servers.empty', 'No servers set up.')}
                     </Text>
                 ) : (
                     <div className="flex flex-col gap-2">

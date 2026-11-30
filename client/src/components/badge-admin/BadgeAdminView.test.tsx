@@ -100,12 +100,12 @@ describe('BadgeAdminView', () => {
     it('opens on its link and lists the first page with every code in clear', async () => {
         await openManager();
 
-        expect(screen.getByText('Gestione distintivi')).toBeInTheDocument();
+        expect(screen.getByText('Badge manager')).toBeInTheDocument();
         expect(shared.fetchPage).toHaveBeenCalledWith('', '', 0);
         expect(screen.getByText('ADM')).toBeInTheDocument();
         expect(screen.getByText('ACH_Login1')).toBeInTheDocument();
-        expect(screen.getByText('Pagina 1 di 3 · 150 distintivi')).toBeInTheDocument();
-        expect(screen.getByText('Mitico')).toBeInTheDocument();
+        expect(screen.getByText('Page 1 of 3 · 150 badges')).toBeInTheDocument();
+        expect(screen.getByText('Mythic')).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: 'close' }));
         expect(screen.queryByTestId('window-badge-admin')).toBeNull();
@@ -118,12 +118,12 @@ describe('BadgeAdminView', () => {
 
         fireEvent.click(screen.getByTitle('ACH_Login1'));
         expect(screen.getByTestId('badge-admin-code').textContent).toBe('ACH_Login1');
-        expect(screen.getByText('Possessori: 0')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Raro' }).getAttribute('aria-pressed')).toBe('true');
+        expect(screen.getByText('Owners: 0')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Rare' }).getAttribute('aria-pressed')).toBe('true');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Copia codice' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
         expect(shared.copy).toHaveBeenCalledWith('ACH_Login1');
-        expect(await screen.findByRole('button', { name: 'Codice copiato' })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: 'Code copied' })).toBeInTheDocument();
     });
 
     it('gives a manual rarity, then hands the badge back to its owner count', async () => {
@@ -131,17 +131,17 @@ describe('BadgeAdminView', () => {
         await openManager();
 
         fireEvent.click(screen.getByTitle('ADM'));
-        expect(screen.getByText('Rarità automatica: Mitico')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Automatica' }).getAttribute('aria-pressed')).toBe('true');
+        expect(screen.getByText('Automatic rarity: Mythic')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Automatic' }).getAttribute('aria-pressed')).toBe('true');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Epico' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Epic' }));
         expect(shared.setRarity).toHaveBeenLastCalledWith('ADM', 'epic');
-        expect((await screen.findByRole('status')).textContent).toBe('Rarità di ADM aggiornata.');
-        expect(screen.getByRole('button', { name: 'Epico' }).getAttribute('aria-pressed')).toBe('true');
+        expect((await screen.findByRole('status')).textContent).toBe('Rarity of ADM updated.');
+        expect(screen.getByRole('button', { name: 'Epic' }).getAttribute('aria-pressed')).toBe('true');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Automatica' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Automatic' }));
         expect(shared.setRarity).toHaveBeenLastCalledWith('ADM', '');
-        await waitFor(() => expect(screen.getByRole('button', { name: 'Automatica' }).getAttribute('aria-pressed')).toBe('true'));
+        await waitFor(() => expect(screen.getByRole('button', { name: 'Automatic' }).getAttribute('aria-pressed')).toBe('true'));
     });
 
     it('reports the refusal of the plugin in clear and leaves the rarity as it was', async () => {
@@ -149,40 +149,40 @@ describe('BadgeAdminView', () => {
         await openManager();
 
         fireEvent.click(screen.getByTitle('ADM'));
-        fireEvent.click(screen.getByRole('button', { name: 'Unico' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Unique' }));
 
-        expect((await screen.findByRole('status')).textContent).toBe('Questo distintivo non esiste più.');
-        expect(screen.getByRole('button', { name: 'Unico' }).getAttribute('aria-pressed')).toBe('false');
+        expect((await screen.findByRole('status')).textContent).toBe('This badge no longer exists.');
+        expect(screen.getByRole('button', { name: 'Unique' }).getAttribute('aria-pressed')).toBe('false');
     });
 
     it('searches, filters and pages on the server', async () => {
         await openManager();
 
-        fireEvent.change(screen.getByLabelText('Cerca per codice'), { target: { value: ' adm ' } });
-        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Cerca' })));
+        fireEvent.change(screen.getByLabelText('Search by code'), { target: { value: ' adm ' } });
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Search' })));
         expect(lastRequest()).toEqual(['adm', '', 0]);
 
-        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Rarità manuale' })));
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Manual rarity' })));
         expect(lastRequest()).toEqual(['adm', 'manual', 0]);
 
-        expect(screen.getByRole('button', { name: 'Indietro' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
         shared.fetchPage.mockResolvedValue(pageOf({ page: 2 }));
-        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Avanti' })));
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Next' })));
         expect(lastRequest()).toEqual(['adm', 'manual', 1]);
-        expect(screen.getByText('Pagina 3 di 3 · 150 distintivi')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Avanti' })).toBeDisabled();
-        expect(screen.getByRole('button', { name: 'Indietro' })).not.toBeDisabled();
+        expect(screen.getByText('Page 3 of 3 · 150 badges')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'Back' })).not.toBeDisabled();
     });
 
     it('offers a retry when the list does not come', async () => {
         shared.fetchPage.mockReset().mockRejectedValueOnce(new Error('timeout')).mockResolvedValue(pageOf());
         await openManager();
 
-        expect(screen.getByText('Elenco dei distintivi non disponibile.')).toBeInTheDocument();
+        expect(screen.getByText('The badge list is not available.')).toBeInTheDocument();
 
-        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Riprova' })));
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Try again' })));
         expect(screen.getByText('ADM')).toBeInTheDocument();
-        expect(screen.queryByText('Elenco dei distintivi non disponibile.')).toBeNull();
+        expect(screen.queryByText('The badge list is not available.')).toBeNull();
     });
 
     it('uploads only with a valid code, then searches the new badge', async () => {
@@ -192,27 +192,27 @@ describe('BadgeAdminView', () => {
         shared.upload.mockResolvedValue('EVT_2026');
         await openManager();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Carica nuovo' }));
-        expect(screen.getByRole('button', { name: 'Carica' })).toBeDisabled();
+        fireEvent.click(screen.getByRole('button', { name: 'Upload new' }));
+        expect(screen.getByRole('button', { name: 'Upload' })).toBeDisabled();
 
         await act(async () => fireEvent.change(screen.getByTestId('badge-admin-file'), { target: { files: [new File(['x'], 'my badge.png', { type: 'image/png' })] } }));
 
-        const code = screen.getByLabelText('Codice del distintivo') as HTMLInputElement;
+        const code = screen.getByLabelText('Badge code') as HTMLInputElement;
 
         expect(code.value).toBe('my_badge');
-        expect(screen.getByRole('button', { name: 'Carica' })).not.toBeDisabled();
+        expect(screen.getByRole('button', { name: 'Upload' })).not.toBeDisabled();
 
         fireEvent.change(code, { target: { value: 'evt 2026' } });
-        expect(screen.getByRole('button', { name: 'Carica' })).toBeDisabled();
-        expect(screen.getByText('Il codice ammette solo lettere, cifre e trattino basso, al massimo 32 caratteri.')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Upload' })).toBeDisabled();
+        expect(screen.getByText('The code can only use letters, digits and underscores, up to 32 characters.')).toBeInTheDocument();
 
         fireEvent.change(code, { target: { value: 'EVT_2026' } });
-        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Carica' })));
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Upload' })));
 
         expect(shared.upload).toHaveBeenCalledWith('EVT_2026', png);
         expect(lastRequest()).toEqual(['EVT_2026', '', 0]);
-        expect(screen.getByRole('status').textContent).toBe('Distintivo EVT_2026 caricato.');
-        expect((screen.getByLabelText('Cerca per codice') as HTMLInputElement).value).toBe('EVT_2026');
+        expect(screen.getByRole('status').textContent).toBe('Badge EVT_2026 uploaded.');
+        expect((screen.getByLabelText('Search by code') as HTMLInputElement).value).toBe('EVT_2026');
     });
 
     it('refuses an image the plugin would refuse and a code already taken', async () => {
@@ -221,28 +221,28 @@ describe('BadgeAdminView', () => {
         shared.upload.mockRejectedValue(Object.assign(new Error('A badge with this code already exists.'), { code: 'code_taken' }));
         await openManager();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Carica nuovo' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Upload new' }));
 
         const file = screen.getByTestId('badge-admin-file');
 
         await act(async () => fireEvent.change(file, { target: { files: [new File(['x'], 'big.png', { type: 'image/png' })] } }));
-        expect(screen.getByRole('status').textContent).toBe('Il distintivo deve misurare al massimo 40×40 pixel.');
-        expect(screen.getByRole('button', { name: 'Carica' })).toBeDisabled();
+        expect(screen.getByRole('status').textContent).toBe('The badge can be at most 40×40 pixels.');
+        expect(screen.getByRole('button', { name: 'Upload' })).toBeDisabled();
 
         await act(async () => fireEvent.change(file, { target: { files: [new File(['x'], 'ADM.gif', { type: 'image/gif' })] } }));
-        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Carica' })));
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Upload' })));
 
-        expect(screen.getByRole('status').textContent).toBe('Esiste già un distintivo con questo codice.');
-        expect((screen.getByLabelText('Codice del distintivo') as HTMLInputElement).value).toBe('ADM');
+        expect(screen.getByRole('status').textContent).toBe('A badge with this code already exists.');
+        expect((screen.getByLabelText('Badge code') as HTMLInputElement).value).toBe('ADM');
     });
 
     it('says so when the server has no badge folder', async () => {
         shared.fetchPage.mockResolvedValue(pageOf({ uploadEnabled: false }));
         await openManager();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Carica nuovo' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Upload new' }));
 
-        expect(screen.getByText('Caricamento non disponibile: sul server la cartella dei distintivi manca o non è scrivibile. Si indica in Impostazioni → Riconfigura hotel.')).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: 'Carica' })).toBeNull();
+        expect(screen.getByText('Uploads are unavailable: the badge folder is missing or not writable on the server. Set it in Settings → Reconfigure hotel.')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Upload' })).toBeNull();
     });
 });

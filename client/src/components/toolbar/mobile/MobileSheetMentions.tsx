@@ -8,9 +8,9 @@ import { MentionRowView } from '../../mentions/MentionRowView';
 import { mobileSheetText } from './mobileSheetItems';
 
 const GROUPS: ReadonlyArray<{ key: MentionDateGroup; label: string; fallback: string }> = [
-    { key: 'today', label: 'mentions.group.today', fallback: 'Oggi' },
-    { key: 'yesterday', label: 'mentions.group.yesterday', fallback: 'Ieri' },
-    { key: 'older', label: 'mentions.group.older', fallback: 'Prima' }
+    { key: 'today', label: 'mentions.group.today', fallback: 'Today' },
+    { key: 'yesterday', label: 'mentions.group.yesterday', fallback: 'Yesterday' },
+    { key: 'older', label: 'mentions.group.older', fallback: 'Older' }
 ];
 
 /* The mentions window inline, grouped by day; opening or following one closes the sheet. */
@@ -45,10 +45,10 @@ export const MobileSheetMentions: FC<{ onAction: () => void }> = ({ onAction }) 
         <div className="mobile-sheet__mentions">
             {unreadCount > 0 && (
                 <button type="button" className="mobile-sheet__friend-go mobile-sheet__mentions-markall" onClick={onMarkAll}>
-                    {mobileSheetText('mentions.window.markall', 'Segna tutte come lette')}
+                    {mobileSheetText('mentions.window.markall', 'Mark all as read')}
                 </button>
             )}
-            {!groups.length && <p className="mobile-sheet__empty">{mobileSheetText('mentions.window.empty', 'Nessuna menzione')}</p>}
+            {!groups.length && <p className="mobile-sheet__empty">{mobileSheetText('mentions.window.empty', 'No mentions')}</p>}
             {groups.map((group) => (
                 <section key={group.key} className="mobile-sheet__section">
                     <h4 className="mobile-sheet__section-title">{mobileSheetText(group.label, group.fallback)}</h4>

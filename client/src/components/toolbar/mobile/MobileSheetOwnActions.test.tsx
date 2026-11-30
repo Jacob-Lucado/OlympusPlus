@@ -80,9 +80,9 @@ describe('own avatar actions in the mobile sheet', () => {
         expect(discs()).toHaveLength(18);
         expect(rows()).toEqual([]);
         // The sign artwork is an SVG <image>: bare in HTML it would draw nothing.
-        expect(button('Cuore').querySelector('svg image')).toHaveAttribute('width', '15');
+        expect(button('Heart').querySelector('svg image')).toHaveAttribute('width', '15');
 
-        fireEvent.click(button('Cuore'));
+        fireEvent.click(button('Heart'));
 
         expect(mocks.sendSignMessage).toHaveBeenCalledWith(11);
         expect(onClose).toHaveBeenCalled();

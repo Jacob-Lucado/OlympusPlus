@@ -23,9 +23,9 @@ import { LayoutAvatarImageView, LayoutBadgeImageView, NitroCardContentView, Nitr
 import { useMessageEvent, useNotification } from '../../../hooks';
 
 const MEMBER_FILTERS: { level: number; key: string; fallback: string; titleKey: string }[] = [
-    { level: 0, key: 'group.members.tab.all', fallback: 'Tutti', titleKey: 'group.members.search.all' },
+    { level: 0, key: 'group.members.tab.all', fallback: 'All', titleKey: 'group.members.search.all' },
     { level: 1, key: 'group.members.tab.admins', fallback: 'Admin', titleKey: 'group.members.search.admins' },
-    { level: 2, key: 'group.members.tab.pending', fallback: 'Richieste', titleKey: 'group.members.search.pending' }
+    { level: 2, key: 'group.members.tab.pending', fallback: 'Requests', titleKey: 'group.members.search.pending' }
 ];
 
 const text = (key: string, fallback: string, parameters: string[] = [], replacements: string[] = []) => {
@@ -235,7 +235,7 @@ export const GroupMembersView: FC<{}> = (props) => {
                             <div className="nitro-group-members__row-body">
                                 <button type="button" className="nitro-group-members__name" onClick={() => GetUserProfile(member.id)}>{member.name}</button>
                                 <span className="nitro-group-members__since">
-                                    {member.rank === GroupRank.REQUESTED ? text('group.members.pending', 'Richiesta in attesa') : LocalizeText('group.members.since', ['date'], [member.joinedAt])}
+                                    {member.rank === GroupRank.REQUESTED ? text('group.members.pending', 'Request pending') : LocalizeText('group.members.since', ['date'], [member.joinedAt])}
                                 </span>
                             </div>
                             <div className="nitro-group-members__actions">

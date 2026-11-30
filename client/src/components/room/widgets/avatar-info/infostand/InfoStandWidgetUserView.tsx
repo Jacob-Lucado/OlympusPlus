@@ -313,7 +313,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                                 </div>
                             )}
                             <button type="button" className="nitro-infostand__groups-link" onClick={handleProfileClick}>
-                                <span className="nitro-infostand__groups-title">{infostandText('infostand.groups.all', 'Tutti i gruppi')}</span>
+                                <span className="nitro-infostand__groups-title">{infostandText('infostand.groups.all', 'All groups')}</span>
                                 <FaChevronRight className="nitro-infostand__groups-chevron" />
                             </button>
                         </div>

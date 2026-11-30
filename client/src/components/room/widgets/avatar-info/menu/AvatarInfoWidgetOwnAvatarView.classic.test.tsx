@@ -147,7 +147,7 @@ describe('own-avatar bezel menu', () => {
             'widget.memenu.myclothes',
             'widget.memenu.effects',
             'Handitem',
-            'Altro'
+            'Other'
         ]);
         expect(labels[Math.floor(labels.length / 2)]).toBe('widget.memenu.myclothes');
         expect(segment('infostand.link.expressions').querySelector('.bezel-seg__mark')).not.toBeNull();
@@ -167,7 +167,7 @@ describe('own-avatar bezel menu', () => {
             'widget.memenu.myclothes',
             'widget.memenu.effects',
             'Handitem',
-            'Altro'
+            'Other'
         ]);
         expect(segment('widget.memenu.dance').querySelector('.bezel-seg__mark')).toBeNull();
 
@@ -241,7 +241,7 @@ describe('own-avatar bezel menu', () => {
         const setIsDecorating = vi.fn();
 
         render(<AvatarInfoWidgetOwnAvatarView avatarInfo={avatarInfo} isDancing={false} setIsDecorating={setIsDecorating} onClose={onClose} />);
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
 
         expect(segmentLabels()).toEqual([
             'generic.back',
@@ -267,7 +267,7 @@ describe('own-avatar bezel menu', () => {
         mocks.hasClub = false;
 
         renderMenu();
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
 
         expect(segmentLabels()).toEqual(['generic.back', 'Custom nickname', 'Badge leaderboard', 'Badge creator', 'Forums', 'infostand.button.wired_inspect']);
     });
@@ -276,7 +276,7 @@ describe('own-avatar bezel menu', () => {
         const onClose = vi.fn();
 
         renderMenu(onClose);
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
         fireEvent.click(segment('Badge creator'));
         expect(mocks.createLinkEvent).toHaveBeenLastCalledWith('badge-creator/show');
 
@@ -288,20 +288,20 @@ describe('own-avatar bezel menu', () => {
     it('offers the guide tool only to who holds the perk on a hotel with guides on, and never overfills the ring', () => {
         mocks.canUseGuideTool = true;
         renderMenu();
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
         expect(segment('guide.help.guide.tool.title')).toBeNull();
         cleanup();
 
         mocks.canUseGuideTool = false;
         mocks.config.set('guides.enabled', true);
         renderMenu();
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
         expect(segment('guide.help.guide.tool.title')).toBeNull();
         cleanup();
 
         mocks.canUseGuideTool = true;
         renderMenu();
-        fireEvent.click(segment('Altro'));
+        fireEvent.click(segment('Other'));
 
         /* Back plus seven is what a page of signs already puts on the band. */
         expect(segmentLabels()).toHaveLength(SIGNS_PER_PAGE + 2);
@@ -318,33 +318,33 @@ describe('own-avatar bezel menu', () => {
         expect(SIGN_PAGES).toBe(3);
         expect(document.querySelector('[data-tall-avatar-offset]')).toHaveAttribute('data-tall-avatar-offset', String(BEZEL_DROP));
         expect(document.querySelector('.bezel-crown')).toHaveTextContent('infostand.show.signs');
-        expect(segmentLabels()).toEqual(['generic.back', '1', '2', '3', '4', '5', '6', 'Altri segnali 1/3']);
+        expect(segmentLabels()).toEqual(['generic.back', '1', '2', '3', '4', '5', '6', 'More signs 1/3']);
         expect(document.querySelectorAll('.bezel-seg')).toHaveLength(SIGNS_PER_PAGE + 2);
-        expect(document.querySelector('.bezel-seg[data-item="signs_next"]')).toBe(segment('Altri segnali 1/3'));
+        expect(document.querySelector('.bezel-seg[data-item="signs_next"]')).toBe(segment('More signs 1/3'));
 
-        fireEvent.click(segment('Altri segnali 1/3'));
+        fireEvent.click(segment('More signs 1/3'));
         expect(onClose).not.toHaveBeenCalled();
-        expect(segmentLabels()).toEqual(['generic.back', '7', '8', '9', '10', 'Cuore', 'Teschio', 'Altri segnali 2/3']);
-        expect(segment('Cuore').querySelector('image')).toHaveAttribute('width', '15');
+        expect(segmentLabels()).toEqual(['generic.back', '7', '8', '9', '10', 'Heart', 'Skull', 'More signs 2/3']);
+        expect(segment('Heart').querySelector('image')).toHaveAttribute('width', '15');
 
-        fireEvent.click(segment('Altri segnali 2/3'));
+        fireEvent.click(segment('More signs 2/3'));
         expect(segmentLabels()).toEqual([
             'generic.back',
             '0',
-            'Esclamativo',
-            'Sorriso',
-            'Pallone',
-            'Cartellino giallo',
-            'Cartellino rosso',
-            'Altri segnali 3/3'
+            'Exclamation',
+            'Smile',
+            'Ball',
+            'Yellow card',
+            'Red card',
+            'More signs 3/3'
         ]);
-        expect(segment('Sorriso').querySelector('mask image')).not.toBeNull();
-        expect(segment('Sorriso').querySelector('rect')).toHaveAttribute('fill', 'currentColor');
+        expect(segment('Smile').querySelector('mask image')).not.toBeNull();
+        expect(segment('Smile').querySelector('rect')).toHaveAttribute('fill', 'currentColor');
 
-        fireEvent.click(segment('Altri segnali 3/3'));
+        fireEvent.click(segment('More signs 3/3'));
         expect(segmentLabels()[1]).toBe('1');
 
-        fireEvent.click(segment('Altri segnali 1/3'));
+        fireEvent.click(segment('More signs 1/3'));
         fireEvent.click(segment('7'));
         expect(mocks.sendSignMessage).toHaveBeenCalledWith(7);
         expect(onClose).toHaveBeenCalledTimes(1);
@@ -355,7 +355,7 @@ describe('own-avatar bezel menu', () => {
 
         renderMenu(onClose);
         fireEvent.click(segment('infostand.show.signs'));
-        fireEvent.click(segment('Altri segnali 1/3'));
+        fireEvent.click(segment('More signs 1/3'));
         fireEvent.click(segment('generic.back'));
         fireEvent.click(segment('infostand.show.signs'));
         expect(segmentLabels()[1]).toBe('1');

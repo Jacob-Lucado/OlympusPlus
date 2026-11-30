@@ -15,13 +15,13 @@ export const UserOtherPreferencesView: FC<{}> = () => {
     const [wiredWhisperDisabled, setWiredWhisperDisabled] = useWiredWhisperDisabled();
     const [friendOnlinePreference, setFriendOnlinePreference] = useFriendOnlineNotificationPreference();
 
-    const friendOnlineLabel = localizeWithFallback('memenu.settings.other.friend.online.notification.title', 'Avvisami quando un amico entra');
+    const friendOnlineLabel = localizeWithFallback('memenu.settings.other.friend.online.notification.title', 'Tell me when a friend comes online');
 
     return (
         <>
             <label className="nitro-user-settings__check">
                 <input checked={wiredWhisperDisabled} type="checkbox" onChange={(event) => setWiredWhisperDisabled(event.target.checked)} />
-                <span>{localizeWithFallback('memenu.settings.wired_whisper_read_disable', 'Disattiva i sussurri dei Wired')}</span>
+                <span>{localizeWithFallback('memenu.settings.wired_whisper_read_disable', 'Turn off Wired whispers')}</span>
             </label>
             <label className="nitro-user-settings__field">
                 <span className="nitro-user-settings__label">{friendOnlineLabel}</span>
@@ -31,12 +31,12 @@ export const UserOtherPreferencesView: FC<{}> = () => {
                     onChange={(event) => setFriendOnlinePreference(Number(event.target.value))}
                 >
                     <option value={FRIEND_ONLINE_NOTIFY_EVERYONE}>
-                        {localizeWithFallback('memenu.settings.other.friend.online.notification.0', 'Tutti gli amici')}
+                        {localizeWithFallback('memenu.settings.other.friend.online.notification.0', 'All friends')}
                     </option>
                     <option value={FRIEND_ONLINE_NOTIFY_RELATIONSHIPS}>
-                        {localizeWithFallback('memenu.settings.other.friend.online.notification.1', 'Solo gli amici con una relazione')}
+                        {localizeWithFallback('memenu.settings.other.friend.online.notification.1', 'Only friends with a relationship')}
                     </option>
-                    <option value={FRIEND_ONLINE_NOTIFY_NOBODY}>{localizeWithFallback('memenu.settings.other.friend.online.notification.2', 'Nessuno')}</option>
+                    <option value={FRIEND_ONLINE_NOTIFY_NOBODY}>{localizeWithFallback('memenu.settings.other.friend.online.notification.2', 'None')}</option>
                 </select>
             </label>
         </>

@@ -64,7 +64,7 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
             .catch((reason) => {
                 if (controller.signal.aborted) return;
 
-                setError(localizeWithFallback('chat.attachments.gif.error', 'Impossibile caricare le GIF, riprova.'));
+                setError(localizeWithFallback('chat.attachments.gif.error', 'Could not load GIFs. Try again.'));
                 console.warn('Klipy request failed', reason);
             })
             .finally(() => {
@@ -94,10 +94,10 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
     const visible = tab === 'popular' ? gifs : favourites;
     const title =
         debouncedQuery && tab === 'popular'
-            ? localizeWithFallback('chat.attachments.gif.results', 'Risultati')
+            ? localizeWithFallback('chat.attachments.gif.results', 'Results')
             : tab === 'popular'
-              ? localizeWithFallback('chat.attachments.gif.popular', 'Popolari')
-              : localizeWithFallback('chat.attachments.gif.favourites', 'Preferite');
+              ? localizeWithFallback('chat.attachments.gif.popular', 'Popular')
+              : localizeWithFallback('chat.attachments.gif.favourites', 'Favorites');
 
     return (
         <NitroCardView className="nitro-gif-picker min-w-0 w-[380px]" isResizable={false} uniqueKey="chat-gif-picker">
@@ -112,7 +112,7 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
                     </div>
                     <div className="nitro-gif-picker__brand-copy">
                         <span className="nitro-gif-picker__brand-title">{title}</span>
-                        <span className="nitro-gif-picker__brand-subtitle">{localizeWithFallback('chat.attachments.gif.title', 'Invia una GIF')}</span>
+                        <span className="nitro-gif-picker__brand-subtitle">{localizeWithFallback('chat.attachments.gif.title', 'Send a GIF')}</span>
                     </div>
                 </div>
             </NitroCardHeaderView>
@@ -124,7 +124,7 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
                     className={`nitro-gif-picker__tab${tab === 'popular' ? ' is-active' : ''}`}
                     onClick={() => setTab('popular')}
                 >
-                    {localizeWithFallback('chat.attachments.gif.popular', 'Popolari')}
+                    {localizeWithFallback('chat.attachments.gif.popular', 'Popular')}
                 </button>
                 <button
                     type="button"
@@ -133,7 +133,7 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
                     className={`nitro-gif-picker__tab${tab === 'favourites' ? ' is-active' : ''}`}
                     onClick={() => setTab('favourites')}
                 >
-                    {localizeWithFallback('chat.attachments.gif.favourites', 'Preferite')}
+                    {localizeWithFallback('chat.attachments.gif.favourites', 'Favorites')}
                     {favourites.length > 0 && <span className="nitro-gif-picker__tab-count">{favourites.length}</span>}
                 </button>
             </div>
@@ -154,7 +154,7 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
                     <input
                         type="text"
                         className="nitro-gif-picker__search-input"
-                        placeholder={localizeWithFallback('chat.attachments.gif.search', 'Cerca una GIF…')}
+                        placeholder={localizeWithFallback('chat.attachments.gif.search', 'Search for a GIF…')}
                         value={query}
                         maxLength={60}
                         onChange={(event) => setQuery(event.target.value)}
@@ -163,7 +163,7 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
                         <button
                             type="button"
                             className="nitro-gif-picker__search-clear"
-                            aria-label={localizeWithFallback('generic.clear', 'Cancella')}
+                            aria-label={localizeWithFallback('generic.clear', 'Clear')}
                             onClick={() => setQuery('')}
                         >
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
@@ -189,7 +189,7 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
                                     <button
                                         type="button"
                                         className={`nitro-gif-picker__star${isFavourite(gif) ? ' is-active' : ''}`}
-                                        aria-label={localizeWithFallback('chat.attachments.gif.favourite', 'Preferita')}
+                                        aria-label={localizeWithFallback('chat.attachments.gif.favourite', 'Favorite')}
                                         aria-pressed={isFavourite(gif)}
                                         onClick={() => toggleFavourite(gif)}
                                     >
@@ -211,14 +211,14 @@ export const ChatGifPickerView: FC<ChatGifPickerViewProps> = ({ onClose, onSelec
                     {!loading && visible.length === 0 && !error && (
                         <p className="nitro-gif-picker__empty">
                             {tab === 'favourites'
-                                ? localizeWithFallback('chat.attachments.gif.favourites.empty', 'Nessuna GIF preferita: usa la stella su una GIF.')
+                                ? localizeWithFallback('chat.attachments.gif.favourites.empty', 'No favorite GIFs: tap the star on a GIF.')
                                 : debouncedQuery
-                                  ? localizeWithFallback('chat.attachments.gif.noresults', 'Nessuna GIF trovata.')
-                                  : localizeWithFallback('chat.attachments.gif.empty', 'Nessuna GIF disponibile.')}
+                                  ? localizeWithFallback('chat.attachments.gif.noresults', 'No GIFs found.')
+                                  : localizeWithFallback('chat.attachments.gif.empty', 'No GIFs available.')}
                         </p>
                     )}
                     {error && <p className="nitro-gif-picker__empty">{error}</p>}
-                    {loading && <p className="nitro-gif-picker__loading">{localizeWithFallback('generic.loading', 'Caricamento…')}</p>}
+                    {loading && <p className="nitro-gif-picker__loading">{localizeWithFallback('generic.loading', 'Loading…')}</p>}
                 </div>
             </NitroCardContentView>
             <div className="nitro-gif-picker__footer">

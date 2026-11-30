@@ -1,22 +1,22 @@
-import { GetRoomEngine, NitroTexture } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { FaCamera, FaTimes } from 'react-icons/fa';
-import { blitRoomCanvasToViewfinder, getViewfinderRoomFrame, LocalizeText, PlaySound, SoundNames } from '../../api';
+import { blitRoomCanvasToViewfinder, CameraViewport, getTrustedCameraViewport, getViewfinderRoomFrame, LocalizeText, PlaySound, SoundNames } from '../../api';
 import { DraggableWindow } from '../draggable-window';
 
 interface LayoutMiniCameraViewProps {
     roomId: number;
-    textureReceiver: (texture: NitroTexture) => Promise<void>;
+    viewportReceiver: (viewport: CameraViewport) => Promise<void>;
     onClose: () => void;
     isSaving?: boolean;
+    onCaptureError?: () => void;
 }
 
-/* AIR framed a 110px shot; the flat room info shows the thumbnail at 220px,
-   so the viewfinder frames 220px of room and the saved picture is 1:1 with it. */
-export const ROOM_THUMBNAIL_SIZE = 220;
+/* The game server draws a 110px room thumbnail; the viewfinder frames those
+   110px and the stylesheet shows them at 2x, the size the room info shows the picture. */
+export const ROOM_THUMBNAIL_SIZE = 110;
 
 export const LayoutMiniCameraView: FC<LayoutMiniCameraViewProps> = (props) => {
-    const { roomId = -1, textureReceiver = null, onClose = null, isSaving = false } = props;
+    const { viewportReceiver = null, onClose = null, isSaving = false, onCaptureError = null } = props;
     const elementRef = useRef<HTMLCanvasElement>(null);
     const [isCapturing, setIsCapturing] = useState(false);
 
@@ -41,13 +41,18 @@ export const LayoutMiniCameraView: FC<LayoutMiniCameraViewProps> = (props) => {
 
         const frame = getViewfinderRoomFrame(elementRef.current, ROOM_THUMBNAIL_SIZE, ROOM_THUMBNAIL_SIZE);
 
-        if (!frame) return;
+        if (!frame) {
+            onCaptureError?.();
+            return;
+        }
 
         setIsCapturing(true);
         PlaySound(SoundNames.CAMERA_SHUTTER);
 
         try {
-            await textureReceiver(GetRoomEngine().createTextureFromRoom(roomId, 1, frame));
+            await viewportReceiver(getTrustedCameraViewport(frame));
+        } catch {
+            onCaptureError?.();
         } finally {
             setIsCapturing(false);
         }

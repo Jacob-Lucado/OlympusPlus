@@ -105,7 +105,7 @@ describe('flat user infostand', () => {
         expect(view).toContain('className={`nitro-infostand nitro-infostand--user');
         expect(view).toContain("GetConfigurationValue<number>('user.badges.max.slots', 8)");
         expect(view).toContain('{badgeSlots.map((slotIndex) => (');
-        expect(view).toContain("infostandText('infostand.groups.all', 'Tutti i gruppi')");
+        expect(view).toContain("infostandText('infostand.groups.all', 'All groups')");
         expect(view).toContain('badgeCode={groupBadgeId}');
         expect(view).toContain('useGroupBadge(avatarInfo?.groupId ?? -1)');
         expect(rule('.nitro-infostand--user .nitro-infostand__groups-badge')).toContain('background: transparent');

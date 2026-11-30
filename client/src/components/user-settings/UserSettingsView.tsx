@@ -396,10 +396,10 @@ export const UserSettingsView: FC<{}> = () => {
                         </div>
                         <div className="nitro-user-settings__section">
                             <span className="nitro-user-settings__section-title">
-                                {localizeWithFallback('privacy.settings.profile.title', 'Pagina del profilo')}
+                                {localizeWithFallback('privacy.settings.profile.title', 'Profile page')}
                             </span>
                             <p className="nitro-user-settings__note">
-                                {localizeWithFallback('settings.privacy.profile_page_description', 'Chi può vedere la mia pagina di profilo')}
+                                {localizeWithFallback('settings.privacy.profile_page_description', 'Who can see my profile page')}
                             </p>
                             <CheckRow
                                 checked={userSettings.profileVisible}
@@ -407,7 +407,7 @@ export const UserSettingsView: FC<{}> = () => {
                                 type="radio"
                                 onChange={() => processAction('profile_visible', true)}
                             >
-                                {localizeWithFallback('settings.privacy.everyone', 'Tutti')}
+                                {localizeWithFallback('settings.privacy.everyone', 'All')}
                             </CheckRow>
                             <CheckRow
                                 checked={!userSettings.profileVisible}
@@ -415,7 +415,7 @@ export const UserSettingsView: FC<{}> = () => {
                                 type="radio"
                                 onChange={() => processAction('profile_visible', false)}
                             >
-                                {localizeWithFallback('settings.privacy.noone', 'Nessuno')}
+                                {localizeWithFallback('settings.privacy.noone', 'None')}
                             </CheckRow>
                         </div>
                     </>
@@ -436,7 +436,7 @@ export const UserSettingsView: FC<{}> = () => {
                 </button>
                 {GetConfigurationValue<boolean>('user.custom.filter.enabled', true) && (
                     <button className="nitro-user-settings__pill" type="button" onClick={() => openLink('word-filter/toggle')}>
-                        {localizeWithFallback('word_filter.settings.title', 'Filtro parole')}
+                        {localizeWithFallback('word_filter.settings.title', 'Word filter')}
                     </button>
                 )}
                 {canReopenSetup && (

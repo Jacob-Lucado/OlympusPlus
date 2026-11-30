@@ -29,7 +29,7 @@ describe('FriendsRemoveConfirmationView', () => {
         expect(container).toHaveTextContent('Account di prova');
         expect(container.querySelector('.nitro-friends-remove-confirmation-text')).toBeNull();
 
-        fireEvent.click(getByText('Rimuovi'));
+        fireEvent.click(getByText('Remove'));
 
         expect(removeSelectedFriends).toHaveBeenCalledTimes(1);
     });

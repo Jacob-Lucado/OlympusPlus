@@ -24,7 +24,7 @@ export const FeaturedBadgeView: FC<FeaturedBadgeViewProps> = ({ badgeCode, isOwn
                 <LayoutBadgeImageView badgeCode={badgeCode} />
             </span>
             <span className="nitro-extended-profile__featured-copy">
-                <span className="nitro-extended-profile__featured-label">{profileText('extendedprofile.featured.badge', 'Distintivo in evidenza')}</span>
+                <span className="nitro-extended-profile__featured-label">{profileText('extendedprofile.featured.badge', 'Featured badge')}</span>
                 <span className="nitro-extended-profile__featured-name">{LocalizeBadgeName(badgeCode)}</span>
             </span>
             {isOwnProfile && <FaChevronRight className="nitro-extended-profile__featured-chevron" />}
@@ -68,7 +68,7 @@ export const BadgesContainerView: FC<BadgesContainerViewProps> = ({ badges, isOw
                             key={index}
                             type="button"
                             className="nitro-extended-profile-badges__tile nitro-extended-profile-badges__tile--empty"
-                            title={profileText('extended.profile.change.badges', 'Cambia Distintivi')}
+                            title={profileText('extended.profile.change.badges', 'Change badges')}
                             onClick={() => CreateLinkEvent('inventory/show/badges')}
                         >
                             <span className="nitro-extended-profile-badges__plus">

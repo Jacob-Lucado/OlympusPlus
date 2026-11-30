@@ -5,16 +5,16 @@ import { getDisconnectReasonKey, getReconnectPresentation, useConnectionState } 
 
 /** Used when the hotel texts lack the `disconnected.*` key. */
 const DISCONNECT_FALLBACKS: Record<string, { title: string; info: string }> = {
-    maintenance: { title: 'Pausa di manutenzione', info: "Stiamo lavorando all'hotel. Torna tra poco." },
-    logged_out: { title: 'Disconnesso', info: 'Sei stato disconnesso.' },
-    just_banned: { title: 'Sei stato bannato', info: "Il tuo account è stato bannato dall'hotel." },
-    still_banned: { title: 'Sei ancora bannato', info: "Il tuo account è ancora bannato dall'hotel." },
-    concurrent_login: { title: 'Accesso da un altro dispositivo', info: "Questa sessione è stata chiusa perché hai effettuato l'accesso altrove." },
-    hotel_closed: { title: "L'hotel è chiuso", info: "L'hotel è chiuso in questo momento. Torna più tardi." },
-    incorrect_password: { title: 'Password errata', info: 'Accedi di nuovo.' },
-    idle: { title: 'Sessione inattiva', info: "Sei stato assente troppo a lungo, quindi l'hotel ha chiuso la tua sessione." },
-    incompatible_client_version: { title: 'Versione non aggiornata', info: "Ricarica la pagina per ottenere l'ultima versione." },
-    generic: { title: 'Disconnesso', info: 'Sei stato disconnesso. Riprova.' }
+    maintenance: { title: 'Maintenance break', info: "We're working on the hotel. Come back soon." },
+    logged_out: { title: 'Disconnected', info: 'You were disconnected.' },
+    just_banned: { title: 'You have been banned', info: "Your account has been banned from the hotel." },
+    still_banned: { title: 'You are still banned', info: "Your account is still banned from the hotel." },
+    concurrent_login: { title: 'Signed in from another device', info: "This session was closed because you signed in somewhere else." },
+    hotel_closed: { title: "The hotel is closed", info: "The hotel is closed right now. Come back later." },
+    incorrect_password: { title: 'Wrong password', info: 'Sign in again.' },
+    idle: { title: 'Session idle', info: "You were away too long, so the hotel closed your session." },
+    incompatible_client_version: { title: 'Out-of-date version', info: "Reload the page to get the latest version." },
+    generic: { title: 'Disconnected', info: 'You were disconnected. Try again.' }
 };
 
 export const ReconnectView: FC<{}> = () => {

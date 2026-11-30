@@ -104,16 +104,16 @@ export const WordFilterSettingsView: FC<{}> = () => {
 
     if (!isVisible) return null;
 
-    const title = localizeWithFallback('word_filter.settings.title', 'Filtro parole');
-    const addLabel = localizeWithFallback('navigator.roomsettings.roomfilter.addword', 'Aggiungi');
-    const removeLabel = localizeWithFallback('navigator.roomsettings.roomfilter.removeword', 'Rimuovi');
+    const title = localizeWithFallback('word_filter.settings.title', 'Word filter');
+    const addLabel = localizeWithFallback('navigator.roomsettings.roomfilter.addword', 'Add');
+    const removeLabel = localizeWithFallback('navigator.roomsettings.roomfilter.removeword', 'Remove');
 
     return (
         <NitroCardView className="nitro-user-settings nitro-word-filter min-w-0 w-[300px]" isResizable={false} uniqueKey="word-filter-settings">
             <NitroCardHeaderView headerText={title} onCloseClick={close} />
             <NitroCardContentView className="nitro-user-settings__content" overflow="hidden">
                 <p className="nitro-user-settings__note">
-                    {localizeWithFallback('word_filter.settings.info', 'Le parole in questa lista vengono sostituite con «bobba» nella chat che leggi tu.')}
+                    {localizeWithFallback('word_filter.settings.info', 'Words in this list are replaced with "bobba" in the chat you read.')}
                 </p>
                 <div className="nitro-word-filter__add-row">
                     <input
@@ -131,7 +131,7 @@ export const WordFilterSettingsView: FC<{}> = () => {
                 </div>
                 <ul aria-label={title} className="nitro-word-filter__list" role="listbox">
                     {words.length === 0 && (
-                        <li className="nitro-word-filter__empty">{localizeWithFallback('word_filter.settings.empty', 'Nessuna parola filtrata.')}</li>
+                        <li className="nitro-word-filter__empty">{localizeWithFallback('word_filter.settings.empty', 'No filtered words.')}</li>
                     )}
                     {words.map((word) => (
                         <li

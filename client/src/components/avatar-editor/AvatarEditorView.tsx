@@ -290,24 +290,24 @@ export const AvatarEditorView: FC<{}> = (props) => {
                                 <span className="nitro-avatar-editor__action-icon">
                                     <FaRedo />
                                 </span>
-                                <span>{AvatarEditorText('generic.cancel', 'Annulla')}</span>
+                                <span>{AvatarEditorText('generic.cancel', 'Cancel')}</span>
                             </button>
                             <button type="button" className="nitro-avatar-editor__action is-danger" onClick={() => processAction(AvatarEditorAction.ACTION_CLEAR)}>
                                 <span className="nitro-avatar-editor__action-icon">
                                     <FaTrash />
                                 </span>
-                                <span>{AvatarEditorText('generic.remove', 'Rimuovi')}</span>
+                                <span>{AvatarEditorText('generic.remove', 'Remove')}</span>
                             </button>
                             <button type="button" className="nitro-avatar-editor__action is-primary" onClick={() => processAction(AvatarEditorAction.ACTION_RANDOMIZE)}>
                                 <span className="nitro-avatar-editor__action-icon">
                                     <FaDice />
                                 </span>
-                                <span>{AvatarEditorText('avatareditor.random', 'Casuale')}</span>
+                                <span>{AvatarEditorText('avatareditor.random', 'Random')}</span>
                             </button>
                         </div>
                     )}
                     <button type="button" className="nitro-avatar-editor__save" onClick={() => processAction(AvatarEditorAction.ACTION_SAVE)}>
-                        {AvatarEditorText('avatareditor.wardrobe.save', 'Salva')}
+                        {AvatarEditorText('avatareditor.wardrobe.save', 'Save')}
                     </button>
                 </aside>
             </NitroCardContentView>

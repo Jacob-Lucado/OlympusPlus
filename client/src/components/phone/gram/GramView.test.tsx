@@ -73,23 +73,23 @@ describe('GramView', () => {
 
         const [photo, text] = Array.from(document.querySelectorAll('.nitro-gram__post'));
         expect(photo.querySelector('.nitro-gram__photo img')).toHaveAttribute('src', 'https://img/2.png');
-        expect(photo.querySelector('.nitro-gram__likes')).toHaveTextContent('3 mi piace');
+        expect(photo.querySelector('.nitro-gram__likes')).toHaveTextContent('3 likes');
         expect(photo.querySelectorAll('.nitro-gram__actions .nitro-gram__action')).toHaveLength(2);
-        expect(photo.querySelector('.nitro-gram__link')).toHaveTextContent('Vedi tutti i 2 commenti');
+        expect(photo.querySelector('.nitro-gram__link')).toHaveTextContent('See all 2 comments');
         expect(text.classList.contains('nitro-gram__post--text')).toBe(true);
         expect(text.querySelector('.nitro-gram__text')).toHaveTextContent('solo testo');
-        expect(text.querySelector('.nitro-gram__link')).toHaveTextContent('Aggiungi un commento...');
+        expect(text.querySelector('.nitro-gram__link')).toHaveTextContent('Add a comment...');
         const stories = Array.from(document.querySelectorAll('.nitro-gram__story'));
         expect(stories).toHaveLength(2);
         expect(stories[0]).toHaveClass('nitro-gram__story--me');
         expect(stories[0].querySelector('.nitro-gram__story-add')).not.toBeNull();
-        expect(stories[0].querySelector('.nitro-gram__story-name')).toHaveTextContent('La tua storia');
+        expect(stories[0].querySelector('.nitro-gram__story-name')).toHaveTextContent('Your story');
         expect(stories[1].querySelector('.nitro-gram__story-name')).toHaveTextContent('Gamma');
         expect(document.querySelector('.nitro-gram__header .nitro-gram__logo')).toHaveTextContent('gram');
-        expect(screen.getAllByTitle('Nuovo post')).toHaveLength(1);
+        expect(screen.getAllByTitle('New post')).toHaveLength(1);
         expect(document.querySelectorAll('.nitro-gram__bottom .nitro-camera-phone__round')).toHaveLength(1);
 
-        fireEvent.click(screen.getByTitle('Messaggi'));
+        fireEvent.click(screen.getByTitle('Messages'));
         expect(getPearPhoneApp()).toBe('messenger');
     });
 
@@ -109,7 +109,7 @@ describe('GramView', () => {
         expect(document.querySelector<HTMLElement>('.nitro-gram__feed').hidden).toBe(true);
         expect(document.querySelectorAll('.nitro-gram__feed .nitro-gram__post')).toHaveLength(2);
 
-        fireEvent.click(screen.getByTitle('Indietro'));
+        fireEvent.click(screen.getByTitle('Back'));
         expect(document.querySelector<HTMLElement>('.nitro-gram__feed').hidden).toBe(false);
         expect(document.querySelector('.nitro-gram__detail')).toBeNull();
     });
@@ -124,18 +124,18 @@ describe('GramView', () => {
         await waitFor(() => expect(document.querySelectorAll('.nitro-gram__post')).toHaveLength(2));
         expect(fetchGramFeed).toHaveBeenLastCalledWith(0, -1);
         expect(tabButton('Home')).toHaveClass('nitro-gram__tab--active');
-        expect(screen.queryByTitle('Aggiorna')).toBeNull();
+        expect(screen.queryByTitle('Refresh')).toBeNull();
 
         vi.mocked(fetchGramFeed).mockResolvedValue({ page: 0, userId: -2, hasMore: false, posts: [ post(2), post(1, { userId: 5, username: 'Beta' }) ] });
-        fireEvent.click(screen.getByTitle('Cerca'));
+        fireEvent.click(screen.getByTitle('Search'));
 
         await waitFor(() => expect(document.querySelectorAll('.nitro-gram__explore .nitro-gram__thumb')).toHaveLength(2));
         expect(fetchGramFeed).toHaveBeenLastCalledWith(0, -2);
-        expect(screen.getByTitle('Cerca')).toHaveClass('nitro-gram__tab--active');
-        expect(screen.getByPlaceholderText('Cerca utenti')).not.toBeNull();
+        expect(screen.getByTitle('Search')).toHaveClass('nitro-gram__tab--active');
+        expect(screen.getByPlaceholderText('Search users')).not.toBeNull();
 
         vi.mocked(fetchGramFeed).mockResolvedValue({ page: 0, userId: 1, hasMore: false, posts: [ post(2) ] });
-        fireEvent.click(screen.getByTitle('Il mio profilo'));
+        fireEvent.click(screen.getByTitle('My profile'));
 
         await waitFor(() => expect(document.querySelectorAll('.nitro-gram__profile .nitro-gram__thumb')).toHaveLength(1));
         expect(fetchGramFeed).toHaveBeenLastCalledWith(0, 1);
@@ -143,9 +143,9 @@ describe('GramView', () => {
         await waitFor(() => expect(document.querySelector('.nitro-gram__profile-motto')).toHaveTextContent('ciao hotel'));
         expect(document.querySelector('.nitro-gram__heading')).toHaveClass('nitro-gram__logo');
         expect(document.querySelector('.nitro-gram__heading')).not.toHaveTextContent('Ares');
-        expect(document.querySelector('.nitro-gram__profile-stats')).toHaveTextContent('1 post12 follower7 seguiti');
+        expect(document.querySelector('.nitro-gram__profile-stats')).toHaveTextContent('1 post12 follower7 following');
         expect(document.querySelector('.nitro-gram__follow')).toBeNull();
-        expect(screen.getByTitle('Il mio profilo')).toHaveClass('nitro-gram__tab--active');
+        expect(screen.getByTitle('My profile')).toHaveClass('nitro-gram__tab--active');
         expect(document.querySelector<HTMLElement>('.nitro-gram__feed').hidden).toBe(true);
 
         fireEvent.click(tabButton('Home'));
@@ -163,7 +163,7 @@ describe('GramView', () => {
         await waitFor(() => expect(document.querySelectorAll('.nitro-gram__post')).toHaveLength(2));
 
         vi.mocked(fetchGramFeed).mockResolvedValue({ page: 0, userId: 1, hasMore: false, posts: [ post(2) ] });
-        fireEvent.click(screen.getByTitle('Il mio profilo'));
+        fireEvent.click(screen.getByTitle('My profile'));
         await waitFor(() => expect(document.querySelectorAll('.nitro-gram__thumb')).toHaveLength(1));
 
         fireEvent.click(document.querySelector('.nitro-gram__thumb'));
@@ -171,13 +171,13 @@ describe('GramView', () => {
         expect(document.querySelector('.nitro-gram__detail')).toBeNull();
         expect(document.querySelector('.nitro-gram__heading')).toHaveTextContent('Post');
 
-        fireEvent.click(document.querySelector('.nitro-gram__single [title="Commenti"]'));
+        fireEvent.click(document.querySelector('.nitro-gram__single [title="Comments"]'));
         await waitFor(() => expect(document.querySelector('.nitro-gram__detail')).not.toBeNull());
         expect(fetchGramComments).toHaveBeenCalledWith(2);
 
-        fireEvent.click(screen.getByTitle('Indietro'));
+        fireEvent.click(screen.getByTitle('Back'));
         expect(document.querySelector('.nitro-gram__single')).not.toBeNull();
-        fireEvent.click(screen.getByTitle('Indietro'));
+        fireEvent.click(screen.getByTitle('Back'));
         expect(document.querySelector('.nitro-gram__profile')).not.toBeNull();
     });
 
@@ -231,15 +231,15 @@ describe('GramView', () => {
 
         fireEvent.click(document.querySelectorAll('.nitro-gram__author')[1]);
         await waitFor(() => expect(document.querySelector('.nitro-gram__profile-actions')).not.toBeNull());
-        expect(screen.getByRole('button', { name: 'Segui' })).not.toBeNull();
+        expect(screen.getByRole('button', { name: 'Follow' })).not.toBeNull();
 
         getFriend.mockReturnValue({ id: 5 });
-        fireEvent.click(screen.getByRole('button', { name: 'Messaggio' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Message' }));
         expect(CreateLinkEvent).toHaveBeenCalledWith('friends-messenger/5');
         expect(getPearPhoneApp()).toBe('gram');
 
         getFriend.mockReturnValue(undefined);
-        fireEvent.click(screen.getByRole('button', { name: 'Messaggio' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Message' }));
         expect(CreateLinkEvent).toHaveBeenCalledTimes(1);
         expect(getPearPhoneApp()).toBe('messenger');
     });
@@ -251,12 +251,12 @@ describe('GramView', () => {
         act(() => openPearPhoneApp('gram'));
         await waitFor(() => expect(document.querySelectorAll('.nitro-gram__post')).toHaveLength(2));
 
-        fireEvent.click(screen.getByTitle('Nuovo post'));
+        fireEvent.click(screen.getByTitle('New post'));
         expect(document.querySelectorAll('.nitro-gram__choice')).toHaveLength(2);
-        expect(screen.queryByTitle('Nuovo post')).toBeNull();
+        expect(screen.queryByTitle('New post')).toBeNull();
 
         fireEvent.click(document.querySelectorAll('.nitro-gram__choice')[1]);
-        const box = screen.getByPlaceholderText('Cosa succede in hotel?');
+        const box = screen.getByPlaceholderText('What\'s happening in the hotel?');
         expect(document.querySelector('.nitro-gram__publish')).toBeDisabled();
 
         fireEvent.change(box, { target: { value: 'ciao hotel' } });
@@ -265,6 +265,6 @@ describe('GramView', () => {
         await waitFor(() => expect(document.querySelectorAll('.nitro-gram__post')).toHaveLength(1));
         expect(publishGramText).toHaveBeenCalledWith('ciao hotel');
         expect(document.querySelector('.nitro-gram__text')).toHaveTextContent('ciao hotel');
-        expect(screen.queryByTitle('Nuovo post')).not.toBeNull();
+        expect(screen.queryByTitle('New post')).not.toBeNull();
     });
 });

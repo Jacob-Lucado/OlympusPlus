@@ -9,7 +9,7 @@ interface ChatAttachmentBubbleViewProps {
 const GifBubble: FC<{ url: string }> = ({ url }) => {
     const [failed, setFailed] = useState(false);
 
-    if (failed) return <span className="swf-chat-attachment-fallback">{localizeWithFallback('chat.attachments.gif.title', 'Invia una GIF')}</span>;
+    if (failed) return <span className="swf-chat-attachment-fallback">{localizeWithFallback('chat.attachments.gif.title', 'Send a GIF')}</span>;
 
     return (
         <span className="swf-chat-gif">
@@ -112,7 +112,7 @@ const VoiceBubble: FC<{ url: string }> = ({ url }) => {
     };
 
     if (failed)
-        return <span className="swf-chat-attachment-fallback">{localizeWithFallback('chat.attachments.voice.unavailable', 'Vocale non disponibile')}</span>;
+        return <span className="swf-chat-attachment-fallback">{localizeWithFallback('chat.attachments.voice.unavailable', 'Voice messages not available')}</span>;
 
     const progress = duration ? Math.min(100, (position / duration) * 100) : 0;
 
@@ -122,7 +122,7 @@ const VoiceBubble: FC<{ url: string }> = ({ url }) => {
             <button
                 type="button"
                 className={`swf-chat-voice-player-toggle${playing ? ' is-playing' : ''}`}
-                aria-label={playing ? localizeWithFallback('generic.pause', 'Pausa') : localizeWithFallback('generic.play', 'Riproduci')}
+                aria-label={playing ? localizeWithFallback('generic.pause', 'Pause') : localizeWithFallback('generic.play', 'Play')}
                 onClick={toggle}
             >
                 {playing ? (

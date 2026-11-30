@@ -37,18 +37,18 @@ export const ChatInputThemeView: FC = () => {
     const rows: { mode: UiThemeMode; title: string; subtitle: string }[] = [
         {
             mode: 'light',
-            title: localizeWithFallback('chat.theme.light', 'Chiaro'),
-            subtitle: localizeWithFallback('chat.theme.light.subtitle', 'Vetro bianco, il look di base')
+            title: localizeWithFallback('chat.theme.light', 'Light'),
+            subtitle: localizeWithFallback('chat.theme.light.subtitle', 'White glass, the default look')
         },
         {
             mode: 'dark',
-            title: localizeWithFallback('chat.theme.dark', 'Scuro'),
-            subtitle: localizeWithFallback('chat.theme.dark.subtitle', 'Vetro scuro, riposa gli occhi')
+            title: localizeWithFallback('chat.theme.dark', 'Dark'),
+            subtitle: localizeWithFallback('chat.theme.dark.subtitle', 'Dark glass, easy on the eyes')
         },
         {
             mode: 'custom',
-            title: localizeWithFallback('chat.theme.custom', 'Personalizzato'),
-            subtitle: localizeWithFallback('chat.theme.custom.subtitle', 'Tinge tutta l’interfaccia col tuo colore')
+            title: localizeWithFallback('chat.theme.custom', 'Custom'),
+            subtitle: localizeWithFallback('chat.theme.custom.subtitle', 'Tints the whole interface with your color')
         }
     ];
 
@@ -58,8 +58,8 @@ export const ChatInputThemeView: FC = () => {
                 <button
                     type="button"
                     className="swf-chat-attach-trigger swf-chat-theme-trigger cursor-pointer select-none"
-                    aria-label={localizeWithFallback('chat.theme.title', 'Aspetto')}
-                    title={localizeWithFallback('chat.theme.title', 'Aspetto')}
+                    aria-label={localizeWithFallback('chat.theme.title', 'Look')}
+                    title={localizeWithFallback('chat.theme.title', 'Look')}
                     data-theme-mode={theme.mode}
                 >
                     {UI_THEME_MODES.map((mode) => (
@@ -78,7 +78,7 @@ export const ChatInputThemeView: FC = () => {
                     collisionPadding={12}
                     arrowPadding={16}
                 >
-                    <span className="swf-chat-attach-menu-title">{localizeWithFallback('chat.theme.title', 'Aspetto')}</span>
+                    <span className="swf-chat-attach-menu-title">{localizeWithFallback('chat.theme.title', 'Look')}</span>
                     {rows.map(({ mode, title, subtitle }) => (
                         <div key={mode} className={`swf-chat-attach-item swf-chat-theme-row${theme.mode === mode ? ' is-active' : ''}`}>
                             <button type="button" className="swf-chat-theme-choice" aria-pressed={theme.mode === mode} onClick={() => setTheme({ mode })}>
@@ -94,12 +94,12 @@ export const ChatInputThemeView: FC = () => {
                                 <label
                                     className="swf-chat-theme-swatch"
                                     style={{ background: theme.color }}
-                                    title={localizeWithFallback('chat.theme.custom.pick', 'Scegli il colore')}
+                                    title={localizeWithFallback('chat.theme.custom.pick', 'Choose a color')}
                                 >
                                     <input
                                         type="color"
                                         value={theme.color}
-                                        aria-label={localizeWithFallback('chat.theme.custom.pick', 'Scegli il colore')}
+                                        aria-label={localizeWithFallback('chat.theme.custom.pick', 'Choose a color')}
                                         onChange={(event) => {
                                             const color = normalizeHex(event.target.value);
 

@@ -64,7 +64,7 @@ const tier = (level: number, premium: boolean, claimable: boolean) => ({
 const state = {
     active: true,
     seasonId: 1,
-    name: 'Stagione 1',
+    name: 'Season 1',
     description: '',
     endsAt: Math.floor(Date.now() / 1000) + 10 * 86400,
     xp: 900,
@@ -103,7 +103,7 @@ describe('BattlePassView', () => {
         open();
         expect(screen.getByText('Battle Pass')).toBeInTheDocument();
         expect(sentOf(RequestBattlePassComposer)).toHaveLength(1);
-        expect(screen.queryByRole('button', { name: 'Gestisci' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Manage' })).toBeNull();
     });
 
     it('claims with the level and the track, and passes the avatar and the links on', () => {
@@ -113,13 +113,13 @@ describe('BattlePassView', () => {
 
         expect(screen.getByTestId('avatar').getAttribute('data-figure')).toBe('hd-180-1');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Riscatta tutti (2)' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Claim all (2)' }));
         expect(sentOf(ClaimBattlePassTierComposer).map((composer) => (composer as unknown as { args: unknown[] }).args)).toEqual([
             [1, false],
             [1, true]
         ]);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Apri il navigatore' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Open the navigator' }));
         expect(CreateLinkEvent).toHaveBeenCalledWith('navigator/show');
     });
 
@@ -128,7 +128,7 @@ describe('BattlePassView', () => {
         render(<BattlePassView />);
         open();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Gestisci' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Manage' }));
         expect(screen.getByTestId('window-battlepass-editor')).toBeInTheDocument();
         expect(sentOf(RequestBattlePassAdminComposer)).toHaveLength(1);
         expect(screen.queryByTestId('battlepass-editor-season')).toBeNull();

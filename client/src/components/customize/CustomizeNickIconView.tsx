@@ -37,9 +37,9 @@ const ni = (key: string, fallback: string) => localizeWithFallback(`nickicon.${k
 type PrefixSubTab = 'library' | 'custom';
 
 export const CUSTOMIZE_TABS: Array<{ id: CustomizeTab; label: string; subtitle: string }> = [
-    { id: 'icons', label: 'Icona', subtitle: 'Icona accanto al nome' },
-    { id: 'prefix', label: 'Prefisso', subtitle: 'Prefisso davanti al nome' },
-    { id: 'order', label: 'Ordine', subtitle: 'Ordine di icona, prefisso e nome' }
+    { id: 'icons', label: 'Icon', subtitle: 'Icon next to the name' },
+    { id: 'prefix', label: 'Prefix', subtitle: 'Prefix before the name' },
+    { id: 'order', label: 'Order', subtitle: 'Order of icon, prefix and name' }
 ];
 
 /* The emulator answers REQUEST_NICK_ICONS with USER_NICK_ICONS; past this the request is treated as lost. */
@@ -53,12 +53,12 @@ interface ICatalogPrefixItem extends IPrefixItem {
 }
 
 const ORDER_LABELS: Record<string, string> = {
-    'icon-prefix-name': 'Icona / Prefisso / Nome',
-    'prefix-icon-name': 'Prefisso / Icona / Nome',
-    'name-icon-prefix': 'Nome / Icona / Prefisso',
-    'name-prefix-icon': 'Nome / Prefisso / Icona',
-    'icon-name-prefix': 'Icona / Nome / Prefisso',
-    'prefix-name-icon': 'Prefisso / Nome / Icona'
+    'icon-prefix-name': 'Icon / Prefix / Name',
+    'prefix-icon-name': 'Prefix / Icon / Name',
+    'name-icon-prefix': 'Name / Icon / Prefix',
+    'name-prefix-icon': 'Name / Prefix / Icon',
+    'icon-name-prefix': 'Icon / Name / Prefix',
+    'prefix-name-icon': 'Prefix / Name / Icon'
 };
 
 const PRESET_COLORS: string[] = [
@@ -105,7 +105,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
     // The server follows a refusal with a fresh list, so the reason has to outlive that answer.
     useMessageEvent<CustomPrefixPurchaseFailedEvent>(CustomPrefixPurchaseFailedEvent, (event) => {
         setIsLoading(false);
-        setFailureMessage(event.getParser().message || ni('failed', 'Operazione non riuscita.'));
+        setFailureMessage(event.getParser().message || ni('failed', 'That didn\'t work.'));
     });
 
     useMessageEvent<UserNickIconsEvent>(UserNickIconsEvent, (event) => {
@@ -274,7 +274,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
     const basicFonts = useMemo(() => PRESET_PREFIX_FONTS.filter((font) => font.tier === 'basic'), []);
     const premiumFonts = useMemo(() => PRESET_PREFIX_FONTS.filter((font) => font.tier === 'premium'), []);
     const prefixPreviewColors = useMemo(
-        () => parsePrefixColors(customPrefixText || ni('preview.prefix', 'Anteprima'), customPrefixColor || '#FFFFFF'),
+        () => parsePrefixColors(customPrefixText || ni('preview.prefix', 'Preview'), customPrefixColor || '#FFFFFF'),
         [customPrefixText, customPrefixColor]
     );
     const customPrefixPreviewStyle = useMemo(
@@ -349,15 +349,15 @@ export const CustomizeNickIconView: FC<{}> = () => {
     if (!isVisible) return null;
 
     const session = GetSessionDataManager();
-    const previewName = session?.userName || ni('preview.name', 'Nome');
+    const previewName = session?.userName || ni('preview.name', 'Name');
     const activeTabMeta = CUSTOMIZE_TABS.find((tab) => tab.id === activeTab) || CUSTOMIZE_TABS[0];
     const hasData = iconItems.length > 0 || combinedPrefixes.length > 0;
     const emptyText = (loading: string, empty: string) => (isLoading ? loading : empty);
     const tierLabel = (tier: string) => (tier === 'premium' ? ni('tier.premium', 'Premium') : ni('tier.basic', 'Base'));
-    const effectLabel = (effect: { id: string; label: string }) => (effect.id ? effect.label : ni('effect.none', 'Nessuno'));
-    const fontLabel = (font: { id: string; label: string }) => (font.id ? font.label : ni('font.default', 'Predefinito'));
-    const ownershipLabel = (owned: boolean, active: boolean) => (owned ? (active ? ni('owned.active', 'Tuo · attivo') : ni('owned', 'Tuo')) : ni('locked', 'Da sbloccare'));
-    const actionLabel = (owned: boolean, active: boolean) => (owned ? (active ? ni('action.deactivate', 'Disattiva') : ni('action.activate', 'Attiva')) : ni('action.buy', 'Compra'));
+    const effectLabel = (effect: { id: string; label: string }) => (effect.id ? effect.label : ni('effect.none', 'None'));
+    const fontLabel = (font: { id: string; label: string }) => (font.id ? font.label : ni('font.default', 'Default'));
+    const ownershipLabel = (owned: boolean, active: boolean) => (owned ? (active ? ni('owned.active', 'Yours · active') : ni('owned', 'Yours')) : ni('locked', 'Locked'));
+    const actionLabel = (owned: boolean, active: boolean) => (owned ? (active ? ni('action.deactivate', 'Turn off') : ni('action.activate', 'Turn on')) : ni('action.buy', 'Buy'));
     const isCustomPrefixTab = activeTab === 'prefix' && activePrefixSubTab === 'custom';
     const failureAlert = !!failureMessage && (
         <div className="ui-alert ui-alert--error" role="alert">
@@ -373,7 +373,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                         <LayoutAvatarImageView figure={session?.figure || ''} direction={2} headOnly compactHead compactHeadSize={44} compactHeadPadding={0} />
                     </div>
                     <div className="ui-brand__copy">
-                        <span className="ui-brand__title">{ni('title', 'Personalizza identità')}</span>
+                        <span className="ui-brand__title">{ni('title', 'Customize identity')}</span>
                         <span className="ui-brand__subtitle">{ni(`tab.${activeTabMeta.id}.subtitle`, activeTabMeta.subtitle)}</span>
                     </div>
                 </div>
@@ -395,18 +395,18 @@ export const CustomizeNickIconView: FC<{}> = () => {
             <NitroCardContentView className="max-h-[70vh] overflow-y-auto">
                 {hasTimedOut && !hasData && (
                     <div className="ui-alert ui-alert--error">
-                        <span className="ui-inline__grow">{ni('timeout', 'Il server non ha risposto. Icone e prefissi non sono disponibili.')}</span>
+                        <span className="ui-inline__grow">{ni('timeout', 'The server did not answer. Icons and prefixes are not available.')}</span>
                         <button type="button" className="ui-pill ui-pill--sm" onClick={refreshCustomizeData}>
-                            {localizeWithFallback('generic.retry', 'Riprova')}
+                            {localizeWithFallback('generic.retry', 'Try again')}
                         </button>
                     </div>
                 )}
                 {!isCustomPrefixTab && failureAlert}
                 <div className="ui-pane">
                     <div className="ui-inline ui-inline--between">
-                        <span className="ui-pane__title">{ni('preview.title', 'Anteprima')}</span>
-                        <button type="button" className="ui-pill ui-pill--sm" disabled={isLoading} onClick={refreshCustomizeData} title={ni('refresh.title', 'Ricarica icone e prefissi dal server')}>
-                            {isLoading ? ni('refresh.loading', 'Carico…') : ni('refresh', 'Aggiorna')}
+                        <span className="ui-pane__title">{ni('preview.title', 'Preview')}</span>
+                        <button type="button" className="ui-pill ui-pill--sm" disabled={isLoading} onClick={refreshCustomizeData} title={ni('refresh.title', 'Reload icons and prefixes from the server')}>
+                            {isLoading ? ni('refresh.loading', 'Loading…') : ni('refresh', 'Refresh')}
                         </button>
                     </div>
                     <div className="ui-preview">
@@ -425,16 +425,16 @@ export const CustomizeNickIconView: FC<{}> = () => {
 
                 {activeTab === 'icons' && (
                     <>
-                        <span className="ui-note">{ni('icons.note', "Scegli l'icona che compare accanto al tuo nome.")}</span>
-                        {!iconItems.length && !hasTimedOut && <div className="ui-alert ui-alert--info">{emptyText(ni('icons.loading', 'Carico le icone…'), ni('icons.empty', 'Nessuna icona disponibile al momento.'))}</div>}
+                        <span className="ui-note">{ni('icons.note', "Choose the icon shown next to your name.")}</span>
+                        {!iconItems.length && !hasTimedOut && <div className="ui-alert ui-alert--info">{emptyText(ni('icons.loading', 'Loading icons…'), ni('icons.empty', 'No icons available right now.'))}</div>}
                         <div className="ui-tile-grid ui-tile-grid--3">
                             {iconItems.map((item) => (
                                 <div key={item.iconKey} className={`ui-tile ui-tile--center${item.active ? ' is-active' : ''}`}>
-                                    {item.active && <span className="ui-tag">{ni('tag.active.f', 'Attiva')}</span>}
+                                    {item.active && <span className="ui-tag">{ni('tag.active.f', 'Turn on')}</span>}
                                     <div className="ui-tile__art">
                                         <img src={GetNickIconUrl(item.iconKey)} alt={item.iconKey} />
                                     </div>
-                                    <span className="ui-tile__name">{item.displayName || ni('icon.unnamed', 'Icona #%id%').replace('%id%', String(item.iconKey))}</span>
+                                    <span className="ui-tile__name">{item.displayName || ni('icon.unnamed', 'Icon #%id%').replace('%id%', String(item.iconKey))}</span>
                                     <span className="ui-tile__meta">{ownershipLabel(item.owned, item.active)}</span>
                                     <span className="ui-tile__meta">
                                         <LayoutCurrencyIcon type={item.pointsType} />
@@ -462,28 +462,28 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                 className={`ui-pill ui-pill--sm${activePrefixSubTab === 'library' ? ' is-active' : ''}`}
                                 onClick={() => setActivePrefixSubTab('library')}
                             >
-                                {ni('prefix.tab.library', 'Raccolta')}
+                                {ni('prefix.tab.library', 'Collection')}
                             </button>
                             <button
                                 type="button"
                                 className={`ui-pill ui-pill--sm${activePrefixSubTab === 'custom' ? ' is-active' : ''}`}
                                 onClick={() => setActivePrefixSubTab('custom')}
                             >
-                                {ni('prefix.tab.custom', 'Personalizzato')}
+                                {ni('prefix.tab.custom', 'Custom')}
                             </button>
                         </div>
 
                         {activePrefixSubTab === 'library' && (
                             <>
-                                <span className="ui-note">{ni('prefix.note', 'Scegli un prefisso pronto oppure uno di quelli che hai creato.')}</span>
-                                {!combinedPrefixes.length && !hasTimedOut && <div className="ui-alert ui-alert--info">{emptyText(ni('prefix.loading', 'Carico i prefissi…'), ni('prefix.empty', 'Nessun prefisso disponibile al momento.'))}</div>}
+                                <span className="ui-note">{ni('prefix.note', 'Choose a ready-made prefix or one you made.')}</span>
+                                {!combinedPrefixes.length && !hasTimedOut && <div className="ui-alert ui-alert--info">{emptyText(ni('prefix.loading', 'Loading prefixes…'), ni('prefix.empty', 'No prefixes available right now.'))}</div>}
                                 <div className="ui-tile-grid ui-tile-grid--2">
                                     {combinedPrefixes.map((item) => (
                                         <div
                                             key={`${item.catalogPrefixId || 'custom'}-${item.ownedPrefixId || item.id}`}
                                             className={`ui-tile${item.active ? ' is-active' : ''}`}
                                         >
-                                            {item.active && <span className="ui-tag">{ni('tag.active.m', 'Attivo')}</span>}
+                                            {item.active && <span className="ui-tag">{ni('tag.active.m', 'Active')}</span>}
                                             <div className="ui-preview">
                                                 <UserIdentityView
                                                     displayOrder={displayOrder}
@@ -498,7 +498,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                             </div>
                                             <span className="ui-tile__name">
                                                 {item.displayName || item.text}
-                                                {item.isCustom ? ` · ${ni('prefix.custom.suffix', 'personalizzato')}` : ''}
+                                                {item.isCustom ? ` · ${ni('prefix.custom.suffix', 'custom')}` : ''}
                                             </span>
                                             <div className="ui-inline ui-inline--between">
                                                 <span className="ui-tile__meta">{ownershipLabel(item.owned, item.active)}</span>
@@ -523,13 +523,13 @@ export const CustomizeNickIconView: FC<{}> = () => {
 
                         {activePrefixSubTab === 'custom' && (
                             <div className="ui-pane">
-                                <span className="ui-pane__title">{ni('prefix.custom.title', 'Prefisso personalizzato')}</span>
+                                <span className="ui-pane__title">{ni('prefix.custom.title', 'Custom prefix')}</span>
 
                                 <div className="ui-inline">
                                     <input
                                         className="ui-input ui-inline__grow"
                                         maxLength={customPrefixMaxLength}
-                                        placeholder={ni('prefix.placeholder', 'Scrivi il prefisso')}
+                                        placeholder={ni('prefix.placeholder', 'Type the prefix')}
                                         type="text"
                                         value={customPrefixText}
                                         onChange={(event) => setCustomPrefixText(event.target.value)}
@@ -545,14 +545,14 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                     </button>
                                     {!!customPrefixIcon && (
                                         <button type="button" className="ui-pill ui-pill--sm" onClick={() => setCustomPrefixIcon('')}>
-                                            {ni('prefix.emoji.remove', 'Togli')}
+                                            {ni('prefix.emoji.remove', 'Remove')}
                                         </button>
                                     )}
                                 </div>
 
                                 <div className="ui-field">
-                                    <span className="ui-field__label">{ni('prefix.color', 'Colore')}</span>
-                                    <span className="ui-note">{ni('prefix.color.note', 'Solo colori sicuri, leggibili sia su sfondo chiaro che scuro.')}</span>
+                                    <span className="ui-field__label">{ni('prefix.color', 'Color')}</span>
+                                    <span className="ui-note">{ni('prefix.color.note', 'Safe colors only, readable on light and dark backgrounds.')}</span>
                                     <div className="ui-swatch-row">
                                         {PRESET_COLORS.map((color) => (
                                             <button
@@ -569,7 +569,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                 </div>
 
                                 <div className="ui-field">
-                                    <span className="ui-field__label">{ni('prefix.effect', 'Effetto')}</span>
+                                    <span className="ui-field__label">{ni('prefix.effect', 'Effect')}</span>
                                     <div className="ui-inline">
                                         <select
                                             className="ui-select ui-inline__grow"
@@ -601,7 +601,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                 </div>
 
                                 <div className="ui-field">
-                                    <span className="ui-field__label">{ni('prefix.font', 'Carattere')}</span>
+                                    <span className="ui-field__label">{ni('prefix.font', 'Font')}</span>
                                     <div className="ui-inline">
                                         <select
                                             className="ui-select ui-inline__grow"
@@ -631,7 +631,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                         </div>
                                     </div>
                                     {!!customPrefixFont && (
-                                        <span className="ui-field__hint">{ni('prefix.font.premium_note', 'I caratteri premium hanno un costo aggiuntivo rispetto al prefisso.')}</span>
+                                        <span className="ui-field__hint">{ni('prefix.font.premium_note', 'Premium fonts cost extra on top of the prefix.')}</span>
                                     )}
                                 </div>
 
@@ -643,7 +643,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                         prefixEffect={customPrefixEffect}
                                         prefixFont={customPrefixFont}
                                         prefixIcon={customPrefixIcon}
-                                        prefixText={customPrefixText || ni('preview.prefix', 'Anteprima')}
+                                        prefixText={customPrefixText || ni('preview.prefix', 'Preview')}
                                         username={previewName}
                                     />
                                 </div>
@@ -655,7 +655,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                     <div className="ui-inline ui-inline--wrap">
                                         {customPrefixTotalCredits > 0 && (
                                             <span className="ui-tile__meta">
-                                                {customPrefixTotalCredits} {ni('price.credits', 'crediti')}
+                                                {customPrefixTotalCredits} {ni('price.credits', 'credits')}
                                             </span>
                                         )}
                                         {customPrefixTotalPoints > 0 && (
@@ -677,7 +677,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                         disabled={!customPrefixIsValid || isLoading}
                                         onClick={handleCustomPrefixPurchase}
                                     >
-                                        {ni('prefix.buy', 'Compra il prefisso')}
+                                        {ni('prefix.buy', 'Buy the prefix')}
                                     </button>
                                 </div>
                             </div>
@@ -688,8 +688,8 @@ export const CustomizeNickIconView: FC<{}> = () => {
                 {activeTab === 'order' && (
                     <>
                         <div className="ui-pane">
-                            <span className="ui-pane__title">{ni('order.title', 'Ordine di visualizzazione')}</span>
-                            <span className="ui-note">{ni('order.note', "Decidi in che ordine compaiono icona, prefisso e nome nei fumetti, nel profilo e nell'infostand.")}</span>
+                            <span className="ui-pane__title">{ni('order.title', 'Display order')}</span>
+                            <span className="ui-note">{ni('order.note', "Choose the order of icon, prefix and name in chat bubbles, the profile and the infostand.")}</span>
                             <div className="ui-pill-row ui-pill-row--grid ui-pill-row--grid-2">
                                 {Object.entries(ORDER_LABELS).map(([key, label]) => (
                                     <button

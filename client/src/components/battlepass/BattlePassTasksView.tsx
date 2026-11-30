@@ -43,87 +43,87 @@ interface TaskKind {
     unit?: { key: string; fallback: string };
 }
 
-const NAVIGATOR = { key: 'battlepass.task.action.navigator', fallback: 'Apri il navigatore' };
+const NAVIGATOR = { key: 'battlepass.task.action.navigator', fallback: 'Open the navigator' };
 const NAVIGATOR_LINK = 'navigator/show';
 
 const TASK_KINDS: Record<string, TaskKind> = {
     visit_rooms: {
         icon: FaDoorOpen,
-        tip: { key: 'battlepass.task.tip.visit_rooms', fallback: 'Conta ogni stanza diversa in cui entri: la stessa stanza vale una volta per sessione.' },
+        tip: { key: 'battlepass.task.tip.visit_rooms', fallback: 'Counts every different room you enter: the same room counts once per session.' },
         action: NAVIGATOR,
         link: NAVIGATOR_LINK
     },
     chat: {
         icon: FaCommentDots,
-        tip: { key: 'battlepass.task.tip.chat', fallback: 'Conta ogni messaggio detto o urlato in una stanza. Sussurri e comandi non contano.' },
+        tip: { key: 'battlepass.task.tip.chat', fallback: 'Counts every message said or shouted in a room. Whispers and commands don\'t count.' },
         action: NAVIGATOR,
         link: NAVIGATOR_LINK
     },
     dance: {
         icon: FaMusic,
-        tip: { key: 'battlepass.task.tip.dance', fallback: 'In una stanza clicca sul tuo avatar e scegli un ballo.' },
+        tip: { key: 'battlepass.task.tip.dance', fallback: 'In a room, click your avatar and choose a dance.' },
         action: NAVIGATOR,
         link: NAVIGATOR_LINK
     },
     wave: {
         icon: FaHandPaper,
-        tip: { key: 'battlepass.task.tip.wave', fallback: 'In una stanza clicca sul tuo avatar e scegli Saluta.' },
+        tip: { key: 'battlepass.task.tip.wave', fallback: 'In a room, click your avatar and choose Wave.' },
         action: NAVIGATOR,
         link: NAVIGATOR_LINK
     },
     respect: {
         icon: FaHeart,
-        tip: { key: 'battlepass.task.tip.respect', fallback: 'In una stanza clicca su un altro utente e dagli rispetto.' },
+        tip: { key: 'battlepass.task.tip.respect', fallback: 'In a room, click another user and give them respect.' },
         action: NAVIGATOR,
         link: NAVIGATOR_LINK
     },
     purchase: {
         icon: FaShoppingBag,
-        tip: { key: 'battlepass.task.tip.purchase', fallback: 'Conta ogni acquisto fatto dal catalogo.' },
-        action: { key: 'battlepass.task.action.catalog', fallback: 'Apri il catalogo' },
+        tip: { key: 'battlepass.task.tip.purchase', fallback: 'Counts every catalog purchase.' },
+        action: { key: 'battlepass.task.action.catalog', fallback: 'Open the catalog' },
         link: 'catalog/show'
     },
     login_days: {
         icon: FaCalendarCheck,
-        tip: { key: 'battlepass.task.tip.login_days', fallback: "Conta ogni giorno in cui entri in hotel, dall'inizio della stagione." },
+        tip: { key: 'battlepass.task.tip.login_days', fallback: "Counts every day you enter the hotel since the season started." },
         action: null,
         link: ''
     },
     online_time: {
         icon: FaClock,
-        tip: { key: 'battlepass.task.tip.online_time', fallback: "Conta i minuti passati in hotel dall'inizio della stagione." },
+        tip: { key: 'battlepass.task.tip.online_time', fallback: "Counts the minutes spent in the hotel since the season started." },
         action: null,
         link: '',
         unit: { key: 'battlepass.task.unit.minutes', fallback: 'min' }
     },
     add_friend: {
         icon: FaUserPlus,
-        tip: { key: 'battlepass.task.tip.add_friend', fallback: "Conta ogni richiesta di amicizia che accetti mentre l'altro utente è online." },
-        action: { key: 'battlepass.task.action.friends', fallback: 'Apri gli amici' },
+        tip: { key: 'battlepass.task.tip.add_friend', fallback: "Counts every friend request you accept while the other user is online." },
+        action: { key: 'battlepass.task.action.friends', fallback: 'Open friends' },
         link: 'friends/show'
     },
     trade: {
         icon: FaExchangeAlt,
-        tip: { key: 'battlepass.task.tip.trade', fallback: 'Conta ogni scambio concluso in cui passa di mano almeno un furni.' },
+        tip: { key: 'battlepass.task.tip.trade', fallback: 'Counts every finished trade where at least one furni changes hands.' },
         action: NAVIGATOR,
         link: NAVIGATOR_LINK
     },
     photo: {
         icon: FaCamera,
-        tip: { key: 'battlepass.task.tip.photo', fallback: 'Conta ogni foto comprata dalla fotocamera.' },
+        tip: { key: 'battlepass.task.tip.photo', fallback: 'Counts every photo bought from the camera.' },
         action: NAVIGATOR,
         link: NAVIGATOR_LINK
     },
     vote_room: {
         icon: FaThumbsUp,
-        tip: { key: 'battlepass.task.tip.vote_room', fallback: 'Conta ogni stanza a cui dai un voto: ogni stanza si vota una volta sola.' },
+        tip: { key: 'battlepass.task.tip.vote_room', fallback: 'Counts every room you rate: each room can be rated only once.' },
         action: NAVIGATOR,
         link: NAVIGATOR_LINK
     },
     achievement: {
         icon: FaTrophy,
-        tip: { key: 'battlepass.task.tip.achievement', fallback: 'Conta ogni livello di traguardo che raggiungi.' },
-        action: { key: 'battlepass.task.action.achievements', fallback: 'Apri i traguardi' },
+        tip: { key: 'battlepass.task.tip.achievement', fallback: 'Counts every achievement level you reach.' },
+        action: { key: 'battlepass.task.action.achievements', fallback: 'Open achievements' },
         link: 'achievements/show'
     }
 };
@@ -133,7 +133,7 @@ export const battlePassTaskKinds = Object.keys(TASK_KINDS);
 
 const UNKNOWN_KIND: TaskKind = {
     icon: FaStar,
-    tip: { key: 'battlepass.task.tip.unknown', fallback: 'Completa il compito per ottenere XP.' },
+    tip: { key: 'battlepass.task.tip.unknown', fallback: 'Complete the task to earn XP.' },
     action: null,
     link: ''
 };
@@ -179,9 +179,9 @@ export const BattlePassTasksView: FC<BattlePassTasksViewProps> = ({ tasks, premi
     const SelectedIcon = selectedKind?.icon;
 
     const filters: { id: TaskFilter; label: string }[] = [
-        { id: 'all', label: localizeWithFallback('battlepass.tasks.filter.all', 'Tutti') },
-        { id: 'progress', label: localizeWithFallback('battlepass.tasks.filter.progress', 'In corso') },
-        { id: 'done', label: localizeWithFallback('battlepass.tasks.filter.done', 'Completati') }
+        { id: 'all', label: localizeWithFallback('battlepass.tasks.filter.all', 'All') },
+        { id: 'progress', label: localizeWithFallback('battlepass.tasks.filter.progress', 'In progress') },
+        { id: 'done', label: localizeWithFallback('battlepass.tasks.filter.done', 'Completed') }
     ];
 
     return (
@@ -192,7 +192,7 @@ export const BattlePassTasksView: FC<BattlePassTasksViewProps> = ({ tasks, premi
                         <FaClipboardList />
                     </span>
                     <div className="battlepass-tasks__heading">
-                        <span className="battlepass-tasks__title">{localizeWithFallback('battlepass.tasks.title', 'Compiti')}</span>
+                        <span className="battlepass-tasks__title">{localizeWithFallback('battlepass.tasks.title', 'Tasks')}</span>
                         <span className="battlepass-tasks__count">
                             {localizeWithFallback(
                                 'battlepass.tasks.completed',
@@ -220,8 +220,8 @@ export const BattlePassTasksView: FC<BattlePassTasksViewProps> = ({ tasks, premi
                     {shown.length === 0 && (
                         <div className="battlepass-empty">
                             {tasks.length === 0
-                                ? localizeWithFallback('battlepass.tasks.none', 'Questa stagione non ha compiti.')
-                                : localizeWithFallback('battlepass.tasks.empty', 'Nessun compito in questo elenco.')}
+                                ? localizeWithFallback('battlepass.tasks.none', 'This season has no tasks.')
+                                : localizeWithFallback('battlepass.tasks.empty', 'No tasks in this list.')}
                         </div>
                     )}
                     {shown.map((task) => {
@@ -264,12 +264,12 @@ export const BattlePassTasksView: FC<BattlePassTasksViewProps> = ({ tasks, premi
                         </span>
                         <span className="battlepass-premium__text">
                             {premium
-                                ? localizeWithFallback('battlepass.premium.active', 'Premium attivo: puoi riscattare anche i premi extra.')
-                                : localizeWithFallback('battlepass.premium.upsell', 'Con Habbo Club riscatti anche i premi del binario Premium.')}
+                                ? localizeWithFallback('battlepass.premium.active', 'Premium is active: you can also claim the extra rewards.')
+                                : localizeWithFallback('battlepass.premium.upsell', 'With Habbo Club you can also claim the Premium track rewards.')}
                         </span>
                         {!premium && (
                             <button type="button" className="battlepass-premium__cta" onClick={() => onLink('habboUI/open/hccenter')}>
-                                {localizeWithFallback('battlepass.premium.get', 'Ottieni Premium')}
+                                {localizeWithFallback('battlepass.premium.get', 'Get Premium')}
                             </button>
                         )}
                     </div>
@@ -289,7 +289,7 @@ export const BattlePassTasksView: FC<BattlePassTasksViewProps> = ({ tasks, premi
                             </div>
                         </div>
 
-                        <span className="battlepass-detail__label">{localizeWithFallback('battlepass.task.levels', 'Livelli')}</span>
+                        <span className="battlepass-detail__label">{localizeWithFallback('battlepass.task.levels', 'Levels')}</span>
                         <div className="battlepass-detail__levels">
                             {selected.levels.map((level, index) => {
                                 const reached = selected.progress >= level.goal;
@@ -300,7 +300,7 @@ export const BattlePassTasksView: FC<BattlePassTasksViewProps> = ({ tasks, premi
                                         className={`battlepass-task-level${reached ? ' is-reached' : index === selectedLevel ? ' is-current' : ''}`}
                                     >
                                         <span className="battlepass-task-level__name">
-                                            {localizeWithFallback('battlepass.task.level', 'Livello %level%', ['level'], [String(index + 1)])}
+                                            {localizeWithFallback('battlepass.task.level', 'Level %level%', ['level'], [String(index + 1)])}
                                         </span>
                                         <span className="battlepass-bar battlepass-bar--sm">
                                             <span className="battlepass-bar__fill" style={{ width: `${percent(selected.progress, level.goal)}%` }} />
@@ -315,7 +315,7 @@ export const BattlePassTasksView: FC<BattlePassTasksViewProps> = ({ tasks, premi
                         <div className="battlepass-tip">
                             <img alt="" className="battlepass-tip__frank" src={frankImage} />
                             <div className="battlepass-tip__copy">
-                                <span className="battlepass-tip__title">{localizeWithFallback('battlepass.task.tip.title', 'Suggerimento')}</span>
+                                <span className="battlepass-tip__title">{localizeWithFallback('battlepass.task.tip.title', 'Tip')}</span>
                                 <span className="battlepass-tip__text">{localizeWithFallback(selectedKind.tip.key, selectedKind.tip.fallback)}</span>
                             </div>
                             {selectedKind.action && (

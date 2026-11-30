@@ -30,7 +30,7 @@ export const FloorplanOptionsPanel: FC<Props> = ({ state, dispatch }) => {
     return (
         <aside className="nitro-floorplan-editor__side">
             <section className="nitro-floorplan-editor__card nitro-floorplan-editor__card--inline">
-                <span className="nitro-floorplan-editor__card-title">{text('group.door', 'Ingresso')}</span>
+                <span className="nitro-floorplan-editor__card-title">{text('group.door', 'Entrance')}</span>
                 <div className="nitro-floorplan-editor__segments nitro-floorplan-editor__segments--door">
                     <button
                         type="button"
@@ -63,10 +63,10 @@ export const FloorplanOptionsPanel: FC<Props> = ({ state, dispatch }) => {
             </section>
 
             <section className="nitro-floorplan-editor__card">
-                <span className="nitro-floorplan-editor__card-title">{text('walls', 'Pareti')}</span>
+                <span className="nitro-floorplan-editor__card-title">{text('walls', 'Walls')}</span>
                 <ThicknessSegmented value={state.thickness.wall} onChange={setWall} testIdPrefix="wall-thickness" labelKeyPrefix="navigator.roomsettings.wall_thickness" />
                 <div className="nitro-floorplan-editor__field">
-                    <span className="nitro-floorplan-editor__label">{text('height', 'Altezza')}</span>
+                    <span className="nitro-floorplan-editor__label">{text('height', 'Height')}</span>
                     <div className="nitro-floorplan-editor__stepper">
                         <button type="button" className="nitro-floorplan-editor__stepper-button" aria-label={text('height.decrease', 'Lower the walls')} onClick={() => setWallHeight(state.wallHeight - 1)}>
                             <FaCaretLeft />
@@ -87,7 +87,7 @@ export const FloorplanOptionsPanel: FC<Props> = ({ state, dispatch }) => {
             </section>
 
             <section className="nitro-floorplan-editor__card">
-                <span className="nitro-floorplan-editor__card-title">{text('floor', 'Pavimento')}</span>
+                <span className="nitro-floorplan-editor__card-title">{text('floor', 'Floor')}</span>
                 <ThicknessSegmented value={state.thickness.floor} onChange={setFloor} testIdPrefix="floor-thickness" labelKeyPrefix="navigator.roomsettings.floor_thickness" />
                 <SurfaceFields
                     alpha={state.surface.floorAlpha}
@@ -99,13 +99,13 @@ export const FloorplanOptionsPanel: FC<Props> = ({ state, dispatch }) => {
             </section>
 
             <section className="nitro-floorplan-editor__card">
-                <span className="nitro-floorplan-editor__card-title">{text('background', 'Sfondo')}</span>
+                <span className="nitro-floorplan-editor__card-title">{text('background', 'Background')}</span>
                 <FloorplanTintField
                     tint={state.surface.backgroundColor}
                     testIdPrefix="room-background"
-                    label={text('background.color', 'Colore')}
-                    unsetLabel={text('background.none', 'Nero')}
-                    clearLabel={text('background.clear', 'Torna al nero')}
+                    label={text('background.color', 'Color')}
+                    unsetLabel={text('background.none', 'Black')}
+                    clearLabel={text('background.clear', 'Back to black')}
                     unsetColor="#000000"
                     onTint={(backgroundColor) => dispatch({ type: 'SET_SURFACE', backgroundColor, source: 'local' })}
                 />
@@ -124,7 +124,7 @@ type SegmentedProps = {
 };
 
 const ThicknessSegmented: FC<SegmentedProps> = ({ value, onChange, testIdPrefix, labelKeyPrefix }) => {
-    const label = text('thickness', 'Spessore');
+    const label = text('thickness', 'Thickness');
 
     return (
         <div className="nitro-floorplan-editor__field">
@@ -162,7 +162,7 @@ type SurfaceProps = {
 };
 
 const SurfaceFields: FC<SurfaceProps> = ({ alpha, tint, testIdPrefix, onAlpha, onTint }) => {
-    const opacity = text('opacity', 'Opacità');
+    const opacity = text('opacity', 'Opacity');
 
     return (
         <>

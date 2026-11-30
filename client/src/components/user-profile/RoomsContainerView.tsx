@@ -35,7 +35,7 @@ export const RoomsContainerView: FC<RoomsContainerViewProps> = ({ username }) =>
 
     if (!rooms) return <p className="nitro-extended-profile__loading">{LocalizeText('generic.loading')}</p>;
 
-    if (!rooms.length) return <p className="nitro-extended-profile__loading">{profileText('extendedprofile.rooms.none', 'Nessuna stanza')}</p>;
+    if (!rooms.length) return <p className="nitro-extended-profile__loading">{profileText('extendedprofile.rooms.none', 'No rooms')}</p>;
 
     return (
         <div className="nitro-extended-profile-rooms">

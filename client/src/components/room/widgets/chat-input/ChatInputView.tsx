@@ -87,7 +87,7 @@ export const ChatInputView: FC<{}> = (props) => {
                 shiftKey
             );
 
-            // A typed `:sussurra nome` moves the switch and the chip, so the bar
+            // A typed `:whisper name` moves the switch and the chip, so the bar
             // shows what the next message will do.
             if (resolved.fromPrefix) {
                 setChatMode(resolved.mode);
@@ -407,8 +407,8 @@ export const ChatInputView: FC<{}> = (props) => {
                         maxLength={maxChatLength}
                         placeholder={
                             chatMode === 'whisper' && whisperTarget
-                                ? localizeWithFallback('chat.input.whisper.placeholder', 'Sussurra a %name%…', ['name'], [whisperTarget])
-                                : localizeWithFallback('chat.input.placeholder', 'Scrivi qualcosa…')
+                                ? localizeWithFallback('chat.input.whisper.placeholder', 'Whisper to %name%…', ['name'], [whisperTarget])
+                                : localizeWithFallback('chat.input.placeholder', 'Write something…')
                         }
                         type="text"
                         value={chatValue}

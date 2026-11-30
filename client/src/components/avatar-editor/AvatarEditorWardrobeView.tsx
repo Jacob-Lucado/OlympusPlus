@@ -22,14 +22,14 @@ export const AvatarEditorWardrobeView: FC<{}> = () => {
                     <button
                         type="button"
                         className="nitro-avatar-editor__outfit-figure"
-                        title={AvatarEditorText('avatareditor.wardrobe.store', 'Salva il look attuale')}
+                        title={AvatarEditorText('avatareditor.wardrobe.store', 'Save the current look')}
                         onClick={() => saveWardrobeOutfit?.()}
                     >
                         {getFigureString && <LayoutAvatarImageView direction={4} figure={getFigureString} gender={gender} />}
                     </button>
                     <button type="button" className="nitro-avatar-editor__pill is-button nitro-avatar-editor__outfit-save" onClick={() => saveWardrobeOutfit?.()}>
                         <FaPlus />
-                        {AvatarEditorText('avatareditor.wardrobe.save.new', 'Salva look')}
+                        {AvatarEditorText('avatareditor.wardrobe.save.new', 'Save look')}
                     </button>
                 </div>
                 {outfits.map((outfit) => (
@@ -49,13 +49,13 @@ export const AvatarEditorWardrobeView: FC<{}> = () => {
                                 className="nitro-avatar-editor__pill is-button is-active nitro-avatar-editor__outfit-wear"
                                 onClick={() => loadAvatarData?.(outfit.figure.getFigureString(), outfit.gender)}
                             >
-                                {AvatarEditorText('avatareditor.wardrobe.wear', 'Indossa')}
+                                {AvatarEditorText('avatareditor.wardrobe.wear', 'Wear')}
                             </button>
                             <button
                                 type="button"
                                 className="nitro-avatar-editor__outfit-remove"
-                                aria-label={AvatarEditorText('generic.delete', 'Elimina')}
-                                title={AvatarEditorText('generic.delete', 'Elimina')}
+                                aria-label={AvatarEditorText('generic.delete', 'Delete')}
+                                title={AvatarEditorText('generic.delete', 'Delete')}
                                 onClick={() => deleteWardrobeOutfit?.(outfit.slotId)}
                             >
                                 <FaTrash />

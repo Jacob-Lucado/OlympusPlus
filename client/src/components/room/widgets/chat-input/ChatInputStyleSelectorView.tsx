@@ -28,7 +28,7 @@ export const ChatInputStyleSelectorView: FC<ChatInputStyleSelectorViewProps> = (
     return (
         <Popover.Root open={selectorVisible} onOpenChange={setSelectorVisible}>
             <Popover.Trigger asChild>
-                <div className="swf-chat-style-trigger flex items-center cursor-pointer select-none" aria-label={localizeWithFallback('chat.input.style.aria', 'Stili chat')}>
+                <div className="swf-chat-style-trigger flex items-center cursor-pointer select-none" aria-label={localizeWithFallback('chat.input.style.aria', 'Chat styles')}>
                     <svg className="swf-chat-style-arrow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
                     </svg>
@@ -61,7 +61,7 @@ export const ChatInputStyleSelectorView: FC<ChatInputStyleSelectorViewProps> = (
                             ))}
                     </div>
                     <div className="swf-chat-font-row">
-                        <span className="swf-chat-font-label">{localizeWithFallback('chat.input.text_size', 'Dimensione del testo')}</span>
+                        <span className="swf-chat-font-label">{localizeWithFallback('chat.input.text_size', 'Text size')}</span>
                         {CHAT_TEXT_SIZES.map((size) => (
                             <button
                                 key={size}

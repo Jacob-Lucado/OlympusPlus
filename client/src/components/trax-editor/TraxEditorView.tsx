@@ -441,7 +441,7 @@ export const TraxEditorView: FC<{}> = () => {
             <NitroCard.Content>
                 <div className="trax-editor__layout">
                     <div className="trax-editor__library">
-                        <div className="ui-pane__title">{localizeWithFallback('trax.editor.my.songs', 'Le mie canzoni')}</div>
+                        <div className="ui-pane__title">{localizeWithFallback('trax.editor.my.songs', 'My songs')}</div>
                         {loaded &&
                             songs.map((song) => {
                                 const isOpen = editingSongId === song.id;
@@ -478,7 +478,7 @@ export const TraxEditorView: FC<{}> = () => {
                                         disabled={!canAfford}
                                         onClick={buyNewSong}
                                     >
-                                        <span>{localizeWithFallback('trax.editor.buy.song', 'Nuova canzone')}</span>
+                                        <span>{localizeWithFallback('trax.editor.buy.song', 'New song')}</span>
                                         {costAmount > 0 && (
                                             <>
                                                 <span>{costAmount}</span>
@@ -489,7 +489,7 @@ export const TraxEditorView: FC<{}> = () => {
                                 ) : (
                                     <div key={`empty-${index}`} className="ui-row ui-row--muted trax-editor__song">
                                         <span className="trax-editor__disk trax-editor__disk--empty" />
-                                        <span className="ui-row__desc">{localizeWithFallback('trax.editor.empty.slot', 'Slot libero')}</span>
+                                        <span className="ui-row__desc">{localizeWithFallback('trax.editor.empty.slot', 'Free slot')}</span>
                                     </div>
                                 )
                             )}
@@ -499,7 +499,7 @@ export const TraxEditorView: FC<{}> = () => {
                         {editingSongId < 0 && (
                             <Flex center className="flex-1">
                                 <p className="ui-note">
-                                    {localizeWithFallback('trax.editor.select.song', 'Seleziona o acquista una canzone a sinistra per iniziare a comporre.')}
+                                    {localizeWithFallback('trax.editor.select.song', 'Select or buy a song on the left to start composing.')}
                                 </p>
                             </Flex>
                         )}
@@ -650,7 +650,7 @@ export const TraxEditorView: FC<{}> = () => {
                                             className="ui-input"
                                             value={songName}
                                             maxLength={64}
-                                            placeholder={localizeWithFallback('trax.editor.song.name', 'Nome della canzone')}
+                                            placeholder={localizeWithFallback('trax.editor.song.name', 'Song name')}
                                             onChange={(event) => {
                                                 setSongName(event.target.value);
                                                 setIsDirty(true);
@@ -801,7 +801,7 @@ export const TraxEditorView: FC<{}> = () => {
                                 </div>
                                 <Flex alignItems="center" gap={2}>
                                     <span className="ui-note">
-                                        {localizeWithFallback('trax.editor.length', 'Durata')}: {formatStamp(songLength * 2)}
+                                        {localizeWithFallback('trax.editor.length', 'Duration')}: {formatStamp(songLength * 2)}
                                     </span>
                                     <MachineButton
                                         disabled={songLength <= TRAX_MIN_UNITS}

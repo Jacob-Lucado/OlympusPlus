@@ -86,9 +86,9 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
 
     const whereIs = (friend: MessengerFriend, room: FriendRoomGroup | undefined) => {
         if (!friend.online) return mobileSheetText('mobile.sheet.friends.offline', 'Offline');
-        if (!room) return mobileSheetText('friendlist.dock.idle', 'Nella hall');
+        if (!room) return mobileSheetText('friendlist.dock.idle', 'In the hotel view');
 
-        return room.isCurrent ? mobileSheetText('friendlist.dock.here', 'questa stanza') : room.roomName;
+        return room.isCurrent ? mobileSheetText('friendlist.dock.here', 'this room') : room.roomName;
     };
 
     const renderStranger = (result: SearchResult) => {
@@ -107,10 +107,10 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
                         <span className="mobile-sheet__friend-where">{mobileSheetText(result.isAvatarOnline ? 'mobile.sheet.friends.online' : 'mobile.sheet.friends.offline', result.isAvatarOnline ? 'Online' : 'Offline')}</span>
                     </span>
                 </button>
-                {sent && <span className="mobile-sheet__friend-go is-muted">{mobileSheetText('mobile.sheet.find_friends.sent', 'Inviata')}</span>}
+                {sent && <span className="mobile-sheet__friend-go is-muted">{mobileSheetText('mobile.sheet.find_friends.sent', 'Sent')}</span>}
                 {!sent && canRequestFriend(result.avatarId) && (
                     <button type="button" className="mobile-sheet__friend-go" onClick={() => requestFriend(result.avatarId, result.avatarName)}>
-                        {mobileSheetText('mobile.sheet.find_friends.add', 'Aggiungi')}
+                        {mobileSheetText('mobile.sheet.find_friends.add', 'Add')}
                     </button>
                 )}
             </li>
@@ -126,7 +126,7 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
         return (
             <li key={friend.id} className={`mobile-sheet__friend ${friend.online ? 'is-online' : ''} ${isInviting ? 'is-inviting' : ''}`}>
                 <div className="mobile-sheet__friend-main">
-                    <button type="button" className="mobile-sheet__friend-head" aria-label={mobileSheetText('friendlist.tip.profile', 'Profilo')} onClick={() => act(() => GetUserProfile(friend.id))}>
+                    <button type="button" className="mobile-sheet__friend-head" aria-label={mobileSheetText('friendlist.tip.profile', 'Profile')} onClick={() => act(() => GetUserProfile(friend.id))}>
                         <LayoutAvatarImageView figure={resolveAvatarFigure(friend.figure, friend.gender)} headOnly direction={2} compactHead compactHeadSize={40} compactHeadPadding={0} />
                     </button>
                     <span className="mobile-sheet__friend-text">
@@ -135,16 +135,16 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
                     </span>
                 </div>
                 <div className="mobile-sheet__friend-actions">
-                    <button type="button" className="mobile-sheet__friend-act" aria-label={mobileSheetText('friendlist.tip.chat', 'Messaggio')} onClick={() => act(() => OpenMessengerChat(friend.id))}>
+                    <button type="button" className="mobile-sheet__friend-act" aria-label={mobileSheetText('friendlist.tip.chat', 'Message')} onClick={() => act(() => OpenMessengerChat(friend.id))}>
                         <FaRegCommentDots />
                     </button>
                     {friend.online && (
-                        <button type="button" className="mobile-sheet__friend-act" disabled={!canFollow} aria-label={mobileSheetText('mobile.sheet.friends.follow', 'Segui')} onClick={() => canFollow && act(() => followFriend(friend))}>
+                        <button type="button" className="mobile-sheet__friend-act" disabled={!canFollow} aria-label={mobileSheetText('mobile.sheet.friends.follow', 'Follow')} onClick={() => canFollow && act(() => followFriend(friend))}>
                             <FaLocationArrow />
                         </button>
                     )}
                     {canInvite && (
-                        <button type="button" className={`mobile-sheet__friend-act ${isInviting ? 'is-active' : ''}`} aria-label={mobileSheetText('mobile.sheet.friends.invite', 'Invita')} onClick={() => toggleInvite(friend)}>
+                        <button type="button" className={`mobile-sheet__friend-act ${isInviting ? 'is-active' : ''}`} aria-label={mobileSheetText('mobile.sheet.friends.invite', 'Invite')} onClick={() => toggleInvite(friend)}>
                             <FaPaperPlane />
                         </button>
                     )}
@@ -156,12 +156,12 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
                             type="text"
                             maxLength={255}
                             autoFocus
-                            placeholder={mobileSheetText('mobile.sheet.friends.invite_hint', 'Messaggio di invito…')}
+                            placeholder={mobileSheetText('mobile.sheet.friends.invite_hint', 'Invite message…')}
                             value={inviteText}
                             onChange={(event) => setInviteText(event.target.value)}
                         />
                         <button type="submit" className="mobile-sheet__friend-go" disabled={!inviteText.trim().length}>
-                            {mobileSheetText('mobile.sheet.friends.invite_send', 'Invia')}
+                            {mobileSheetText('mobile.sheet.friends.invite_send', 'Send')}
                         </button>
                     </form>
                 )}
@@ -175,13 +175,13 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
                 className="mobile-sheet__search"
                 type="search"
                 maxLength={50}
-                placeholder={mobileSheetText('mobile.sheet.friends.search', 'Cerca amici…')}
+                placeholder={mobileSheetText('mobile.sheet.friends.search', 'Search friends…')}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
             />
             {requests.length > 0 && !query && (
                 <section className="mobile-sheet__section">
-                    <h4 className="mobile-sheet__section-title">{`${mobileSheetText('mobile.sheet.friends.requests', 'Richieste')} (${requests.length})`}</h4>
+                    <h4 className="mobile-sheet__section-title">{`${mobileSheetText('mobile.sheet.friends.requests', 'Requests')} (${requests.length})`}</h4>
                     <ul className="mobile-sheet__friends">
                         {requests.map((request) => (
                             <li key={request.id} className="mobile-sheet__friend is-online">
@@ -191,11 +191,11 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
                                     </span>
                                     <span className="mobile-sheet__friend-text">
                                         <span className="mobile-sheet__friend-name">{request.name}</span>
-                                        <span className="mobile-sheet__friend-where">{mobileSheetText('friendlist.dock.request', 'Vuole essere tuo amico')}</span>
+                                        <span className="mobile-sheet__friend-where">{mobileSheetText('friendlist.dock.request', 'Wants to be your friend')}</span>
                                     </span>
                                 </span>
-                                <button type="button" className="mobile-sheet__friend-go" onClick={() => requestResponse(request.id, true)}>{mobileSheetText('mobile.sheet.friends.accept', 'Accetta')}</button>
-                                <button type="button" className="mobile-sheet__friend-go is-muted" onClick={() => requestResponse(request.id, false)}>{mobileSheetText('mobile.sheet.friends.decline', 'Rifiuta')}</button>
+                                <button type="button" className="mobile-sheet__friend-go" onClick={() => requestResponse(request.id, true)}>{mobileSheetText('mobile.sheet.friends.accept', 'Accept')}</button>
+                                <button type="button" className="mobile-sheet__friend-go is-muted" onClick={() => requestResponse(request.id, false)}>{mobileSheetText('mobile.sheet.friends.decline', 'Decline')}</button>
                             </li>
                         ))}
                     </ul>
@@ -203,7 +203,7 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
             )}
             <section className="mobile-sheet__section">
                 <h4 className="mobile-sheet__section-title">{`${mobileSheetText('mobile.sheet.friends.online', 'Online')} (${online.length})`}</h4>
-                {online.length ? <ul className="mobile-sheet__friends">{online.map(renderFriend)}</ul> : <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.friends.none', 'Nessun amico online')}</p>}
+                {online.length ? <ul className="mobile-sheet__friends">{online.map(renderFriend)}</ul> : <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.friends.none', 'No friends online')}</p>}
             </section>
             {offline.length > 0 && (
                 <section className="mobile-sheet__section">
@@ -212,10 +212,10 @@ export const MobileSheetSocial: FC<{ onAction: () => void }> = ({ onAction }) =>
                 </section>
             )}
             <section className="mobile-sheet__section">
-                <h4 className="mobile-sheet__section-title">{`${mobileSheetText('mobile.sheet.find_friends', 'Trova amici')}${strangers?.length ? ` (${strangers.length})` : ''}`}</h4>
-                {!query.trim() && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.find_friends.hint', 'Scrivi un nome qui sopra per cercare nell\'hotel')}</p>}
-                {query.trim() && !strangers && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.find_friends.searching', 'Cerco…')}</p>}
-                {query.trim() && strangers && !strangers.length && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.find_friends.none', 'Nessun utente trovato')}</p>}
+                <h4 className="mobile-sheet__section-title">{`${mobileSheetText('mobile.sheet.find_friends', 'Find friends')}${strangers?.length ? ` (${strangers.length})` : ''}`}</h4>
+                {!query.trim() && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.find_friends.hint', 'Type a name above to search the hotel')}</p>}
+                {query.trim() && !strangers && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.find_friends.searching', 'Searching…')}</p>}
+                {query.trim() && strangers && !strangers.length && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.find_friends.none', 'No users found')}</p>}
                 {query.trim() && strangers && strangers.length > 0 && <ul className="mobile-sheet__friends">{strangers.map(renderStranger)}</ul>}
             </section>
         </div>

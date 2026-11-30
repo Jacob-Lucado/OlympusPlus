@@ -133,7 +133,7 @@ describe('flat avatar editor', () => {
 
     it('keeps the exact picked colour without adding a swatch to the palette', () => {
         expect(colorPanel).toContain('EncodeCustomColorId((rgb[0] << 16) | (rgb[1] << 8) | rgb[2])');
-        expect(colorPanel).toContain("AvatarEditorText('avatareditor.color.custom', 'Personalizzato')");
+        expect(colorPanel).toContain("AvatarEditorText('avatareditor.color.custom', 'Custom')");
         expect(paletteView).not.toContain('is-custom');
         expect(css).not.toContain('.is-custom');
     });

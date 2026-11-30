@@ -277,10 +277,10 @@ export const useAvatarPeerMenu = (avatarInfo: AvatarInfoUser, onClose: () => voi
                     item('kick', 'boot', LocalizeText('infostand.button.kick')),
                     item('mute', 'mic-off', LocalizeText('infostand.button.mute'), { hasSub: true }),
                     item('ban', 'ban', LocalizeText('infostand.button.ban'), { hasSub: true }),
-                    avatarInfo.amIAnyRoomController && item('mod_alert', 'bell', localizeWithFallback('infostand.button.alert', 'Avvisa')),
+                    avatarInfo.amIAnyRoomController && item('mod_alert', 'bell', localizeWithFallback('infostand.button.alert', 'Notify')),
                     !avatarInfo.amIAnyRoomController &&
                         avatarInfo.isAmbassador &&
-                        item('ambassador_alert', 'bell', localizeWithFallback('infostand.button.alert', 'Avvisa')),
+                        item('ambassador_alert', 'bell', localizeWithFallback('infostand.button.alert', 'Notify')),
                     isShowGiveRights && item('give_rights', 'key', LocalizeText('infostand.button.giverights')),
                     isShowRemoveRights && item('remove_rights', 'key', LocalizeText('infostand.button.removerights'))
                 ]);
@@ -303,8 +303,8 @@ export const useAvatarPeerMenu = (avatarInfo: AvatarInfoUser, onClose: () => voi
             case MODE_RELATIONSHIP:
                 return [
                     back('back'),
-                    item('rship_heart', 'heart', localizeWithFallback('avatar.widget.relationship.heart', 'Cuore')),
-                    item('rship_smile', 'smile', localizeWithFallback('avatar.widget.relationship.smile', 'Sorriso')),
+                    item('rship_heart', 'heart', localizeWithFallback('avatar.widget.relationship.heart', 'Heart')),
+                    item('rship_smile', 'smile', localizeWithFallback('avatar.widget.relationship.smile', 'Smile')),
                     item('rship_bobba', 'bobba', localizeWithFallback('avatar.widget.relationship.bobba', 'Bobba')),
                     item('rship_none', 'heart-off', LocalizeText('avatar.widget.clear_relationship'))
                 ];
@@ -321,7 +321,7 @@ export const useAvatarPeerMenu = (avatarInfo: AvatarInfoUser, onClose: () => voi
                         ? item('unignore', 'eye', LocalizeText('infostand.button.unignore'))
                         : item('ignore', 'eye-off', LocalizeText('infostand.button.ignore')),
                     item('report', 'flag', LocalizeText('infostand.button.report')),
-                    ...(inlineMore ? moreItems() : [moreItems().length > 0 && item('more', 'dots', localizeWithFallback('widget.memenu.more', 'Altro'), { hasSub: true })])
+                    ...(inlineMore ? moreItems() : [moreItems().length > 0 && item('more', 'dots', localizeWithFallback('widget.memenu.more', 'Other'), { hasSub: true })])
                 ]);
         }
     };
@@ -329,7 +329,7 @@ export const useAvatarPeerMenu = (avatarInfo: AvatarInfoUser, onClose: () => voi
     const titleFor = (): string => {
         switch (mode) {
             case MODE_MORE:
-                return localizeWithFallback('widget.memenu.more', 'Altro');
+                return localizeWithFallback('widget.memenu.more', 'Other');
             case MODE_MODERATE:
             case MODE_MODERATE_BAN:
             case MODE_MODERATE_MUTE:

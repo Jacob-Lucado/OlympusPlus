@@ -23,8 +23,8 @@ const hexToTint = (hex: string): number => {
 export const FloorplanTintField: FC<Props> = ({ tint, testIdPrefix, onTint, label, unsetLabel, clearLabel, unsetColor }) => {
     const unset = tint === SURFACE_TINT_NONE;
     const hex = tintToHex(tint, unsetColor ?? '#ffffff');
-    const tintLabel = label ?? text('tint', 'Tinta');
-    const clear = clearLabel ?? text('tint.clear', 'Rimuovi tinta');
+    const tintLabel = label ?? text('tint', 'Tint');
+    const clear = clearLabel ?? text('tint.clear', 'Remove tint');
 
     return (
         <div className="nitro-floorplan-editor__field">
@@ -33,7 +33,7 @@ export const FloorplanTintField: FC<Props> = ({ tint, testIdPrefix, onTint, labe
                 <label className={`nitro-floorplan-editor__swatch${unset && !unsetColor ? ' is-unset' : ''}`} style={{ '--floorplan-swatch': hex } as CSSProperties}>
                     <input type="color" value={hex} data-testid={`${testIdPrefix}-tint`} aria-label={tintLabel} onChange={(e) => onTint(hexToTint(e.target.value))} />
                 </label>
-                <span className="nitro-floorplan-editor__value nitro-floorplan-editor__value--tint">{unset ? (unsetLabel ?? text('tint.none', 'Nessuna')) : hex.toUpperCase()}</span>
+                <span className="nitro-floorplan-editor__value nitro-floorplan-editor__value--tint">{unset ? (unsetLabel ?? text('tint.none', 'None')) : hex.toUpperCase()}</span>
                 {!unset && (
                     <button
                         type="button"

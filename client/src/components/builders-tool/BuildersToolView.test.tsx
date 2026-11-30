@@ -224,13 +224,13 @@ describe('builders tool window', () => {
         selectFurni();
 
         expect(document.querySelector('.nitro-builders-tool__dpad')).toBeNull();
-        expect(document.querySelector('.nitro-builders-tool__note')).toHaveTextContent('Servono i diritti della stanza');
+        expect(document.querySelector('.nitro-builders-tool__note')).toHaveTextContent('You need room rights');
 
         mocks.furniInfo = { ...floorFurni, isWallItem: true, roomControllerLevel: 1 };
         selectFurni(6, 20);
 
         expect(document.querySelector('.nitro-builders-tool__dpad')).toBeNull();
-        expect(document.querySelector('.nitro-builders-tool__note')).toHaveTextContent('Gli oggetti a parete');
+        expect(document.querySelector('.nitro-builders-tool__note')).toHaveTextContent('Wall items');
 
         mocks.furniInfo = { ...floorFurni, roomControllerLevel: 1 };
         selectFurni();
@@ -239,26 +239,26 @@ describe('builders tool window', () => {
         expect(
             ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'].map((side) => document.querySelector(`.nitro-builders-tool__key--${side}`)?.getAttribute('aria-label'))
         ).toEqual([
-            'Su-sinistra (X -1, Y +1)',
-            'Su (X -1)',
-            'Su-destra (X -1, Y -1)',
-            'Sinistra (Y +1)',
-            'Destra (Y -1)',
-            'Giù-sinistra (X +1, Y +1)',
-            'Giù (X +1)',
-            'Giù-destra (X +1, Y -1)'
+            'Up-left (X -1, Y +1)',
+            'Up (X -1)',
+            'Up-right (X -1, Y -1)',
+            'Left (Y +1)',
+            'Right (Y -1)',
+            'Down-left (X +1, Y +1)',
+            'Down (X +1)',
+            'Down-right (X +1, Y -1)'
         ]);
         expect(document.querySelectorAll('.nitro-builders-tool__key--round')).toHaveLength(2);
         expect(Array.from(document.querySelectorAll('.nitro-builders-tool__tab')).map((el) => el.textContent)).toEqual([
-            'Sposta',
-            'Altezza',
-            'Opacità',
-            'Misura',
-            'Casella',
-            'Colore'
+            'Move',
+            'Height',
+            'Opacity',
+            'Size',
+            'Tile',
+            'Color'
         ]);
 
-        openTab('Altezza');
+        openTab('Height');
         expect(document.querySelector('.nitro-builders-tool__dpad')).toBeNull();
         expect(document.querySelector('.nitro-builders-tool__height-input')).toHaveValue(0.2);
     });
@@ -269,23 +269,23 @@ describe('builders tool window', () => {
         open();
         selectFurni();
 
-        fireEvent.click(key('Destra (Y -1)'));
+        fireEvent.click(key('Right (Y -1)'));
         expect(mocks.composers.at(-1)).toEqual([5, 3, 3, 2000, 2]);
 
-        fireEvent.click(key('Su (X -1)'));
+        fireEvent.click(key('Up (X -1)'));
         expect(mocks.composers.at(-1)).toEqual([5, 2, 4, 2000, 2]);
 
-        fireEvent.click(key('Giù-destra (X +1, Y -1)'));
+        fireEvent.click(key('Down-right (X +1, Y -1)'));
         expect(mocks.composers.at(-1)).toEqual([5, 4, 3, 2000, 2]);
 
-        openTab('Altezza');
+        openTab('Height');
         fireEvent.click(key('+1'));
         expect(mocks.composers.at(-1)).toEqual([5, 3, 4, 12000, 2]);
 
         fireEvent.click(key('-0.1'));
         expect(mocks.composers.at(-1)).toEqual([5, 3, 4, 1000, 2]);
 
-        openTab('Sposta');
+        openTab('Move');
         fireEvent.click(key('Rotate right'));
         expect(mocks.composers.at(-1)).toEqual([5, 3, 4, 2000, 4]);
 
@@ -304,7 +304,7 @@ describe('builders tool window', () => {
 
         expect(document.querySelector('.nitro-builders-tool__ident')).toHaveTextContent('ID 5 · Sprite 4091');
 
-        openTab('Altezza');
+        openTab('Height');
         const input = document.querySelector('.nitro-builders-tool__height-input') as HTMLInputElement;
 
         fireEvent.change(input, { target: { value: '99' } });
@@ -352,7 +352,7 @@ describe('builders tool window', () => {
         render(<BuildersToolView />);
         open();
         selectFurni();
-        openTab('Opacità');
+        openTab('Opacity');
 
         const slider = document.querySelector('.nitro-builders-tool__slider') as HTMLInputElement;
 
@@ -380,7 +380,7 @@ describe('builders tool window', () => {
         open();
         selectFurni();
 
-        openTab('Misura');
+        openTab('Size');
         const slider = document.querySelector('.nitro-builders-tool__slider') as HTMLInputElement;
 
         expect(slider).toHaveValue('100');
@@ -391,26 +391,26 @@ describe('builders tool window', () => {
         fireEvent.click(Array.from(document.querySelectorAll('.nitro-builders-tool__chip')).find((el) => el.textContent === '50%'));
         expect(mocks.styleComposers.at(-1)).toEqual([5, { alpha: 100, offsetX: 0, offsetY: 0, scale: 50, tint: 0xff4b4b }]);
 
-        openTab('Casella');
-        fireEvent.click(key('Su-destra (X -10%, Y -10%)'));
+        openTab('Tile');
+        fireEvent.click(key('Up-right (X -10%, Y -10%)'));
         expect(mocks.styleComposers.at(-1)).toEqual([5, { alpha: 100, offsetX: -10, offsetY: -10, scale: 50, tint: 0xff4b4b }]);
 
         fireEvent.click(Array.from(document.querySelectorAll('.nitro-builders-tool__chip')).find((el) => el.textContent === '25%'));
-        fireEvent.click(key('Sinistra (Y +25%)'));
+        fireEvent.click(key('Left (Y +25%)'));
         expect(mocks.styleComposers.at(-1)).toEqual([5, { alpha: 100, offsetX: -10, offsetY: 15, scale: 50, tint: 0xff4b4b }]);
         expect(document.querySelector('.nitro-builders-tool__offset-readout')).toHaveTextContent('X -10% · Y +15%');
 
-        for (let i = 0; i < 5; i++) fireEvent.click(key('Sinistra (Y +25%)'));
+        for (let i = 0; i < 5; i++) fireEvent.click(key('Left (Y +25%)'));
         expect(mocks.styleComposers.at(-1)[1].offsetY).toBe(99);
 
-        openTab('Colore');
-        expect(document.querySelector('.nitro-builders-tool__swatch--active')).toHaveAttribute('aria-label', 'Rosso');
+        openTab('Color');
+        expect(document.querySelector('.nitro-builders-tool__swatch--active')).toHaveAttribute('aria-label', 'Red');
         expect(document.querySelector('.nitro-builders-tool__value')).toHaveTextContent('#ff4b4b');
 
-        fireEvent.click(key('Blu'));
+        fireEvent.click(key('Blue'));
         expect(mocks.styleComposers.at(-1)[1].tint).toBe(0x4b7bff);
 
-        const hex = key('Colore esadecimale') as HTMLInputElement;
+        const hex = key('Hex color') as HTMLInputElement;
 
         fireEvent.change(hex, { target: { value: '#00ff00' } });
         fireEvent.keyDown(hex, { key: 'Enter' });
@@ -420,9 +420,9 @@ describe('builders tool window', () => {
         fireEvent.keyDown(hex, { key: 'Enter' });
         expect(mocks.styleComposers.at(-1)[1].tint).toBe(0x00ff00);
 
-        fireEvent.click(Array.from(document.querySelectorAll('.nitro-builders-tool__pill')).find((el) => el.textContent === 'Nessun colore'));
+        fireEvent.click(Array.from(document.querySelectorAll('.nitro-builders-tool__pill')).find((el) => el.textContent === 'No color'));
         expect(mocks.styleComposers.at(-1)[1].tint).toBe(-1);
-        expect(document.querySelector('.nitro-builders-tool__value')).toHaveTextContent('Nessuno');
+        expect(document.querySelector('.nitro-builders-tool__value')).toHaveTextContent('None');
     });
 
     it('applies a style to the whole room with a mask of the changed fields only', () => {
@@ -431,27 +431,27 @@ describe('builders tool window', () => {
         open();
         selectFurni();
 
-        expect(scopeOption('Tutta la stanza')).toBeUndefined();
+        expect(scopeOption('Whole room')).toBeUndefined();
 
-        openTab('Colore');
-        expect(scopeOption('Solo questo furni')).toHaveAttribute('aria-checked', 'true');
-        fireEvent.click(scopeOption('Tutta la stanza'));
-        expect(scopeOption('Tutta la stanza')).toHaveAttribute('aria-checked', 'true');
+        openTab('Color');
+        expect(scopeOption('Only this furni')).toHaveAttribute('aria-checked', 'true');
+        fireEvent.click(scopeOption('Whole room'));
+        expect(scopeOption('Whole room')).toHaveAttribute('aria-checked', 'true');
         expect(document.querySelector('.nitro-builders-tool__scope .nitro-builders-tool__note')).toHaveTextContent(
-            'Ogni modifica vale per tutti i furni della stanza.'
+            'Each change applies to every furni in the room.'
         );
 
-        fireEvent.click(key('Blu'));
+        fireEvent.click(key('Blue'));
         expect(mocks.roomStyleComposers.at(-1)).toEqual([8, { alpha: 100, offsetX: 0, offsetY: 0, scale: 100, tint: 0x4b7bff }]);
         expect(mocks.styleComposers).toHaveLength(0);
 
-        openTab('Casella');
-        expect(scopeOption('Tutta la stanza')).toHaveAttribute('aria-checked', 'true');
-        fireEvent.click(key('Su (X -10%)'));
+        openTab('Tile');
+        expect(scopeOption('Whole room')).toHaveAttribute('aria-checked', 'true');
+        fireEvent.click(key('Up (X -10%)'));
         expect(mocks.roomStyleComposers.at(-1)).toEqual([4, { alpha: 100, offsetX: -10, offsetY: 0, scale: 100, tint: 0x4b7bff }]);
 
-        fireEvent.click(scopeOption('Solo questo furni'));
-        fireEvent.click(key('Su (X -10%)'));
+        fireEvent.click(scopeOption('Only this furni'));
+        fireEvent.click(key('Up (X -10%)'));
         expect(mocks.styleComposers.at(-1)).toEqual([5, { alpha: 100, offsetX: -20, offsetY: 0, scale: 100, tint: 0x4b7bff }]);
         expect(mocks.roomStyleComposers).toHaveLength(2);
     });

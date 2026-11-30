@@ -7,7 +7,7 @@ export const AvatarEditorGridHeader: FC<PropsWithChildren<{ label: string; count
     return (
         <header className="nitro-avatar-editor__grid-header">
             <span className="nitro-avatar-editor__section-title">
-                {label} · {count} {AvatarEditorText('avatareditor.articles', 'articoli')}
+                {label} · {count} {AvatarEditorText('avatareditor.articles', 'items')}
             </span>
             {children && <div className="nitro-avatar-editor__filters">{children}</div>}
         </header>

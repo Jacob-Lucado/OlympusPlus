@@ -73,8 +73,8 @@ export const ChatInputWhisperTargetView: FC<ChatInputWhisperTargetViewProps> = (
                     className={`swf-chat-whisper-chip ${target ? '' : 'is-empty'}`}
                     title={
                         target
-                            ? localizeWithFallback('chat.input.whisper.title', 'Sussurra a %name%', ['name'], [target])
-                            : localizeWithFallback('chat.input.whisper.pick', 'Scegli a chi sussurrare')
+                            ? localizeWithFallback('chat.input.whisper.title', 'Whisper to %name%', ['name'], [target])
+                            : localizeWithFallback('chat.input.whisper.pick', 'Choose who to whisper to')
                     }
                 >
                     {target ? (
@@ -83,7 +83,7 @@ export const ChatInputWhisperTargetView: FC<ChatInputWhisperTargetViewProps> = (
                             <span className="swf-chat-whisper-chip-name">{localizeWithFallback('chat.input.whisper.chip', 'a %name%', ['name'], [target])}</span>
                             <span
                                 role="button"
-                                aria-label={localizeWithFallback('chat.input.whisper.clear', 'Togli destinatario')}
+                                aria-label={localizeWithFallback('chat.input.whisper.clear', 'Remove recipient')}
                                 className="swf-chat-whisper-chip-clear"
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={(event) => {
@@ -95,7 +95,7 @@ export const ChatInputWhisperTargetView: FC<ChatInputWhisperTargetViewProps> = (
                             </span>
                         </>
                     ) : (
-                        <span className="swf-chat-whisper-chip-name">{localizeWithFallback('chat.input.whisper.to_whom', 'a chi?')}</span>
+                        <span className="swf-chat-whisper-chip-name">{localizeWithFallback('chat.input.whisper.to_whom', 'to whom?')}</span>
                     )}
                 </button>
             </Popover.Trigger>
@@ -115,7 +115,7 @@ export const ChatInputWhisperTargetView: FC<ChatInputWhisperTargetViewProps> = (
                             className="swf-chat-whisper-search-input"
                             type="text"
                             size={8}
-                            placeholder={localizeWithFallback('chat.input.whisper.search', 'Cerca…')}
+                            placeholder={localizeWithFallback('chat.input.whisper.search', 'Search…')}
                             maxLength={24}
                             value={query}
                             onChange={(event) => setQuery(event.target.value)}
@@ -139,7 +139,7 @@ export const ChatInputWhisperTargetView: FC<ChatInputWhisperTargetViewProps> = (
                                 <span className="swf-chat-whisper-row-name">{candidate.name}</span>
                             </button>
                         ))}
-                        {!candidates.length && <div className="swf-chat-whisper-empty">{localizeWithFallback('chat.input.whisper.nobody', 'Nessun altro in stanza')}</div>}
+                        {!candidates.length && <div className="swf-chat-whisper-empty">{localizeWithFallback('chat.input.whisper.nobody', 'No one else in the room')}</div>}
                     </div>
                     <ChatInputBubbleTail />
                 </Popover.Content>

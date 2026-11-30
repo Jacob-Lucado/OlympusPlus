@@ -38,7 +38,7 @@ describe('flat room info', () => {
     it('opens the thumbnail camera as a glass card framing the room at the size the picture is shown', () => {
         const camera = read('src/common/layout/LayoutMiniCameraView.tsx');
 
-        expect(camera).toContain('export const ROOM_THUMBNAIL_SIZE = 220;');
+        expect(camera).toContain('export const ROOM_THUMBNAIL_SIZE = 110;');
         expect(camera).toContain('blitRoomCanvasToViewfinder(elementRef.current, ROOM_THUMBNAIL_SIZE, ROOM_THUMBNAIL_SIZE)');
         expect(camera).toContain('getViewfinderRoomFrame(elementRef.current, ROOM_THUMBNAIL_SIZE, ROOM_THUMBNAIL_SIZE)');
         expect(camera).not.toContain('thumbnail-camera-spritesheet');

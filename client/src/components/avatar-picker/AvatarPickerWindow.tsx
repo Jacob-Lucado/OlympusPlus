@@ -143,12 +143,12 @@ export const AvatarPickerWindow: FC<AvatarPickerWindowProps> = (props) => {
                         height={HERO_HEIGHT}
                     />
                     <div className="avatar-picker-hero__shade" />
-                    <div className="avatar-picker-rotate" role="group" aria-label={localizeWithFallback('generic.rotate', 'Ruota')}>
+                    <div className="avatar-picker-rotate" role="group" aria-label={localizeWithFallback('generic.rotate', 'Rotate')}>
                         <button
                             type="button"
                             className="avatar-picker-rotate-pill"
                             onClick={() => rotateFigure(1)}
-                            aria-label={localizeWithFallback('generic.rotate.left', 'Ruota a sinistra')}
+                            aria-label={localizeWithFallback('generic.rotate.left', 'Rotate left')}
                         >
                             <FaChevronLeft />
                         </button>
@@ -156,7 +156,7 @@ export const AvatarPickerWindow: FC<AvatarPickerWindowProps> = (props) => {
                             type="button"
                             className="avatar-picker-rotate-pill"
                             onClick={() => rotateFigure(-1)}
-                            aria-label={localizeWithFallback('generic.rotate.right', 'Ruota a destra')}
+                            aria-label={localizeWithFallback('generic.rotate.right', 'Rotate right')}
                         >
                             <FaChevronRight />
                         </button>
@@ -166,7 +166,7 @@ export const AvatarPickerWindow: FC<AvatarPickerWindowProps> = (props) => {
                             {selectedItem && <span className="avatar-picker-caption__id">#{selectedItem.id}</span>}
                             {selectedItem && selectedItem.id === activeId && <span className="avatar-picker-caption__state">{activeBadge}</span>}
                             <span className="avatar-picker-caption__name">
-                                {selectedItem ? selectedItem.name : localizeWithFallback('avatar.picker.pick', 'Scegli dalla lista')}
+                                {selectedItem ? selectedItem.name : localizeWithFallback('avatar.picker.pick', 'Choose from the list')}
                             </span>
                         </div>
                         <div className="avatar-picker-actions">
@@ -182,7 +182,7 @@ export const AvatarPickerWindow: FC<AvatarPickerWindowProps> = (props) => {
                 <div className="avatar-picker-main">
                     <label className="avatar-picker-search">
                         <FaSearch />
-                        <input type="text" value={query} onChange={onQueryChange} placeholder={localizeWithFallback('generic.search', 'Cerca')} />
+                        <input type="text" value={query} onChange={onQueryChange} placeholder={localizeWithFallback('generic.search', 'Search')} />
                     </label>
                     <div className="avatar-picker-meta">
                         <span className="avatar-picker-count">{countLabel(filteredItems.length, items.length)}</span>
@@ -200,9 +200,9 @@ export const AvatarPickerWindow: FC<AvatarPickerWindowProps> = (props) => {
                     {children}
                     <div className="avatar-picker-list">
                         {loadError && <div className="avatar-picker-empty is-error">{loadError}</div>}
-                        {!loadError && !items.length && <div className="avatar-picker-empty">{localizeWithFallback('generic.loading', 'Caricamento…')}</div>}
+                        {!loadError && !items.length && <div className="avatar-picker-empty">{localizeWithFallback('generic.loading', 'Loading…')}</div>}
                         {!!items.length && !filteredItems.length && (
-                            <div className="avatar-picker-empty">{localizeWithFallback('generic.search.noresults', 'Nessun risultato')}</div>
+                            <div className="avatar-picker-empty">{localizeWithFallback('generic.search.noresults', 'No results')}</div>
                         )}
                         {visibleItems.map((item) => {
                             const isSelected = item.id === selectedId;
@@ -227,7 +227,7 @@ export const AvatarPickerWindow: FC<AvatarPickerWindowProps> = (props) => {
                         })}
                         {hasMore && (
                             <button type="button" className="avatar-picker-more" onClick={() => setVisibleCount((prev) => prev + AVATAR_PICKER_PAGE_SIZE)}>
-                                {localizeWithFallback('navigator.show.more', 'Mostra di più')}
+                                {localizeWithFallback('navigator.show.more', 'Show more')}
                                 <span>({filteredItems.length - visibleItems.length})</span>
                             </button>
                         )}

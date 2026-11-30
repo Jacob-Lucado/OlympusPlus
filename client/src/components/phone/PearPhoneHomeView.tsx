@@ -22,12 +22,12 @@ export const PearPhoneHomeView: FC = () => {
     const cameraTitle = localizeWithFallback('camera.phone.title', HotelAppName('camera'));
     const messengerTitle = localizeWithFallback('messenger.phone.title', HotelAppName('messenger'));
     const gramTitle = localizeWithFallback('gram.phone.title', HotelAppName('gram'));
-    const cameraHint = roomSession ? cameraTitle : localizeWithFallback('phone.home.camera_needs_room', 'Entra in una stanza per usare la fotocamera');
+    const cameraHint = roomSession ? cameraTitle : localizeWithFallback('phone.home.camera_needs_room', 'Enter a room to use the camera');
 
     return (
         <DraggableWindow uniqueKey={PEAR_PHONE_WINDOW_KEY} windowPosition={DraggableWindowPosition.TOP_CENTER} offsetTop={8}>
             <PearPhoneShell phoneRef={phoneRef} zoom={zoom} variant="home" className="nitro-pear-phone-home">
-                <div className="nitro-pear-phone-home__title">{localizeWithFallback('phone.home.pick_app', 'Scegli un\'app')}</div>
+                <div className="nitro-pear-phone-home__title">{localizeWithFallback('phone.home.pick_app', 'Choose an app')}</div>
                 <div className="nitro-pear-phone-home__apps">
                     <button type="button" className="nitro-pear-phone-home__app nitro-pear-phone-home__app--messenger" title={messengerTitle} onClick={() => openPearPhoneApp('messenger')}>
                         <span className="nitro-pear-phone-home__icon">

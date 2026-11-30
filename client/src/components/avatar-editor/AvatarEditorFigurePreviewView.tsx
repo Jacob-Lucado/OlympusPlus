@@ -55,14 +55,14 @@ export const AvatarEditorFigurePreviewView: FC<{}> = (props) => {
                 <button
                     type="button"
                     className="nitro-avatar-editor__rotate"
-                    aria-label={AvatarEditorText('avatareditor.rotate', 'Ruota')}
-                    title={AvatarEditorText('avatareditor.rotate', 'Ruota')}
+                    aria-label={AvatarEditorText('avatareditor.rotate', 'Rotate')}
+                    title={AvatarEditorText('avatareditor.rotate', 'Rotate')}
                     onClick={() => rotateFigure(direction + 1)}
                 >
                     <FaRedo />
                 </button>
             </div>
-            <div className="nitro-avatar-editor__dots" role="tablist" aria-label={AvatarEditorText('avatareditor.direction', 'Direzione')}>
+            <div className="nitro-avatar-editor__dots" role="tablist" aria-label={AvatarEditorText('avatareditor.direction', 'Direction')}>
                 {DIRECTIONS.map((value) => (
                     <button
                         key={value}

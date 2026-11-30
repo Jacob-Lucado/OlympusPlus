@@ -438,11 +438,11 @@ export const FloorplanEditorView: FC<Props> = ({ externalSession }) => {
                                         data-testid="floorplan-live"
                                         className={`nitro-floorplan-editor__pill nitro-floorplan-editor__pill--toggle is-live${liveSync ? ' is-on' : ''}`}
                                         aria-pressed={liveSync}
-                                        title={localizeWithFallback('floor.plan.editor.live.title', 'Anteprima nella stanza mentre disegni (non salva)')}
+                                        title={localizeWithFallback('floor.plan.editor.live.title', 'Preview in the room while you draw (does not save)')}
                                         onClick={() => setLiveSync((v) => !v)}
                                     >
                                         <FaBolt />
-                                        <span>{localizeWithFallback('floor.plan.editor.live', 'Anteprima live')}</span>
+                                        <span>{localizeWithFallback('floor.plan.editor.live', 'Live preview')}</span>
                                     </button>
                                 )}
                                 {!isExternal && (
@@ -451,7 +451,7 @@ export const FloorplanEditorView: FC<Props> = ({ externalSession }) => {
                                         data-testid="floorplan-avatars"
                                         className={`nitro-floorplan-editor__pill nitro-floorplan-editor__pill--toggle${showAvatars ? ' is-on' : ''}`}
                                         aria-pressed={showAvatars}
-                                        title={localizeWithFallback('floor.plan.editor.avatars.title', 'Mostra dove si trovano gli utenti nella stanza')}
+                                        title={localizeWithFallback('floor.plan.editor.avatars.title', 'Show where users are in the room')}
                                         onClick={toggleAvatars}
                                     >
                                         <FaUser />

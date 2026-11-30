@@ -107,15 +107,15 @@ export const HandItemsView: FC<{}> = () => {
             countLabel={(shown, total) =>
                 fillPlaceholders(
                     shown === total
-                        ? localizeWithFallback('hand.items.count', '%count% oggetti')
+                        ? localizeWithFallback('hand.items.count', '%count% items')
                         : localizeWithFallback('hand.items.count.filtered', '%shown% di %total%'),
                     { count: total, shown, total }
                 )
             }
-            activeBadge={localizeWithFallback('hand.items.badge.active', 'in mano')}
+            activeBadge={localizeWithFallback('hand.items.badge.active', 'in hand')}
             previewHandItem={selectedId}
-            primary={{ label: localizeWithFallback('hand.items.take', 'Prendi'), disabled: !selectedId, onClick: takeSelected }}
-            secondary={{ label: localizeWithFallback('hand.items.drop', 'Lascia'), disabled: !currentId, onClick: dropCurrent }}
+            primary={{ label: localizeWithFallback('hand.items.take', 'Take'), disabled: !selectedId, onClick: takeSelected }}
+            secondary={{ label: localizeWithFallback('hand.items.drop', 'Leave'), disabled: !currentId, onClick: dropCurrent }}
             onClose={onClose}
         />
     );

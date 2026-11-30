@@ -32,7 +32,7 @@ export const AvatarEditorFavouritesView: FC<{}> = () => {
             <div className="nitro-avatar-editor__grid">
                 {!entries.length && (
                     <div className="nitro-avatar-editor__empty">
-                        {AvatarEditorText('avatareditor.favourites.empty', 'Nessun preferito: tocca la stella su un articolo per salvarlo qui.')}
+                        {AvatarEditorText('avatareditor.favourites.empty', 'No favorites: tap the star on an item to save it here.')}
                     </div>
                 )}
                 {entries.length > 0 && (

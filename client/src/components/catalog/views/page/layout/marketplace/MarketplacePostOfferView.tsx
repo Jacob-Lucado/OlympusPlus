@@ -116,7 +116,7 @@ export const MarketplacePostOfferView: FC<{}> = (props) => {
                             </Text>
                             {canSellMany && (
                                 <div className="flex items-center gap-2">
-                                    <Text shrink>{localizeWithFallback('shop.marketplace.amount.label', 'Quantità:')}</Text>
+                                    <Text shrink>{localizeWithFallback('shop.marketplace.amount.label', 'Amount:')}</Text>
                                     <NitroInput
                                         className="w-20"
                                         max={maxAmount}
@@ -126,7 +126,7 @@ export const MarketplacePostOfferView: FC<{}> = (props) => {
                                         onChange={(event) => setAmount(parseInt(event.target.value))}
                                     />
                                     <Text shrink>
-                                        {localizeWithFallback('shop.marketplace.amount.available', 'di %count%', ['count'], [maxAmount.toString()])}
+                                        {localizeWithFallback('shop.marketplace.amount.available', 'of %count%', ['count'], [maxAmount.toString()])}
                                     </Text>
                                 </div>
                             )}

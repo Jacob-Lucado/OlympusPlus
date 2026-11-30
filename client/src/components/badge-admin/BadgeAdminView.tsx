@@ -48,14 +48,14 @@ interface PageRequest {
 const MAX_QUERY_LENGTH = 64;
 
 const TABS: ({ id: AdminTab } & TextRow)[] = [
-    { id: 'list', key: 'badgeadmin.tab.list', fallback: 'Elenco' },
-    { id: 'upload', key: 'badgeadmin.tab.upload', fallback: 'Carica nuovo' }
+    { id: 'list', key: 'badgeadmin.tab.list', fallback: 'List' },
+    { id: 'upload', key: 'badgeadmin.tab.upload', fallback: 'Upload new' }
 ];
 
 const FILTERS: ({ id: BadgeAdminFilter } & TextRow)[] = [
-    { id: '', key: 'badgeadmin.filter.all', fallback: 'Tutti' },
-    { id: 'manual', key: 'badgeadmin.filter.manual', fallback: 'Rarità manuale' },
-    { id: 'owned', key: 'badgeadmin.filter.owned', fallback: 'Posseduti' }
+    { id: '', key: 'badgeadmin.filter.all', fallback: 'All' },
+    { id: 'manual', key: 'badgeadmin.filter.manual', fallback: 'Manual rarity' },
+    { id: 'owned', key: 'badgeadmin.filter.owned', fallback: 'Owned' }
 ];
 
 const BADGE_SIZE_PARAMETERS = ['width', 'height'];
@@ -64,35 +64,35 @@ const BADGE_SIZE_REPLACEMENTS = [String(CUSTOM_BADGE_WIDTH), String(CUSTOM_BADGE
 const ERRORS: Record<string, TextRow> = {
     invalid_code: {
         key: 'badgeadmin.error.invalid_code',
-        fallback: 'Il codice ammette solo lettere, cifre e trattino basso, al massimo %max% caratteri.',
+        fallback: 'The code can only use letters, digits and underscores, up to %max% characters.',
         parameters: ['max'],
         replacements: [String(BADGE_ADMIN_MAX_CODE_LENGTH)]
     },
-    code_taken: { key: 'badgeadmin.error.code_taken', fallback: 'Esiste già un distintivo con questo codice.' },
-    not_configured: { key: 'badgeadmin.error.not_configured', fallback: 'La cartella dei distintivi manca o non è scrivibile sul server: si indica in Impostazioni → Riconfigura hotel.' },
-    write_failed: { key: 'badgeadmin.error.write_failed', fallback: 'Il server non è riuscito a salvare il file.' },
-    too_large: { key: 'badgeadmin.error.too_large', fallback: 'Il file pesa troppo.' },
-    invalid_image: { key: 'badgeadmin.error.invalid_image', fallback: 'Il file non è un PNG o un GIF leggibile.' },
+    code_taken: { key: 'badgeadmin.error.code_taken', fallback: 'A badge with this code already exists.' },
+    not_configured: { key: 'badgeadmin.error.not_configured', fallback: 'The badge folder is missing or not writable on the server. Set it in Settings → Reconfigure hotel.' },
+    write_failed: { key: 'badgeadmin.error.write_failed', fallback: 'The server could not save the file.' },
+    too_large: { key: 'badgeadmin.error.too_large', fallback: 'The file is too large.' },
+    invalid_image: { key: 'badgeadmin.error.invalid_image', fallback: 'The file is not a readable PNG or GIF.' },
     wrong_dimensions: {
         key: 'badgeadmin.error.wrong_dimensions',
-        fallback: 'Il distintivo deve misurare al massimo %width%×%height% pixel.',
+        fallback: 'The badge can be at most %width%×%height% pixels.',
         parameters: BADGE_SIZE_PARAMETERS,
         replacements: BADGE_SIZE_REPLACEMENTS
     },
-    invalid_rarity: { key: 'badgeadmin.error.invalid_rarity', fallback: 'Rarità non riconosciuta.' },
-    unknown_badge: { key: 'badgeadmin.error.unknown_badge', fallback: 'Questo distintivo non esiste più.' },
-    database: { key: 'badgeadmin.error.database', fallback: 'Il server non è riuscito a salvare la rarità.' }
+    invalid_rarity: { key: 'badgeadmin.error.invalid_rarity', fallback: 'Unknown rarity.' },
+    unknown_badge: { key: 'badgeadmin.error.unknown_badge', fallback: 'This badge no longer exists.' },
+    database: { key: 'badgeadmin.error.database', fallback: 'The server could not save the rarity.' }
 };
 
-const GENERIC_ERROR: TextRow = { key: 'badgeadmin.error.generic', fallback: 'Operazione non riuscita. Riprova.' };
+const GENERIC_ERROR: TextRow = { key: 'badgeadmin.error.generic', fallback: 'That didn\'t work. Try again.' };
 
 const RARITY_FALLBACKS: Record<BadgeRarityKey, string> = {
-    common: 'Comune',
-    rare: 'Raro',
-    epic: 'Epico',
-    legendary: 'Leggendario',
-    mythical: 'Mitico',
-    unique: 'Unico'
+    common: 'Common',
+    rare: 'Rare',
+    epic: 'Epic',
+    legendary: 'Legendary',
+    mythical: 'Mythic',
+    unique: 'Unique'
 };
 
 const t = localizeWithFallback;
@@ -208,7 +208,7 @@ export const BadgeAdminView: FC<{}> = () => {
                             entries: current.entries.map((row) => (row.badgeCode === entry.badgeCode ? { ...row, manualRarity } : row))
                         }
                 );
-                setNotice({ kind: 'success', text: t('badgeadmin.rarity.saved', 'Rarità di %code% aggiornata.', ['code'], [entry.badgeCode]) });
+                setNotice({ kind: 'success', text: t('badgeadmin.rarity.saved', 'Rarity of %code% updated.', ['code'], [entry.badgeCode]) });
             })
             .catch((error) => setNotice({ kind: 'error', text: errorText(error) }))
             .finally(() => setSavingCode(''));
@@ -248,7 +248,7 @@ export const BadgeAdminView: FC<{}> = () => {
                 setSelectedCode(code);
                 setTab('list');
                 reload({ query: code, filter: '', page: 0 });
-                setNotice({ kind: 'success', text: t('badgeadmin.upload.done', 'Distintivo %code% caricato.', ['code'], [code]) });
+                setNotice({ kind: 'success', text: t('badgeadmin.upload.done', 'Badge %code% uploaded.', ['code'], [code]) });
             })
             .catch((error) => setNotice({ kind: 'error', text: errorText(error) }))
             .finally(() => setIsUploading(false));
@@ -256,7 +256,7 @@ export const BadgeAdminView: FC<{}> = () => {
 
     return (
         <NitroCardView className="badge-admin-window ui-flat min-w-0" theme="primary-slim" uniqueKey="badge-admin">
-            <NitroCardHeaderView headerText={t('badgeadmin.title', 'Gestione distintivi')} onCloseClick={() => setIsVisible(false)} />
+            <NitroCardHeaderView headerText={t('badgeadmin.title', 'Badge manager')} onCloseClick={() => setIsVisible(false)} />
             <NitroCardContentView>
                 <div className="ui-pill-row">
                     {TABS.map((row) => (
@@ -278,13 +278,13 @@ export const BadgeAdminView: FC<{}> = () => {
                 )}
                 {loadFailed && (
                     <div className="ui-alert ui-alert--error badge-admin__load-error" role="status">
-                        {t('badgeadmin.load_error', 'Elenco dei distintivi non disponibile.')}
+                        {t('badgeadmin.load_error', 'The badge list is not available.')}
                         <button type="button" className="ui-pill ui-pill--sm" onClick={() => reload({})}>
-                            {t('badgeadmin.retry', 'Riprova')}
+                            {t('badgeadmin.retry', 'Try again')}
                         </button>
                     </div>
                 )}
-                {!page && isLoading && <p className="ui-note">{t('badgeadmin.loading', 'Caricamento…')}</p>}
+                {!page && isLoading && <p className="ui-note">{t('badgeadmin.loading', 'Loading…')}</p>}
                 {tab === 'list' && (
                     <>
                         <form className="ui-inline" onSubmit={submitSearch}>
@@ -293,12 +293,12 @@ export const BadgeAdminView: FC<{}> = () => {
                                 type="search"
                                 value={search}
                                 maxLength={MAX_QUERY_LENGTH}
-                                placeholder={t('badgeadmin.search', 'Cerca per codice')}
-                                aria-label={t('badgeadmin.search', 'Cerca per codice')}
+                                placeholder={t('badgeadmin.search', 'Search by code')}
+                                aria-label={t('badgeadmin.search', 'Search by code')}
                                 onChange={(event) => setSearch(event.target.value)}
                             />
                             <button type="submit" className="ui-pill ui-pill--sm ui-pill--accent">
-                                {t('badgeadmin.search.submit', 'Cerca')}
+                                {t('badgeadmin.search.submit', 'Search')}
                             </button>
                         </form>
                         <div className="ui-pill-row">
@@ -340,12 +340,12 @@ export const BadgeAdminView: FC<{}> = () => {
                                                 </button>
                                             );
                                         })}
-                                        {!page.entries.length && <p className="ui-note">{t('badgeadmin.empty', 'Nessun distintivo trovato.')}</p>}
+                                        {!page.entries.length && <p className="ui-note">{t('badgeadmin.empty', 'No badges found.')}</p>}
                                     </div>
                                     <div className="ui-pane badge-admin__detail">
                                         {!selected && (
                                             <p className="ui-note">
-                                                {t('badgeadmin.select_hint', 'Seleziona un distintivo per vederne il codice e assegnargli una rarità.')}
+                                                {t('badgeadmin.select_hint', 'Select a badge to see its code and give it a rarity.')}
                                             </p>
                                         )}
                                         {selected && (
@@ -354,7 +354,7 @@ export const BadgeAdminView: FC<{}> = () => {
                                                     <LayoutBadgeImageView badgeCode={selected.badgeCode} />
                                                 </div>
                                                 <div className="ui-field">
-                                                    <span className="ui-field__label">{t('badgeadmin.code', 'Codice')}</span>
+                                                    <span className="ui-field__label">{t('badgeadmin.code', 'Code')}</span>
                                                     <code className="badge-admin__code-value" data-testid="badge-admin-code">
                                                         {selected.badgeCode}
                                                     </code>
@@ -365,20 +365,20 @@ export const BadgeAdminView: FC<{}> = () => {
                                                     onClick={() => CopyToClipboard(selected.badgeCode).then((done) => setCopiedCode(done ? selected.badgeCode : ''))}
                                                 >
                                                     {copiedCode === selected.badgeCode
-                                                        ? t('badgeadmin.copied', 'Codice copiato')
-                                                        : t('badgeadmin.copy', 'Copia codice')}
+                                                        ? t('badgeadmin.copied', 'Code copied')
+                                                        : t('badgeadmin.copy', 'Copy code')}
                                                 </button>
                                                 <p className="ui-note">
-                                                    {t('badgeadmin.owners', 'Possessori: %count%', ['count'], [String(selected.ownerCount)])}
+                                                    {t('badgeadmin.owners', 'Owners: %count%', ['count'], [String(selected.ownerCount)])}
                                                 </p>
                                                 <p className="ui-note">
                                                     {selected.autoRarity
-                                                        ? t('badgeadmin.auto_rarity', 'Rarità automatica: %rarity%', ['rarity'], [rarityName(selected.autoRarity)])
-                                                        : t('badgeadmin.auto_rarity.none', 'Rarità automatica: nessuna, il distintivo non ha possessori.')}
+                                                        ? t('badgeadmin.auto_rarity', 'Automatic rarity: %rarity%', ['rarity'], [rarityName(selected.autoRarity)])
+                                                        : t('badgeadmin.auto_rarity.none', 'Automatic rarity: none, nobody owns this badge.')}
                                                 </p>
                                                 <div className="ui-field">
-                                                    <span className="ui-field__label">{t('badgeadmin.rarity', 'Rarità')}</span>
-                                                    <div className="ui-pill-row" role="group" aria-label={t('badgeadmin.rarity', 'Rarità')}>
+                                                    <span className="ui-field__label">{t('badgeadmin.rarity', 'Rarity')}</span>
+                                                    <div className="ui-pill-row" role="group" aria-label={t('badgeadmin.rarity', 'Rarity')}>
                                                         <button
                                                             type="button"
                                                             className={`ui-pill ui-pill--sm${selected.manualRarity ? '' : ' is-active'}`}
@@ -386,7 +386,7 @@ export const BadgeAdminView: FC<{}> = () => {
                                                             disabled={!!savingCode}
                                                             onClick={() => applyRarity(selected, '')}
                                                         >
-                                                            {t('badgeadmin.rarity.auto', 'Automatica')}
+                                                            {t('badgeadmin.rarity.auto', 'Automatic')}
                                                         </button>
                                                         {BADGE_ADMIN_RARITIES.map((rarity) => (
                                                             <button
@@ -414,10 +414,10 @@ export const BadgeAdminView: FC<{}> = () => {
                                         disabled={isLoading || page.page <= 0}
                                         onClick={() => reload({ page: page.page - 1 })}
                                     >
-                                        {t('badgeadmin.previous', 'Indietro')}
+                                        {t('badgeadmin.previous', 'Back')}
                                     </button>
                                     <span className="ui-note">
-                                        {t('badgeadmin.page', 'Pagina %page% di %pages% · %total% distintivi', ['page', 'pages', 'total'], [
+                                        {t('badgeadmin.page', 'Page %page% of %pages% · %total% badges', ['page', 'pages', 'total'], [
                                             String(page.page + 1),
                                             String(page.pages),
                                             String(page.total)
@@ -429,7 +429,7 @@ export const BadgeAdminView: FC<{}> = () => {
                                         disabled={isLoading || page.page >= page.pages - 1}
                                         onClick={() => reload({ page: page.page + 1 })}
                                     >
-                                        {t('badgeadmin.next', 'Avanti')}
+                                        {t('badgeadmin.next', 'Next')}
                                     </button>
                                 </div>
                             </>
@@ -438,7 +438,7 @@ export const BadgeAdminView: FC<{}> = () => {
                 )}
                 {tab === 'upload' && page && !page.uploadEnabled && (
                     <div className="ui-alert ui-alert--warning">
-                        {t('badgeadmin.upload.disabled', 'Caricamento non disponibile: sul server la cartella dei distintivi manca o non è scrivibile. Si indica in Impostazioni → Riconfigura hotel.')}
+                        {t('badgeadmin.upload.disabled', 'Uploads are unavailable: the badge folder is missing or not writable on the server. Set it in Settings → Reconfigure hotel.')}
                     </div>
                 )}
                 {tab === 'upload' && page?.uploadEnabled && (
@@ -446,7 +446,7 @@ export const BadgeAdminView: FC<{}> = () => {
                         <p className="ui-note">
                             {t(
                                 'badgeadmin.upload.hint',
-                                'PNG o GIF fino a %width%×%height% pixel; un GIF animato viene salvato fermo. Il codice identifica il distintivo e dopo non si cambia.',
+                                'PNG or GIF up to %width%×%height% pixels; an animated GIF is saved as a still. The code identifies the badge and can\'t be changed later.',
                                 BADGE_SIZE_PARAMETERS,
                                 BADGE_SIZE_REPLACEMENTS
                             )}
@@ -454,12 +454,12 @@ export const BadgeAdminView: FC<{}> = () => {
                         <div className="ui-inline">
                             <div className="ui-preview badge-admin__upload-preview">{draft && <img src={draft.preview} alt="" />}</div>
                             <button type="button" className="ui-pill ui-pill--sm" onClick={() => fileInput.current?.click()}>
-                                {t('badgeadmin.upload.file', 'Scegli immagine')}
+                                {t('badgeadmin.upload.file', 'Choose image')}
                             </button>
                             <input ref={fileInput} type="file" accept="image/png,image/gif" hidden data-testid="badge-admin-file" onChange={pickFile} />
                         </div>
                         <label className="ui-field">
-                            <span className="ui-field__label">{t('badgeadmin.upload.code', 'Codice del distintivo')}</span>
+                            <span className="ui-field__label">{t('badgeadmin.upload.code', 'Badge code')}</span>
                             <input
                                 className="ui-input"
                                 type="text"
@@ -471,7 +471,7 @@ export const BadgeAdminView: FC<{}> = () => {
                             {uploadCode && !uploadCodeValid && <span className="ui-field__hint">{rowText(ERRORS.invalid_code)}</span>}
                         </label>
                         <button type="button" className="ui-pill ui-pill--accent" disabled={!draft || !uploadCodeValid || isUploading} onClick={submitUpload}>
-                            {t('badgeadmin.upload.submit', 'Carica')}
+                            {t('badgeadmin.upload.submit', 'Upload')}
                         </button>
                     </div>
                 )}

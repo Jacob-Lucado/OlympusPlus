@@ -8,7 +8,7 @@ const QUICK_IDS = ['friend', 'relationship', 'trade', 'whisper', 'respect', 'mod
 /* Moderation and reporting read as what they are: red in the list. */
 const DANGER_PATTERN = /^(ignore|report|kick|perm_ban|ban|mute)/;
 
-/* "Dai Rispetto (3)": the count becomes a badge on the disc, the label stays short. */
+/* "Give Respect (3)": the count becomes a badge on the disc, the label stays short. */
 const splitCount = (label: string): { text: string; count: string | null } => {
     const match = label.match(/^(.*?)\s*\((\d+)\)$/);
 

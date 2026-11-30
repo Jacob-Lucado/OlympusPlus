@@ -29,32 +29,32 @@ export const UserChatPreferencesView: FC<{}> = () => {
 
     return (
         <div className="nitro-user-settings__section">
-            <span className="nitro-user-settings__section-title">{localizeWithFallback('toolbar.chat.settings.title', 'Bolle di chat')}</span>
+            <span className="nitro-user-settings__section-title">{localizeWithFallback('toolbar.chat.settings.title', 'Chat bubbles')}</span>
             <SelectRow
-                label={localizeWithFallback('toolbar.chat.settings.mode', 'Modalità chat')}
+                label={localizeWithFallback('toolbar.chat.settings.mode', 'Chat mode')}
                 options={[
-                    [RoomChatSettings.CHAT_MODE_FREE_FLOW, localizeWithFallback('navigator.roomsettings.chat.mode.free.flow', 'Flusso libero')],
-                    [RoomChatSettings.CHAT_MODE_LINE_BY_LINE, localizeWithFallback('navigator.roomsettings.chat.mode.line.by.line', 'Riga per riga')]
+                    [RoomChatSettings.CHAT_MODE_FREE_FLOW, localizeWithFallback('navigator.roomsettings.chat.mode.free.flow', 'Free flow')],
+                    [RoomChatSettings.CHAT_MODE_LINE_BY_LINE, localizeWithFallback('navigator.roomsettings.chat.mode.line.by.line', 'Line by line')]
                 ]}
                 value={preferences.mode}
                 onChange={(mode) => setPreferences({ mode })}
             />
             <SelectRow
-                label={localizeWithFallback('toolbar.chat.settings.bubble_width', 'Larghezza bolle')}
+                label={localizeWithFallback('toolbar.chat.settings.bubble_width', 'Bubble width')}
                 options={[
-                    [RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE, localizeWithFallback('navigator.roomsettings.chat.bubbles.width.wide', 'Larghe')],
-                    [RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL, localizeWithFallback('navigator.roomsettings.chat.bubbles.width.normal', 'Normali')],
-                    [RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN, localizeWithFallback('navigator.roomsettings.chat.bubbles.width.thin', 'Strette')]
+                    [RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE, localizeWithFallback('navigator.roomsettings.chat.bubbles.width.wide', 'Wide')],
+                    [RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL, localizeWithFallback('navigator.roomsettings.chat.bubbles.width.normal', 'Normal')],
+                    [RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN, localizeWithFallback('navigator.roomsettings.chat.bubbles.width.thin', 'Narrow')]
                 ]}
                 value={preferences.bubbleWidth}
                 onChange={(bubbleWidth) => setPreferences({ bubbleWidth })}
             />
             <SelectRow
-                label={localizeWithFallback('toolbar.chat.settings.scroll_speed', 'Velocità di scorrimento')}
+                label={localizeWithFallback('toolbar.chat.settings.scroll_speed', 'Scroll speed')}
                 options={[
-                    [RoomChatSettings.CHAT_SCROLL_SPEED_FAST, localizeWithFallback('navigator.roomsettings.chat.speed.fast', 'Veloce')],
-                    [RoomChatSettings.CHAT_SCROLL_SPEED_NORMAL, localizeWithFallback('navigator.roomsettings.chat.speed.normal', 'Normale')],
-                    [RoomChatSettings.CHAT_SCROLL_SPEED_SLOW, localizeWithFallback('navigator.roomsettings.chat.speed.slow', 'Lenta')]
+                    [RoomChatSettings.CHAT_SCROLL_SPEED_FAST, localizeWithFallback('navigator.roomsettings.chat.speed.fast', 'Fast')],
+                    [RoomChatSettings.CHAT_SCROLL_SPEED_NORMAL, localizeWithFallback('navigator.roomsettings.chat.speed.normal', 'Normal')],
+                    [RoomChatSettings.CHAT_SCROLL_SPEED_SLOW, localizeWithFallback('navigator.roomsettings.chat.speed.slow', 'Slow')]
                 ]}
                 value={preferences.scrollSpeed}
                 onChange={(scrollSpeed) => setPreferences({ scrollSpeed })}

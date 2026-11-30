@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { MobileSheetContext, buildMobileSheetGroups, countMobileSheetBadges } from './mobileSheetItems';
 
 vi.mock('../../../api', () => ({
-    LocalizeText: (key: string) => (key === 'mobile.sheet.create_room' ? 'Crea stanza' : key)
+    LocalizeText: (key: string) => (key === 'mobile.sheet.create_room' ? 'Create room' : key)
 }));
 
 const actions: MobileSheetContext['actions'] = {
@@ -53,7 +53,7 @@ describe('buildMobileSheetGroups', () => {
 
         expect(mentions?.items).toEqual([]);
         expect(mentions?.count).toBe(4);
-        expect(mentions?.label).toBe('Menzioni');
+        expect(mentions?.label).toBe('Mentions');
         expect(buildMobileSheetGroups(context({ mentionsEnabled: false })).map((group) => group.id)).toEqual(['social', 'hotel']);
     });
 
@@ -62,10 +62,10 @@ describe('buildMobileSheetGroups', () => {
         const social = groups.find((group) => group.id === 'social');
 
         expect(social?.items.map((entry) => entry.id)).toEqual(['look', 'catalog', 'inventory', 'buildersclub', 'fortune', 'achievements', 'dailyhub', 'settings', 'messenger']);
-        expect(social?.items.map((entry) => entry.label)).toEqual(['Cambia Look', 'Catalogo', 'Inventario', 'Builders tool', 'Ruota della fortuna', 'Traguardi', 'Daily Hub', 'Impostazioni', 'Messaggi']);
+        expect(social?.items.map((entry) => entry.label)).toEqual(['Change look', 'Catalog', 'Inventory', 'Builders tool', 'Fortune wheel', 'Achievements', 'Daily Hub', 'Settings', 'Messages']);
         expect(social?.count).toBe(2);
-        expect(social?.label).toBe('Menù principale');
-        expect(groups.find((group) => group.id === 'hotel')?.label).toBe('Navigatore');
+        expect(social?.label).toBe('Main menu');
+        expect(groups.find((group) => group.id === 'hotel')?.label).toBe('Navigator');
     });
 
     it('in a room adds the hotel-view shortcut and slots the room tools into the main tab before the fortune wheel', () => {
@@ -80,7 +80,7 @@ describe('buildMobileSheetGroups', () => {
         const avatar = buildMobileSheetGroups(context({ isInRoom: true })).find((group) => group.id === 'avatar');
 
         expect(avatar?.items).toEqual([]);
-        expect(avatar?.label).toBe('Gestione Avatar');
+        expect(avatar?.label).toBe('Avatar options');
         expect(buildMobileSheetGroups(context()).some((group) => group.id === 'avatar')).toBe(false);
     });
 
@@ -95,9 +95,9 @@ describe('buildMobileSheetGroups', () => {
         const groups = buildMobileSheetGroups(context());
         const hotel = groups.find((group) => group.id === 'hotel');
 
-        expect(hotel?.items.find((entry) => entry.id === 'create')?.label).toBe('Crea stanza');
-        expect(hotel?.items.find((entry) => entry.id === 'random')?.label).toBe('Un posto nuovo');
-        expect(hotel?.items.find((entry) => entry.id === 'home')?.label).toBe('La mia Base');
+        expect(hotel?.items.find((entry) => entry.id === 'create')?.label).toBe('Create room');
+        expect(hotel?.items.find((entry) => entry.id === 'random')?.label).toBe('Somewhere new');
+        expect(hotel?.items.find((entry) => entry.id === 'home')?.label).toBe('My Home');
     });
 
     it('routes a tile to the same link event as the desktop icon', () => {

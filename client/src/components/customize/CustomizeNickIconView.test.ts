@@ -14,7 +14,7 @@ describe('customize identity window', () => {
     const css = read('src/css/theme/FlatSmallWindows.css');
 
     it('has three plain tabs with a subtitle each', () => {
-        expect(CUSTOMIZE_TABS.map((tab) => tab.label)).toEqual(['Icona', 'Prefisso', 'Ordine']);
+        expect(CUSTOMIZE_TABS.map((tab) => tab.label)).toEqual(['Icon', 'Prefix', 'Order']);
         for (const tab of CUSTOMIZE_TABS) expect(tab.subtitle.length).toBeGreaterThan(5);
     });
 
@@ -29,7 +29,7 @@ describe('customize identity window', () => {
     it('gives up waiting for the emulator and offers a retry', () => {
         expect(CUSTOMIZE_RESPONSE_TIMEOUT_MS).toBeGreaterThanOrEqual(3000);
         expect(view).toContain('setHasTimedOut(true)');
-        expect(view).toContain('Il server non ha risposto');
+        expect(view).toContain('The server did not answer');
         expect(view).toContain('onClick={refreshCustomizeData}');
     });
 
@@ -44,9 +44,9 @@ describe('customize identity window', () => {
     });
 
     it('localizes what was still written in the markup', () => {
-        expect(view).toContain("ni('prefix.emoji.remove', 'Togli')");
-        expect(view).toContain("ni('prefix.custom.suffix', 'personalizzato')");
-        expect(view).toContain("ni('price.credits', 'crediti')");
+        expect(view).toContain("ni('prefix.emoji.remove', 'Remove')");
+        expect(view).toContain("ni('prefix.custom.suffix', 'custom')");
+        expect(view).toContain("ni('price.credits', 'credits')");
         expect(view).not.toMatch(/>\s*Togli\s*</);
     });
 });

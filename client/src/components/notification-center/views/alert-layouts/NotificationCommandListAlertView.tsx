@@ -57,12 +57,12 @@ export const NotificationCommandListAlertView: FC<NotificationCommandListAlertVi
     };
 
     const total = listing.commands.length;
-    const title = `${text('commands.window.title', 'Comandi')} (${visible.length === total ? total : `${visible.length}/${total}`})`;
+    const title = `${text('commands.window.title', 'Commands')} (${visible.length === total ? total : `${visible.length}/${total}`})`;
 
     return (
         <LayoutNotificationAlertView title={title} onClose={onClose} classNames={[...classNames, 'command-list']} {...rest}>
             <div className="command-list__layout">
-                <nav className="command-list__nav" aria-label={text('commands.window.categories', 'Categorie')}>
+                <nav className="command-list__nav" aria-label={text('commands.window.categories', 'Categories')}>
                     {categories.map((entry) => {
                         const Icon = CATEGORY_ICONS[entry.id];
 
@@ -89,7 +89,7 @@ export const NotificationCommandListAlertView: FC<NotificationCommandListAlertVi
                             type="text"
                             value={query}
                             spellCheck={false}
-                            placeholder={text('commands.window.search', 'Cerca un comando...')}
+                            placeholder={text('commands.window.search', 'Search for a command...')}
                             onChange={(event) => setQuery(event.target.value)}
                         />
                     </label>
@@ -97,7 +97,7 @@ export const NotificationCommandListAlertView: FC<NotificationCommandListAlertVi
                         {intro.map((line, index) => <p key={index} className="command-list__intro">{line}</p>)}
                         {!visible.length && <p className="command-list__empty">{LocalizeText('generic.no_results_found')}</p>}
                         {visible.map((entry, index) => (
-                            <button key={`${entry.command}-${index}`} type="button" className="command-list__row" title={text('commands.window.insert', 'Inserisci nella chat')} onClick={() => copyCommandToChatInput(entry.raw)}>
+                            <button key={`${entry.command}-${index}`} type="button" className="command-list__row" title={text('commands.window.insert', 'Add to chat')} onClick={() => copyCommandToChatInput(entry.raw)}>
                                 <span className="command-list__row-icon"><FaTerminal /></span>
                                 <span className="command-list__row-body">
                                     <span className="command-list__name">

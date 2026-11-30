@@ -226,7 +226,7 @@ describe('Messenger avatar heads', () => {
         render(<FriendsMessengerView />);
         act(() => vi.mocked(AddLinkEventTracker).mock.calls[0][0].linkReceived('friends-messenger/open'));
 
-        expect(document.querySelector('.nitro-messenger-phone__empty')).toHaveTextContent('Nessuna chat');
+        expect(document.querySelector('.nitro-messenger-phone__empty')).toHaveTextContent('No chats');
 
         fireEvent.click(document.querySelector('[data-action="new-chat"]'));
 
@@ -286,12 +286,12 @@ describe('Messenger avatar heads', () => {
         expect(previewText(thread, 7)).toBe('come va?');
 
         thread.addMessage(7, '\uE00012');
-        expect(previewText(thread, 7)).toBe('Tu: Habbicon');
+        expect(previewText(thread, 7)).toBe('You: Habbicon');
 
         const noon = new Date(2026, 10, 10, 12, 5).getTime();
 
         expect(formatListTime(new Date(2026, 10, 10, 9, 7).getTime(), noon)).toBe('09:07');
-        expect(formatListTime(new Date(2026, 10, 9, 23, 59).getTime(), noon)).toBe('Ieri');
+        expect(formatListTime(new Date(2026, 10, 9, 23, 59).getTime(), noon)).toBe('Yesterday');
         expect(formatListTime(new Date(2026, 10, 2, 8, 0).getTime(), noon)).toBe('02/11');
     });
 
@@ -331,7 +331,7 @@ describe('Messenger avatar heads', () => {
         expect(document.querySelector('[data-participant-id="1"]')).not.toBeNull();
 
         fireEvent.change(search(), { target: { value: 'niente' } });
-        await waitFor(() => expect(document.querySelector('.nitro-messenger-phone__empty')).toHaveTextContent('Nessun messaggio trovato'));
+        await waitFor(() => expect(document.querySelector('.nitro-messenger-phone__empty')).toHaveTextContent('No messages found'));
 
         fireEvent.click(document.querySelector('.nitro-messenger-phone__search-clear'));
         await waitFor(() => expect(document.querySelectorAll('.nitro-messenger-phone__row')).toHaveLength(7));
@@ -345,7 +345,7 @@ describe('Messenger avatar heads', () => {
         await waitFor(() => expect(document.querySelectorAll('.nitro-messenger-phone__messages .messenger-message-row')).toHaveLength(1));
 
         fireEvent.change(search(), { target: { value: 'friend 7' } });
-        await waitFor(() => expect(document.querySelector('.nitro-messenger-phone__messages .messenger-status-notification')).toHaveTextContent('Nessun messaggio trovato'));
+        await waitFor(() => expect(document.querySelector('.nitro-messenger-phone__messages .messenger-status-notification')).toHaveTextContent('No messages found'));
     });
 
     it('renders the dedicated Frank face and no user actions for Staff Chat', () => {

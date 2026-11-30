@@ -104,7 +104,7 @@ export const BattlePassView: FC<{}> = () => {
                             {canManage && (
                                 <button type="button" className="ui-pill ui-pill--sm" onClick={openEditor}>
                                     <FaCog />
-                                    {localizeWithFallback('battlepass.editor.manage', 'Gestisci')}
+                                    {localizeWithFallback('battlepass.editor.manage', 'Manage')}
                                 </button>
                             )}
                         </div>

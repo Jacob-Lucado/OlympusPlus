@@ -6,31 +6,23 @@ import { RoomThumbnailWidgetView } from './RoomThumbnailWidgetView';
 const mocks = vi.hoisted(() => ({
     messageHandler: null as null | ((event: any) => void),
     refreshRoomThumbnail: vi.fn(),
-    saveTextureAsScreenshot: vi.fn(() => Promise.resolve()),
+    sendTrustedCameraRequest: vi.fn(),
     sendMessageComposer: vi.fn(),
     simpleAlert: vi.fn(),
     uiHandler: null as null | ((event: { type: string }) => void)
 }));
 
-vi.mock('@volt/renderer', async () => {
-    const actual = await vi.importActual<typeof import('@volt/renderer')>('@volt/renderer');
-
-    return {
-        ...actual,
-        GetRoomEngine: () => ({ saveTextureAsScreenshot: mocks.saveTextureAsScreenshot })
-    };
-});
-
 vi.mock('../../../../api', () => ({
     LocalizeText: (key: string) => key,
     RefreshRoomThumbnail: mocks.refreshRoomThumbnail,
-    SendMessageComposer: mocks.sendMessageComposer
+    SendMessageComposer: mocks.sendMessageComposer,
+    sendTrustedCameraRequest: mocks.sendTrustedCameraRequest
 }));
 
 vi.mock('../../../../common', () => ({
-    LayoutMiniCameraView: ({ isSaving, onClose, textureReceiver }: any) => (
+    LayoutMiniCameraView: ({ isSaving, onClose, viewportReceiver }: any) => (
         <div role="dialog" aria-label="room-thumbnail-camera">
-            <button type="button" disabled={isSaving} onClick={() => textureReceiver({ id: 'texture' })}>
+            <button type="button" disabled={isSaving} onClick={() => viewportReceiver({ cropWidth: 110 })}>
                 navigator.thumbeditor.save
             </button>
             <button type="button" disabled={isSaving} onClick={onClose}>
@@ -56,7 +48,7 @@ afterEach(() => {
     cleanup();
     mocks.messageHandler = null;
     mocks.refreshRoomThumbnail.mockClear();
-    mocks.saveTextureAsScreenshot.mockClear();
+    mocks.sendTrustedCameraRequest.mockClear();
     mocks.sendMessageComposer.mockClear();
     mocks.simpleAlert.mockClear();
     mocks.uiHandler = null;
@@ -80,7 +72,8 @@ describe('AIR room thumbnail server handshake', () => {
     it('closes and refreshes the saved room thumbnail after server success', async () => {
         openCamera();
         fireEvent.click(screen.getByRole('button', { name: 'navigator.thumbeditor.save' }));
-        await waitFor(() => expect(mocks.saveTextureAsScreenshot).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(mocks.sendTrustedCameraRequest).toHaveBeenCalledTimes(1));
+        expect(mocks.sendTrustedCameraRequest).toHaveBeenCalledWith(expect.objectContaining({ v: 1, action: 'capture', viewport: { cropWidth: 110 } }), true);
 
         act(() => mocks.messageHandler?.({ getParser: () => ({ isRenderLimitHit: false, ok: true }) }));
 
@@ -92,7 +85,7 @@ describe('AIR room thumbnail server handshake', () => {
     it('keeps the camera usable when the server rejects the thumbnail', async () => {
         openCamera();
         fireEvent.click(screen.getByRole('button', { name: 'navigator.thumbeditor.save' }));
-        await waitFor(() => expect(mocks.saveTextureAsScreenshot).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(mocks.sendTrustedCameraRequest).toHaveBeenCalledTimes(1));
 
         act(() => mocks.messageHandler?.({ getParser: () => ({ isRenderLimitHit: true, ok: false }) }));
 

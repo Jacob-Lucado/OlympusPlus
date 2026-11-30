@@ -121,12 +121,12 @@ describe('AvatarBezelMenu', () => {
     });
 
     it('puts the back item first, dark, and the title pill in the sub variant', () => {
-        const list = items(4, [{ id: 'back', variant: 'back', icon: 'chevron-left', label: 'Indietro' }]);
+        const list = items(4, [{ id: 'back', variant: 'back', icon: 'chevron-left', label: 'Back' }]);
 
         render(<AvatarBezelMenu items={list} title="Azioni" titleVariant="sub" />);
 
         expect(segments()[0]).toHaveClass('bezel-seg--back');
-        expect(segments()[0]).toHaveAttribute('aria-label', 'Indietro');
+        expect(segments()[0]).toHaveAttribute('aria-label', 'Back');
         expect(document.querySelector('.bezel-crown')).toHaveClass('bezel-crown--sub');
     });
 

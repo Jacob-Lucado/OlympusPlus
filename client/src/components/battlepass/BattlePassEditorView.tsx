@@ -71,71 +71,71 @@ const TEXT_LENGTH = 255;
 const NEW_SEASON_DAYS = 30;
 
 const TABS: ({ id: EditorTab } & TextRow)[] = [
-    { id: 'season', key: 'battlepass.editor.tab.season', fallback: 'Stagione' },
-    { id: 'rewards', key: 'battlepass.editor.tab.rewards', fallback: 'Premi' },
-    { id: 'tasks', key: 'battlepass.editor.tab.tasks', fallback: 'Compiti' }
+    { id: 'season', key: 'battlepass.editor.tab.season', fallback: 'Season' },
+    { id: 'rewards', key: 'battlepass.editor.tab.rewards', fallback: 'Rewards' },
+    { id: 'tasks', key: 'battlepass.editor.tab.tasks', fallback: 'Tasks' }
 ];
 
 const REWARD_TYPES: ({ value: string } & TextRow)[] = [
-    { key: 'battlepass.editor.reward.type.credits', fallback: 'Crediti', value: 'credits' },
+    { key: 'battlepass.editor.reward.type.credits', fallback: 'Credits', value: 'credits' },
     { key: 'battlepass.editor.reward.type.pixels', fallback: 'Duckets', value: 'pixels' },
-    { key: 'battlepass.editor.reward.type.points', fallback: 'Altra valuta', value: 'points' },
+    { key: 'battlepass.editor.reward.type.points', fallback: 'Other currency', value: 'points' },
     { key: 'battlepass.editor.reward.type.badge', fallback: 'Badge', value: 'badge' },
     { key: 'battlepass.editor.reward.type.furni', fallback: 'Furni', value: 'furni' }
 ];
 
-const GOAL: TextRow = { key: 'battlepass.editor.task.goal', fallback: 'Obiettivo' };
+const GOAL: TextRow = { key: 'battlepass.editor.task.goal', fallback: 'Goal' };
 
 // The goal is a plain count, except for the types that measure days or minutes.
 const TASK_TYPES: ({ value: string; goal?: TextRow } & TextRow)[] = [
-    { key: 'battlepass.editor.task.type.visit_rooms', fallback: 'Visitare stanze', value: 'visit_rooms' },
+    { key: 'battlepass.editor.task.type.visit_rooms', fallback: 'Visit rooms', value: 'visit_rooms' },
     { key: 'battlepass.editor.task.type.chat', fallback: 'Scrivere in chat', value: 'chat' },
-    { key: 'battlepass.editor.task.type.dance', fallback: 'Ballare', value: 'dance' },
-    { key: 'battlepass.editor.task.type.wave', fallback: 'Salutare', value: 'wave' },
-    { key: 'battlepass.editor.task.type.respect', fallback: 'Dare rispetto', value: 'respect' },
-    { key: 'battlepass.editor.task.type.purchase', fallback: 'Comprare dal catalogo', value: 'purchase' },
+    { key: 'battlepass.editor.task.type.dance', fallback: 'Dance', value: 'dance' },
+    { key: 'battlepass.editor.task.type.wave', fallback: 'Wave', value: 'wave' },
+    { key: 'battlepass.editor.task.type.respect', fallback: 'Give respect', value: 'respect' },
+    { key: 'battlepass.editor.task.type.purchase', fallback: 'Buy from the catalog', value: 'purchase' },
     {
         key: 'battlepass.editor.task.type.login_days',
-        fallback: 'Accedere in giorni diversi',
+        fallback: 'Log in on different days',
         value: 'login_days',
-        goal: { key: 'battlepass.editor.task.goal.days', fallback: 'Giorni' }
+        goal: { key: 'battlepass.editor.task.goal.days', fallback: 'Days' }
     },
     {
         key: 'battlepass.editor.task.type.online_time',
-        fallback: 'Restare online',
+        fallback: 'Stay online',
         value: 'online_time',
-        goal: { key: 'battlepass.editor.task.goal.minutes', fallback: 'Minuti' }
+        goal: { key: 'battlepass.editor.task.goal.minutes', fallback: 'Minutes' }
     },
-    { key: 'battlepass.editor.task.type.add_friend', fallback: 'Accettare amicizie', value: 'add_friend' },
-    { key: 'battlepass.editor.task.type.trade', fallback: 'Scambiare furni', value: 'trade' },
-    { key: 'battlepass.editor.task.type.photo', fallback: 'Comprare foto', value: 'photo' },
-    { key: 'battlepass.editor.task.type.vote_room', fallback: 'Votare stanze', value: 'vote_room' },
-    { key: 'battlepass.editor.task.type.achievement', fallback: 'Raggiungere traguardi', value: 'achievement' }
+    { key: 'battlepass.editor.task.type.add_friend', fallback: 'Accept friend requests', value: 'add_friend' },
+    { key: 'battlepass.editor.task.type.trade', fallback: 'Trade furni', value: 'trade' },
+    { key: 'battlepass.editor.task.type.photo', fallback: 'Buy photos', value: 'photo' },
+    { key: 'battlepass.editor.task.type.vote_room', fallback: 'Rate rooms', value: 'vote_room' },
+    { key: 'battlepass.editor.task.type.achievement', fallback: 'Reach achievements', value: 'achievement' }
 ];
 
 const goalLabel = (type: string): string => label(TASK_TYPES.find((entry) => entry.value === type)?.goal ?? GOAL);
 
-const SEASON_PLANNED: TextRow = { key: 'battlepass.editor.season.planned', fallback: 'in programma' };
-const SEASON_RUNNING: TextRow = { key: 'battlepass.editor.season.running', fallback: 'in corso' };
-const SEASON_ENDED: TextRow = { key: 'battlepass.editor.season.ended', fallback: 'conclusa' };
+const SEASON_PLANNED: TextRow = { key: 'battlepass.editor.season.planned', fallback: 'scheduled' };
+const SEASON_RUNNING: TextRow = { key: 'battlepass.editor.season.running', fallback: 'live' };
+const SEASON_ENDED: TextRow = { key: 'battlepass.editor.season.ended', fallback: 'ended' };
 
-const SAVED: Notice = { kind: 'success', key: 'battlepass.editor.result.saved', fallback: 'Modifiche salvate.' };
+const SAVED: Notice = { kind: 'success', key: 'battlepass.editor.result.saved', fallback: 'Changes saved.' };
 const REJECTED: Notice = {
     kind: 'error',
     key: 'battlepass.editor.result.rejected',
-    fallback: 'Il server ha rifiutato il salvataggio: nessuna modifica applicata. Controlla i dati e riprova.'
+    fallback: 'The server refused to save, so nothing changed. Check the details and try again.'
 };
 
 const TOO_BIG: TextRow = {
     key: 'battlepass.editor.problem.max',
-    fallback: 'XP, quantità, obiettivi e punti non possono superare %max%.',
+    fallback: 'XP, amounts, goals and points can\'t be more than %max%.',
     parameters: ['max'],
     replacements: [formatBattlePassNumber(MAX_NUMBER)]
 };
 
 const TOO_MANY_FURNI: TextRow = {
     key: 'battlepass.editor.problem.furni_amount',
-    fallback: 'Un premio furni può dare al massimo %max% copie.',
+    fallback: 'A furni reward can give at most %max% copies.',
     parameters: ['max'],
     replacements: [String(MAX_FURNI_AMOUNT)]
 };
@@ -168,10 +168,10 @@ export const battlePassEditorSeason = (seasons: IBattlePassAdminSeason[], now: n
 
 // The checks below repeat the server's: it only answers "rejected", here the reason can be named.
 export const battlePassSeasonProblem = (season: IBattlePassSeasonEdit): TextRow | null => {
-    if (!season.name) return { key: 'battlepass.editor.problem.name', fallback: 'Dai un nome alla stagione.' };
+    if (!season.name) return { key: 'battlepass.editor.problem.name', fallback: 'Give the season a name.' };
 
     if (season.startsAt <= 0 || season.endsAt <= season.startsAt) {
-        return { key: 'battlepass.editor.problem.dates', fallback: 'La fine della stagione deve venire dopo il suo inizio.' };
+        return { key: 'battlepass.editor.problem.dates', fallback: 'The season must end after it starts.' };
     }
 
     return null;
@@ -181,18 +181,18 @@ export const battlePassTiersProblem = (tiers: IBattlePassTierEdit[]): TextRow | 
     const slots = new Set<string>();
 
     for (const tier of tiers) {
-        if (tier.level < 1) return { key: 'battlepass.editor.problem.level', fallback: 'Ogni premio deve stare su un livello da 1 in su.' };
+        if (tier.level < 1) return { key: 'battlepass.editor.problem.level', fallback: 'Every reward needs a level of 1 or more.' };
         if (tier.xpRequired > MAX_NUMBER || tier.amount > MAX_NUMBER) return TOO_BIG;
         if (tier.rewardType === 'furni' && tier.amount > MAX_FURNI_AMOUNT) return TOO_MANY_FURNI;
 
         const named = tier.rewardType === 'badge' || tier.rewardType === 'furni';
 
-        if (named && !tier.data.trim()) return { key: 'battlepass.editor.problem.code', fallback: 'Scrivi il codice del badge o il nome del furni.' };
-        if (!named && tier.amount < 1) return { key: 'battlepass.editor.problem.amount', fallback: 'La quantità di ogni premio deve essere almeno 1.' };
+        if (named && !tier.data.trim()) return { key: 'battlepass.editor.problem.code', fallback: 'Type the badge code or the furni name.' };
+        if (!named && tier.amount < 1) return { key: 'battlepass.editor.problem.amount', fallback: 'Each reward\'s amount must be at least 1.' };
 
         const slot = `${tier.level}/${tier.premium}`;
 
-        if (slots.has(slot)) return { key: 'battlepass.editor.problem.slot', fallback: 'Due premi occupano lo stesso livello dello stesso binario.' };
+        if (slots.has(slot)) return { key: 'battlepass.editor.problem.slot', fallback: 'Two rewards are on the same level of the same track.' };
 
         slots.add(slot);
     }
@@ -202,12 +202,12 @@ export const battlePassTiersProblem = (tiers: IBattlePassTierEdit[]): TextRow | 
 
 export const battlePassTasksProblem = (tasks: IBattlePassTaskEdit[]): TextRow | null => {
     for (const task of tasks) {
-        if (!task.title.trim()) return { key: 'battlepass.editor.problem.title', fallback: 'Ogni compito deve avere un titolo.' };
+        if (!task.title.trim()) return { key: 'battlepass.editor.problem.title', fallback: 'Every task needs a title.' };
 
         const goals = task.levels.map((level) => level.goal);
 
         if (!goals.length || goals.some((goal) => goal < 1) || new Set(goals).size !== goals.length) {
-            return { key: 'battlepass.editor.problem.goals', fallback: 'In ogni compito gli obiettivi devono essere almeno 1 e diversi tra loro.' };
+            return { key: 'battlepass.editor.problem.goals', fallback: 'In every task, goals must be at least 1 and all different.' };
         }
 
         if (task.levels.some((level) => level.goal > MAX_NUMBER || level.points > MAX_NUMBER)) return TOO_BIG;
@@ -255,7 +255,7 @@ interface RowsTabProps<Row> {
 }
 
 const RemoveButton: FC<{ disabled?: boolean; onClick: () => void }> = ({ disabled = false, onClick }) => {
-    const name = localizeWithFallback('battlepass.editor.remove', 'Elimina');
+    const name = localizeWithFallback('battlepass.editor.remove', 'Delete');
 
     return (
         <button type="button" className="battlepass-editor__remove" aria-label={name} title={name} disabled={disabled} onClick={onClick}>
@@ -265,15 +265,15 @@ const RemoveButton: FC<{ disabled?: boolean; onClick: () => void }> = ({ disable
 };
 
 const RewardsTab: FC<RowsTabProps<TierRow>> = ({ rows, newKey, onChange, onSave }) => {
-    const levelLabel = localizeWithFallback('battlepass.editor.reward.level', 'Livello');
-    const trackLabel = localizeWithFallback('battlepass.editor.reward.track', 'Binario');
-    const xpLabel = localizeWithFallback('battlepass.editor.reward.xp', 'XP richiesti');
-    const typeLabel = localizeWithFallback('battlepass.editor.reward.type', 'Premio');
-    const amountLabel = localizeWithFallback('battlepass.editor.reward.amount', 'Quantità');
-    const detailLabel = localizeWithFallback('battlepass.editor.reward.detail', 'Dettaglio');
-    const currencyLabel = localizeWithFallback('battlepass.editor.reward.currency', 'Tipo valuta');
-    const badgeLabel = localizeWithFallback('battlepass.editor.reward.code.badge', 'Codice badge');
-    const furniLabel = localizeWithFallback('battlepass.editor.reward.code.furni', 'Nome furni');
+    const levelLabel = localizeWithFallback('battlepass.editor.reward.level', 'Level');
+    const trackLabel = localizeWithFallback('battlepass.editor.reward.track', 'Track');
+    const xpLabel = localizeWithFallback('battlepass.editor.reward.xp', 'XP needed');
+    const typeLabel = localizeWithFallback('battlepass.editor.reward.type', 'Reward');
+    const amountLabel = localizeWithFallback('battlepass.editor.reward.amount', 'Amount');
+    const detailLabel = localizeWithFallback('battlepass.editor.reward.detail', 'Details');
+    const currencyLabel = localizeWithFallback('battlepass.editor.reward.currency', 'Currency type');
+    const badgeLabel = localizeWithFallback('battlepass.editor.reward.code.badge', 'Badge code');
+    const furniLabel = localizeWithFallback('battlepass.editor.reward.code.furni', 'Furni name');
 
     const update = (key: number, patch: Partial<TierRow>) => onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
 
@@ -301,7 +301,7 @@ const RewardsTab: FC<RowsTabProps<TierRow>> = ({ rows, newKey, onChange, onSave 
                 </div>
                 <div className="battlepass-editor__rows has-classic-scrollbar">
                     {rows.length === 0 && (
-                        <div className="battlepass-empty">{localizeWithFallback('battlepass.editor.rewards.empty', 'Questa stagione non ha premi.')}</div>
+                        <div className="battlepass-empty">{localizeWithFallback('battlepass.editor.rewards.empty', 'This season has no rewards.')}</div>
                     )}
                     {rows.map((row) => {
                         const codeLabel = row.rewardType === 'badge' ? badgeLabel : furniLabel;
@@ -315,7 +315,7 @@ const RewardsTab: FC<RowsTabProps<TierRow>> = ({ rows, newKey, onChange, onSave 
                                     value={row.premium ? 'premium' : 'free'}
                                     onChange={(event) => update(row.key, { premium: event.target.value === 'premium' })}
                                 >
-                                    <option value="free">{localizeWithFallback('battlepass.track.free', 'Gratis')}</option>
+                                    <option value="free">{localizeWithFallback('battlepass.track.free', 'Free')}</option>
                                     <option value="premium">{localizeWithFallback('battlepass.track.premium', 'Premium')}</option>
                                 </select>
                                 <NumberInput label={xpLabel} value={row.xpRequired} max={MAX_NUMBER} onChange={(xpRequired) => update(row.key, { xpRequired })} />
@@ -367,16 +367,16 @@ const RewardsTab: FC<RowsTabProps<TierRow>> = ({ rows, newKey, onChange, onSave 
             <p className="ui-note">
                 {localizeWithFallback(
                     'battlepass.editor.rewards.note',
-                    "Al salvataggio i premi tolti dall'elenco vengono eliminati insieme ai riscatti già fatti. Tipo valuta: il numero della valuta nell'emulatore (5 = diamanti)."
+                    "When you save, rewards removed from the list are deleted along with past claims. Currency type: the currency number in the emulator (5 = diamonds)."
                 )}
             </p>
             <div className="battlepass-editor__actions">
                 <button type="button" className="ui-pill" disabled={rows.length >= MAX_TIERS} onClick={add}>
                     <FaPlus />
-                    {localizeWithFallback('battlepass.editor.reward.add', 'Aggiungi premio')}
+                    {localizeWithFallback('battlepass.editor.reward.add', 'Add reward')}
                 </button>
                 <button type="button" className="ui-pill ui-pill--accent" onClick={onSave}>
-                    {localizeWithFallback('battlepass.editor.rewards.save', 'Salva premi')}
+                    {localizeWithFallback('battlepass.editor.rewards.save', 'Save rewards')}
                 </button>
             </div>
         </>
@@ -384,9 +384,9 @@ const RewardsTab: FC<RowsTabProps<TierRow>> = ({ rows, newKey, onChange, onSave 
 };
 
 const TasksTab: FC<RowsTabProps<TaskRow>> = ({ rows, newKey, onChange, onSave }) => {
-    const typeLabel = localizeWithFallback('battlepass.editor.task.type', 'Tipo di compito');
-    const titleLabel = localizeWithFallback('battlepass.editor.task.title', 'Titolo');
-    const descriptionLabel = localizeWithFallback('battlepass.editor.task.description', 'Descrizione');
+    const typeLabel = localizeWithFallback('battlepass.editor.task.type', 'Task type');
+    const titleLabel = localizeWithFallback('battlepass.editor.task.title', 'Title');
+    const descriptionLabel = localizeWithFallback('battlepass.editor.task.description', 'Description');
     const pointsLabel = localizeWithFallback('battlepass.editor.task.points', 'XP');
 
     const update = (key: number, patch: Partial<TaskRow>) => onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
@@ -411,7 +411,7 @@ const TasksTab: FC<RowsTabProps<TaskRow>> = ({ rows, newKey, onChange, onSave })
             <div className="ui-pane battlepass-editor__list">
                 <div className="battlepass-editor__rows has-classic-scrollbar">
                     {rows.length === 0 && (
-                        <div className="battlepass-empty">{localizeWithFallback('battlepass.editor.tasks.empty', 'Questa stagione non ha compiti.')}</div>
+                        <div className="battlepass-empty">{localizeWithFallback('battlepass.editor.tasks.empty', 'This season has no tasks.')}</div>
                     )}
                     {rows.map((task) => (
                         <div key={task.key} className="battlepass-editor__task" data-testid="battlepass-editor-task">
@@ -451,7 +451,7 @@ const TasksTab: FC<RowsTabProps<TaskRow>> = ({ rows, newKey, onChange, onSave })
                             {task.levels.map((level, index) => (
                                 <div key={level.key} className="battlepass-editor__level">
                                     <span className="battlepass-editor__level-name">
-                                        {localizeWithFallback('battlepass.task.level', 'Livello %level%', ['level'], [String(index + 1)])}
+                                        {localizeWithFallback('battlepass.task.level', 'Level %level%', ['level'], [String(index + 1)])}
                                     </span>
                                     <label className="battlepass-editor__inline">
                                         <span>{goalLabel(task.type)}</span>
@@ -474,7 +474,7 @@ const TasksTab: FC<RowsTabProps<TaskRow>> = ({ rows, newKey, onChange, onSave })
                                 onClick={() => addLevel(task)}
                             >
                                 <FaPlus />
-                                {localizeWithFallback('battlepass.editor.task.level.add', 'Aggiungi livello')}
+                                {localizeWithFallback('battlepass.editor.task.level.add', 'Add level')}
                             </button>
                         </div>
                     ))}
@@ -483,16 +483,16 @@ const TasksTab: FC<RowsTabProps<TaskRow>> = ({ rows, newKey, onChange, onSave })
             <p className="ui-note">
                 {localizeWithFallback(
                     'battlepass.editor.tasks.note',
-                    "Al salvataggio i compiti tolti dall'elenco vengono eliminati insieme ai progressi. Cambiare obiettivi o XP ricalcola subito il totale di chi li ha già raggiunti."
+                    "When you save, tasks removed from the list are deleted along with their progress. Changing goals or XP recalculates the total for anyone who already reached them."
                 )}
             </p>
             <div className="battlepass-editor__actions">
                 <button type="button" className="ui-pill" disabled={rows.length >= MAX_TASKS} onClick={add}>
                     <FaPlus />
-                    {localizeWithFallback('battlepass.editor.task.add', 'Aggiungi compito')}
+                    {localizeWithFallback('battlepass.editor.task.add', 'Add task')}
                 </button>
                 <button type="button" className="ui-pill ui-pill--accent" onClick={onSave}>
-                    {localizeWithFallback('battlepass.editor.tasks.save', 'Salva compiti')}
+                    {localizeWithFallback('battlepass.editor.tasks.save', 'Save tasks')}
                 </button>
             </div>
         </>
@@ -631,11 +631,11 @@ export const BattlePassEditorView: FC<BattlePassEditorViewProps> = ({ admin, onC
             <NitroCardHeaderView headerText={localizeWithFallback('battlepass.editor.title', 'Gestione Battle Pass')} onCloseClick={onClose} />
             <NitroCardContentView gap={1}>
                 {!admin ? (
-                    <div className="battlepass-empty">{localizeWithFallback('battlepass.loading', 'Caricamento…')}</div>
+                    <div className="battlepass-empty">{localizeWithFallback('battlepass.loading', 'Loading…')}</div>
                 ) : (
                     <>
                         <label className="ui-field">
-                            <span className="ui-field__label">{localizeWithFallback('battlepass.editor.season', 'Stagione')}</span>
+                            <span className="ui-field__label">{localizeWithFallback('battlepass.editor.season', 'Season')}</span>
                             <select
                                 className="ui-select"
                                 data-testid="battlepass-editor-season"
@@ -647,7 +647,7 @@ export const BattlePassEditorView: FC<BattlePassEditorViewProps> = ({ admin, onC
                                         {entry.name} · {label(seasonStatus(entry, seconds))}
                                     </option>
                                 ))}
-                                <option value={0}>{localizeWithFallback('battlepass.editor.season.new', 'Nuova stagione')}</option>
+                                <option value={0}>{localizeWithFallback('battlepass.editor.season.new', 'New season')}</option>
                             </select>
                         </label>
 
@@ -675,7 +675,7 @@ export const BattlePassEditorView: FC<BattlePassEditorViewProps> = ({ admin, onC
                         {tab === 'season' && (
                             <div className="ui-pane battlepass-editor__season">
                                 <label className="ui-field">
-                                    <span className="ui-field__label">{localizeWithFallback('battlepass.editor.field.name', 'Nome')}</span>
+                                    <span className="ui-field__label">{localizeWithFallback('battlepass.editor.field.name', 'Name')}</span>
                                     <input
                                         type="text"
                                         className="ui-input"
@@ -685,7 +685,7 @@ export const BattlePassEditorView: FC<BattlePassEditorViewProps> = ({ admin, onC
                                     />
                                 </label>
                                 <label className="ui-field">
-                                    <span className="ui-field__label">{localizeWithFallback('battlepass.editor.field.description', 'Descrizione')}</span>
+                                    <span className="ui-field__label">{localizeWithFallback('battlepass.editor.field.description', 'Description')}</span>
                                     <textarea
                                         className="ui-input"
                                         rows={2}
@@ -696,7 +696,7 @@ export const BattlePassEditorView: FC<BattlePassEditorViewProps> = ({ admin, onC
                                 </label>
                                 <div className="battlepass-editor__dates">
                                     <label className="ui-field">
-                                        <span className="ui-field__label">{localizeWithFallback('battlepass.editor.field.starts', 'Inizio')}</span>
+                                        <span className="ui-field__label">{localizeWithFallback('battlepass.editor.field.starts', 'Start')}</span>
                                         <input
                                             type="datetime-local"
                                             className="ui-input"
@@ -705,7 +705,7 @@ export const BattlePassEditorView: FC<BattlePassEditorViewProps> = ({ admin, onC
                                         />
                                     </label>
                                     <label className="ui-field">
-                                        <span className="ui-field__label">{localizeWithFallback('battlepass.editor.field.ends', 'Fine')}</span>
+                                        <span className="ui-field__label">{localizeWithFallback('battlepass.editor.field.ends', 'End')}</span>
                                         <input
                                             type="datetime-local"
                                             className="ui-input"
@@ -716,13 +716,13 @@ export const BattlePassEditorView: FC<BattlePassEditorViewProps> = ({ admin, onC
                                 </div>
                                 {seasonId === 0 && (
                                     <p className="ui-note">
-                                        {localizeWithFallback('battlepass.editor.season.hint', 'Premi e compiti si aggiungono dopo aver creato la stagione.')}
+                                        {localizeWithFallback('battlepass.editor.season.hint', 'Add rewards and tasks after you create the season.')}
                                     </p>
                                 )}
                                 <button type="button" className="ui-pill ui-pill--accent battlepass-editor__save" onClick={saveSeason}>
                                     {seasonId === 0
-                                        ? localizeWithFallback('battlepass.editor.season.create', 'Crea stagione')
-                                        : localizeWithFallback('battlepass.editor.season.save', 'Salva stagione')}
+                                        ? localizeWithFallback('battlepass.editor.season.create', 'Create season')
+                                        : localizeWithFallback('battlepass.editor.season.save', 'Save season')}
                                 </button>
                             </div>
                         )}

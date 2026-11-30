@@ -14,16 +14,16 @@ const REFRESH_MS = 15000;
 // Same views the desktop sidebar offers; Arcturus answers them by name. The first
 // three are what a phone reaches without scrolling: popular, own rooms, official.
 export const SECTIONS: NavSection[] = [
-    { key: 'popular', label: 'Stanze popolari', view: 'hotel_view', section: 'popular' },
-    { key: 'my', label: 'Le mie stanze', view: 'my', section: '' },
-    { key: 'official_view', label: 'Stanze ufficiali', view: 'official_view', section: '' },
-    { key: 'highest_score', label: 'Le più votate', view: 'highest_score', section: '' },
-    { key: 'with_friends', label: 'Dove sono i miei amici', view: 'with_friends', section: '' },
-    { key: 'roomads_view', label: 'Eventi', view: 'roomads_view', section: '' },
-    { key: 'favorites', label: 'I miei preferiti', view: 'favorites', section: '' },
-    { key: 'history_freq', label: 'Stanze recenti', view: 'history_freq', section: '' },
-    { key: 'my_groups', label: 'I miei gruppi', view: 'my_groups', section: '' },
-    { key: 'with_rights', label: 'Dove ho i diritti', view: 'with_rights', section: '' }
+    { key: 'popular', label: 'Popular rooms', view: 'hotel_view', section: 'popular' },
+    { key: 'my', label: 'My rooms', view: 'my', section: '' },
+    { key: 'official_view', label: 'Official rooms', view: 'official_view', section: '' },
+    { key: 'highest_score', label: 'Top rated', view: 'highest_score', section: '' },
+    { key: 'with_friends', label: 'Where my friends are', view: 'with_friends', section: '' },
+    { key: 'roomads_view', label: 'Events', view: 'roomads_view', section: '' },
+    { key: 'favorites', label: 'My favorites', view: 'favorites', section: '' },
+    { key: 'history_freq', label: 'Recent rooms', view: 'history_freq', section: '' },
+    { key: 'my_groups', label: 'My groups', view: 'my_groups', section: '' },
+    { key: 'with_rights', label: 'Where I have rights', view: 'with_rights', section: '' }
 ];
 
 const sectionLabel = (entry: NavSection) => localizeWithFallback('navigator.sidebar.' + entry.key, entry.label);
@@ -111,14 +111,14 @@ export const MobileSheetNavigator: FC<{ onVisit: () => void }> = ({ onVisit }) =
                 <input
                     type="search"
                     className="mobile-sheet__search"
-                    placeholder={mobileSheetText('mobile.sheet.rooms.search', 'Cerca stanze, proprietari, tag…')}
+                    placeholder={mobileSheetText('mobile.sheet.rooms.search', 'Search rooms, owners, tags…')}
                     value={draft}
                     enterKeyHint="search"
                     onChange={(event) => setDraft(event.target.value)}
                 />
                 {query && (
                     <button type="button" className="mobile-sheet__nav-clear" onClick={clear}>
-                        {mobileSheetText('mobile.sheet.cancel', 'Annulla')}
+                        {mobileSheetText('mobile.sheet.cancel', 'Cancel')}
                     </button>
                 )}
             </form>
@@ -144,8 +144,8 @@ export const MobileSheetNavigator: FC<{ onVisit: () => void }> = ({ onVisit }) =
                     })}
                 </MobileSheetScroller>
             )}
-            {!visible && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.loading', 'Caricamento…')}</p>}
-            {visible && !visible.length && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.rooms.none', 'Nessuna stanza')}</p>}
+            {!visible && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.loading', 'Loading…')}</p>}
+            {visible && !visible.length && <p className="mobile-sheet__empty">{mobileSheetText('mobile.sheet.rooms.none', 'No rooms')}</p>}
             {visible?.map((list) => (
                 <section key={list.code || list.data} className="mobile-sheet__section">
                     <h3 className="mobile-sheet__section-title">

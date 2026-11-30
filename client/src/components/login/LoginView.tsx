@@ -132,7 +132,7 @@ const resolveLoginLocale = (value: string): LoginLocale => {
 const getBrowserLocale = (): LoginLocale => {
     if (typeof navigator === 'undefined') return LOGIN_LOCALES[0];
 
-    return resolveLoginLocale(navigator.language || navigator.languages?.[0] || 'it');
+    return resolveLoginLocale(navigator.language || navigator.languages?.[0] || 'en');
 };
 
 const readCachedLocale = (): LoginLocale => {

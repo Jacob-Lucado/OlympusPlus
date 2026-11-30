@@ -70,7 +70,7 @@ export const MobileSheetScroller: FC<MobileSheetScrollerProps> = ({ className = 
     return (
         <div className={`mobile-sheet__scroller ${className} ${arrows.left ? 'has-left' : ''} ${arrows.right ? 'has-right' : ''}`}>
             {arrows.left && (
-                <button type="button" className="mobile-sheet__scroll-arrow is-left" aria-label={mobileSheetText('mobile.sheet.scroll.back', 'Indietro')} onClick={() => page(-1)}>
+                <button type="button" className="mobile-sheet__scroll-arrow is-left" aria-label={mobileSheetText('mobile.sheet.scroll.back', 'Back')} onClick={() => page(-1)}>
                     <FaChevronLeft />
                 </button>
             )}
@@ -78,7 +78,7 @@ export const MobileSheetScroller: FC<MobileSheetScrollerProps> = ({ className = 
                 {children}
             </div>
             {arrows.right && (
-                <button type="button" className="mobile-sheet__scroll-arrow is-right" aria-label={mobileSheetText('mobile.sheet.scroll.forward', 'Avanti')} onClick={() => page(1)}>
+                <button type="button" className="mobile-sheet__scroll-arrow is-right" aria-label={mobileSheetText('mobile.sheet.scroll.forward', 'Next')} onClick={() => page(1)}>
                     <FaChevronRight />
                 </button>
             )}

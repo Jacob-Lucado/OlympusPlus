@@ -9,8 +9,8 @@ import { type CSSProperties, type RefObject, useLayoutEffect, useMemo, useState 
 const CATALOG_WINDOW_BASE_WIDTH = 830;
 const CATALOG_WINDOW_HEIGHT = 635;
 const CATALOG_WINDOW_MAX_WIDTH = 1040;
-// Bordi finestra (2+2) + padding contenuto card + margine ultimo tab + margine di
-// sicurezza per evitare che l'ultima categoria venga clippata dall'overflow:hidden.
+// Window borders (2+2), card padding, last tab margin and a safety margin, so the
+// last category is never cut off by overflow:hidden.
 const CATALOG_FRAME_PADDING = 28;
 /**
  * Set on the tab shell when the categories no longer fit even at the maximum width. Only then
@@ -89,7 +89,7 @@ export const useCatalogWindowWidth = (
         };
 
         measure();
-        // Ri-misura dopo che font/icone delle tab hanno preso la larghezza finale
+        // Measure again once the tab fonts and icons have their final width
         // (al primo layout le tab possono risultare piu' strette del reale).
         const rafId = requestAnimationFrame(measure);
 

@@ -402,8 +402,8 @@ export const UserAccountSettingsView: FC<{}> = () => {
 
     const toggleLabel = (shown: boolean) =>
         shown
-            ? localizeWithFallback('usersettings.aria.hide_password', 'Nascondi password')
-            : localizeWithFallback('usersettings.aria.show_password', 'Mostra password');
+            ? localizeWithFallback('usersettings.aria.hide_password', 'Hide password')
+            : localizeWithFallback('usersettings.aria.show_password', 'Show password');
 
     const feedbackView = feedback && (
         <div className={`ui-alert ui-alert--${feedback.kind}`} role={feedback.kind === 'error' ? 'alert' : 'status'}>
@@ -415,7 +415,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
     const actions = (submit: () => void, label: string, busyLabel: string) => (
         <div className="ui-actions">
             <button type="button" className="ui-pill" disabled={submitting} onClick={backToMenu}>
-                {localizeWithFallback('usersettings.btn.cancel', 'Annulla')}
+                {localizeWithFallback('usersettings.btn.cancel', 'Cancel')}
             </button>
             <button type="button" className="ui-pill ui-pill--accent" disabled={submitting} onClick={submit}>
                 {submitting ? busyLabel : label}
@@ -425,7 +425,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
 
     const sectionHead = (icon: JSX.Element, title: string) => (
         <div className="ui-section-head">
-            <button type="button" className="ui-back" disabled={submitting} aria-label={localizeWithFallback('generic.back', 'Indietro')} onClick={backToMenu}>
+            <button type="button" className="ui-back" disabled={submitting} aria-label={localizeWithFallback('generic.back', 'Back')} onClick={backToMenu}>
                 <FaArrowLeft size={11} />
             </button>
             <span className="ui-section-head__icon">{icon}</span>
@@ -471,8 +471,8 @@ export const UserAccountSettingsView: FC<{}> = () => {
                         )}
                     </div>
                     <div className="ui-brand__copy">
-                        <span className="ui-brand__title">{session.username || localizeWithFallback('usersettings.guest', 'Ospite')}</span>
-                        <span className="ui-brand__subtitle">{localizeWithFallback('usersettings.subtitle', 'Gestisci il tuo account e la sicurezza')}</span>
+                        <span className="ui-brand__title">{session.username || localizeWithFallback('usersettings.guest', 'Guest')}</span>
+                        <span className="ui-brand__subtitle">{localizeWithFallback('usersettings.subtitle', 'Manage your account and security')}</span>
                     </div>
                 </div>
             </NitroCardHeaderView>
@@ -488,7 +488,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                             <span className="ui-row__copy">
                                 <span className="ui-row__title">{localizeWithFallback('usersettings.menu.password.title', 'Reimposta password')}</span>
                                 <span className="ui-row__desc">
-                                    {localizeWithFallback('usersettings.menu.password.desc', 'Cambia la password che usi per accedere.')}
+                                    {localizeWithFallback('usersettings.menu.password.desc', 'Change the password you use to sign in.')}
                                 </span>
                             </span>
                             <FaChevronRight className="ui-row__chevron" />
@@ -498,9 +498,9 @@ export const UserAccountSettingsView: FC<{}> = () => {
                                 <FaEnvelope />
                             </span>
                             <span className="ui-row__copy">
-                                <span className="ui-row__title">{localizeWithFallback('usersettings.menu.email.title', 'Cambia email')}</span>
+                                <span className="ui-row__title">{localizeWithFallback('usersettings.menu.email.title', 'Change email')}</span>
                                 <span className="ui-row__desc">
-                                    {localizeWithFallback('usersettings.menu.email.desc', "Aggiorna l'indirizzo email del tuo account.")}
+                                    {localizeWithFallback('usersettings.menu.email.desc', "Update your account's email address.")}
                                 </span>
                             </span>
                             <FaChevronRight className="ui-row__chevron" />
@@ -510,9 +510,9 @@ export const UserAccountSettingsView: FC<{}> = () => {
                                 <FaIdBadge />
                             </span>
                             <span className="ui-row__copy">
-                                <span className="ui-row__title">{localizeWithFallback('usersettings.menu.username.title', 'Cambia nome utente')}</span>
+                                <span className="ui-row__title">{localizeWithFallback('usersettings.menu.username.title', 'Change username')}</span>
                                 <span className="ui-row__desc">
-                                    {localizeWithFallback('usersettings.menu.username.desc', 'Scegli un nuovo nome. Dovrai accedere di nuovo.')}
+                                    {localizeWithFallback('usersettings.menu.username.desc', 'Choose a new name. You\'ll need to sign in again.')}
                                 </span>
                             </span>
                             <FaChevronRight className="ui-row__chevron" />
@@ -522,9 +522,9 @@ export const UserAccountSettingsView: FC<{}> = () => {
                                 <FaShieldAlt />
                             </span>
                             <span className="ui-row__copy">
-                                <span className="ui-row__title">{localizeWithFallback('usersettings.menu.soon.title', 'Altro in arrivo')}</span>
+                                <span className="ui-row__title">{localizeWithFallback('usersettings.menu.soon.title', 'More coming soon')}</span>
                                 <span className="ui-row__desc">
-                                    {localizeWithFallback('usersettings.menu.soon.desc', 'Autenticazione a due fattori e altro.')}
+                                    {localizeWithFallback('usersettings.menu.soon.desc', 'Two-factor sign-in and more.')}
                                 </span>
                             </span>
                         </div>
@@ -541,7 +541,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                         </div>
 
                         {passwordField(
-                            localizeWithFallback('usersettings.field.current_password', 'Password attuale'),
+                            localizeWithFallback('usersettings.field.current_password', 'Current password'),
                             currentPassword,
                             setCurrentPassword,
                             showCurrent,
@@ -551,7 +551,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
 
                         <div className="ui-field">
                             {passwordField(
-                                localizeWithFallback('usersettings.field.new_password', 'Nuova password'),
+                                localizeWithFallback('usersettings.field.new_password', 'New password'),
                                 newPassword,
                                 setNewPassword,
                                 showNew,
@@ -569,7 +569,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                         </div>
 
                         <label className="ui-field">
-                            <span className="ui-field__label">{localizeWithFallback('usersettings.field.retype_password', 'Ripeti la nuova password')}</span>
+                            <span className="ui-field__label">{localizeWithFallback('usersettings.field.retype_password', 'Repeat the new password')}</span>
                             <div className="ui-input-wrap">
                                 <FaKey className="ui-input-wrap__icon" size={12} />
                                 <input
@@ -589,28 +589,28 @@ export const UserAccountSettingsView: FC<{}> = () => {
 
                         {actions(
                             submitPasswordChange,
-                            localizeWithFallback('usersettings.btn.save_password', 'Salva password'),
-                            localizeWithFallback('usersettings.btn.saving', 'Salvataggio…')
+                            localizeWithFallback('usersettings.btn.save_password', 'Save password'),
+                            localizeWithFallback('usersettings.btn.saving', 'Saving…')
                         )}
                     </div>
                 )}
 
                 {section === 'email' && (
                     <div className="flex flex-col gap-[10px]" onKeyDown={submitOnEnter(submitEmailChange)}>
-                        {sectionHead(<FaEnvelope />, localizeWithFallback('usersettings.menu.email.title', 'Cambia email'))}
+                        {sectionHead(<FaEnvelope />, localizeWithFallback('usersettings.menu.email.title', 'Change email'))}
 
                         <div className="ui-alert ui-alert--info">
                             <FaInfoCircle size={12} />
                             <span>
                                 {localizeWithFallback(
                                     'usersettings.email.hint',
-                                    "Per sicurezza ti chiediamo di confermare la password attuale prima di cambiare l'email del tuo account."
+                                    "For your security, confirm your current password before changing your account's email."
                                 )}
                             </span>
                         </div>
 
                         {passwordField(
-                            localizeWithFallback('usersettings.field.current_password', 'Password attuale'),
+                            localizeWithFallback('usersettings.field.current_password', 'Current password'),
                             emailCurrentPassword,
                             setEmailCurrentPassword,
                             showEmailPassword,
@@ -619,7 +619,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                         )}
 
                         <label className="ui-field">
-                            <span className="ui-field__label">{localizeWithFallback('usersettings.field.new_email', 'Nuovo indirizzo email')}</span>
+                            <span className="ui-field__label">{localizeWithFallback('usersettings.field.new_email', 'New email address')}</span>
                             <div className="ui-input-wrap">
                                 <FaEnvelope className="ui-input-wrap__icon" size={12} />
                                 <input
@@ -641,28 +641,28 @@ export const UserAccountSettingsView: FC<{}> = () => {
 
                         {actions(
                             submitEmailChange,
-                            localizeWithFallback('usersettings.btn.save_email', 'Salva email'),
-                            localizeWithFallback('usersettings.btn.saving', 'Salvataggio…')
+                            localizeWithFallback('usersettings.btn.save_email', 'Save email'),
+                            localizeWithFallback('usersettings.btn.saving', 'Saving…')
                         )}
                     </div>
                 )}
 
                 {section === 'username' && (
                     <div className="flex flex-col gap-[10px]" onKeyDown={submitOnEnter(submitUsernameChange)}>
-                        {sectionHead(<FaIdBadge />, localizeWithFallback('usersettings.menu.username.title', 'Cambia nome utente'))}
+                        {sectionHead(<FaIdBadge />, localizeWithFallback('usersettings.menu.username.title', 'Change username'))}
 
                         <div className="ui-alert ui-alert--warning">
                             <FaExclamationTriangle size={12} />
                             <span>
                                 {localizeWithFallback(
                                     'usersettings.username.hint',
-                                    'Cambiando nome verrai disconnesso e potrai rinominarti di nuovo solo dopo 30 giorni. Assicurati che i tuoi amici conoscano il tuo nuovo nome!'
+                                    'Changing your name signs you out, and you can only rename again after 30 days. Make sure your friends know your new name!'
                                 )}
                             </span>
                         </div>
 
                         {passwordField(
-                            localizeWithFallback('usersettings.field.current_password', 'Password attuale'),
+                            localizeWithFallback('usersettings.field.current_password', 'Current password'),
                             usernameCurrentPassword,
                             setUsernameCurrentPassword,
                             showUsernamePassword,
@@ -671,7 +671,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                         )}
 
                         <label className="ui-field">
-                            <span className="ui-field__label">{localizeWithFallback('usersettings.field.new_username', 'Nuovo nome utente')}</span>
+                            <span className="ui-field__label">{localizeWithFallback('usersettings.field.new_username', 'New username')}</span>
                             <div className="ui-input-wrap">
                                 <FaIdBadge className="ui-input-wrap__icon" size={12} />
                                 <input
@@ -683,7 +683,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                                     value={newUsername}
                                     onChange={(event) => setNewUsername(event.target.value)}
                                     disabled={submitting}
-                                    placeholder={localizeWithFallback('usersettings.name.placeholder', 'NuovoNome')}
+                                    placeholder={localizeWithFallback('usersettings.name.placeholder', 'NewName')}
                                 />
                                 {newUsername.length > 0 && !usernameInvalid && (
                                     <FaCheckCircle className="ui-input-wrap__icon ui-input-wrap__icon--ok" size={12} />
@@ -698,8 +698,8 @@ export const UserAccountSettingsView: FC<{}> = () => {
 
                         {actions(
                             submitUsernameChange,
-                            localizeWithFallback('usersettings.btn.rename', 'Rinominami'),
-                            localizeWithFallback('usersettings.btn.renaming', 'Rinomina…')
+                            localizeWithFallback('usersettings.btn.rename', 'Rename me'),
+                            localizeWithFallback('usersettings.btn.renaming', 'Rename…')
                         )}
                     </div>
                 )}

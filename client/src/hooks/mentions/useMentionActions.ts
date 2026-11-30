@@ -20,7 +20,7 @@ const markReadOnServer = (mention: IMentionEntry): void => {
 };
 
 // Shared action handlers used by both MentionsView and the chat-history
-// "Menzioni" tab so behaviour can't diverge.
+// "Mentions" tab so behaviour can't diverge.
 export const useMentionActions = (): MentionActions =>
     useMemo(
         () => ({

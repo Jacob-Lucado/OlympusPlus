@@ -85,7 +85,7 @@ export const AvatarEffectsView: FC<{}> = () => {
         const url = GetConfiguration().getValue<string>('avatar.effectmap.url');
 
         if (!url) {
-            setLoadError(localizeWithFallback('avatar.effects.map.missing', 'Elenco degli effetti non configurato.'));
+            setLoadError(localizeWithFallback('avatar.effects.map.missing', 'The effects list is not set up.'));
             return;
         }
 
@@ -153,7 +153,7 @@ export const AvatarEffectsView: FC<{}> = () => {
         <AvatarPickerWindow
             className="avatar-effects-window"
             uniqueKey="avatar-effects"
-            title={localizeWithFallback('product.type.effect', 'Effetto avatar')}
+            title={localizeWithFallback('product.type.effect', 'Avatar effect')}
             items={items}
             loadError={loadError}
             selectedId={selectedId}
@@ -162,17 +162,17 @@ export const AvatarEffectsView: FC<{}> = () => {
             countLabel={(shown, total) =>
                 fillPlaceholders(
                     shown === total
-                        ? localizeWithFallback('avatar.effects.count', '%count% effetti')
+                        ? localizeWithFallback('avatar.effects.count', '%count% effects')
                         : localizeWithFallback('avatar.effects.count.filtered', '%shown% di %total%'),
                     { count: total, shown, total }
                 )
             }
-            activeBadge={localizeWithFallback('avatar.effects.badge.active', 'attivo')}
-            ownedBadge={localizeWithFallback('avatar.effects.badge.owned', 'tuo')}
+            activeBadge={localizeWithFallback('avatar.effects.badge.active', 'active')}
+            ownedBadge={localizeWithFallback('avatar.effects.badge.owned', 'yours')}
             ownedFilter={
                 ownedEffects.length
                     ? {
-                          label: fillPlaceholders(localizeWithFallback('avatar.effects.owned.only', 'Solo i miei (%count%)'), { count: ownedEffects.length }),
+                          label: fillPlaceholders(localizeWithFallback('avatar.effects.owned.only', 'Only mine (%count%)'), { count: ownedEffects.length }),
                           enabled: ownedOnly,
                           onToggle: () => setOwnedOnly((prev) => !prev),
                           isOwned
@@ -180,8 +180,8 @@ export const AvatarEffectsView: FC<{}> = () => {
                     : null
             }
             previewEffect={selectedId}
-            primary={{ label: localizeWithFallback('inventory.effects.activate', 'Usa effetto'), disabled: !selectedId, onClick: applySelectedEffect }}
-            secondary={{ label: localizeWithFallback('avatar.effects.remove', 'Togli effetto'), disabled: !currentId, onClick: removeCurrentEffect }}
+            primary={{ label: localizeWithFallback('inventory.effects.activate', 'Use effect'), disabled: !selectedId, onClick: applySelectedEffect }}
+            secondary={{ label: localizeWithFallback('avatar.effects.remove', 'Remove effect'), disabled: !currentId, onClick: removeCurrentEffect }}
             onClose={onClose}
         />
     );

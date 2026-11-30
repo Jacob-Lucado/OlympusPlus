@@ -61,7 +61,7 @@ describe('friends in the mobile sheet', () => {
 
         render(<MobileSheetSocial onAction={onAction} />);
         fireEvent.click(row('Ares').querySelector('button.mobile-sheet__friend-head'));
-        fireEvent.click(action('Ares', 'Messaggio'));
+        fireEvent.click(action('Ares', 'Message'));
 
         expect(mocks.getUserProfile).toHaveBeenCalledWith(1);
         expect(mocks.openMessengerChat).toHaveBeenCalledWith(1);
@@ -71,14 +71,14 @@ describe('friends in the mobile sheet', () => {
     it('offers follow and invite only to online friends, follow greyed where it is not allowed', () => {
         render(<MobileSheetSocial onAction={vi.fn()} />);
 
-        expect(action('Ares', 'Segui').disabled).toBe(false);
-        expect(action('Nardo', 'Segui').disabled).toBe(true);
-        expect(action('Ares', 'Invita')).not.toBeNull();
-        expect(action('Pippo', 'Segui')).toBeNull();
-        expect(action('Pippo', 'Invita')).toBeNull();
-        expect(action('Pippo', 'Messaggio')).not.toBeNull();
+        expect(action('Ares', 'Follow').disabled).toBe(false);
+        expect(action('Nardo', 'Follow').disabled).toBe(true);
+        expect(action('Ares', 'Invite')).not.toBeNull();
+        expect(action('Pippo', 'Follow')).toBeNull();
+        expect(action('Pippo', 'Invite')).toBeNull();
+        expect(action('Pippo', 'Message')).not.toBeNull();
 
-        fireEvent.click(action('Ares', 'Segui'));
+        fireEvent.click(action('Ares', 'Follow'));
         expect(mocks.followFriend).toHaveBeenCalledWith(expect.objectContaining({ id: 1 }));
     });
 
@@ -86,7 +86,7 @@ describe('friends in the mobile sheet', () => {
         const onAction = vi.fn();
 
         render(<MobileSheetSocial onAction={onAction} />);
-        fireEvent.click(action('Ares', 'Invita'));
+        fireEvent.click(action('Ares', 'Invite'));
 
         const form = row('Ares').querySelector('form.mobile-sheet__friend-invite');
         const send = form.querySelector<HTMLButtonElement>('button[type="submit"]');

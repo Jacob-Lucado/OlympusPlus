@@ -30,7 +30,7 @@ export const CatalogTabsScroller: FC<CatalogTabsScrollerProps> = ({ shellRef, ch
                 <button
                     type="button"
                     className="nitro-catalog-tabs-arrow is-left"
-                    aria-label={localizeWithFallback('mobile.sheet.scroll.back', 'Indietro')}
+                    aria-label={localizeWithFallback('mobile.sheet.scroll.back', 'Back')}
                     onClick={() => page(-1)}
                 >
                     <FaChevronLeft />
@@ -41,7 +41,7 @@ export const CatalogTabsScroller: FC<CatalogTabsScrollerProps> = ({ shellRef, ch
                 <button
                     type="button"
                     className="nitro-catalog-tabs-arrow is-right"
-                    aria-label={localizeWithFallback('mobile.sheet.scroll.forward', 'Avanti')}
+                    aria-label={localizeWithFallback('mobile.sheet.scroll.forward', 'Next')}
                     onClick={() => page(1)}
                 >
                     <FaChevronRight />

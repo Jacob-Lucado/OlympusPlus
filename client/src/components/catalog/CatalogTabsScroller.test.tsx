@@ -54,7 +54,7 @@ describe('CatalogTabsScroller', () => {
         fakeStrip(shell, 0, 563, 358);
 
         expect(arrow('left')).toBeNull();
-        expect(arrow('right')).toHaveAttribute('aria-label', 'Avanti');
+        expect(arrow('right')).toHaveAttribute('aria-label', 'Next');
         expect(wrapper).toHaveClass('has-right');
         expect(wrapper).not.toHaveClass('has-left');
 
@@ -67,7 +67,7 @@ describe('CatalogTabsScroller', () => {
 
         fakeStrip(shell, 205, 563, 358);
         expect(arrow('right')).toBeNull();
-        expect(arrow('left')).toHaveAttribute('aria-label', 'Indietro');
+        expect(arrow('left')).toHaveAttribute('aria-label', 'Back');
         expect(wrapper).toHaveClass('has-left');
 
         fireEvent.click(arrow('left')!);

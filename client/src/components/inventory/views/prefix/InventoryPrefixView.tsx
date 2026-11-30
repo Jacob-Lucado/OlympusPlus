@@ -36,7 +36,7 @@ export const InventoryPrefixView: FC<{}> = () => {
         deactivate: deactivateNickIcons = null
     } = useInventoryNickIcons();
     const { showConfirm = null } = useNotification();
-    const username = GetSessionDataManager()?.userName || ni('preview.name', 'Nome');
+    const username = GetSessionDataManager()?.userName || ni('preview.name', 'Name');
     const iconName = (icon: { iconKey: string; displayName: string }) => icon.displayName || icon.iconKey;
 
     const attemptDeletePrefix = () => {
@@ -45,7 +45,7 @@ export const InventoryPrefixView: FC<{}> = () => {
         const target = selectedPrefix;
 
         showConfirm(
-            ni('inventory.prefix.delete', "Vuoi davvero eliminare il prefisso {%prefix%}? L'azione non si può annullare.").replace('%prefix%', () => target.text),
+            ni('inventory.prefix.delete', "Do you really want to delete the prefix {%prefix%}? This can't be undone.").replace('%prefix%', () => target.text),
             () => deletePrefix(target.id),
             null,
             null,
@@ -77,17 +77,17 @@ export const InventoryPrefixView: FC<{}> = () => {
             <div className="nitro-inventory-grid-pane relative flex flex-col col-span-6 gap-1 overflow-hidden">
                 <div className="nitro-inventory-badge-filter">
                     <button type="button" className={classNames('nitro-inventory-chip', activeTab === 'prefixes' && 'is-active')} onClick={() => setActiveTab('prefixes')}>
-                        {ni('inventory.tab.prefixes', 'Prefissi')} ({prefixes.length})
+                        {ni('inventory.tab.prefixes', 'Prefixes')} ({prefixes.length})
                     </button>
                     <button type="button" className={classNames('nitro-inventory-chip', activeTab === 'icons' && 'is-active')} onClick={() => setActiveTab('icons')}>
-                        {ni('inventory.tab.icons', 'Icone')} ({nickIcons.length})
+                        {ni('inventory.tab.icons', 'Icons')} ({nickIcons.length})
                     </button>
                     <button type="button" className="nitro-inventory-chip nitro-inventory-chip-create" onClick={() => CreateLinkEvent('customize/show')}>
                         <FaPaintBrush className="fa-icon text-[10px]" />
-                        <span>{ni('inventory.customize', 'Personalizza')}</span>
+                        <span>{ni('inventory.customize', 'Customize')}</span>
                     </button>
                 </div>
-                {activeTab === 'prefixes' && !prefixes.length && <div className="nitro-inventory-prefix-empty">{ni('inventory.prefix.empty', 'Non hai ancora prefissi.')}</div>}
+                {activeTab === 'prefixes' && !prefixes.length && <div className="nitro-inventory-prefix-empty">{ni('inventory.prefix.empty', 'You don\'t have any prefixes yet.')}</div>}
                 {activeTab === 'prefixes' && !!prefixes.length && (
                     <div className="nitro-inventory-prefix-grid is-wide">
                         {prefixes.map((prefix) => (
@@ -106,12 +106,12 @@ export const InventoryPrefixView: FC<{}> = () => {
                                     prefixText={prefix.text}
                                     username=""
                                 />
-                                {prefix.active && <span className="nitro-inventory-prefix-tag">{ni('tag.active.m', 'Attivo')}</span>}
+                                {prefix.active && <span className="nitro-inventory-prefix-tag">{ni('tag.active.m', 'Active')}</span>}
                             </button>
                         ))}
                     </div>
                 )}
-                {activeTab === 'icons' && !nickIcons.length && <div className="nitro-inventory-prefix-empty">{ni('inventory.icon.empty', 'Non hai ancora icone.')}</div>}
+                {activeTab === 'icons' && !nickIcons.length && <div className="nitro-inventory-prefix-empty">{ni('inventory.icon.empty', 'You don\'t have any icons yet.')}</div>}
                 {activeTab === 'icons' && !!nickIcons.length && (
                     <div className="nitro-inventory-prefix-grid">
                         {nickIcons.map((icon) => (
@@ -123,7 +123,7 @@ export const InventoryPrefixView: FC<{}> = () => {
                                 onClick={() => setSelectedNickIcon(icon)}
                             >
                                 <img className="nitro-inventory-prefix-icon" src={GetNickIconUrl(icon.iconKey)} alt={iconName(icon)} />
-                                {icon.active && <span className="nitro-inventory-prefix-tag">{ni('tag.active.f', 'Attiva')}</span>}
+                                {icon.active && <span className="nitro-inventory-prefix-tag">{ni('tag.active.f', 'Turn on')}</span>}
                             </button>
                         ))}
                     </div>
@@ -132,7 +132,7 @@ export const InventoryPrefixView: FC<{}> = () => {
             {activeTab === 'prefixes' && (
                 <div className="nitro-inventory-preview-pane flex flex-col justify-between col-span-6">
                     <div className="flex flex-col gap-2 overflow-hidden">
-                        <span className="nitro-inventory-badge-section-title truncate">{ni('inventory.prefix.active', 'Prefisso attivo')}</span>
+                        <span className="nitro-inventory-badge-section-title truncate">{ni('inventory.prefix.active', 'Active prefix')}</span>
                         {!!activePrefix && (
                             <div className="nitro-inventory-prefix-stage">
                                 <UserIdentityView
@@ -145,7 +145,7 @@ export const InventoryPrefixView: FC<{}> = () => {
                                 />
                             </div>
                         )}
-                        {!activePrefix && <div className="nitro-inventory-prefix-stage is-empty">{ni('inventory.prefix.none', 'Nessun prefisso attivo')}</div>}
+                        {!activePrefix && <div className="nitro-inventory-prefix-stage is-empty">{ni('inventory.prefix.none', 'No active prefix')}</div>}
                     </div>
                     {!!selectedPrefix && (
                         <div className="nitro-inventory-preview-copy flex flex-col gap-2">
@@ -164,7 +164,7 @@ export const InventoryPrefixView: FC<{}> = () => {
                                     className={classNames('grow', selectedPrefix.active ? 'nitro-inventory-btn-sell' : 'nitro-inventory-btn-place')}
                                     onClick={() => (selectedPrefix.active ? deactivatePrefix() : activatePrefix(selectedPrefix.id))}
                                 >
-                                    {selectedPrefix.active ? ni('action.deactivate', 'Disattiva') : ni('action.activate', 'Attiva')}
+                                    {selectedPrefix.active ? ni('action.deactivate', 'Turn off') : ni('action.activate', 'Turn on')}
                                 </NitroButton>
                                 {!selectedPrefix.active && (
                                     <NitroButton className="nitro-inventory-badge-action is-danger bg-danger! hover:bg-danger/80!" onClick={attemptDeletePrefix}>
@@ -179,13 +179,13 @@ export const InventoryPrefixView: FC<{}> = () => {
             {activeTab === 'icons' && (
                 <div className="nitro-inventory-preview-pane flex flex-col justify-between col-span-6">
                     <div className="flex flex-col gap-2 overflow-hidden">
-                        <span className="nitro-inventory-badge-section-title truncate">{ni('inventory.icon.active', 'Icona attiva')}</span>
+                        <span className="nitro-inventory-badge-section-title truncate">{ni('inventory.icon.active', 'Active icon')}</span>
                         {!!activeNickIcon && (
                             <div className="nitro-inventory-prefix-stage">
                                 <UserIdentityView nickIcon={activeNickIcon.iconKey} username={username} />
                             </div>
                         )}
-                        {!activeNickIcon && <div className="nitro-inventory-prefix-stage is-empty">{ni('inventory.icon.none', 'Nessuna icona attiva')}</div>}
+                        {!activeNickIcon && <div className="nitro-inventory-prefix-stage is-empty">{ni('inventory.icon.none', 'No active icon')}</div>}
                     </div>
                     {!!selectedNickIcon && (
                         <div className="nitro-inventory-preview-copy flex flex-col gap-2">
@@ -198,7 +198,7 @@ export const InventoryPrefixView: FC<{}> = () => {
                                     className={classNames('grow', selectedNickIcon.active ? 'nitro-inventory-btn-sell' : 'nitro-inventory-btn-place')}
                                     onClick={() => (selectedNickIcon.active ? deactivateNickIcon() : activateNickIcon(selectedNickIcon.id))}
                                 >
-                                    {selectedNickIcon.active ? ni('action.deactivate', 'Disattiva') : ni('action.activate', 'Attiva')}
+                                    {selectedNickIcon.active ? ni('action.deactivate', 'Turn off') : ni('action.activate', 'Turn on')}
                                 </NitroButton>
                             </div>
                         </div>

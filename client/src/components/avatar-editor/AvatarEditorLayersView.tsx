@@ -56,13 +56,13 @@ export const AvatarEditorLayersView: FC<{ category: IAvatarEditorCategory }> = (
         <section className="nitro-avatar-editor__layers">
             <header className="nitro-avatar-editor__section-title">
                 <FaLayerGroup />
-                {AvatarEditorText('avatareditor.layers', 'Strati')}
+                {AvatarEditorText('avatareditor.layers', 'Layers')}
                 <span className="nitro-avatar-editor__layers-count">
                     {list.length}/{AVATAR_EDITOR_MAX_LAYERS}
                 </span>
             </header>
             {!list.length && (
-                <div className="nitro-avatar-editor__layers-empty">{AvatarEditorText('avatareditor.layers.empty', 'Scegli un articolo dalla griglia.')}</div>
+                <div className="nitro-avatar-editor__layers-empty">{AvatarEditorText('avatareditor.layers.empty', 'Choose an item from the grid.')}</div>
             )}
             {list
                 .map((layer, index) => ({ layer, index }))
@@ -81,14 +81,14 @@ export const AvatarEditorLayersView: FC<{ category: IAvatarEditorCategory }> = (
                         <LayerThumbnail category={category} layer={layer} />
                         <span className="nitro-avatar-editor__layer-label">
                             {label}
-                            <small>{layer.partId > 0 ? `#${layer.partId}` : AvatarEditorText('avatareditor.layers.pick', 'scegli un articolo')}</small>
+                            <small>{layer.partId > 0 ? `#${layer.partId}` : AvatarEditorText('avatareditor.layers.pick', 'choose an item')}</small>
                         </span>
                         <button
                             type="button"
                             className="nitro-avatar-editor__layer-button"
                             disabled={index === 0}
-                            aria-label={AvatarEditorText('avatareditor.layers.down', 'Sposta sotto')}
-                            title={AvatarEditorText('avatareditor.layers.down', 'Sposta sotto')}
+                            aria-label={AvatarEditorText('avatareditor.layers.down', 'Move down')}
+                            title={AvatarEditorText('avatareditor.layers.down', 'Move down')}
                             onClick={(event) => {
                                 event.stopPropagation();
                                 moveLayer?.(setType, index, index - 1);
@@ -100,8 +100,8 @@ export const AvatarEditorLayersView: FC<{ category: IAvatarEditorCategory }> = (
                             type="button"
                             className="nitro-avatar-editor__layer-button"
                             disabled={index === list.length - 1}
-                            aria-label={AvatarEditorText('avatareditor.layers.up', 'Sposta sopra')}
-                            title={AvatarEditorText('avatareditor.layers.up', 'Sposta sopra')}
+                            aria-label={AvatarEditorText('avatareditor.layers.up', 'Move up')}
+                            title={AvatarEditorText('avatareditor.layers.up', 'Move up')}
                             onClick={(event) => {
                                 event.stopPropagation();
                                 moveLayer?.(setType, index, index + 1);
@@ -112,8 +112,8 @@ export const AvatarEditorLayersView: FC<{ category: IAvatarEditorCategory }> = (
                         <button
                             type="button"
                             className="nitro-avatar-editor__layer-button is-danger"
-                            aria-label={AvatarEditorText('generic.remove', 'Rimuovi')}
-                            title={AvatarEditorText('generic.remove', 'Rimuovi')}
+                            aria-label={AvatarEditorText('generic.remove', 'Remove')}
+                            title={AvatarEditorText('generic.remove', 'Remove')}
                             onClick={(event) => {
                                 event.stopPropagation();
                                 removeLayer?.(setType, index);
@@ -126,7 +126,7 @@ export const AvatarEditorLayersView: FC<{ category: IAvatarEditorCategory }> = (
             {canAdd && (
                 <button type="button" className="nitro-avatar-editor__layer-add" onClick={() => addLayer?.(setType)}>
                     <FaPlus />
-                    {AvatarEditorText('avatareditor.layers.add', 'Aggiungi strato')}
+                    {AvatarEditorText('avatareditor.layers.add', 'Add layer')}
                 </button>
             )}
         </section>

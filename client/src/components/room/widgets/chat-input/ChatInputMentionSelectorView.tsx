@@ -33,7 +33,7 @@ export const ChatInputMentionSelectorView: FC<ChatInputMentionSelectorViewProps>
         <div className="chat-input-mention-popover">
             <div className="chat-input-mention-popover-header">
                 <span className="chat-input-mention-popover-header-dot" aria-hidden />
-                <span>{localizeWithFallback('mentions.tab.title', 'Menzioni')}</span>
+                <span>{localizeWithFallback('mentions.tab.title', 'Mentions')}</span>
             </div>
             <div ref={listRef} className="chat-input-mention-popover-list">
                 {suggestions.map((suggestion, index) => {
@@ -54,7 +54,7 @@ export const ChatInputMentionSelectorView: FC<ChatInputMentionSelectorViewProps>
                                 {suggestion.description && <span className="chat-input-mention-row-desc">{suggestion.description}</span>}
                             </div>
                             <span className={`chat-input-mention-row-kind ${suggestion.kind === 'alias' ? 'is-alias' : ''}`}>
-                                {suggestion.kind === 'alias' ? localizeWithFallback('mentions.kind.alias', 'Tutti') : localizeWithFallback('mentions.kind.user', 'Utente')}
+                                {suggestion.kind === 'alias' ? localizeWithFallback('mentions.kind.alias', 'All') : localizeWithFallback('mentions.kind.user', 'User')}
                             </span>
                         </div>
                     );

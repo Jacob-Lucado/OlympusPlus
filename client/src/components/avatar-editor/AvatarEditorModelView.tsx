@@ -59,7 +59,7 @@ export const AvatarEditorModelView: FC<{
     }, [activeCategory, selectedColorParts, selectEditorColor, getFirstSelectableColor]);
 
     if (!activeCategory) {
-        return <div className="nitro-avatar-editor__empty">{AvatarEditorText('avatareditor.empty', 'Nessun articolo disponibile.')}</div>;
+        return <div className="nitro-avatar-editor__empty">{AvatarEditorText('avatareditor.empty', 'No items available.')}</div>;
     }
 
     const label = GetAvatarEditorLabel(activeCategory.setType);
@@ -70,7 +70,7 @@ export const AvatarEditorModelView: FC<{
             <AvatarEditorGridHeader count={articleCount} label={label}>
                 <button type="button" className={`nitro-avatar-editor__pill is-button${newOnly ? ' is-active' : ''}`} aria-pressed={newOnly} onClick={() => setNewOnly((value) => !value)}>
                     <FaMagic />
-                    {AvatarEditorText('avatareditor.filter.new', 'Nuovi')}
+                    {AvatarEditorText('avatareditor.filter.new', 'New')}
                 </button>
                 {!hcDisabled && (
                     <button type="button" className={`nitro-avatar-editor__pill is-button${hcOnly ? ' is-active' : ''}`} aria-pressed={hcOnly} onClick={() => setHcOnly((value) => !value)}>
@@ -86,13 +86,13 @@ export const AvatarEditorModelView: FC<{
                 <div className={`nitro-avatar-editor__colors${maxPaletteCount === 2 ? ' is-dual' : ''}`}>
                     <AvatarEditorColorPanelView
                         category={activeCategory}
-                        label={`${AvatarEditorText('avatareditor.color.title', 'Colore')} ${label}`}
+                        label={`${AvatarEditorText('avatareditor.color.title', 'Color')} ${label}`}
                         paletteIndex={0}
                     />
                     {maxPaletteCount === 2 && (
                         <AvatarEditorColorPanelView
                             category={activeCategory}
-                            label={`${AvatarEditorText('avatareditor.color.title', 'Colore')} 2`}
+                            label={`${AvatarEditorText('avatareditor.color.title', 'Color')} 2`}
                             paletteIndex={1}
                         />
                     )}

@@ -101,11 +101,11 @@ export const FriendsMessengerHabbiconPickerView: FC<{
             <div className="messenger-habbicon-controls">
                 <div className="messenger-habbicon-search">
                     <input autoFocus maxLength={24} value={search} onChange={(event) => setSearch(event.target.value)} />
-                    {!search && <span>{localizeWithFallback('generic.search', 'Cerca')}</span>}
+                    {!search && <span>{localizeWithFallback('generic.search', 'Search')}</span>}
                     {search && <button aria-label="Clear" type="button" onClick={() => setSearch('')} />}
                 </div>
                 <button className="messenger-btn messenger-habbicon-get-more" type="button" onClick={onOpenHub}>
-                    {localizeWithFallback('habbicons.hud.get_more', 'Collezione')}
+                    {localizeWithFallback('habbicons.hud.get_more', 'Collection')}
                 </button>
             </div>
             {sections.length > 0 ? (
@@ -139,7 +139,7 @@ export const FriendsMessengerHabbiconPickerView: FC<{
                     ))}
                 </div>
             ) : (
-                <div className="messenger-habbicon-empty">{localizeWithFallback('habbicons.no_habbicons', 'Nessun habbicon trovato')}</div>
+                <div className="messenger-habbicon-empty">{localizeWithFallback('habbicons.no_habbicons', 'No habbicons found')}</div>
             )}
         </div>
     );

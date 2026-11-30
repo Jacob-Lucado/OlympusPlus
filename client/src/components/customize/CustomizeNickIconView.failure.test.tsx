@@ -85,9 +85,9 @@ const openCustomPrefix = () => {
     render(<CustomizeNickIconView />);
     act(() => mocks.trackers[mocks.trackers.length - 1].linkReceived('customize/show'));
     fire(UserNickIconsEvent, emptyLists);
-    fireEvent.click(screen.getByRole('tab', { name: 'Prefisso' }));
-    fireEvent.click(screen.getByText('Personalizzato'));
-    fireEvent.change(screen.getByPlaceholderText('Scrivi il prefisso'), { target: { value: ' VIP ' } });
+    fireEvent.click(screen.getByRole('tab', { name: 'Prefix' }));
+    fireEvent.click(screen.getByText('Custom'));
+    fireEvent.change(screen.getByPlaceholderText('Type the prefix'), { target: { value: ' VIP ' } });
 };
 
 describe('customize identity window: refused purchase', () => {
@@ -101,7 +101,7 @@ describe('customize identity window: refused purchase', () => {
 
     it('sends the trimmed prefix in a colour of the safe palette when none was picked', () => {
         openCustomPrefix();
-        fireEvent.click(screen.getByText('Compra il prefisso'));
+        fireEvent.click(screen.getByText('Buy the prefix'));
 
         const sent: Array<{ values: unknown[] }> = mocks.sendMessage.mock.calls.map(([composer]) => composer);
         const composer = sent.find((candidate) => candidate instanceof PurchasePrefixComposer);
@@ -112,28 +112,28 @@ describe('customize identity window: refused purchase', () => {
 
     it('stays open and says why, through the list the server sends right after', () => {
         openCustomPrefix();
-        fireEvent.click(screen.getByText('Compra il prefisso'));
+        fireEvent.click(screen.getByText('Buy the prefix'));
 
         fire(CustomPrefixPurchaseFailedEvent, { message: 'Non hai abbastanza punti.' });
         // The refusal used to close the window: the purchase looked like it did nothing.
-        expect(screen.getByText('Personalizza identità')).toBeTruthy();
+        expect(screen.getByText('Customize identity')).toBeTruthy();
         expect(screen.getByRole('alert').textContent).toBe('Non hai abbastanza punti.');
-        expect((screen.getByText('Compra il prefisso') as HTMLButtonElement).disabled).toBe(false);
+        expect((screen.getByText('Buy the prefix') as HTMLButtonElement).disabled).toBe(false);
 
         fire(UserNickIconsEvent, emptyLists);
         expect(screen.getByRole('alert').textContent).toBe('Non hai abbastanza punti.');
-        expect((screen.getByPlaceholderText('Scrivi il prefisso') as HTMLInputElement).value).toBe(' VIP ');
+        expect((screen.getByPlaceholderText('Type the prefix') as HTMLInputElement).value).toBe(' VIP ');
 
-        fireEvent.click(screen.getByText('Compra il prefisso'));
+        fireEvent.click(screen.getByText('Buy the prefix'));
         expect(screen.queryByRole('alert')).toBeNull();
     });
 
     it('shows the reason above the lists on the other tabs and falls back to a plain sentence', () => {
         openCustomPrefix();
-        fireEvent.click(screen.getByText('Raccolta'));
+        fireEvent.click(screen.getByText('Collection'));
 
         fire(CustomPrefixPurchaseFailedEvent, { message: '' });
         expect(screen.getAllByRole('alert')).toHaveLength(1);
-        expect(screen.getByRole('alert').textContent).toBe('Operazione non riuscita.');
+        expect(screen.getByRole('alert').textContent).toBe('That didn\'t work.');
     });
 });

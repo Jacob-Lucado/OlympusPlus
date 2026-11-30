@@ -161,7 +161,7 @@ export const FriendsDockView: FC<{}> = () => {
         const shownFriends = group.friends.slice(0, MAX_ROOM_HEADS);
         const hiddenCount = group.friends.length - shownFriends.length;
         const title = group.isCurrent
-            ? `${group.roomName} · ${dockText('friendlist.dock.here', 'questa stanza')} (${group.friends.length})`
+            ? `${group.roomName} · ${dockText('friendlist.dock.here', 'this room')} (${group.friends.length})`
             : `${group.roomName} (${group.friends.length})`;
 
         return (
@@ -182,7 +182,7 @@ export const FriendsDockView: FC<{}> = () => {
                         {hiddenCount > 0 && <span className="friends-dock__room-more">{`+${hiddenCount}`}</span>}
                     </div>
                 </div>
-                <button type="button" className="friends-dock__room-go" disabled={group.isCurrent} onClick={() => CreateLinkEvent(`navigator/goto/${group.roomId}`)}>{dockText('friendlist.dock.go', 'Vai')}<FaChevronRight /></button>
+                <button type="button" className="friends-dock__room-go" disabled={group.isCurrent} onClick={() => CreateLinkEvent(`navigator/goto/${group.roomId}`)}>{dockText('friendlist.dock.go', 'Go')}<FaChevronRight /></button>
             </li>
         );
     };
@@ -193,11 +193,11 @@ export const FriendsDockView: FC<{}> = () => {
         if (!roomPresence) {
             return (
                 <>
-                    {renderSection(`${currentRoomName ? `${currentRoomName} · ` : ''}${dockText('friendlist.dock.here', 'questa stanza')} (${presence.here.length})`, presence.here)}
+                    {renderSection(`${currentRoomName ? `${currentRoomName} · ` : ''}${dockText('friendlist.dock.here', 'this room')} (${presence.here.length})`, presence.here)}
                     {renderSection(`${dockText('friendlist.dock.away', 'In giro')} (${presence.away.length})`, presence.away)}
-                    {renderSection(`${dockText('friendlist.dock.idle', 'Nella hall')} (${presence.idle.length})`, presence.idle)}
+                    {renderSection(`${dockText('friendlist.dock.idle', 'In the hotel view')} (${presence.idle.length})`, presence.idle)}
                     {!presence.here.length && !presence.away.length && !presence.idle.length && (
-                        <p className="friends-dock__empty">{dockText('friendlist.dock.empty.room', 'Nessun amico online in questo momento.')}</p>
+                        <p className="friends-dock__empty">{dockText('friendlist.dock.empty.room', 'No friends online right now.')}</p>
                     )}
                 </>
             );
@@ -206,9 +206,9 @@ export const FriendsDockView: FC<{}> = () => {
         return (
             <>
                 {roomPresence.rooms.length > 0 && <ul className="friends-dock__list">{roomPresence.rooms.map(renderRoomRow)}</ul>}
-                {renderSection(`${dockText('friendlist.dock.idle', 'Nella hall')} (${roomPresence.idle.length})`, roomPresence.idle)}
+                {renderSection(`${dockText('friendlist.dock.idle', 'In the hotel view')} (${roomPresence.idle.length})`, roomPresence.idle)}
                 {!roomPresence.rooms.length && !roomPresence.idle.length && (
-                    <p className="friends-dock__empty">{dockText('friendlist.dock.empty.room', 'Nessun amico online in questo momento.')}</p>
+                    <p className="friends-dock__empty">{dockText('friendlist.dock.empty.room', 'No friends online right now.')}</p>
                 )}
             </>
         );
@@ -228,12 +228,12 @@ export const FriendsDockView: FC<{}> = () => {
                 </button>
                 <div className="friends-dock__row-body">
                     <span className="friends-dock__name">{result.avatarName}</span>
-                    <span className="friends-dock__motto">{isFriend ? dockText('friendlist.search.friendscaption.single', 'Già tuo amico') : dockText('friendlist.search.otherscaption.single', 'Non ancora amico')}</span>
+                    <span className="friends-dock__motto">{isFriend ? dockText('friendlist.search.friendscaption.single', 'Already your friend') : dockText('friendlist.search.otherscaption.single', 'Not a friend yet')}</span>
                 </div>
                 <div className="friends-dock__actions">
-                    {isFriend && <button type="button" className="friends-dock__action" title={dockText('friendlist.tip.chat', 'Messaggio')} onClick={() => OpenMessengerChat(result.avatarId)}><FaRegCommentDots /></button>}
+                    {isFriend && <button type="button" className="friends-dock__action" title={dockText('friendlist.tip.chat', 'Message')} onClick={() => OpenMessengerChat(result.avatarId)}><FaRegCommentDots /></button>}
                     {!isFriend && canRequestFriend(result.avatarId) && (
-                        <button type="button" className="friends-dock__action friends-dock__action--accent" title={dockText('friendlist.tip.addfriend', 'Aggiungi')} onClick={() => requestFriend(result.avatarId, result.avatarName)}><FaUserPlus /></button>
+                        <button type="button" className="friends-dock__action friends-dock__action--accent" title={dockText('friendlist.tip.addfriend', 'Add')} onClick={() => requestFriend(result.avatarId, result.avatarName)}><FaUserPlus /></button>
                     )}
                 </div>
             </li>
@@ -246,7 +246,7 @@ export const FriendsDockView: FC<{}> = () => {
                 type="button"
                 className="friends-dock__toggle"
                 aria-expanded={isOpen}
-                aria-label={dockText('friendlist.friends', 'Amici')}
+                aria-label={dockText('friendlist.friends', 'Friends')}
                 onClick={() => setIsOpen((value) => !value)}
             >
                 <SphereFace onlineCount={onlineCount} alertCount={alertCount} />
@@ -265,10 +265,10 @@ export const FriendsDockView: FC<{}> = () => {
                         <header className="friends-dock__header">
                             <FaUsers className="friends-dock__header-icon" />
                             <div className="friends-dock__header-text">
-                                <h3 className="friends-dock__title">{dockText('friendlist.friends', 'Amici')}</h3>
-                                <span className="friends-dock__subtitle">{`${onlineCount} online · ${totalCount} ${dockText('friendlist.dock.total', 'totali')}`}</span>
+                                <h3 className="friends-dock__title">{dockText('friendlist.friends', 'Friends')}</h3>
+                                <span className="friends-dock__subtitle">{`${onlineCount} online · ${totalCount} ${dockText('friendlist.dock.total', 'totals')}`}</span>
                             </div>
-                            <button type="button" className="friends-dock__add" title={dockText('friend.bar.find.title', 'Trova amici')} onClick={() => SendMessageComposer(new FindNewFriendsMessageComposer())}>
+                            <button type="button" className="friends-dock__add" title={dockText('friend.bar.find.title', 'Find friends')} onClick={() => SendMessageComposer(new FindNewFriendsMessageComposer())}>
                                 <FaPlus />
                             </button>
                         </header>
@@ -278,7 +278,7 @@ export const FriendsDockView: FC<{}> = () => {
                             <input
                                 className="friends-dock__search-input"
                                 maxLength={50}
-                                placeholder={dockText('friendlist.dock.search', 'Cerca amici…')}
+                                placeholder={dockText('friendlist.dock.search', 'Search friends…')}
                                 value={query}
                                 onChange={(event) => setQuery(event.target.value)}
                             />
@@ -287,21 +287,21 @@ export const FriendsDockView: FC<{}> = () => {
                         <nav className="friends-dock__tabs">
                             <button type="button" className={`friends-dock__tab${tab === 'room' ? ' is-active' : ''}`} onClick={() => setTab('room')}>
                                 <FaHome className="friends-dock__tab-glyph" />
-                                {dockText('friendlist.dock.tab.room', 'In stanza')}
+                                {dockText('friendlist.dock.tab.room', 'In a room')}
                             </button>
                             <button type="button" className={`friends-dock__tab${tab === 'online' ? ' is-active' : ''}`} onClick={() => setTab('online')}>
                                 <span className="friends-dock__tab-dot" />
                                 {dockText('friendlist.dock.tab.online', 'Online')}
                             </button>
                             <button type="button" className={`friends-dock__tab${tab === 'all' ? ' is-active' : ''}`} onClick={() => setTab('all')}>
-                                {dockText('friendlist.dock.tab.all', 'Tutti')}
+                                {dockText('friendlist.dock.tab.all', 'All')}
                             </button>
                             <span className="friends-dock__tabs-spacer" />
-                            <button type="button" className="friends-dock__tab-icon" title={dockText('friendlist.dock.messages', 'Messaggi')} onClick={() => OpenMessengerChat()}>
+                            <button type="button" className="friends-dock__tab-icon" title={dockText('friendlist.dock.messages', 'Messages')} onClick={() => OpenMessengerChat()}>
                                 <FaRegCommentDots />
                                 {unreadThreadCount > 0 && <span className="friends-dock__badge friends-dock__badge--alert">{unreadThreadCount}</span>}
                             </button>
-                            <button type="button" className={`friends-dock__tab-icon${tab === 'requests' ? ' is-active' : ''}`} disabled={!requests.length} title={dockText('friendlist.tab.friendrequests', 'Richieste di amicizia')} onClick={() => setTab('requests')}>
+                            <button type="button" className={`friends-dock__tab-icon${tab === 'requests' ? ' is-active' : ''}`} disabled={!requests.length} title={dockText('friendlist.tab.friendrequests', 'Friend requests')} onClick={() => setTab('requests')}>
                                 <FaUserPlus />
                                 {requests.length > 0 && <span className="friends-dock__badge friends-dock__badge--alert">{requests.length}</span>}
                             </button>
@@ -310,7 +310,7 @@ export const FriendsDockView: FC<{}> = () => {
                         <div className="friends-dock__body">
                             {tab === 'room' && renderRoomTab()}
                             {tab === 'online' && (
-                                filteredOnline.length ? renderRows(filteredOnline) : <p className="friends-dock__empty">{dockText('friendlist.dock.empty.online', 'Nessun amico online.')}</p>
+                                filteredOnline.length ? renderRows(filteredOnline) : <p className="friends-dock__empty">{dockText('friendlist.dock.empty.online', 'No friends online.')}</p>
                             )}
                             {tab === 'all' && (
                                 <>
@@ -322,7 +322,7 @@ export const FriendsDockView: FC<{}> = () => {
                                             {isOfflineExpanded ? <FaChevronUp /> : <FaChevronDown />}
                                         </button>
                                         {isOfflineExpanded && (
-                                            filteredOffline.length ? renderRows(filteredOffline) : <p className="friends-dock__empty">{dockText('friendlist.dock.empty.offline', 'Nessun amico offline.')}</p>
+                                            filteredOffline.length ? renderRows(filteredOffline) : <p className="friends-dock__empty">{dockText('friendlist.dock.empty.offline', 'No offline friends.')}</p>
                                         )}
                                     </section>
                                     {hotelResults && (
@@ -332,7 +332,7 @@ export const FriendsDockView: FC<{}> = () => {
                                         </section>
                                     )}
                                     {!hotelResults && query.trim().length > 0 && (
-                                        <p className="friends-dock__hint">{dockText('friendlist.dock.search.hint', 'Premi Invio per cercare in tutto l\'hotel.')}</p>
+                                        <p className="friends-dock__hint">{dockText('friendlist.dock.search.hint', 'Press Enter to search the whole hotel.')}</p>
                                     )}
                                 </>
                             )}
@@ -345,11 +345,11 @@ export const FriendsDockView: FC<{}> = () => {
                                             </button>
                                             <div className="friends-dock__row-body">
                                                 <span className="friends-dock__name">{request.name}</span>
-                                                <span className="friends-dock__motto">{dockText('friendlist.dock.request', 'Vuole essere tuo amico')}</span>
+                                                <span className="friends-dock__motto">{dockText('friendlist.dock.request', 'Wants to be your friend')}</span>
                                             </div>
                                             <div className="friends-dock__actions">
-                                                <button type="button" className="friends-dock__pill friends-dock__pill--accept" onClick={() => requestResponse(request.id, true)}>{dockText('friendlist.request_accept', 'Accetta')}</button>
-                                                <button type="button" className="friends-dock__pill" onClick={() => requestResponse(request.id, false)}>{dockText('friendlist.request_decline', 'Rifiuta')}</button>
+                                                <button type="button" className="friends-dock__pill friends-dock__pill--accept" onClick={() => requestResponse(request.id, true)}>{dockText('friendlist.request_accept', 'Accept')}</button>
+                                                <button type="button" className="friends-dock__pill" onClick={() => requestResponse(request.id, false)}>{dockText('friendlist.request_decline', 'Decline')}</button>
                                             </div>
                                         </li>
                                     ))}
@@ -360,19 +360,19 @@ export const FriendsDockView: FC<{}> = () => {
                         <footer className="friends-dock__footer">
                             <button type="button" className="friends-dock__footer-link" onClick={() => GetUserProfile(GetSessionDataManager().userId)}>
                                 <FaUsers />
-                                <span>{dockText('friendlist.dock.groups', 'Gestisci gruppi')}</span>
+                                <span>{dockText('friendlist.dock.groups', 'Manage groups')}</span>
                             </button>
                             <span className="friends-dock__footer-divider" />
                             <button type="button" className="friends-dock__footer-link" onClick={() => CreateLinkEvent('user-settings/toggle')}>
                                 <FaCog />
-                                <span>{dockText('friendlist.dock.settings', 'Impostazioni amici')}</span>
+                                <span>{dockText('friendlist.dock.settings', 'Friend settings')}</span>
                             </button>
                         </footer>
                         { /* Same sphere, now hanging off the panel's left edge: the rail copy hides while open. */ }
                         <button
                             type="button"
                             className="friends-dock__toggle friends-dock__panel-sphere"
-                            aria-label={dockText('friendlist.friends', 'Amici')}
+                            aria-label={dockText('friendlist.friends', 'Friends')}
                             onClick={() => setIsOpen(false)}
                         >
                             <SphereFace onlineCount={onlineCount} alertCount={alertCount} />
@@ -386,7 +386,7 @@ export const FriendsDockView: FC<{}> = () => {
                 <FriendsRemoveConfirmationView
                     selectedFriendsIds={[removeFriend.id]}
                     friends={[removeFriend]}
-                    removeFriendsText={dockText('friendlist.removefriendconfirm.userlist', `Vuoi rimuovere dagli amici: ${removeFriend.name}`, ['user_names'], [removeFriend.name])}
+                    removeFriendsText={dockText('friendlist.removefriendconfirm.userlist', `Remove ${removeFriend.name} from your friends?`, ['user_names'], [removeFriend.name])}
                     removeSelectedFriends={confirmRemoveFriend}
                     onCloseClick={() => setRemoveFriend(null)}
                 />

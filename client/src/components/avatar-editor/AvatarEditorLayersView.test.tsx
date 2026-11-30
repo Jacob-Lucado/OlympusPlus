@@ -47,13 +47,13 @@ describe('avatar editor layers', () => {
         render(<AvatarEditorLayersView category={category} />);
         const [top, bottom] = rows();
 
-        expect(buttonIn(top, 'Sposta sopra')).toBeDisabled();
-        expect(buttonIn(bottom, 'Sposta sotto')).toBeDisabled();
+        expect(buttonIn(top, 'Move up')).toBeDisabled();
+        expect(buttonIn(bottom, 'Move down')).toBeDisabled();
 
-        fireEvent.click(buttonIn(top, 'Sposta sotto'));
+        fireEvent.click(buttonIn(top, 'Move down'));
         expect(mocks.moveLayer).toHaveBeenLastCalledWith('lg', 1, 0);
 
-        fireEvent.click(buttonIn(bottom, 'Sposta sopra'));
+        fireEvent.click(buttonIn(bottom, 'Move up'));
         expect(mocks.moveLayer).toHaveBeenLastCalledWith('lg', 0, 1);
     });
 });

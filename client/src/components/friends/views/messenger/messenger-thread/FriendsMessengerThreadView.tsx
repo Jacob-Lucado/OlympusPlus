@@ -20,7 +20,7 @@ export const FriendsMessengerThreadView: FC<{ thread: MessengerThread; filter?: 
 
     const groups = thread.groups.filter((group) => groupMatchesSearch(group, query));
 
-    if (query && !groups.length) return <div className="messenger-status-notification">{localizeWithFallback('messenger.search.no_messages', 'Nessun messaggio trovato')}</div>;
+    if (query && !groups.length) return <div className="messenger-status-notification">{localizeWithFallback('messenger.search.no_messages', 'No messages found')}</div>;
 
     return <>{groups.map((group) => <FriendsMessengerThreadGroup key={group.chats[0]?.id ?? 0} group={group} thread={thread} onDeleteMessage={onDeleteMessage} />)}</>;
 };

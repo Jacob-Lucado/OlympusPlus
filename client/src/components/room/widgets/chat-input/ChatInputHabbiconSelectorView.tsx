@@ -30,19 +30,19 @@ export const ChatInputHabbiconSelectorView: FC<ChatInputHabbiconSelectorViewProp
                     <input
                         className="ui-input"
                         maxLength={24}
-                        placeholder={localizeWithFallback('generic.search', 'Cerca')}
+                        placeholder={localizeWithFallback('generic.search', 'Search')}
                         type="text"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                     />
                     {search && (
-                        <button aria-label={localizeWithFallback('generic.clear', 'Cancella')} className="ui-input-wrap__action" type="button" onClick={() => setSearch('')}>
+                        <button aria-label={localizeWithFallback('generic.clear', 'Clear')} className="ui-input-wrap__action" type="button" onClick={() => setSearch('')}>
                             <FaTimes size={10} />
                         </button>
                     )}
                 </div>
                 <button className="ui-pill ui-pill--sm" type="button" onClick={onOpenBook}>
-                    {localizeWithFallback('habbicons.hud.get_more', 'Collezione')}
+                    {localizeWithFallback('habbicons.hud.get_more', 'Collection')}
                 </button>
             </div>
             {sections.length > 0 ? (
@@ -67,7 +67,7 @@ export const ChatInputHabbiconSelectorView: FC<ChatInputHabbiconSelectorViewProp
                     ))}
                 </div>
             ) : (
-                <span className="ui-note swf-chat-habbicons__empty">{localizeWithFallback('habbicons.no_habbicons', 'Nessun habbicon trovato')}</span>
+                <span className="ui-note swf-chat-habbicons__empty">{localizeWithFallback('habbicons.no_habbicons', 'No habbicons found')}</span>
             )}
         </div>
     );

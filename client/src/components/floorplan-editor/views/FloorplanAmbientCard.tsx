@@ -120,8 +120,8 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
 
     const lightChanged = grade.color !== ROOM_AMBIENT_NEUTRAL_COLOR || grade.brightness !== NEUTRAL_ROOM_GRADE.brightness;
 
-    const title = text('ambient', 'Ambiente');
-    const modeLabel = text('ambient.mode', 'Modalità');
+    const title = text('ambient', 'Ambience');
+    const modeLabel = text('ambient.mode', 'Mode');
 
     return (
         <section className="nitro-floorplan-editor__card">
@@ -147,7 +147,7 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                             className={`nitro-floorplan-editor__segment${scheduled ? '' : ' is-active'}`}
                             onClick={() => setMode(ROOM_AMBIENT_FIXED)}
                         >
-                            {text('ambient.mode.fixed', 'Fisso')}
+                            {text('ambient.mode.fixed', 'Fixed')}
                         </button>
                         <button
                             type="button"
@@ -156,7 +156,7 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                             className={`nitro-floorplan-editor__segment${scheduled ? ' is-active' : ''}`}
                             onClick={() => setMode(ROOM_AMBIENT_SCHEDULE)}
                         >
-                            {text('ambient.mode.schedule', 'Ciclo orario')}
+                            {text('ambient.mode.schedule', 'Time of day cycle')}
                         </button>
                     </div>
                     {scheduled && selected && (
@@ -169,7 +169,7 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                                     step={SCRUB_STEP}
                                     value={shownMinute}
                                     data-testid="ambient-scrub"
-                                    aria-label={text('ambient.scrub', 'Prova un orario')}
+                                    aria-label={text('ambient.scrub', 'Try a time')}
                                     className="nitro-floorplan-editor__daybar-input"
                                     onChange={(e) => followTime(e.target.valueAsNumber)}
                                 />
@@ -180,7 +180,7 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                                 </span>
                                 {pinnedMinute !== null && (
                                     <button type="button" data-testid="ambient-scrub-reset" className="nitro-floorplan-editor__link" onClick={() => followTime(null)}>
-                                        {text('ambient.now', 'Ora attuale')}
+                                        {text('ambient.now', 'Current time')}
                                     </button>
                                 )}
                             </div>
@@ -204,8 +204,8 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                                         type="button"
                                         data-testid="ambient-keyframe-add"
                                         className="nitro-floorplan-editor__stop nitro-floorplan-editor__stop--add"
-                                        title={text('ambient.keyframe.add', 'Aggiungi orario')}
-                                        aria-label={text('ambient.keyframe.add', 'Aggiungi orario')}
+                                        title={text('ambient.keyframe.add', 'Add time')}
+                                        aria-label={text('ambient.keyframe.add', 'Add time')}
                                         onClick={addKeyframe}
                                     >
                                         <FaPlus />
@@ -213,13 +213,13 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                                 )}
                             </div>
                             <div className="nitro-floorplan-editor__field">
-                                <span className="nitro-floorplan-editor__label">{text('ambient.time', 'Orario')}</span>
+                                <span className="nitro-floorplan-editor__label">{text('ambient.time', 'Time')}</span>
                                 <div className="nitro-floorplan-editor__tint">
                                     <input
                                         type="time"
                                         value={formatAmbientMinute(selected.minute)}
                                         data-testid="ambient-keyframe-time"
-                                        aria-label={text('ambient.time', 'Orario')}
+                                        aria-label={text('ambient.time', 'Time')}
                                         className="nitro-floorplan-editor__time"
                                         onChange={(e) => setTime(e.target.value)}
                                     />
@@ -228,8 +228,8 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                                             type="button"
                                             data-testid="ambient-keyframe-remove"
                                             className="nitro-floorplan-editor__stepper-button"
-                                            title={text('ambient.keyframe.remove', 'Rimuovi orario')}
-                                            aria-label={text('ambient.keyframe.remove', 'Rimuovi orario')}
+                                            title={text('ambient.keyframe.remove', 'Remove time')}
+                                            aria-label={text('ambient.keyframe.remove', 'Remove time')}
                                             onClick={removeKeyframe}
                                         >
                                             <FaTrash />
@@ -244,7 +244,7 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                         testIdPrefix="ambient"
                         onTint={(tint) => setGrade({ color: tint < 0 ? ROOM_AMBIENT_NEUTRAL_COLOR : tint })}
                     />
-                    <PercentField label={text('ambient.brightness', 'Luminosità')} value={grade.brightness} limits={ROOM_AMBIENT_LIMITS.brightness} testId="ambient-brightness" onChange={(brightness) => setGrade({ brightness })} />
+                    <PercentField label={text('ambient.brightness', 'Brightness')} value={grade.brightness} limits={ROOM_AMBIENT_LIMITS.brightness} testId="ambient-brightness" onChange={(brightness) => setGrade({ brightness })} />
                     {lightChanged && (
                         <button
                             type="button"
@@ -252,14 +252,14 @@ export const FloorplanAmbientCard: FC<Props> = ({ ambient, dispatch }) => {
                             className="nitro-floorplan-editor__link nitro-floorplan-editor__link--end"
                             onClick={() => setGrade({ color: ROOM_AMBIENT_NEUTRAL_COLOR, brightness: NEUTRAL_ROOM_GRADE.brightness })}
                         >
-                            {text('ambient.light.reset', 'Ripristina colore e luminosità')}
+                            {text('ambient.light.reset', 'Reset color and brightness')}
                         </button>
                     )}
-                    <PercentField label={text('ambient.saturation', 'Saturazione')} value={grade.saturation} limits={ROOM_AMBIENT_LIMITS.saturation} testId="ambient-saturation" onChange={(saturation) => setGrade({ saturation })} />
-                    <PercentField label={text('ambient.contrast', 'Contrasto')} value={grade.contrast} limits={ROOM_AMBIENT_LIMITS.contrast} testId="ambient-contrast" onChange={(contrast) => setGrade({ contrast })} />
+                    <PercentField label={text('ambient.saturation', 'Saturation')} value={grade.saturation} limits={ROOM_AMBIENT_LIMITS.saturation} testId="ambient-saturation" onChange={(saturation) => setGrade({ saturation })} />
+                    <PercentField label={text('ambient.contrast', 'Contrast')} value={grade.contrast} limits={ROOM_AMBIENT_LIMITS.contrast} testId="ambient-contrast" onChange={(contrast) => setGrade({ contrast })} />
                     {scheduled && (
                         <button type="button" data-testid="ambient-preset" className="nitro-floorplan-editor__link nitro-floorplan-editor__link--end" onClick={applyPreset}>
-                            {text('ambient.preset', 'Ripristina giorno e notte')}
+                            {text('ambient.preset', 'Reset day and night')}
                         </button>
                     )}
                 </>

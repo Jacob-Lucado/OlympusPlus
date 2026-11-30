@@ -22,7 +22,7 @@ export const ChatInputModeSwitch: FC<ChatInputModeSwitchProps> = (props) => {
     const { mode, onChange } = props;
 
     return (
-        <div className="swf-chat-mode" role="radiogroup" aria-label={localizeWithFallback('chat.input.mode.aria', 'Modo della chat')}>
+        <div className="swf-chat-mode" role="radiogroup" aria-label={localizeWithFallback('chat.input.mode.aria', 'Chat mode')}>
             {CHAT_MODES.map((candidate) => {
                 const Icon = CHAT_MODE_ICONS[candidate];
                 const label = localizeWithFallback(`chat.input.mode.${candidate}`, CHAT_MODE_LABELS[candidate]);

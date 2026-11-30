@@ -136,7 +136,7 @@ export const AvatarEditorFigureSetItemView: FC<
             {partItem.isClear && (
                 <>
                     <FaTimes className="nitro-avatar-editor__tile-clear-icon" />
-                    <span className="nitro-avatar-editor__tile-label">{AvatarEditorText('generic.none', 'Nessuno')}</span>
+                    <span className="nitro-avatar-editor__tile-label">{AvatarEditorText('generic.none', 'None')}</span>
                 </>
             )}
             {isSelected && (

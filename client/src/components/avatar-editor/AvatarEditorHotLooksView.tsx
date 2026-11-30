@@ -32,7 +32,7 @@ export const AvatarEditorHotLooksView: FC<{}> = () => {
         <div className="nitro-avatar-editor__model nitro-avatar-editor__wardrobe" aria-label={GetAvatarEditorLabel(AVATAR_EDITOR_HOT_LOOKS_PAGE)}>
             <AvatarEditorGridHeader count={visibleLooks.length} label={GetAvatarEditorLabel(AVATAR_EDITOR_HOT_LOOKS_PAGE)} />
             {!visibleLooks.length && (
-                <div className="nitro-avatar-editor__empty">{AvatarEditorText('avatareditor.hotlooks.empty', 'Nessun look in evidenza al momento.')}</div>
+                <div className="nitro-avatar-editor__empty">{AvatarEditorText('avatareditor.hotlooks.empty', 'No featured looks right now.')}</div>
             )}
             {visibleLooks.length > 0 && (
                 <div className="nitro-avatar-editor__wardrobe-grid">
@@ -41,7 +41,7 @@ export const AvatarEditorHotLooksView: FC<{}> = () => {
                             <button
                                 type="button"
                                 className="nitro-avatar-editor__outfit-figure"
-                                title={AvatarEditorText('avatareditor.hotlooks.wear', 'Prova questo look')}
+                                title={AvatarEditorText('avatareditor.hotlooks.wear', 'Try this look')}
                                 onClick={() => loadAvatarData?.(look.figureString, look.gender)}
                             >
                                 <LayoutAvatarImageView direction={4} figure={look.figureString} gender={look.gender} />

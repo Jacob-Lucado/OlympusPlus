@@ -12,7 +12,7 @@ describe('chat mode switch', () => {
 
         const radios = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
 
-        expect(radios.map((radio) => radio.getAttribute('aria-label'))).toEqual(['Parla', 'Sussurra', 'Urla']);
+        expect(radios.map((radio) => radio.getAttribute('aria-label'))).toEqual(['Talk', 'Whisper', 'Shout']);
         expect(radios.map((radio) => radio.getAttribute('aria-checked'))).toEqual(['true', 'false', 'false']);
         for (const radio of radios) {
             expect(radio.querySelector('svg.swf-chat-mode-icon')).not.toBeNull();

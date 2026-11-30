@@ -247,8 +247,8 @@ describe('flat inventory chrome', () => {
         expect(prefixView).toContain("classNames('nitro-inventory-chip', activeTab === 'prefixes' && 'is-active')");
         expect(prefixView).not.toContain('bg-card-grid-item');
         expect(prefixView).not.toMatch(/bg-\[#|ring-green|border-green/);
-        // No English left in the markup: every label goes through the nickicon texts.
-        expect(prefixView).not.toMatch(/Active prefix|No active|Deactivate|Are you sure|No purchased|>\s*(Prefixes|Icons)\s*</);
+        // No bare text in the markup: every label goes through the nickicon texts.
+        expect(prefixView).not.toMatch(/>\s*(Active prefix|No active[^<]*|Deactivate|Prefixes|Icons)\s*</);
         // The prefix is drawn by the same component the chat and the infostand use.
         expect(prefixView).toContain('<UserIdentityView');
         expect(prefixView).not.toContain('PrefixPreview');

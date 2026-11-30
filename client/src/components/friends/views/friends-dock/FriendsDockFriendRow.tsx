@@ -18,7 +18,7 @@ export const FriendsDockFriendRow: FC<FriendsDockFriendRowProps> = ({ friend, on
 
     return (
         <li className={`friends-dock__row${friend.online ? ' is-online' : ''}`}>
-            <button type="button" className="friends-dock__avatar" title={dockText('friendlist.tip.profile', 'Profilo')} onClick={() => GetUserProfile(friend.id)}>
+            <button type="button" className="friends-dock__avatar" title={dockText('friendlist.tip.profile', 'Profile')} onClick={() => GetUserProfile(friend.id)}>
                 <LayoutAvatarImageView figure={resolveAvatarFigure(friend.figure, friend.gender)} headOnly direction={2} compactHead compactHeadSize={40} compactHeadPadding={0} />
                 <span className="friends-dock__presence" />
             </button>
@@ -27,21 +27,21 @@ export const FriendsDockFriendRow: FC<FriendsDockFriendRowProps> = ({ friend, on
                 {friend.motto && <span className="friends-dock__motto">{friend.motto}</span>}
             </div>
             <div className="friends-dock__actions">
-                <button type="button" className="friends-dock__action" title={dockText('friendlist.tip.chat', 'Messaggio')} onClick={() => OpenMessengerChat(friend.id)}>
+                <button type="button" className="friends-dock__action" title={dockText('friendlist.tip.chat', 'Message')} onClick={() => OpenMessengerChat(friend.id)}>
                     <FaRegCommentDots />
                 </button>
                 {friend.online && (
-                    <button type="button" className="friends-dock__action" disabled={!canFollow} title={dockText('friendlist.tip.follow', 'Segui')} onClick={() => canFollow && followFriend(friend)}>
+                    <button type="button" className="friends-dock__action" disabled={!canFollow} title={dockText('friendlist.tip.follow', 'Follow')} onClick={() => canFollow && followFriend(friend)}>
                         <FaLocationArrow />
                     </button>
                 )}
                 {friend.online && (
-                    <button type="button" className="friends-dock__action" title={dockText('friendlist.tip.invite', 'Invita')} onClick={() => onInvite(friend)}>
+                    <button type="button" className="friends-dock__action" title={dockText('friendlist.tip.invite', 'Invite')} onClick={() => onInvite(friend)}>
                         <FaPaperPlane />
                     </button>
                 )}
                 {friend.id > 0 && (
-                    <button type="button" className="friends-dock__action friends-dock__action--danger" title={dockText('friendlist.tip.remove', 'Rimuovi amicizia')} onClick={() => onRemove(friend)}>
+                    <button type="button" className="friends-dock__action friends-dock__action--danger" title={dockText('friendlist.tip.remove', 'Remove friend')} onClick={() => onRemove(friend)}>
                         <FaUserMinus />
                     </button>
                 )}

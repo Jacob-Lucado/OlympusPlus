@@ -57,7 +57,7 @@ export const formatListTime = (sentAt: number, now: number = Date.now()): string
 
     yesterday.setDate(today.getDate() - 1);
 
-    if (isSameDay(date, yesterday)) return localizeWithFallback('messenger.time.yesterday', 'Ieri');
+    if (isSameDay(date, yesterday)) return localizeWithFallback('messenger.time.yesterday', 'Yesterday');
 
     return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}`;
 };
@@ -69,7 +69,7 @@ export const previewText = (thread: MessengerThread, ownUserId: number): string 
 
     const body = chat.message.startsWith(HABBICON_PREFIX) ? localizeWithFallback('messenger.preview.habbicon', BrandText('Habbicon')) : chat.message;
 
-    return chat.senderId === ownUserId ? localizeWithFallback('messenger.preview.you', 'Tu: %MESSAGE%', ['MESSAGE'], [body]) : body;
+    return chat.senderId === ownUserId ? localizeWithFallback('messenger.preview.you', 'You: %MESSAGE%', ['MESSAGE'], [body]) : body;
 };
 
 export const FriendsMessengerView: FC<{}> = (props) => {
@@ -331,10 +331,10 @@ export const FriendsMessengerView: FC<{}> = (props) => {
     const isPeerTyping = !!activeThread && activeThread.participant && activeThread.participant.id > 0 && typingUserIds.indexOf(activeThread.participant.id) >= 0;
     const presenceText = (participant: MessengerFriend) => (isOnline(participant) ? localizeWithFallback('messenger.status.online', 'Online') : localizeWithFallback('messenger.status.offline', 'Offline'));
     const searchPlaceholder = activeThread
-        ? localizeWithFallback('messenger.search.placeholder.messages', 'Cerca nei messaggi')
+        ? localizeWithFallback('messenger.search.placeholder.messages', 'Search messages')
         : screen === 'new'
-          ? localizeWithFallback('messenger.search.placeholder.friends', 'Cerca un amico')
-          : localizeWithFallback('messenger.search.placeholder', 'Cerca un amico o un messaggio');
+          ? localizeWithFallback('messenger.search.placeholder.friends', 'Search for a friend')
+          : localizeWithFallback('messenger.search.placeholder', 'Search for a friend or a message');
 
     return (
         <>
@@ -367,7 +367,7 @@ export const FriendsMessengerView: FC<{}> = (props) => {
                                 <span className="nitro-messenger-phone__toolbar-title">{localizeWithFallback('messenger.list.title', 'Chat')}</span>
                                 <button type="button" className="nitro-messenger-phone__new-chat" data-action="new-chat" onClick={() => switchScreen('new')}>
                                     <PearPhoneIcons.Pencil />
-                                    <span>{localizeWithFallback('messenger.new_chat', 'Nuova chat')}</span>
+                                    <span>{localizeWithFallback('messenger.new_chat', 'New chat')}</span>
                                 </button>
                             </div>
                             <div className="nitro-messenger-phone__list has-classic-scrollbar">
@@ -402,8 +402,8 @@ export const FriendsMessengerView: FC<{}> = (props) => {
                                 {!filteredThreads.length && (
                                     <div className="nitro-messenger-phone__empty">
                                         {searchQuery
-                                            ? localizeWithFallback('messenger.search.no_messages', 'Nessun messaggio trovato')
-                                            : localizeWithFallback('messenger.list.empty', 'Nessuna chat: tocca «Nuova chat» per scrivere a un amico.')}
+                                            ? localizeWithFallback('messenger.search.no_messages', 'No messages found')
+                                            : localizeWithFallback('messenger.list.empty', 'No chats: tap "New chat" to message a friend.')}
                                     </div>
                                 )}
                             </div>
@@ -413,10 +413,10 @@ export const FriendsMessengerView: FC<{}> = (props) => {
                     {!activeThread && screen === 'new' && (
                         <>
                             <div className="nitro-messenger-phone__toolbar">
-                                <button type="button" className="nitro-messenger-phone__back" data-action="back" aria-label={localizeWithFallback('messenger.back', 'Indietro')} onClick={() => switchScreen('list')}>
+                                <button type="button" className="nitro-messenger-phone__back" data-action="back" aria-label={localizeWithFallback('messenger.back', 'Back')} onClick={() => switchScreen('list')}>
                                     <PearPhoneIcons.Chevron />
                                 </button>
-                                <span className="nitro-messenger-phone__toolbar-title">{localizeWithFallback('messenger.new_chat', 'Nuova chat')}</span>
+                                <span className="nitro-messenger-phone__toolbar-title">{localizeWithFallback('messenger.new_chat', 'New chat')}</span>
                             </div>
                             <div className="nitro-messenger-phone__list has-classic-scrollbar">
                                 {filteredFriends.map((friend) => (
@@ -437,7 +437,7 @@ export const FriendsMessengerView: FC<{}> = (props) => {
                                         </div>
                                     </button>
                                 ))}
-                                {!filteredFriends.length && <div className="nitro-messenger-phone__empty">{localizeWithFallback('messenger.new_chat.empty', 'Nessun amico trovato')}</div>}
+                                {!filteredFriends.length && <div className="nitro-messenger-phone__empty">{localizeWithFallback('messenger.new_chat.empty', 'No friends found')}</div>}
                             </div>
                         </>
                     )}
@@ -445,7 +445,7 @@ export const FriendsMessengerView: FC<{}> = (props) => {
                     {activeThread && (
                         <>
                             <div className="nitro-messenger-phone__thread">
-                                <button type="button" className="nitro-messenger-phone__back" data-action="back" aria-label={localizeWithFallback('messenger.back', 'Indietro')} onClick={backToList}>
+                                <button type="button" className="nitro-messenger-phone__back" data-action="back" aria-label={localizeWithFallback('messenger.back', 'Back')} onClick={backToList}>
                                     <PearPhoneIcons.Chevron />
                                 </button>
                                 <div className="nitro-messenger-phone__thread-head">{renderHead(activeThread.participant, THREAD_HEAD_SIZE)}</div>

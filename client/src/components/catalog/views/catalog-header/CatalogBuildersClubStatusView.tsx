@@ -46,7 +46,7 @@ export const CatalogBuildersClubStatusView: FC = () => {
 
     const durationText = localizeOrDefault(
         'builder.header.status.membership',
-        `Tempo mancante: ${FriendlyTime.format(remainingSeconds)}`,
+        `Time left: ${FriendlyTime.format(remainingSeconds)}`,
         ['DURATION'],
         [FriendlyTime.format(remainingSeconds)]
     );

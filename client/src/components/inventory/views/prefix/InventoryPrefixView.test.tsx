@@ -82,9 +82,9 @@ describe('inventory prefix tab', () => {
     it('lists the owned prefixes, tags the worn one and activates the selected one', () => {
         render(<InventoryPrefixView />);
 
-        expect(screen.getByText('Prefissi (2)')).toBeTruthy();
-        expect(screen.getByText('Icone (1)')).toBeTruthy();
-        expect(screen.getAllByText('Attivo')).toHaveLength(1);
+        expect(screen.getByText('Prefixes (2)')).toBeTruthy();
+        expect(screen.getByText('Icons (1)')).toBeTruthy();
+        expect(screen.getAllByText('Active')).toHaveLength(1);
         // What is worn, then the selection: both next to the player's own name.
         expect(screen.getByText('{VIP}Mirko')).toBeTruthy();
         expect(screen.getByText('{Rookie}Mirko')).toBeTruthy();
@@ -92,7 +92,7 @@ describe('inventory prefix tab', () => {
         fireEvent.click(screen.getByText('{VIP}'));
         expect(mocks.prefixes.setSelectedPrefix).toHaveBeenCalledWith(mocks.prefixes.prefixes[0]);
 
-        fireEvent.click(screen.getByText('Attiva'));
+        fireEvent.click(screen.getByText('Turn on'));
         expect(mocks.prefixes.activatePrefix).toHaveBeenCalledWith(2);
         expect(mocks.prefixes.deactivatePrefix).not.toHaveBeenCalled();
     });
@@ -102,7 +102,7 @@ describe('inventory prefix tab', () => {
 
         const { container } = render(<InventoryPrefixView />);
 
-        fireEvent.click(screen.getByText('Disattiva'));
+        fireEvent.click(screen.getByText('Turn off'));
         expect(mocks.prefixes.deactivatePrefix).toHaveBeenCalledTimes(1);
         expect(mocks.prefixes.activatePrefix).not.toHaveBeenCalled();
         expect(container.querySelector('.nitro-inventory-badge-action')).toBeNull();
@@ -118,7 +118,7 @@ describe('inventory prefix tab', () => {
 
         const [message, onConfirm, , , , title] = mocks.showConfirm.mock.calls[0];
 
-        expect(message).toBe("Vuoi davvero eliminare il prefisso {Rookie}? L'azione non si può annullare.");
+        expect(message).toBe("Do you really want to delete the prefix {Rookie}? This can't be undone.");
         expect(title).toBe('inventory.delete.confirm_delete.title');
 
         onConfirm();
@@ -135,22 +135,22 @@ describe('inventory prefix tab', () => {
 
         fireEvent.click(container.querySelector('.nitro-inventory-badge-action'));
 
-        expect(mocks.showConfirm.mock.calls[0][0]).toBe("Vuoi davvero eliminare il prefisso {$& $1}? L'azione non si può annullare.");
+        expect(mocks.showConfirm.mock.calls[0][0]).toBe("Do you really want to delete the prefix {$& $1}? This can't be undone.");
     });
 
     it('switches to the icons and activates the selected one', () => {
         render(<InventoryPrefixView />);
 
-        fireEvent.click(screen.getByText('Icone (1)'));
+        fireEvent.click(screen.getByText('Icons (1)'));
 
-        expect(screen.getByText('Nessuna icona attiva')).toBeTruthy();
+        expect(screen.getByText('No active icon')).toBeTruthy();
         expect(screen.getByText('Icona star')).toBeTruthy();
         expect(screen.queryByText('{VIP}')).toBeNull();
 
         fireEvent.click(screen.getByTitle('Icona star'));
         expect(mocks.icons.setSelectedNickIcon).toHaveBeenCalledWith(mocks.icons.nickIcons[0]);
 
-        fireEvent.click(screen.getByText('Attiva'));
+        fireEvent.click(screen.getByText('Turn on'));
         expect(mocks.icons.activateNickIcon).toHaveBeenCalledWith(7);
     });
 
@@ -159,11 +159,11 @@ describe('inventory prefix tab', () => {
 
         const { container } = render(<InventoryPrefixView />);
 
-        expect(screen.getByText('Non hai ancora prefissi.')).toBeTruthy();
-        expect(screen.getByText('Nessun prefisso attivo')).toBeTruthy();
+        expect(screen.getByText('You don\'t have any prefixes yet.')).toBeTruthy();
+        expect(screen.getByText('No active prefix')).toBeTruthy();
         expect(container.querySelector('.nitro-inventory-preview-copy')).toBeNull();
 
-        fireEvent.click(screen.getByText('Personalizza'));
+        fireEvent.click(screen.getByText('Customize'));
         expect(mocks.createLink).toHaveBeenCalledWith('customize/show');
     });
 

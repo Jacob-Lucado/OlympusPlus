@@ -185,18 +185,18 @@ const TierTile: FC<TierTileProps> = ({ tier, xp, premiumUser, onClaim }) => {
                 <TierReward tier={tier} furni={furni} />
             </div>
             {status === 'claimed' && (
-                <span className="battlepass-tier__mark is-claimed" role="img" aria-label={localizeWithFallback('battlepass.claimed', 'Riscattato')}>
+                <span className="battlepass-tier__mark is-claimed" role="img" aria-label={localizeWithFallback('battlepass.claimed', 'Claimed')}>
                     <FaCheck />
                 </span>
             )}
             {premiumOnly && (
-                <span className="battlepass-tier__mark is-lock" role="img" aria-label={localizeWithFallback('battlepass.premium.only', 'Solo Premium')}>
+                <span className="battlepass-tier__mark is-lock" role="img" aria-label={localizeWithFallback('battlepass.premium.only', 'Premium only')}>
                     <FaLock />
                 </span>
             )}
             {status === 'claimable' && (
                 <button type="button" className="battlepass-tier__claim" onClick={() => onClaim(tier.level, tier.premium)}>
-                    {localizeWithFallback('battlepass.claim', 'Riscatta')}
+                    {localizeWithFallback('battlepass.claim', 'Claim')}
                 </button>
             )}
         </div>
@@ -245,17 +245,17 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
                             <span className="battlepass-season__ends">
                                 <FaClock />
                                 {daysLeft <= 0
-                                    ? localizeWithFallback('battlepass.ends.over', 'Stagione terminata')
+                                    ? localizeWithFallback('battlepass.ends.over', 'Season over')
                                     : daysLeft === 1
-                                      ? localizeWithFallback('battlepass.ends.one', 'Termina domani')
-                                      : localizeWithFallback('battlepass.ends', 'Termina tra %days% giorni', ['days'], [String(daysLeft)])}
+                                      ? localizeWithFallback('battlepass.ends.one', 'Ends tomorrow')
+                                      : localizeWithFallback('battlepass.ends', 'Ends in %days% days', ['days'], [String(daysLeft)])}
                             </span>
                         </div>
                     </div>
 
                     <div className="battlepass-level">
                         <div className="battlepass-level__badge">
-                            <span className="battlepass-level__label">{localizeWithFallback('battlepass.level', 'Livello')}</span>
+                            <span className="battlepass-level__label">{localizeWithFallback('battlepass.level', 'Level')}</span>
                             <span className="battlepass-level__value" data-testid="battlepass-level">
                                 {level}
                             </span>
@@ -267,13 +267,13 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
                                     <span className="battlepass-level__next">
                                         {localizeWithFallback(
                                             'battlepass.next',
-                                            '%xp% XP al livello %level%',
+                                            '%xp% XP to level %level%',
                                             ['xp', 'level'],
                                             [formatBattlePassNumber(nextTier.xpRequired - state.xp), String(nextTier.level)]
                                         )}
                                     </span>
                                 ) : (
-                                    <span className="battlepass-level__next">{localizeWithFallback('battlepass.maxed', 'Livello massimo raggiunto')}</span>
+                                    <span className="battlepass-level__next">{localizeWithFallback('battlepass.maxed', 'Max level reached')}</span>
                                 )}
                             </div>
                             <div className="battlepass-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
@@ -286,7 +286,7 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
                         <FaCheck />
                         {localizeWithFallback(
                             'battlepass.rewards.collected',
-                            '%count% / %total% premi riscattati',
+                            '%count% / %total% rewards claimed',
                             ['count', 'total'],
                             [String(claimedCount), String(state.tiers.length)]
                         )}
@@ -295,13 +295,13 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
 
                 <section className="battlepass-track" data-testid="battlepass-track">
                     {columns.length === 0 ? (
-                        <div className="battlepass-empty">{localizeWithFallback('battlepass.track.empty', 'Questa stagione non ha ancora premi.')}</div>
+                        <div className="battlepass-empty">{localizeWithFallback('battlepass.track.empty', 'This season has no rewards yet.')}</div>
                     ) : (
                         <>
                             <button
                                 type="button"
                                 className="battlepass-track__nav"
-                                aria-label={localizeWithFallback('battlepass.track.previous', 'Premi precedenti')}
+                                aria-label={localizeWithFallback('battlepass.track.previous', 'Previous rewards')}
                                 disabled={currentPage === 0}
                                 onClick={() => setPage(currentPage - 1)}
                             >
@@ -313,7 +313,7 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
                                         <span className="battlepass-track__emblem">
                                             <FaGift />
                                         </span>
-                                        <span className="battlepass-track__caption">{localizeWithFallback('battlepass.track.free', 'Gratis')}</span>
+                                        <span className="battlepass-track__caption">{localizeWithFallback('battlepass.track.free', 'Free')}</span>
                                     </div>
                                     {hasPremiumTrack && (
                                         <div className="battlepass-track__label is-premium">
@@ -322,7 +322,7 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
                                             </span>
                                             <span className="battlepass-track__caption">{localizeWithFallback('battlepass.track.premium', 'Premium')}</span>
                                             <span className="battlepass-track__note">
-                                                {localizeWithFallback('battlepass.track.premium.extra', 'Premi extra')}
+                                                {localizeWithFallback('battlepass.track.premium.extra', 'Extra rewards')}
                                             </span>
                                         </div>
                                     )}
@@ -349,7 +349,7 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
                             <button
                                 type="button"
                                 className="battlepass-track__nav"
-                                aria-label={localizeWithFallback('battlepass.track.next', 'Premi successivi')}
+                                aria-label={localizeWithFallback('battlepass.track.next', 'Next rewards')}
                                 disabled={currentPage >= pageCount - 1}
                                 onClick={() => setPage(currentPage + 1)}
                             >
@@ -367,20 +367,20 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
                     <div className="battlepass-stat">
                         <FaCalendarCheck className="battlepass-stat__icon" />
                         <span className="battlepass-stat__value">{state.loginDays}</span>
-                        <span className="battlepass-stat__label">{localizeWithFallback('battlepass.stat.logins', 'accessi giornalieri')}</span>
+                        <span className="battlepass-stat__label">{localizeWithFallback('battlepass.stat.logins', 'daily logins')}</span>
                         <span className="battlepass-stat__xp">+{formatBattlePassNumber(loginXp)} XP</span>
                     </div>
                     <div className="battlepass-stat">
                         <FaClock className="battlepass-stat__icon" />
                         <span className="battlepass-stat__value">{onlineHours > 0 ? `${onlineHours} h ${onlineRest} min` : `${onlineRest} min`}</span>
-                        <span className="battlepass-stat__label">{localizeWithFallback('battlepass.stat.online', 'tempo online')}</span>
+                        <span className="battlepass-stat__label">{localizeWithFallback('battlepass.stat.online', 'time online')}</span>
                         <span className="battlepass-stat__xp">+{formatBattlePassNumber(onlineXp)} XP</span>
                     </div>
                 </div>
                 <span className="battlepass-footer__rules">
                     {localizeWithFallback(
                         'battlepass.rules',
-                        '+%login% XP a ogni accesso giornaliero · +%hour% XP per ogni ora online',
+                        '+%login% XP for each daily login · +%hour% XP for each hour online',
                         ['login', 'hour'],
                         [String(state.xpPerLogin), String(state.xpPerHour)]
                     )}
@@ -392,8 +392,8 @@ const BattlePassSeasonView: FC<BattlePassContentViewProps & { state: IBattlePass
                     onClick={onClaimAll}
                 >
                     {claimable.length > 0
-                        ? localizeWithFallback('battlepass.claim_all.count', 'Riscatta tutti (%count%)', ['count'], [String(claimable.length)])
-                        : localizeWithFallback('battlepass.claim_all', 'Riscatta tutti')}
+                        ? localizeWithFallback('battlepass.claim_all.count', 'Claim all (%count%)', ['count'], [String(claimable.length)])
+                        : localizeWithFallback('battlepass.claim_all', 'Claim all')}
                 </button>
             </div>
         </>
@@ -404,11 +404,11 @@ export const BattlePassContentView: FC<BattlePassContentViewProps> = (props) => 
     const { state } = props;
 
     if (!state) {
-        return <div className="battlepass-empty">{localizeWithFallback('battlepass.loading', 'Caricamento…')}</div>;
+        return <div className="battlepass-empty">{localizeWithFallback('battlepass.loading', 'Loading…')}</div>;
     }
 
     if (!state.active) {
-        return <div className="battlepass-empty">{localizeWithFallback('battlepass.no_season', 'Nessuna stagione attiva al momento.')}</div>;
+        return <div className="battlepass-empty">{localizeWithFallback('battlepass.no_season', 'No active season right now.')}</div>;
     }
 
     // Keyed by season: a new season opens on its own first page, a refresh keeps the page being read.

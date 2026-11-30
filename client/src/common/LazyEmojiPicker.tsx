@@ -25,7 +25,7 @@ const PickerWithData = lazy(async () => {
 // themed through its CSS custom properties in css/theme/FlatChrome.css.
 const FLAT_PICKER_DEFAULTS: EmojiPickerProps = {
     theme: 'light',
-    locale: 'it',
+    locale: 'en',
     set: 'native',
     previewPosition: 'none',
     skinTonePosition: 'none',

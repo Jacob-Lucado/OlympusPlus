@@ -3,7 +3,7 @@ import { effectDisplayName, fillPlaceholders, filterPickerItems, handItemsFromTe
 
 describe('hand items from the text table', () => {
     const texts: Record<string, string> = {
-        handitem0: 'Nessuno',
+        handitem0: 'None',
         handitem1: 'Tè Verde',
         handitem2: 'Succo di Frutta',
         handitem27: 'Rosa',

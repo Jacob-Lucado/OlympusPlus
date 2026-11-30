@@ -22,21 +22,21 @@ describe('NotificationCommandListAlertView', () => {
     it('lists only the populated categories in the sidebar, filters by category and by search, and inserts a command into the chat', () => {
         const { container, getByText, getByPlaceholderText } = render(<NotificationCommandListAlertView item={item} onClose={vi.fn()} />);
 
-        expect(container.querySelector('h3')).toHaveTextContent('Comandi (6)');
+        expect(container.querySelector('h3')).toHaveTextContent('Commands (6)');
         expect([...container.querySelectorAll('.command-list__nav-item')].map((entry) => entry.textContent)).toEqual([
-            'Tutti i comandi6', 'Il mio avatar1', 'Social e divertimento1', 'Banca e giochi1', 'Moderazione3'
+            'All commands6', 'My avatar1', 'Social and fun1', 'Bank and games1', 'Moderation3'
         ]);
-        expect(container.querySelector('.command-list__nav-item.is-active')).toHaveTextContent('Tutti i comandi');
+        expect(container.querySelector('.command-list__nav-item.is-active')).toHaveTextContent('All commands');
         expect(container.querySelectorAll('.command-list__row')).toHaveLength(6);
 
-        fireEvent.click(getByText('Moderazione'));
+        fireEvent.click(getByText('Moderation'));
 
-        expect(container.querySelector('.command-list__nav-item.is-active')).toHaveTextContent('Moderazione');
+        expect(container.querySelector('.command-list__nav-item.is-active')).toHaveTextContent('Moderation');
         expect([...container.querySelectorAll('.command-list__name')].map((entry) => entry.textContent)).toEqual([':ban<username>', ':alert<username> <message>', ':roommute']);
-        expect(container.querySelector('h3')).toHaveTextContent('Comandi (3/6)');
+        expect(container.querySelector('h3')).toHaveTextContent('Commands (3/6)');
 
-        fireEvent.click(getByText('Tutti i comandi'));
-        fireEvent.change(getByPlaceholderText('Cerca un comando...'), { target: { value: 'message' } });
+        fireEvent.click(getByText('All commands'));
+        fireEvent.change(getByPlaceholderText('Search for a command...'), { target: { value: 'message' } });
 
         expect(container.querySelectorAll('.command-list__row')).toHaveLength(1);
 
