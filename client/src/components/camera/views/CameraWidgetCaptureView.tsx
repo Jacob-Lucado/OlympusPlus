@@ -1,6 +1,6 @@
 import { GetRoomEngine, IRoomCameraWidgetEffect, NitroTexture, TextureUtils } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { CameraPicture, GetRoomSession, getViewfinderRoomFrame, HotelAppName, localizeWithFallback, LocalizeText, PlaySound, SoundNames } from '../../../api';
+import { CameraEffectSelection, CameraPicture, captureTrustedCamera, deleteTrustedCamera, GetRoomSession, getTrustedCameraViewport, getViewfinderRoomFrame, HotelAppName, localizeWithFallback, LocalizeText, PlaySound, SoundNames } from '../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../common';
 import { useWindowFitZoom } from '../../../common/card/useWindowFitZoom';
 import { useCamera, useDevicePixelRatio, useNotification } from '../../../hooks';
@@ -10,7 +10,7 @@ import { PearPhoneShell } from '../../../common/phone/PearPhoneShell';
 import { CAPTURE_SIZE, FRAME_LEFT, FRAME_TOP } from '../../../common/phone/pearPhoneShape';
 import { PEAR_PHONE_WINDOW_KEY } from '../../../state/pearPhone';
 import { CameraPhonePhoto } from './CameraPhonePhoto';
-import { CameraCheckoutPrice, CameraPhoneCheckoutScreen } from './checkout';
+import { CameraCheckoutPrice, CameraCheckoutRender, CameraPhoneCheckoutScreen } from './checkout';
 import { CameraPhoneEditScreen } from './editor/CameraPhoneEditScreen';
 
 export interface CameraWidgetCaptureViewProps {
@@ -22,9 +22,11 @@ export interface CameraWidgetCaptureViewProps {
     availableEffects?: IRoomCameraWidgetEffect[];
     myLevel?: number;
     onEditorCancel?: () => void;
-    onCheckout?: (pictureUrl: string) => void;
+    onCheckout?: (pictureUrl: string, effects?: CameraEffectSelection[], zoom?: boolean) => void;
     /** The processed picture is at the checkout: the phone shows the purchase screen. */
     checkoutUrl?: string;
+    /** What the server renders for the checkout: the shot and the edits made to it. */
+    checkoutRender?: CameraCheckoutRender;
     price?: CameraCheckoutPrice;
     onCheckoutBack?: () => void;
     /** Home bar: leave the camera for the phone launcher. */
@@ -37,7 +39,7 @@ const CAMERA_ROLL_LIMIT: number = 5;
 let hasShownFullRollAlert: boolean = false;
 
 export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props) => {
-    const { onClose = null, onEdit = null, onDelete = null, editing = false, availableEffects = [], myLevel = 1, onEditorCancel = null, onCheckout = null, checkoutUrl = null, price = null, onCheckoutBack = null, onHome = null } = props;
+    const { onClose = null, onEdit = null, onDelete = null, editing = false, availableEffects = [], myLevel = 1, onEditorCancel = null, onCheckout = null, checkoutUrl = null, checkoutRender = null, price = null, onCheckoutBack = null, onHome = null } = props;
     const {
         cameraRoll = Array(CAMERA_ROLL_LIMIT).fill(null),
         setCameraRoll = null,
@@ -108,8 +110,11 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
 
         const targetSlot = activePictureSlotIndex >= 0 && activePictureSlotIndex < CAMERA_ROLL_LIMIT ? activePictureSlotIndex : 0;
         let texture: NitroTexture = null;
+        let draftId: string = null;
 
         try {
+            const viewport = getTrustedCameraViewport(frame);
+
             texture = GetRoomEngine().createTextureFromRoom(GetRoomSession().roomId, 1, frame);
 
             if (!texture) return;
@@ -120,11 +125,19 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
             void flashRef.current?.offsetWidth;
             flashRef.current?.classList.add('nitro-camera-capture__flash--active');
 
-            const imageUrl = await TextureUtils.generateImageUrl(texture);
+            // Free the replaced shot first so a full roll stays within the server's draft limit.
+            deleteTrustedCamera(cameraRoll[targetSlot]?.draftId);
+
+            // The server takes its own copy of the shot: effects and checkout are rendered from it.
+            const [imageUrl, capture] = await Promise.all([TextureUtils.generateImageUrl(texture), captureTrustedCamera(viewport)]);
+
+            draftId = capture.draftId;
 
             if (!imageUrl || !isMountedRef.current) {
                 texture?.destroy?.(true);
                 texture = null;
+                deleteTrustedCamera(draftId);
+                draftId = null;
 
                 if (isMountedRef.current) {
                     simpleAlert(LocalizeText('camera.alert.too_much_stuff'), null, null, null, LocalizeText('generic.alert.title'));
@@ -137,13 +150,15 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
 
             const nextRoll = Array.from({ length: CAMERA_ROLL_LIMIT }, (_, index) => cameraRoll[index] ?? null);
 
-            nextRoll[targetSlot] = new CameraPicture(texture, imageUrl);
+            nextRoll[targetSlot] = new CameraPicture(texture, imageUrl, draftId);
+            draftId = null;
             pendingCapturedSlotRef.current = targetSlot;
             pendingShouldShowFullAlertRef.current = !hasShownFullRollAlert && willFillLastCameraSlot(cameraRoll, targetSlot);
             texture = null;
             setCameraRoll(nextRoll);
         } catch {
             texture?.destroy?.(true);
+            deleteTrustedCamera(draftId);
 
             if (isMountedRef.current) {
                 simpleAlert(LocalizeText('camera.alert.too_much_stuff'), null, null, null, LocalizeText('generic.alert.title'));
@@ -258,6 +273,7 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
                 {isCheckout && (
                     <CameraPhoneCheckoutScreen
                         base64Url={checkoutUrl}
+                        render={checkoutRender}
                         price={price}
                         frameBox={frameBox}
                         photoStyle={photoStyle}

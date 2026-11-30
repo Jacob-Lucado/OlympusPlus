@@ -9,11 +9,12 @@ import {
     RoomSessionEvent
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { GetConfigurationValue, LocalizeText } from '../../api';
+import { CameraEffectSelection, deleteTrustedCamera, GetConfigurationValue, LocalizeText } from '../../api';
 import { useAchievements, useCamera, useNitroEvent, useNotification, useRoom } from '../../hooks';
 import { closePearPhone, getPearPhoneApp, openPearPhoneApp, usePearPhoneStore } from '../../state/pearPhone';
 import { getCameraAchievementLevel } from './CameraAirUtilities';
 import { CameraWidgetCaptureView } from './views/CameraWidgetCaptureView';
+import { CameraCheckoutRender } from './views/checkout';
 
 const MODE_NONE: number = 0;
 const MODE_CAPTURE: number = 1;
@@ -37,6 +38,7 @@ const isDefaultRoomZoom = (roomId: number): boolean => Math.abs(getLogicalRoomZo
 export const CameraWidgetView: FC<{}> = (props) => {
     const [mode, setMode] = useState<number>(MODE_NONE);
     const [base64Url, setSavedPictureUrl] = useState<string>(null);
+    const [checkoutRender, setCheckoutRender] = useState<CameraCheckoutRender>(null);
     const {
         availableEffects = [],
         selectedPictureIndex = -1,
@@ -95,6 +97,7 @@ export const CameraWidgetView: FC<{}> = (props) => {
                 if (selectedPictureIndex < 0) return;
 
                 cameraRoll[selectedPictureIndex]?.texture?.destroy?.(true);
+                deleteTrustedCamera(cameraRoll[selectedPictureIndex]?.draftId);
                 setCameraRoll((previous) => previous.map((picture, index) => (index === selectedPictureIndex ? null : picture)));
                 setActivePictureSlotIndex(selectedPictureIndex);
                 // AIR returns to the live viewfinder after deleting the selected
@@ -109,7 +112,7 @@ export const CameraWidgetView: FC<{}> = (props) => {
         }
     };
 
-    const checkoutPictureUrl = (pictureUrl: string) => {
+    const checkoutPictureUrl = (pictureUrl: string, effects: CameraEffectSelection[] = [], zoom = false) => {
         if (GetSessionDataManager().isSafetyLocked) {
             simpleAlert(LocalizeText('notifications.text.safety_locked'), null, null, null, LocalizeText('generic.alert.title'));
 
@@ -122,6 +125,7 @@ export const CameraWidgetView: FC<{}> = (props) => {
         }
 
         setSavedPictureUrl(pictureUrl);
+        setCheckoutRender({ draftId: cameraRoll[selectedPictureIndex]?.draftId ?? null, effects, zoom });
         setMode(MODE_CHECKOUT);
     };
 
@@ -184,6 +188,7 @@ export const CameraWidgetView: FC<{}> = (props) => {
             availableEffects={availableEffects}
             myLevel={myLevel}
             checkoutUrl={mode === MODE_CHECKOUT ? base64Url : null}
+            checkoutRender={mode === MODE_CHECKOUT ? checkoutRender : null}
             price={price}
             onClose={() => processAction('close')}
             onDelete={() => processAction('delete')}

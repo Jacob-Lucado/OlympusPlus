@@ -1,6 +1,6 @@
 import { IRoomCameraWidgetEffect } from '@volt/renderer';
 import { CSSProperties, FC } from 'react';
-import { CameraEditorTabs, CameraPicture, localizeWithFallback, LocalizeText } from '../../../../api';
+import { CameraEditorTabs, CameraEffectSelection, CameraPicture, localizeWithFallback, LocalizeText } from '../../../../api';
 import { Slider } from '../../../../common';
 import { PearPhoneIcons as CameraPhoneIcons } from '../../../../common/phone/PearPhoneIcons';
 import { CameraPhonePhoto } from '../CameraPhonePhoto';
@@ -20,7 +20,7 @@ export interface CameraPhoneEditScreenProps {
     devicePixelRatio: number;
     onBack: () => void;
     onClose: () => void;
-    onCheckout: (pictureUrl: string) => void;
+    onCheckout: (pictureUrl: string, effects: CameraEffectSelection[], zoom: boolean) => void;
 }
 
 /** The effect lab drawn inside the phone: strip of effects above the photograph, strength on top of it, checkout below. */
@@ -118,7 +118,7 @@ export const CameraPhoneEditScreen: FC<CameraPhoneEditScreenProps> = (props) => 
                     className="nitro-camera-phone__checkout"
                     disabled={isRendering || !currentPictureUrl}
                     onClick={() => {
-                        if (!isRendering && currentPictureUrl) onCheckout(currentPictureUrl);
+                        if (!isRendering && currentPictureUrl) onCheckout(currentPictureUrl, editor.selectedEffects.map((selected) => ({ name: selected.effect.name, strength: selected.strength })), isZoomed);
                     }}
                 >
                     {LocalizeText('catalog.purchase_confirmation.buy')}

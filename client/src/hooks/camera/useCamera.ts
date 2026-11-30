@@ -1,13 +1,15 @@
 import {
+    CameraStorageUrlMessageEvent,
     GetRoomCameraWidgetManager,
     InitCameraMessageEvent,
     IRoomCameraWidgetEffect,
     RequestCameraConfigurationComposer,
-    RoomCameraWidgetManagerEvent
+    RoomCameraWidgetManagerEvent,
+    RoomSessionEvent
 } from '@volt/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { CameraPicture, SendMessageComposer } from '../../api';
+import { CameraPicture, cancelTrustedCameraRequests, completeTrustedCameraRequest, SendMessageComposer } from '../../api';
 import { useMessageEvent, useNitroEvent } from '../events';
 
 const useCameraState = () => {
@@ -23,6 +25,14 @@ const useCameraState = () => {
     useNitroEvent<RoomCameraWidgetManagerEvent>(RoomCameraWidgetManagerEvent.INITIALIZED, (event) => {
         setAvailableEffects(Array.from(GetRoomCameraWidgetManager().effects.values()));
     });
+
+    useMessageEvent<CameraStorageUrlMessageEvent>(CameraStorageUrlMessageEvent, (event) => {
+        const parser = event.getParser();
+
+        completeTrustedCameraRequest(parser.url, parser.png);
+    });
+
+    useNitroEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => cancelTrustedCameraRequests());
 
     useMessageEvent<InitCameraMessageEvent>(InitCameraMessageEvent, (event) => {
         const parser = event.getParser();

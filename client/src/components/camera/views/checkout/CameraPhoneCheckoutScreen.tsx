@@ -5,10 +5,11 @@ import { LayoutCurrencyIcon } from '../../../../common';
 import { PearPhoneIcons as CameraPhoneIcons } from '../../../../common/phone/PearPhoneIcons';
 import { gramText } from '../../../phone/gram/gramTexts';
 import { CameraPhonePhoto } from '../CameraPhonePhoto';
-import { CAMERA_POINT_ICON_TYPE, CameraCheckoutPrice, useCameraCheckout } from './useCameraCheckout';
+import { CAMERA_POINT_ICON_TYPE, CameraCheckoutPrice, CameraCheckoutRender, useCameraCheckout } from './useCameraCheckout';
 
 export interface CameraPhoneCheckoutScreenProps {
     base64Url: string;
+    render?: CameraCheckoutRender;
     price: CameraCheckoutPrice;
     frameBox: CSSProperties;
     photoStyle: CSSProperties;
@@ -26,9 +27,9 @@ const competitionHeading = (state: string): string => {
 
 /** The purchase phase drawn inside the phone: status above the photograph, buy and publish in the band. */
 export const CameraPhoneCheckoutScreen: FC<CameraPhoneCheckoutScreenProps> = (props) => {
-    const { base64Url = null, price = null, frameBox, photoStyle, devicePixelRatio = 1, onBack = null, onClose = null } = props;
+    const { base64Url = null, render = null, price = null, frameBox, photoStyle, devicePixelRatio = 1, onBack = null, onClose = null } = props;
     const photoBoxRef = useRef<HTMLDivElement>(null);
-    const checkout = useCameraCheckout(base64Url, price, photoBoxRef);
+    const checkout = useCameraCheckout(render, price, photoBoxRef);
     const { pictureUrl, isImageLoaded, hasRenderingFailed, statusLocalization, picturesBought, wasPicturePublished, processAction } = checkout;
     const showPublish = !checkout.publishDisabled && !wasPicturePublished;
 

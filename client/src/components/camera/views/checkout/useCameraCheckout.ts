@@ -1,10 +1,8 @@
 import {
     CameraPublishStatusMessageEvent,
     CameraPurchaseOKMessageEvent,
-    CameraStorageUrlMessageEvent,
     CompetitionStatusMessageEvent,
     GetEventDispatcher,
-    GetRoomEngine,
     GetSessionDataManager,
     NitroToolbarAnimateIconEvent,
     PhotoCompetitionMessageComposer,
@@ -13,14 +11,20 @@ import {
     ToolbarIconEnum
 } from '@volt/renderer';
 import { RefObject, useCallback, useEffect, useMemo, useState } from 'react';
-import { GetConfigurationValue, LocalizeText, OpenUrl, SendMessageComposer } from '../../../../api';
+import { CameraEffectSelection, GetConfigurationValue, loadTrustedCameraImage, LocalizeText, OpenUrl, renderTrustedCamera, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useNotification, usePurse } from '../../../../hooks';
-import { joinCameraPhotoUrl } from '../../CameraAirUtilities';
 
 export interface CameraCheckoutPrice {
     credits: number;
     duckets: number;
     publishDucketPrice: number;
+}
+
+/** The server's copy of the shot and the edits it renders into the photo. */
+export interface CameraCheckoutRender {
+    draftId: string;
+    effects: CameraEffectSelection[];
+    zoom: boolean;
 }
 
 export type CameraCompetitionState = 'idle' | 'submitted' | 'limit' | 'email' | 'error';
@@ -30,11 +34,12 @@ export const CAMERA_POINT_ICON_TYPE = 5;
 
 /**
  * The purchase phase behind the phone's checkout screen: the server renders the picture
- * (CameraStorageUrl), then it can be bought as a furni, published to the web or sent to
+ * from its own copy of the shot, then it can be bought as a furni, published to the web or sent to
  * the competition. `photoBoxRef` is where the bought picture flies to the inventory from.
  */
-export const useCameraCheckout = (base64Url: string, price: CameraCheckoutPrice, photoBoxRef: RefObject<HTMLElement>) => {
+export const useCameraCheckout = (render: CameraCheckoutRender, price: CameraCheckoutPrice, photoBoxRef: RefObject<HTMLElement>) => {
     const [pictureUrl, setPictureUrl] = useState<string>(null);
+    const [checkoutId, setCheckoutId] = useState<string>(null);
     const [publishId, setPublishId] = useState<string>(null);
     const [picturesBought, setPicturesBought] = useState(0);
     const [wasPicturePublished, setWasPicturePublished] = useState(false);
@@ -180,22 +185,6 @@ export const useCameraCheckout = (base64Url: string, price: CameraCheckoutPrice,
         setIsWaiting(false);
     });
 
-    useMessageEvent<CameraStorageUrlMessageEvent>(CameraStorageUrlMessageEvent, (event) => {
-        const parser = event.getParser();
-        const imageBaseUrl = GetConfigurationValue<string>('stories.image_url_base', '') || GetConfigurationValue<string>('camera.url', '');
-        const nextPictureUrl = joinCameraPhotoUrl(imageBaseUrl, parser.url);
-
-        setIsImageLoaded(false);
-        setHasRenderingFailed(false);
-
-        if (!nextPictureUrl) {
-            reportRenderingFailure();
-            return;
-        }
-
-        setPictureUrl(nextPictureUrl);
-    });
-
     const competitionClosed = ['submitted', 'limit', 'error'].includes(competitionState);
     const canBuy = !isWaiting && isImageLoaded && disclaimerAccepted;
     const canPublish = !isWaiting && isImageLoaded && publishCooldown <= 0;
@@ -221,7 +210,7 @@ export const useCameraCheckout = (base64Url: string, price: CameraCheckoutPrice,
 
                 if (spendingDisclaimerEnabled) setDisclaimerAccepted(false);
 
-                SendMessageComposer(new PurchasePhotoMessageComposer(''));
+                SendMessageComposer(new PurchasePhotoMessageComposer(checkoutId));
                 return;
             case 'publish':
                 if (!canPublish) return;
@@ -233,23 +222,51 @@ export const useCameraCheckout = (base64Url: string, price: CameraCheckoutPrice,
 
                 setIsWaiting(true);
                 setStatusLocalization('camera.purchase.pleasewait');
-                SendMessageComposer(new PublishPhotoMessageComposer());
+                SendMessageComposer(new PublishPhotoMessageComposer(checkoutId));
                 return;
             case 'competition':
                 if (!canSubmit) return;
 
                 setIsWaiting(true);
                 setStatusLocalization('camera.purchase.pleasewait');
-                SendMessageComposer(new PhotoCompetitionMessageComposer());
+                SendMessageComposer(new PhotoCompetitionMessageComposer(checkoutId));
                 return;
         }
     };
 
     useEffect(() => {
-        if (!base64Url) return;
+        let active = true;
 
-        GetRoomEngine().saveBase64AsScreenshot(base64Url);
-    }, [base64Url]);
+        setPictureUrl(null);
+        setCheckoutId(null);
+        setIsImageLoaded(false);
+        setHasRenderingFailed(false);
+
+        if (!render?.draftId) {
+            reportRenderingFailure();
+            return;
+        }
+
+        renderTrustedCamera(render.draftId, render.effects ?? [], !!render.zoom)
+            .then(async (capture) => {
+                const image = await loadTrustedCameraImage(capture);
+
+                if (!active) return;
+
+                setPictureUrl(image.src);
+                // The server names the rendered photo after the checkout it belongs to.
+                setCheckoutId(capture.url.replace(/^.*\//, '').replace(/\.png$/i, ''));
+            })
+            .catch(() => {
+                if (active) reportRenderingFailure();
+            });
+
+        return () => {
+            active = false;
+        };
+        // reportRenderingFailure only changes with the alert helper.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [render]);
 
     useEffect(() => {
         if (publishCooldown <= 0) return;
