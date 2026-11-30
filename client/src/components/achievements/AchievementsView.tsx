@@ -113,6 +113,7 @@ export const AchievementsView: FC<{}> = (props) => {
                                 src={AchievementUtilities.getAchievementCategoryImageUrl(selectedCategory, selectedCategory.getProgress())}
                                 alt=""
                                 draggable={false}
+                                onError={(event) => (event.currentTarget.style.visibility = 'hidden')}
                             />
                         </div>
                         <AchievementCategoryView category={selectedCategory} />

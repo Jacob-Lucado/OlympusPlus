@@ -29,6 +29,7 @@ export const AchievementsCategoryListItemView: FC<AchievementCategoryListItemVie
                 src={AchievementUtilities.getAchievementCategoryImageUrl(category, progress)}
                 alt=""
                 draggable={false}
+                onError={(event) => (event.currentTarget.style.visibility = 'hidden')}
             />
             <span className="achievements-category__count">
                 {progress}/{maxProgress}

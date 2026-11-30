@@ -310,9 +310,13 @@
 }
 
 .hotelview-slot-image {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     width: auto;
     height: auto;
+    /* A large picture shrinks so the text and button keep their room. */
+    max-width: 60%;
+    max-height: 240px;
+    object-fit: contain;
     align-self: center;
 }
 
@@ -387,7 +391,7 @@
 
 
 .hotelview-slot-copy {
-    min-width: 0;
+    min-width: 120px;
     flex: 1;
 }
 
