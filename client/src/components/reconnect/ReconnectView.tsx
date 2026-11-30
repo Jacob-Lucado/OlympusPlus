@@ -44,7 +44,7 @@ export const ReconnectView: FC<{}> = () => {
                             href={window.location.origin + '/'}
                             className="px-6 py-2 rounded-lg bg-[#3b82f6] text-white font-semibold cursor-pointer hover:bg-[#2563eb] transition-colors no-underline"
                         >
-                            {localizeWithFallback('disconnected.back_to_hotel', "Torna all'hotel")}
+                            {localizeWithFallback('disconnected.back_to_hotel', 'Back to the hotel')}
                         </a>
                     </Base>
                 </Column>

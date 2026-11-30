@@ -54,7 +54,7 @@ export const LoadingView: FC<LoadingViewProps> = (props) => {
                         <div className="nitro-loading__error-message">{message}</div>
                         {homeUrl && (
                             <a href={homeUrl} className="nitro-loading__home">
-                                Torna all'hotel
+                                Back to the hotel
                             </a>
                         )}
                     </div>
