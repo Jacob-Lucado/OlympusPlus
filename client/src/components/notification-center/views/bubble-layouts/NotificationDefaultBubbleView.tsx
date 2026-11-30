@@ -1,6 +1,19 @@
 import { FC } from 'react';
-import { NotificationBubbleItem, OpenUrl, SanitizeHtml } from '../../../../api';
+import { NotificationBubbleItem, NotificationBubbleType, OpenUrl, SanitizeHtml } from '../../../../api';
+import clubIcon from '../../../../assets/images/notifications/styles/if_icon_hc.png';
+import recyclerIcon from '../../../../assets/images/notifications/styles/if_icon_recycler.png';
+import infoIcon from '../../../../assets/images/notifications/styles/if_icon_temp.png';
+import vipIcon from '../../../../assets/images/notifications/styles/if_icon_vip.png';
 import { Flex, LayoutNotificationBubbleView, LayoutNotificationBubbleViewProps, Text } from '../../../../common';
+
+// The icon a notification style shows when the notification brings none of its own.
+const STYLE_ICONS: Record<string, string> = {
+    [NotificationBubbleType.INFO]: infoIcon,
+    receivedcredits: infoIcon,
+    [NotificationBubbleType.CLUB]: clubIcon,
+    [NotificationBubbleType.VIP]: vipIcon,
+    [NotificationBubbleType.RECYCLEROK]: recyclerIcon
+};
 
 export interface NotificationDefaultBubbleViewProps extends LayoutNotificationBubbleViewProps {
     item: NotificationBubbleItem;
@@ -10,6 +23,7 @@ export const NotificationDefaultBubbleView: FC<NotificationDefaultBubbleViewProp
     const { item = null, onClose = null, ...rest } = props;
 
     const htmlText = item.message.replace(/\r\n|\r|\n/g, '<br />');
+    const iconUrl = item.iconUrl || STYLE_ICONS[item.notificationType];
 
     return (
         <LayoutNotificationBubbleView
@@ -20,7 +34,7 @@ export const NotificationDefaultBubbleView: FC<NotificationDefaultBubbleViewProp
             {...rest}
         >
             <Flex center className="w-[50px] h-[50px]">
-                {item.iconUrl && item.iconUrl.length && <img alt="" className="no-select" src={item.iconUrl} />}
+                {iconUrl && <img alt="" className="no-select" src={iconUrl} />}
             </Flex>
             <Text wrap dangerouslySetInnerHTML={{ __html: SanitizeHtml(htmlText) }} variant="white" />
         </LayoutNotificationBubbleView>
