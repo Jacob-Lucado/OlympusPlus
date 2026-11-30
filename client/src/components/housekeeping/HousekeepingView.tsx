@@ -172,7 +172,7 @@ export const HousekeepingView: FC = () => {
     // Light mode is narrower because there are only 2 tabs and the
     // content density is lower — gives the operator more screen real
     // estate without a 600px-wide panel for two tabs.
-    const sizeClass = isLight ? 'min-w-[420px] max-w-[480px]' : 'min-w-[620px] max-w-[700px]';
+    const sizeClass = isLight ? 'min-w-[420px] max-w-[480px]' : 'min-w-[620px] max-w-[780px]';
 
     return (
         <WidgetErrorBoundary name="HousekeepingView">
