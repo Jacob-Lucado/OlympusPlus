@@ -36,6 +36,7 @@ import {
     FaRedo,
     FaThLarge,
     FaUndo,
+    FaUser
 } from 'react-icons/fa';
 import buildersLogo from '../../assets/images/toolbar-2x/air/buildersclub.png';
 import { AvatarInfoFurni, AvatarInfoUtilities, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
@@ -89,8 +90,8 @@ const TABS: { id: BuildersTab; label: string; icon: ReactNode }[] = [
     { id: 'opacity', label: 'Opacity', icon: <FaEye /> },
     { id: 'scale', label: 'Size', icon: <FaExpandArrowsAlt /> },
     { id: 'offset', label: 'Tile', icon: <FaThLarge /> },
-    { id: 'tint', label: 'Color', icon: <FaPalette /> }
-    // PlusEMU sets the avatar height on a tile with the official magic tile furni, so the walk tab stays hidden.
+    { id: 'tint', label: 'Color', icon: <FaPalette /> },
+    { id: 'walk', label: 'Avatar height', icon: <FaUser /> }
 ];
 
 const clampAlpha = (value: number) => Math.round(Math.min(100, Math.max(0, Number.isNaN(value) ? 100 : value)));

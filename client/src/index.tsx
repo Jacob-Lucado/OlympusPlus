@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
+import { RegisterOlympusMessages } from '@volt/renderer';
 import { App } from './App';
 import { renderCreditsTampered, verifyCredits } from './api/credits/verifyCredits';
 import { getBootEmulatorUnreachable } from './api/setup/emulatorUnreachable';
@@ -164,6 +165,9 @@ if(!verifyCredits())
 
 document.documentElement.classList.add('has-classic-scrollbar');
 bootUiTheme();
+
+// Before the app mounts: a hook that listens for a packet only finds it once the packet is registered.
+RegisterOlympusMessages();
 
 const bootProblem = getBootEmulatorUnreachable();
 createRoot(document.getElementById('root')).render(
