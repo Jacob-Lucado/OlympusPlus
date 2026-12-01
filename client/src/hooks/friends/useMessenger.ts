@@ -234,12 +234,15 @@ const useMessengerState = () => {
     };
 
     const clearConversation = (thread: MessengerThread) => {
-        const conversation = thread?.participant ? findConversation(thread.participant.id) : null;
+        if (!thread) return;
 
-        if (!conversation || conversation.id <= 0) return;
+        const conversation = thread.participant ? findConversation(thread.participant.id) : null;
 
-        SendMessageComposer(new ClearMessengerConversationComposer(conversation.id));
-        persistentDispatch({ type: 'conversationCleared', conversationId: conversation.id });
+        // Without a stored conversation the server keeps no history to clear, so only this thread is emptied.
+        if (conversation?.id > 0) {
+            SendMessageComposer(new ClearMessengerConversationComposer(conversation.id));
+            persistentDispatch({ type: 'conversationCleared', conversationId: conversation.id });
+        }
 
         setMessageThreads((prevValue) => {
             const index = prevValue.findIndex((existing) => existing.threadId === thread.threadId);
