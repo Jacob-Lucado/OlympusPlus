@@ -63,6 +63,7 @@ import { CollectiblesRewardBoxView } from './collectibles/CollectiblesRewardBoxV
 import { CursedDragonAdoptionView } from './cursed-dragon-adoption/CursedDragonAdoptionView';
 import { DailyHubView } from './daily-hub/DailyHubView';
 import { HabboPagesViewer } from './habbopages/HabboPagesViewer';
+import { GuestModeView } from './guest-mode/GuestModeView';
 import { InstallPromptView } from './install-prompt/InstallPromptView';
 import { DailyTasksView } from './quests/DailyTasksView';
 import { QuestCompletedView } from './quests/QuestCompletedView';
@@ -261,6 +262,7 @@ export const MainView: FC<{}> = (props) => {
             <WidgetErrorBoundary name="RewardTrackView"><RewardTrackView /></WidgetErrorBoundary>
             <WidgetErrorBoundary name="HabboPagesViewer"><HabboPagesViewer /></WidgetErrorBoundary>
             <WidgetErrorBoundary name="InstallPromptView"><InstallPromptView /></WidgetErrorBoundary>
+            <WidgetErrorBoundary name="GuestModeView"><GuestModeView /></WidgetErrorBoundary>
             <WidgetErrorBoundary name="TraxEditorView"><TraxEditorView /></WidgetErrorBoundary>
             {GetConfigurationValue<boolean>('radio_ui.enabled', false) && !IsTouchDevice() && (
                 <WidgetErrorBoundary name="RadioView">

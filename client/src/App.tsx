@@ -38,6 +38,7 @@ import {
     withRememberLock
 } from './api';
 import { useCreditsHandshake } from './api/credits/useCreditsHandshake';
+import { useGuestModeEvents } from './components/guest-mode/GuestModeView';
 import { describeError, type EmulatorUnreachable } from './api/setup/emulatorUnreachable';
 import { Base } from './common';
 import { parseConfigBoolean, parseResolutionMode, parseScaleMode } from './common/rendererPerformanceConfig';
@@ -102,6 +103,7 @@ export const App: FC<{}> = (props) => {
     const connectionState = useConnectionState();
 
     useCreditsHandshake(SendMessageComposer);
+    useGuestModeEvents();
     const devicePixelRatio = useDevicePixelRatio();
     const [isReady, setIsReady] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');

@@ -134,6 +134,7 @@ import './css/theme/FlatBattlePass.css';
 import './css/theme/FlatAchievements.css';
 import './css/theme/FlatAvatarPicker.css';
 import './css/theme/FlatMessengerPhone.css';
+import './css/theme/GuestMode.css';
 import './css/theme/FlatPearPhoneHome.css';
 import './css/theme/FlatGramPhone.css';
 import './css/theme/FlatChatAttachments.css';

@@ -1,0 +1,172 @@
+/* Guest visits: the countdown pill at the top of the hotel and the sign-up card. */
+.guest-mode-pill {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px 5px 12px;
+    border-radius: 999px;
+    background: rgba(25, 28, 43, 0.92);
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.35);
+    color: #ffffff;
+    font-family: var(--ui-font, Ubuntu, sans-serif);
+    font-size: 13px;
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+
+.guest-mode-pill__label {
+    opacity: 0.8;
+}
+
+.guest-mode-pill__time {
+    min-width: 54px;
+    color: #ffd76a;
+    font-variant-numeric: tabular-nums;
+}
+
+.guest-mode-pill.is-soon .guest-mode-pill__time {
+    color: #ffa94d;
+}
+
+.guest-mode-pill.is-urgent {
+    background: rgba(160, 32, 40, 0.95);
+    animation: guest-mode-pulse 1.4s ease-in-out infinite;
+}
+
+.guest-mode-pill.is-urgent .guest-mode-pill__time {
+    color: #ffffff;
+}
+
+.guest-mode-pill__cta {
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ui-accent, #ffc638);
+    color: #1f2937;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.guest-mode-pill__cta:hover {
+    filter: brightness(1.08);
+}
+
+@keyframes guest-mode-pulse {
+    50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25); }
+}
+
+.guest-mode-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(10, 12, 24, 0.55);
+    pointer-events: auto;
+}
+
+.guest-mode-card {
+    width: min(380px, 100%);
+    padding: 24px 22px 18px;
+    border-radius: var(--ui-radius-card, 16px);
+    background: #ffffff;
+    box-shadow: 0 24px 48px rgba(16, 24, 40, 0.35);
+    color: #1f2937;
+    font-family: var(--ui-font, Ubuntu, sans-serif);
+    text-align: center;
+    animation: guest-mode-in 160ms ease-out;
+}
+
+@keyframes guest-mode-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+.guest-mode-card__icon {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.guest-mode-card__title {
+    margin: 10px 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.guest-mode-card__body {
+    margin: 0 0 12px;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.guest-mode-card__badge {
+    display: block;
+    margin: 0 auto 12px;
+    image-rendering: pixelated;
+}
+
+.guest-mode-card__perks {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f5f6fa;
+    font-size: 13px;
+    list-style: none;
+    text-align: left;
+}
+
+.guest-mode-card__perks li {
+    padding: 3px 0 3px 22px;
+    position: relative;
+}
+
+.guest-mode-card__perks li::before {
+    position: absolute;
+    left: 2px;
+    color: #16a34a;
+    font-weight: 700;
+    content: '✓';
+}
+
+.guest-mode-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.guest-mode-card__primary,
+.guest-mode-card__secondary {
+    width: 100%;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.guest-mode-card__primary {
+    background: var(--ui-accent, #ffc638);
+    color: #1f2937;
+}
+
+.guest-mode-card__secondary {
+    background: transparent;
+    color: #6b7280;
+}
+
+.guest-mode-card__secondary:hover {
+    color: #1f2937;
+}
+
+.guest-mode-card__time {
+    margin: 10px 0 0;
+    color: #9ca3af;
+    font-size: 12px;
+}

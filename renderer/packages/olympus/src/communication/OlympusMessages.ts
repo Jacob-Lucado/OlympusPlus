@@ -95,6 +95,8 @@ import { GramPostUpdateEvent } from './messages/incoming/gram/GramPostUpdateEven
 import { GramProfileEvent } from './messages/incoming/gram/GramProfileEvent';
 import { GramPublishPhotoComposer } from './messages/outgoing/gram/GramPublishPhotoComposer';
 import { GramPublishTextComposer } from './messages/outgoing/gram/GramPublishTextComposer';
+import { GuestPromptEvent } from './messages/incoming/guest/GuestPromptEvent';
+import { GuestStatusEvent } from './messages/incoming/guest/GuestStatusEvent';
 import { HanditemBlockStateMessageEvent } from './messages/incoming/room/furniture/HanditemBlockStateMessageEvent';
 import { HotelViewLandingEvent } from './messages/incoming/landingview/HotelViewLandingEvent';
 import { HotelViewLandingRequestComposer } from './messages/outgoing/landingview/HotelViewLandingRequestComposer';
@@ -279,6 +281,8 @@ export class OlympusMessages implements IMessageConfiguration
         this._events.set(12565, CatalogStudioValidationEvent);
         this._events.set(12566, CatalogStudioDocumentResultEvent);
         this._events.set(12567, RoomUnitCustomizationEvent);
+        this._events.set(12568, GuestStatusEvent);
+        this._events.set(12569, GuestPromptEvent);
 
         this._composers.set(12000, RoomUnitBackgroundComposer);
         this._composers.set(12001, MakeMultipleOffersMessageComposer);

@@ -334,3 +334,7 @@ export * from './communication/OlympusMessages';
 export { RoomUnitCustomizationEvent } from './communication/messages/incoming/customization/RoomUnitCustomizationEvent';
 export { RoomUnitCustomizationParser } from './communication/messages/parser/customization/RoomUnitCustomizationParser';
 export type { IRoomUnitCustomization } from './communication/messages/parser/customization/RoomUnitCustomizationParser';
+export { GuestPromptEvent } from './communication/messages/incoming/guest/GuestPromptEvent';
+export { GuestStatusEvent } from './communication/messages/incoming/guest/GuestStatusEvent';
+export { GuestPromptParser } from './communication/messages/parser/guest/GuestPromptParser';
+export { GuestStatusParser } from './communication/messages/parser/guest/GuestStatusParser';
