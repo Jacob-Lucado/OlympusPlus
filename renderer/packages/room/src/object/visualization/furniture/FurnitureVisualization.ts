@@ -266,9 +266,10 @@ export class FurnitureVisualization extends RoomObjectSpriteVisualization
         const wiredOpacity = model.getValue<number>(RoomObjectVariable.FURNITURE_WIRED_OPACITY);
         const wiredTransparency = model.getValue<number>(RoomObjectVariable.FURNITURE_WIRED_TRANSPARENCY);
         const wiredVisibility = isNaN(wiredTransparency) ? 1 : (1 - (Math.max(0, Math.min(100, wiredTransparency)) / 100));
-        // A furni its style makes fully invisible lets clicks through to what is behind it, like wired click-through.
+        // A hidden furni the client has no art for, like an avatar height tile, lets clicks through.
+        // Furni a player makes invisible stay clickable.
         const wiredClickThrough = (model.getValue<number>(RoomObjectVariable.FURNITURE_WIRED_CLICK_THROUGH) === 1)
-            || (model.getValue<number>(RoomObjectVariable.FURNITURE_CUSTOM_ALPHA) === 0);
+            || ((model.getValue<number>(RoomObjectVariable.FURNITURE_CUSTOM_ALPHA) === 0) && (this._type === 'place_holder'));
         const hideInvisibleLayers = (model.getValue<number>(RoomObjectVariable.FURNITURE_INVISIBLE_LAYER) > 0);
 
         if(isNaN(alphaMultiplier)) alphaMultiplier = 1;
